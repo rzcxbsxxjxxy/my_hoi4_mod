@@ -1,0 +1,52 @@
+GER_idea_choose = {
+	name = "GER_idea_choose_plan"
+	desc = "We like use economic, industrial and military production advisors."
+
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		amount_taken_ideas = {
+            amount < 3
+            slots = { political_advisor }
+        }
+	}
+    abort_when_not_enabled = yes
+	ideas = {
+		GER_alfred_hugenberg = 0
+        GER_theodor_wolff =0
+        GER_carl_siemens =1
+        GER_fritz_thyssen = 6
+        GER_paul_lejeune_jung =1
+        GER_wilhelm_groener =2
+        GER_oswald_lutz =2
+        GER_ufa =0
+        GER_max_planck = 0.5
+        GER_adolf_georg_maltzan = 0
+        GER_carl_bosch =1
+        GER_uranverein =0.5
+        GER_hafraba =0
+        GER_franz_gurtner = 0
+        GER_hjalmar_schacht = 1.5
+        GER_wilhelm_ropke = 1
+        GER_karl_helfferich =1.5
+        GER_johann_ludwig_krosigk =1.5
+        GER_wilhelm_canaris =1
+        GER_waldemar_pabst =1
+        GER_wissell_moellendorff =1.5
+        GER_anton_fehr =1.5
+        GER_fritz_naphtali =2
+        GER_wilhelm_sollmann =0
+        GER_max_seydewitz = 0
+        GER_otto_grotewohl = 0
+        GER_hans_zehrer =0
+        GER_albert_einstein = 0.5
+        GER_johannes_bell =0
+        GER_carl_severing =0
+        GER_rudolf_hilferding = 2
+	    GER_adam_stegerwald = 5
+	}
+	weight = {
+		factor = 1.0
+	}
+}

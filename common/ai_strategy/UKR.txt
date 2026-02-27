@@ -1,0 +1,386 @@
+UKR_defend_yourself = {
+	allowed = {
+		original_tag = UKR
+	}
+	enable = {
+		has_war_with = RUS
+		OR = {
+			is_in_faction_with = GER
+			is_in_faction_with = AUS
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = BLR
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = LIT
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = BAT
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = EST
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = FIN
+		value = 1000
+	}
+}
+
+UKR_defend_yourself_socialism = {
+	allowed = {
+		original_tag = UKR
+	}
+	enable = {
+		has_war_with = RUS
+		OR = {
+			is_in_faction_with = GER
+			is_in_faction_with = AUS
+		}
+		OR = {
+			has_country_flag = UKR_ai_borotbyst_revolution
+			has_country_flag = UKR_rds_pov
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = RSA
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = GER
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = GAL
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = AUS
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = HUN
+		value = 1000
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = CZE
+		value = 1000
+	}
+}
+
+UKR_dont_concentrate_divs = {
+	allowed = {
+		original_tag = UKR
+	}
+	enable = {
+		OR = {
+			has_war_with = RUS
+			RUS = {
+				OR = {
+					AND = {
+						focus_progress = {
+							focus = RUS_preemptive_war
+							progress > 0
+						}
+						NOT = { has_completed_focus = RUS_preemptive_war }
+					}
+					AND = {
+						focus_progress = {
+							focus = RUS_anti_capitalist_warfare
+							progress > 0
+						}
+						NOT = { has_completed_focus = RUS_anti_capitalist_warfare }
+					}
+				}
+			}
+		}
+		OR = {
+			is_in_faction_with = GER
+			is_in_faction_with = AUS
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = -50
+	}
+}
+
+UKR_defensive_play = {
+	allowed = {
+		original_tag = UKR
+	}
+	enable = {
+		has_war_with = RUS
+		FRA = {
+			OR = {
+				exists = yes
+				has_capitulated = no
+			}
+		}
+	}
+	ai_strategy = {
+		type = front_control
+		tag = RUS
+		priority = 100
+		ordertype = front
+		execution_type = balanced			# One of {`careful`, `balanced`, `rush`, `rush_weak`}. If set will override the execution type of front (only for front orders).
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = RUS
+		priority = 100
+		ordertype = front
+		execution_type = rush			# One of {`careful`, `balanced`, `rush`, `rush_weak`}. If set will override the execution type of front (only for front orders).
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = RUS
+		priority = 100
+		ordertype = front
+		execution_type = rush_weak			# One of {`careful`, `balanced`, `rush`, `rush_weak`}. If set will override the execution type of front (only for front orders).
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = garrison
+		value = 100
+	}
+	abort_when_not_enabled = yes
+}
+
+UKR_get_agency = {
+	allowed = {
+		original_tag = UKR
+		has_dlc_lar = yes
+	}
+	enable = {
+		has_country_flag = UKR_uskhd_ai
+		has_intelligence_agency = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = intelligence_agency_usable_factories
+		value = 10
+	}
+	ai_strategy = {
+		type = intelligence_agency_branch_desire_factor
+		id = branch_intelligence
+		value = 1000
+	}
+	ai_strategy = {
+		type = intelligence_agency_branch_desire_factor
+		id = branch_defense
+		value = 1000
+	}
+	ai_strategy = {
+		type = intelligence_agency_branch_desire_factor
+		id = branch_operation
+		value = 500
+	}
+	ai_strategy = {
+		type = intelligence_agency_branch_desire_factor
+		id = branch_operative
+		value = 100
+	}
+	ai_strategy = {
+		type = intelligence_agency_branch_desire_factor
+		id = branch_crypto
+		value = 2000
+	}
+}
+
+UKR_some_safer_places_to_build = {
+	allowed = {
+		original_tag = UKR
+	}
+	enable = {
+		date < 1941.1.1
+	}
+	abort = {
+		OR = {
+			date > 1941.1.1
+			AND = {			#no necessary do it
+				OR = {
+					has_country_flag = UKR_ai_borotbyst_revolution
+					has_country_flag = UKR_rds_pov
+				}
+				RUS = { has_completed_focus = RUS_russian_congress }
+			}
+		}
+	}
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 202 #Kyiv
+        value = 300
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 226 #Sicheslav
+        value = 300
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 93 #Brest
+        value = 300
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 201 #Zhitomir
+        value = 300
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 792 #Volhynia
+        value = 300
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 199 #Proskuriv
+        value = 300
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 228 #Starobilsk
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 227 #Yuzivka
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 200 #Zaporizhia
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 196 #Taurida
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 137 #Crimea
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 821 #Pavlograd
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 221 #Kharkiv
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 259 #Poltava
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 225 #Sumy
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 791 #Starodub
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 241 #Homel
+        value = -100
+    }
+	ai_strategy = {
+        type = factory_build_score_factor
+        target = 193 #Chernihiv
+        value = -100
+    }
+}
+
+UKR_focus_civs = {
+	allowed = {
+		original_tag = UKR
+	}
+	enable = { date < 1938.1.1 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 30
+	}
+}
+
+UKR_focus_mils = {
+	allowed = {
+		original_tag = UKR
+	}
+	enable = {
+		date > 1937.10.1
+		#date < 1939.8.1		#use new build bunker
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 50
+	}
+}
+
+#UKR_fortify_kyiv = {		#move to else.
+#	allowed = {
+#		original_tag = UKR
+#	}
+#	enable = {
+#		202 = { bunker < 5 }
+#		NOT = { has_war_with = RUS }
+#		date > 1939.1.1
+#	}
+#	abort_when_not_enabled = yes
+#
+#	ai_strategy = {
+#		type = build_building
+#		id = bunker # Type of building
+#		target = 525 #Kyiv (urban tile)
+#		value = 9999
+#	}
+#}
+
+UKR_dont_justify_on_claims = {
+	reversed = yes
+
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = ignore_claim id = UKR value = 1 }
+}

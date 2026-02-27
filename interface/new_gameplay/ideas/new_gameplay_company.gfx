@@ -1,0 +1,119 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_faw_motors_mechanized"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_faw_motors_mechanized.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_faw_motors_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_faw_motors_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_national_railway_corporation_train"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_national_railway_corporation_train.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_sinotruk_anti_air_tank"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_sinotruk_anti_air_tank.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_sinotruk_armor"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_sinotruk_armor.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_sinotruk_mass_tank"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_sinotruk_mass_tank.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_sinotruk_tank_artillary"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_sinotruk_tank_artillary.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_sinotruk_tank_destoryer"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_sinotruk_tank_destoryer.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_sinotruk_tank_general"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_sinotruk_tank_general.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_CHI_sinotruk_tank_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/CHI_sinotruk_tank_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_FNG_dongbei_aircraft_manufacturing_company_CAS"
+		texturefile = "gfx/interface/company/new_gameplay_add/FNG_dongbei_aircraft_manufacturing_company_CAS.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_FNG_dongbei_aircraft_manufacturing_company_heavy_fighter"
+		texturefile = "gfx/interface/company/new_gameplay_add/FNG_dongbei_aircraft_manufacturing_company_heavy_fighter.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_FNG_dongbei_aircraft_manufacturing_company_maritime_patrol"
+		texturefile = "gfx/interface/company/new_gameplay_add/FNG_dongbei_aircraft_manufacturing_company_maritime_patrol.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_FNG_dongbei_aircraft_manufacturing_company_naval_bomber"
+		texturefile = "gfx/interface/company/new_gameplay_add/FNG_dongbei_aircraft_manufacturing_company_naval_bomber.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_FNG_dongbei_aircraft_manufacturing_company_plane_general"
+		texturefile = "gfx/interface/company/new_gameplay_add/FNG_dongbei_aircraft_manufacturing_company_plane_general.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_FNG_dongbei_aircraft_manufacturing_company_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/FNG_dongbei_aircraft_manufacturing_company_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_FNG_dongbei_aircraft_manufacturing_company_strat_bomber"
+		texturefile = "gfx/interface/company/new_gameplay_add/FNG_dongbei_aircraft_manufacturing_company_strat_bomber.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_GXC_whampoa_dock_company_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/GXC_whampoa_dock_company_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_GXC_whampoa_dock_company_ship"
+		texturefile = "gfx/interface/company/new_gameplay_add/GXC_whampoa_dock_company_ship.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_GXC_whampoa_dock_company_submarine"
+		texturefile = "gfx/interface/company/new_gameplay_add/GXC_whampoa_dock_company_submarine.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_QIE_gongxian_arsenal_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/QIE_gongxian_arsenal_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_QIE_gongxian_arsenal_support_equipment"
+		texturefile = "gfx/interface/company/new_gameplay_add/QIE_gongxian_arsenal_support_equipment.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_QIE_gongxian_arsenal_support_equipment"
+		texturefile = "gfx/interface/company/new_gameplay_add/QIE_gongxian_arsenal_support_equipment.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_QIE_hanyang_arsenal_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/QIE_hanyang_arsenal_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_QIE_hanyang_arsenal_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/QIE_hanyang_arsenal_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_SHX_taiyuan_arsenal_company_anti_tank"
+		texturefile = "gfx/interface/company/new_gameplay_add/SHX_taiyuan_arsenal_company_anti_tank.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_SHX_taiyuan_arsenal_company_artillery"
+		texturefile = "gfx/interface/company/new_gameplay_add/SHX_taiyuan_arsenal_company_artillery.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_SHX_taiyuan_arsenal_company_production"
+		texturefile = "gfx/interface/company/new_gameplay_add/SHX_taiyuan_arsenal_company_production.png"
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_company_SHX_taiyuan_arsenal_company_breakthrough"
+		texturefile = "gfx/interface/company/new_gameplay_add/SHX_taiyuan_arsenal_company_breakthrough.png"
+	}
+}
+

@@ -1,0 +1,179 @@
+ideas = {
+    country = {
+        new_gameplay_ai_build_navy_idea = {
+			picture = jap_interservice_rivalry_navy_dominant
+			available = {
+                has_country_flag = new_gameplay_play_naval_battle_mode
+			}
+			modifier = {
+				industrial_capacity_dockyard = 0.5
+				production_speed_dockyard_factor = 0.5
+				experience_gain_navy_factor = 0.3
+				naval_equipment_upgrade_xp_cost = -0.5
+				special_project_speed_factor = 0.5
+				production_speed_facility_factor = 0.5
+				production_lack_of_resource_penalty_factor = -1
+				scientist_breakthrough_bonus_factor = 0.5
+				experience_gain_navy = 0.3
+			}
+			research_bonus = {
+				naval_equipment = 0.3
+			}
+		}
+		new_gameplay_player_test_idea = {
+			picture = eng_for_the_good_of_the_revolution
+			available = {
+                #has_country_flag = new_gameplay_play_naval_battle_mode
+			}
+			modifier = {
+				tactic_breakthrough_preferred_weight_factor = 3
+				production_cost_arms_factory_factor = -0.5
+				production_cost_industrial_complex_factor = -0.5
+				operative_death_on_capture_chance = 5
+			}
+		}
+		test_max_training_1_idea = {
+			modifier = {
+				max_training = 1
+			}
+		}
+		test_max_training_5_idea = {
+			modifier = {
+				max_training = 5
+			}
+		}
+		test_max_training_24_idea = {
+			modifier = {
+				max_training = 24
+			}
+		}
+		new_gameplay_develop_nuclear_energy_idea = {
+			picture = PRC_china_national_nuclear_corporation
+			modifier = {
+				production_cost_commercial_nuclear_reactor_factor = -0.2
+				production_speed_commercial_nuclear_reactor_factor = 0.25
+			}
+		}
+		new_gameplay_half_build_cost_power_grid_idea = {
+			picture = AFG_electrification
+			modifier = {
+				production_cost_energy_infrastructure_factor = -0.5
+				production_cost_industrial_infrastructure_factor = -0.5
+			}
+		}
+		new_gameplay_reduce_build_cost_rail_way_naval_and_air_base_idea = {
+			picture = PRC_china_railway_construction_corporation
+			modifier = {
+				production_cost_air_base_factor = -0.3
+				production_cost_rail_way_factor = -0.3
+				production_cost_naval_base_factor = -0.3
+			}
+		}
+		new_gameplay_INT_ENG_exchange_resource_idea = {
+			name = new_gameplay_INT_exchange_resource_idea
+			picture = GER_wage_war_on_capitalism
+			available = {
+                OR = {
+                    FRA = {
+                        exists = yes
+                        surrender_progress < 0.5
+                    }
+                    ENG = {
+                        exists = yes
+                        surrender_progress < 0.5
+                    }
+                }
+			}
+			modifier = {
+				country_resource_aluminium = 120
+				country_resource_coal = -120
+				custom_modifier_tooltip = new_gameplay_INT_exchange_resource_idea_invalid_tt
+			}
+		}
+		new_gameplay_INT_FRA_exchange_resource_idea = {
+			name = new_gameplay_INT_exchange_resource_idea
+			picture = GER_wage_war_on_capitalism
+			available = {
+                OR = {
+                    FRA = {
+                        exists = yes
+                        surrender_progress < 0.5
+                    }
+                    ENG = {
+                        exists = yes
+                        surrender_progress < 0.5
+                    }
+                }
+			}
+			modifier = {
+				country_resource_aluminium = -120
+				country_resource_coal = 120
+				custom_modifier_tooltip = new_gameplay_INT_exchange_resource_idea_invalid_tt
+			}
+		}
+		test_show_use_coal_inf_idea = {
+			#available = {
+            #    is_ai = yes
+			#}
+			modifier = {
+				custom_modifier_tooltip = ai_strategy_improve_show_coal_resource_trigger_tt
+			}
+		}
+    }
+	hidden_ideas = {
+		reduce_20_build_ic_military_factory_idea = {
+			modifier = {
+				production_cost_arms_factory_factor = -0.2
+			}
+		}
+		reduce_20_build_ic_civilian_factory_idea = {
+			modifier = {
+				production_cost_industrial_complex_factor = -0.2
+			}
+		}
+		reduce_80_build_ic_supply_node_idea = {
+			modifier = {
+				production_cost_supply_node_factor = -0.8
+			}
+		}
+		reduce_20_build_ic_nuclear_reactor_idea = {
+			modifier = {
+				production_cost_nuclear_reactor_factor = -0.2
+				production_cost_nuclear_reactor_heavy_water_factor = -0.2
+				production_cost_commercial_nuclear_reactor_factor = -0.2
+			}
+		}
+		reduce_20_build_ic_synthetic_refinery_idea = {
+			modifier = {
+				production_cost_synthetic_refinery_factor = -0.2
+				production_cost_fuel_silo_factor = -0.2
+			}
+		}
+		reduce_20_build_ic_dockyard_idea = {
+			modifier = {
+				production_cost_dockyard_factor = -0.2
+			}
+		}
+		reduce_20_build_ic_facility_idea = {
+			modifier = {
+				production_cost_land_facility_factor = -0.2
+				production_cost_naval_facility_factor = -0.2
+				production_cost_air_facility_factor = -0.2
+				production_cost_nuclear_facility_factor = -0.2
+			}
+		}
+		reduce_20_build_ic_bunker_idea = {
+			modifier = {
+				production_cost_bunker_factor = -0.2
+				production_cost_coastal_bunker_factor = -0.2
+				production_cost_stronghold_network_factor = -0.2
+				production_cost_anti_air_building_factor = -0.2
+			}
+		}
+		fix_bug_embargo_cost_factor = {
+			modifier = {
+				embargo_cost_factor = 200
+			}
+		}
+	}
+}

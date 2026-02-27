@@ -1,0 +1,136 @@
+challenge_mode_ai_buff_modifier = {
+    icon = GFX_idea_GER_aufrustung
+    custom_modifier_tooltip = challenge_mode_ai_buff_modifier_tt
+    conscription = global.challenge_mode_ai_buff_conscription
+    conscription_factor = global.challenge_mode_ai_buff_conscription_factor
+    compliance_gain = global.challenge_mode_ai_buff_compliance_gain
+    mobilization_speed = global.challenge_mode_ai_buff_mobilization_speed
+    #minimum_training_level = global.challenge_mode_ai_buff_minimum_training_level
+    training_time_factor = global.challenge_mode_ai_buff_training_time_factor
+    no_supply_grace = global.challenge_mode_ai_buff_no_supply_grace
+    army_fuel_consumption_factor = global.challenge_mode_ai_buff_army_fuel_consumption_factor
+    air_fuel_consumption_factor = global.challenge_mode_ai_buff_air_fuel_consumption_factor
+    navy_fuel_consumption_factor = global.challenge_mode_ai_buff_navy_fuel_consumption_factor
+    factory_energy_consumption = global.challenge_mode_ai_buff_factory_energy_consumption
+    army_morale_factor = global.challenge_mode_ai_buff_army_morale_factor
+    land_reinforce_rate = global.challenge_mode_ai_buff_land_reinforce_rate
+    air_mission_xp_gain_factor = global.challenge_mode_ai_buff_air_mission_xp_gain_factor
+    experience_gain_army_unit_factor = global.challenge_mode_ai_buff_experience_gain_army_unit_factor
+    experience_gain_navy_unit_factor = global.challenge_mode_ai_buff_experience_gain_navy_unit_factor
+    production_factory_efficiency_gain_factor = global.challenge_mode_ai_buff_production_factory_efficiency_gain_factor
+    production_factory_max_efficiency_factor = global.challenge_mode_ai_buff_production_factory_max_efficiency_factor
+    production_speed_buildings_factor = global.challenge_mode_ai_buff_production_speed_buildings_factor
+    consumer_goods_expected_value = global.challenge_mode_ai_buff_consumer_goods_expected_value
+    global_building_slots = global.challenge_mode_ai_buff_global_building_slots
+    industrial_capacity_factory = global.challenge_mode_ai_buff_industrial_capacity_factory
+    industrial_capacity_dockyard = global.challenge_mode_ai_buff_industrial_capacity_dockyard
+    industry_free_repair_factor = global.challenge_mode_ai_buff_industry_free_repair_factor
+    stability_weekly = global.challenge_mode_ai_buff_stability_weekly
+    war_support_weekly = global.challenge_mode_ai_buff_war_support_weekly
+    political_power_factor = global.challenge_mode_ai_buff_political_power_factor
+    research_speed_factor = global.challenge_mode_ai_buff_research_speed_factor
+    operative_slot = global.challenge_mode_ai_buff_operative_slot
+    experience_gain_army = global.challenge_mode_ai_buff_experience_gain_army
+    experience_gain_navy = global.challenge_mode_ai_buff_experience_gain_navy
+    experience_gain_air = global.challenge_mode_ai_buff_experience_gain_air
+    #army_core_attack_factor = global.challenge_mode_ai_buff_army_core_attack_factor
+    #army_core_defence_factor = global.challenge_mode_ai_buff_army_core_defence_factor
+    army_attack_factor = global.challenge_mode_ai_buff_army_core_attack_factor
+    army_defence_factor = global.challenge_mode_ai_buff_army_core_defence_factor
+    #enemy_operative_detection_chance = global.challenge_mode_ai_buff_enemy_operative_detection_chance
+    #enemy_operative_capture_chance_factor = global.challenge_mode_ai_buff_enemy_operative_capture_chance_factor
+    special_project_speed_factor = global.challenge_mode_ai_buff_special_project_speed_factor
+    #production_speed_facility_factor = global.challenge_mode_ai_buff_production_speed_facility_factor
+    #nuclear_production_factor = global.challenge_mode_ai_buff_nuclear_production_factor
+    scientist_breakthrough_bonus_factor = global.challenge_mode_ai_buff_scientist_breakthrough_bonus_factor
+    local_resources_factor = global.challenge_mode_ai_buff_local_resources_factor
+    resource_trade_cost_bonus_per_factory = global.challenge_mode_ai_buff_resource_trade_cost_bonus_per_factory
+    attrition = global.challenge_mode_ai_buff_attrition
+    supply_consumption_factor = global.challenge_mode_ai_buff_supply_consumption_factor
+    equipment_capture = global.challenge_mode_ai_buff_equipment_capture
+    dig_in_speed_factor = global.challenge_mode_ai_buff_dig_in_speed_factor
+    planning_speed = global.challenge_mode_ai_buff_planning_speed
+    experience_loss_factor = global.challenge_mode_ai_buff_experience_loss_factor
+    air_wing_xp_loss_when_killed_factor = global.challenge_mode_ai_buff_air_wing_xp_loss_when_killed_factor
+    skill_bonus_factor = global.challenge_mode_ai_buff_skill_bonus_factor
+    experience_gain_factor = global.challenge_mode_ai_buff_experience_gain_factor
+    trade_opinion_factor = global.challenge_mode_ai_buff_trade_opinion_factor
+    intelligence_agency_defense = global.challenge_mode_ai_buff_intelligence_agency_defense
+    intelligence_operation_speed = global.challenge_mode_ai_buff_intelligence_operation_speed
+    intel_network_gain_factor = global.challenge_mode_ai_buff_intel_network_gain_factor
+    combat_width_factor = global.challenge_mode_ai_buff_combat_width_factor
+    remove_trigger = {
+        is_ai = no
+	}
+}
+
+challenge_mode_ai_buff_2_modifier = {
+    icon = GFX_idea_RAJ_private_military_complex
+    name = challenge_mode_ai_buff_modifier
+    custom_modifier_tooltip = challenge_mode_ai_buff_2_modifier_tt
+    remove_trigger = {
+        is_ai = no
+	}
+}
+
+challenge_mode_player_get_resources_modifier = {
+    icon = GFX_idea_PER_tehran_power_grid_idea
+    custom_modifier_tooltip = challenge_mode_player_get_resources_modifier_tt
+    country_resource_oil = challenge_mode_player_get_resources_oil
+    country_resource_aluminium = challenge_mode_player_get_resources_aluminium
+	country_resource_rubber = challenge_mode_player_get_resources_rubber
+	country_resource_tungsten = challenge_mode_player_get_resources_tungsten
+	country_resource_steel = challenge_mode_player_get_resources_steel
+	country_resource_chromium = challenge_mode_player_get_resources_chromium
+    country_resource_coal = challenge_mode_player_get_resources_coal
+    remove_trigger = {
+		is_ai = yes
+	}
+}
+
+challenge_mode_ENG_air_force_buff = {
+    icon = GFX_idea_SWE_marauder_bombers
+    custom_modifier_tooltip = challenge_mode_ENG_air_force_buff_tt
+    faction_influence_contribution_factor = challenge_mode_ENG_air_force_buff_faction_influence_contribution_factor
+    faction_influence_war_score_factor = challenge_mode_ENG_air_force_buff_faction_influence_war_score_factor
+    air_power_projection_factor = challenge_mode_ENG_air_force_buff_air_power_projection_factor               #0.1
+    air_range_factor = challenge_mode_ENG_air_force_buff_air_range_factor                          #0.2 
+    command_power_gain_mult = challenge_mode_ENG_air_force_buff_command_power_gain_mult               #0.5      #for militray raids
+    max_command_power = challenge_mode_ENG_air_force_buff_max_command_power                         #50         #for militray raids
+    air_bombing_targetting = challenge_mode_ENG_air_force_buff_air_bombing_targetting                    #0.2
+    air_strategic_bomber_bombing_factor = challenge_mode_ENG_air_force_buff_air_strategic_bomber_bombing_factor       #0.1
+    air_night_penalty = challenge_mode_ENG_air_force_buff_air_night_penalty                         #-0.1
+    air_wing_xp_loss_when_killed_factor = challenge_mode_ENG_air_force_buff_air_wing_xp_loss_when_killed_factor
+    strategic_bomb_visibility = challenge_mode_ENG_air_force_buff_strategic_bomb_visibility
+    airforce_intel_to_others = challenge_mode_ENG_air_force_buff_air_intel_to_others                   #-30
+    #faction_trade_opinion_factor = 1
+    #remove_trigger = {
+	#	is_ai = no
+	#}
+}
+
+challenge_mode_ai_desperate_defense_modifier = {
+    icon = GFX_idea_SWE_neither_death_nor_dishonor
+    custom_modifier_tooltip = challenge_mode_ai_desperate_defense_modifier_tt
+    dont_lose_dig_in_on_attack = 1
+    training_time_army = challenge_mode_ai_desperate_defense_training_time_army
+    industrial_capacity_factory = challenge_mode_ai_desperate_defense_industrial_capacity_factory
+    industrial_capacity_dockyard = challenge_mode_ai_desperate_defense_industrial_capacity_dockyard
+	production_factory_efficiency_gain_factor = challenge_mode_ai_desperate_defense_production_factory_efficiency_gain_factor
+	army_core_attack_factor = challenge_mode_ai_desperate_defense_army_core_attack_factor
+	army_core_defence_factor = challenge_mode_ai_desperate_defense_army_core_defence_factor
+    land_reinforce_rate = challenge_mode_ai_desperate_defense_land_reinforce_rate
+    mobilization_speed = challenge_mode_ai_desperate_defense_mobilization_speed
+    supply_node_range = challenge_mode_ai_desperate_defense_supply_node_range
+    supply_combat_penalties_on_core_factor = challenge_mode_ai_desperate_defense_supply_combat_penalties_on_core_factor
+    military_factory_donations = challenge_mode_ai_desperate_defense_military_factory_donations
+    equipment_capture_factor = challenge_mode_ai_desperate_defense_equipment_capture_factor
+    out_of_power_impact = challenge_mode_ai_desperate_defense_out_of_power_impact
+    last_stand_mastery_gain_factor = challenge_mode_ai_desperate_defense_last_stand_mastery_gain_factor
+    remove_trigger = {
+		OR = {
+            has_capitulated = yes
+            has_war = no
+        }
+	}
+}

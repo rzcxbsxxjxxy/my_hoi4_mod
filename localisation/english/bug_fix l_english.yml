@@ -1,0 +1,6 @@
+﻿l_english:
+ 
+ player_bug_fix_decision_category: "Bug Fix"
+ player_bug_fix_fuel_reduce_decision: "Fix the issue where players' fuel was reduced by more than 100%"
+ player_bug_fix_fuel_reduce_decision_tt: "Due to §Y$challenge_mode_player_fuel_reduce_decision$§!, related technologies and national spirit, the fuel has been reduced by more than 100%. This decisions can fix the problem of players' fuel reduction exceeding 100%."
+

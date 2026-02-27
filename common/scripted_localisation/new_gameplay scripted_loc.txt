@@ -1,0 +1,488 @@
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_tt_loc
+	text = {
+		trigger = {
+			NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+		}
+		localization_key = empty_key
+	}
+	text = {
+        trigger = {
+			has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_resources_tt_loc
+	}
+}
+
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_get_oil_tt_loc
+	text = {
+		trigger = {
+			has_variable =  new_gameplay_custom_mio_autarky_factor_oil
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_oil_tt_show
+	}
+	text = {
+		trigger = {
+			NOT = { has_variable =  new_gameplay_custom_mio_autarky_factor_oil }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_get_aluminium_tt_loc
+	text = {
+		trigger = {
+			has_variable =  new_gameplay_custom_mio_autarky_factor_aluminium
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_aluminium_tt_show
+	}
+	text = {
+		trigger = {
+			NOT = { has_variable =  new_gameplay_custom_mio_autarky_factor_aluminium }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_get_rubber_tt_loc
+	text = {
+		trigger = {
+			has_variable =  new_gameplay_custom_mio_autarky_factor_rubber
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_rubber_tt_show
+	}
+	text = {
+		trigger = {
+			NOT = { has_variable =  new_gameplay_custom_mio_autarky_factor_rubber }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_get_tungsten_tt_loc
+	text = {
+		trigger = {
+			has_variable =  new_gameplay_custom_mio_autarky_factor_tungsten
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_tungsten_tt_show
+	}
+	text = {
+		trigger = {
+			NOT = { has_variable =  new_gameplay_custom_mio_autarky_factor_tungsten }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_get_steel_tt_loc
+	text = {
+		trigger = {
+			has_variable =  new_gameplay_custom_mio_autarky_factor_steel
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_steel_tt_show
+	}
+	text = {
+		trigger = {
+			NOT = { has_variable =  new_gameplay_custom_mio_autarky_factor_steel }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_get_chromium_tt_loc
+	text = {
+		trigger = {
+			has_variable =  new_gameplay_custom_mio_autarky_factor_chromium
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_chromium_tt_show
+	}
+	text = {
+		trigger = {
+			NOT = { has_variable =  new_gameplay_custom_mio_autarky_factor_chromium }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = new_gameplay_custom_mio_autarky_modifier_get_coal_tt_loc
+	text = {
+		trigger = {
+			has_variable =  new_gameplay_custom_mio_autarky_factor_coal
+		}
+		localization_key = new_gameplay_custom_mio_autarky_modifier_get_coal_tt_show
+	}
+	text = {
+		trigger = {
+			NOT = { has_variable =  new_gameplay_custom_mio_autarky_factor_coal }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = GetCountryContinent
+	text = {
+		trigger = {
+			capital_scope = { is_on_continent = europe }
+		}
+		localization_key = europe
+	}
+	text = {
+		trigger = {
+			capital_scope = { is_on_continent = middle_east }
+		}
+		localization_key = middle_east
+	}
+	text = {
+		trigger = {
+			capital_scope = { is_on_continent = africa }
+		}
+		localization_key = africa
+	}
+	text = {
+		trigger = {
+			capital_scope = { is_on_continent = north_america }
+		}
+		localization_key = north_america
+	}
+	text = {
+		trigger = {
+			capital_scope = { is_on_continent = south_america }
+		}
+		localization_key = south_america
+	}
+	text = {
+		trigger = {
+			capital_scope = { is_on_continent = australia }
+		}
+		localization_key = australia
+	}
+	text = {
+		trigger = {
+			capital_scope = { is_on_continent = asia }
+		}
+		localization_key = asia
+	}
+	
+	text = {
+		localization_key = same_continent
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget1
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_1
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_1
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget2
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_2
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_2
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget3
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_3
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_3
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget4
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_4
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_4
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget5
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_5
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_5
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget6
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_6
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_6
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget7
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_7
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_7
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget8
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_8
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_8
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget9
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_9
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_9
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_FirstStrikePrincipleTarget10
+	text = {
+		trigger = {
+			has_idea = new_gameplay_first_strike_principle_subdoctrine_country_10
+		}
+		localization_key = idea_desc|new_gameplay_first_strike_principle_subdoctrine_country_10
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget1
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_1
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_1
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget2
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_2
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_2
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget3
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_3
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_3
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget4
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_4
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_4
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget5
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_5
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_5
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget6
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_6
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_6
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget7
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_7
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_7
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget8
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_8
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_8
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget9
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_9
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_9
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+defined_text = {
+	name = NewGameplay_KantaiKessenTarget10
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_10
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_10
+	}
+	text = {
+		trigger = {
+			has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10
+		}
+		localization_key = idea_desc|new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10
+	}
+	text = {
+		localization_key = empty_key
+	}
+}

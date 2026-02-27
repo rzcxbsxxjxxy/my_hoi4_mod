@@ -1,0 +1,759 @@
+###NAVAL AI###
+# Example of MTG strategy with all possible roles
+#You don't have to set all roles, not setting role == 0 or <0 value
+# naval_unit_role_ratios_XXX = {
+# 	allowed = {
+# 		has_dlc_mtg = yes
+# 		tag = XXX
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_capital_bb
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_capital_shbb
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_capital_bc
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_carrier
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_submarine
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_screen
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_escort
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_cruiser_light
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_cruiser_heavy
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_mine_sweeper
+# 		value = 10
+# 	}
+
+# 	ai_strategy = {
+# 		type = role_ratio
+# 		id = naval_mine_layer
+# 		value = 10
+# 	}
+# }
+
+### Minors ###
+naval_unit_role_ratios_minors = {
+	allowed = {
+		NOT = {
+			tag = GER
+			tag = FRA
+			tag = NFA
+			tag = ENG
+			tag = GBR
+			tag = JAP
+			tag = USA
+			tag = WCA
+			tag = APG
+			tag = ACC
+			tag = CAN
+		}
+		is_russian_tag = no
+	}
+	enable = {
+		num_of_naval_factories > 0
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 50
+	}
+}
+
+### GER ###
+
+naval_unit_role_ratios_GER = {
+	allowed = {
+		tag = GER
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 75
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = 50
+	}
+}
+
+### ENG ###
+
+naval_unit_role_ratios_ENG = {
+	allowed = {
+		OR = {
+			tag = ENG
+			tag = GBR
+		}
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 75
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = 50
+	}
+}
+
+### FRA ###
+
+naval_unit_role_ratios_FRA = {
+	allowed = {
+		tag = FRA
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 70
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = 20
+	}
+}
+
+### CAN ###
+
+naval_unit_role_ratios_CAN = {
+	allowed = {
+		tag = CAN
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 25
+	}
+}
+
+### NFA ###
+
+naval_unit_role_ratios_NFA = {
+	allowed = {
+		tag = NFA
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 50
+	}
+}
+
+### RUS ###
+naval_unit_role_ratios_RUS = {
+	allowed = {
+		is_russian_tag = yes
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 100
+	}
+}
+
+### JAP ###
+
+naval_unit_role_ratios_JAP = {
+	allowed = {
+		tag = JAP
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 30
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = 35
+	}
+}
+
+### USA ###
+
+naval_unit_role_ratios_USA = {
+	allowed = {
+		is_american_tag = yes
+	}
+	enable = { 
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_capital_bb
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_carrier
+		value = 15
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = 25
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 120
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = 40
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_heavy
+		value = 10
+	}
+}
+
+naval_unit_role_ratios_ACW = {
+	allowed = {
+		is_american_tag = yes
+	}
+	enable = {
+		has_global_flag = USA_civil_war_begun_flag
+		NOT = {
+			has_global_flag = USA_civil_war_over_flag
+		}
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = -200
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = -200
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_heavy
+		value = -200
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_capital_bb
+		value = -200
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_carrier
+		value = -200
+	}
+}
+
+naval_unit_role_ratios_majors_lategame = {
+	allowed = {
+		OR = {
+			tag = GER
+			tag = FRA
+			tag = NFA
+			tag = ENG
+			tag = GBR
+			tag = JAP
+			tag = CAN
+		}
+	}
+	enable = {
+		date > 1942.1.1
+		NOT = { has_country_flag = country_already_challenge_mode }
+		NOT = { has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_capital_bb
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_carrier
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = 20
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_heavy
+		value = 10
+	}
+}
+
+### Utility strategies ###
+
+high_convoy_threat = {
+	allowed = {
+		OR = {
+			tag = GER
+			tag = FRA
+			tag = NFA
+			tag = ENG
+			tag = GBR
+			tag = JAP
+			tag = USA
+			tag = WCA
+			tag = APG
+			tag = ACC
+			tag = CAN
+			is_russian_tag = yes
+		}
+	}
+	enable = {
+		convoy_threat > 0.2
+	}
+	abort = {
+		convoy_threat < 0.2
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_capital_bb
+		value = -50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_carrier
+		value = -50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = -50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_screen
+		value = 200
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_light
+		value = -50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_cruiser_heavy
+		value = -50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = naval_mine_sweeper
+		value = -50
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = convoy
+		value = 50
+	}
+}
+
+#high_mine_threat_1 = {
+#	allowed = {
+#		has_dlc_mtg = yes
+#		OR = {
+#			tag = GER
+#			tag = ENG
+#			tag = GBR
+#			tag = JAP
+#			tag = USA
+#			tag = WCA
+#			tag = APG
+#			tag = ACC
+#			tag = CAN
+#		}
+#	}
+#	enable = {
+#		mine_threat > 0.2
+#	}
+#	abort = {
+#		mine_threat < 0.2
+#	}
+#
+#	ai_strategy = {
+#		type = role_ratio
+#		id = naval_mine_sweeper
+#		value = 25
+#	}
+#}
+
+#high_mine_threat_2 = {
+#	allowed = {
+#		has_dlc_mtg = yes
+#		OR = {
+#			tag = GER
+#			tag = ENG
+#			tag = GBR
+#			tag = JAP
+#			tag = USA
+#			tag = WCA
+#			tag = APG
+#			tag = ACC
+#			tag = CAN
+#		}
+#	}
+#	enable = {
+#		mine_threat > 0.5
+#	}
+#	abort = {
+#		mine_threat < 0.5
+#	}
+#
+#	ai_strategy = {
+#		type = role_ratio
+#		id = naval_mine_sweeper
+#		value = 25
+#	}
+#}
+
+### Convoys ###
+
+we_need_convoys_minors = {
+	allowed = {
+		NOT = {
+			OR = {
+				tag = CAN
+				tag = ENG
+				tag = FRA
+				tag = JAP
+				tag = GER
+				tag = USA
+				tag = WCA
+				tag = APG
+				tag = ACC
+			}
+		}
+	}
+	enable = { stockpile_ratio = { archetype = convoy ratio < 75 } }
+	abort = { stockpile_ratio = { archetype = convoy ratio > 100 } }
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = convoy
+		value = 5
+	}
+}
+
+we_need_convoys_majors1 = {
+	allowed = {
+		OR = {
+			tag = CAN
+			tag = ENG
+			tag = GBR
+			tag = FRA
+			tag = JAP
+			tag = GER
+			tag = USA
+			tag = WCA
+			tag = APG
+			tag = ACC
+		}
+	}
+	enable = { stockpile_ratio = { archetype = convoy ratio < 75 } }
+	abort = { stockpile_ratio = { archetype = convoy ratio > 125 } }
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = convoy
+		value = 5
+	}
+}
+
+we_need_convoys_majors2 = {
+	allowed = {
+		OR = {
+			tag = CAN
+			tag = ENG
+			tag = GBR
+			tag = FRA
+			tag = JAP
+			tag = GER
+			tag = USA
+			tag = WCA
+			tag = APG
+			tag = ACC
+		}
+	}
+	enable = { stockpile_ratio = { archetype = convoy ratio < 150 } }
+	abort = { stockpile_ratio = { archetype = convoy ratio > 200 } }
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = convoy
+		value = 5
+	}
+}
+
+we_need_convoys_majors3 = {
+	allowed = {
+		OR = {
+			tag = ENG
+			tag = JAP
+			tag = GER
+			tag = USA
+			tag = WCA
+			tag = APG
+			tag = ACC
+		}
+	}
+	enable = { stockpile_ratio = { archetype = convoy ratio < 250 } }
+	abort = { stockpile_ratio = { archetype = convoy ratio > 300 } }
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = convoy
+		value = 3
+	}
+}
+
+we_need_convoys_majors4 = {
+	allowed = {
+		OR = {
+			tag = ENG
+			tag = JAP
+			tag = GER
+			tag = USA
+			tag = WCA
+			tag = APG
+			tag = ACC
+		}
+	}
+	enable = { stockpile_ratio = { archetype = convoy ratio < 400 } }
+	abort = { stockpile_ratio = { archetype = convoy ratio > 450 } }
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = convoy
+		value = 2
+	}
+}
+
+we_dont_need_convoys_1 = {
+	allowed = {
+		NOT = {
+			OR = {
+				tag = ENG
+				tag = JAP
+				tag = GER
+				tag = USA
+				tag = WCA
+				tag = APG
+				tag = ACC
+			}
+		}
+	}
+	enable = { stockpile_ratio = { archetype = convoy ratio > 200 } }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = convoy
+		value = -500
+	}
+}
+
+we_dont_need_convoys_2 = {
+	allowed = {
+		OR = {
+			tag = ENG
+			tag = JAP
+			tag = GER
+			tag = USA
+			tag = WCA
+			tag = APG
+			tag = ACC
+		}
+	}
+	enable = { stockpile_ratio = { archetype = convoy ratio > 500 } }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = convoy
+		value = -500
+	}
+}
+
+better_navy_production_block_unused_technology = {
+	enable = {
+		has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+		date < 1945.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_weight_factor	id = early_ship_hull_cruiser	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = basic_ship_hull_cruiser	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = improved_ship_hull_cruiser	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = advanced_ship_hull_cruiser	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = basic_medium_battery	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = basic_medium_shell	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = improved_medium_battery	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = improved_medium_shell	value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = advanced_medium_battery	value = -1000 }
+}

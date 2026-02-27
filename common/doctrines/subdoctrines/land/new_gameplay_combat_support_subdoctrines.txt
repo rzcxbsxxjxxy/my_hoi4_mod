@@ -1,0 +1,117 @@
+
+land_subdoctrine_field_anti_air = {
+    track = combat_support
+    name = SUBDOCTRINE_FIELD_ANTI_AIR
+    description = SUBDOCTRINE_FIELD_ANTI_AIR_DESC
+    icon = GFX_ideas_icon_anti_air
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+	}
+
+    ai_will_do = {
+		base = 0
+	}
+    effect = {
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = cat_anti_air
+			name = SUBDOCTRINE_FIELD_ANTI_AIR
+		}
+	}
+    equipment_bonus = {
+        anti_air_equipment = {
+            build_cost_ic = -0.1
+            instant = yes
+        }
+    }
+    enemy_army_bonus_air_superiority_factor = -0.1
+    rewards = {
+        low_altitude_barrage = {
+            cas_damage_reduction = 0.05
+            anti_air = {
+                air_attack = 0.2
+            }
+            anti_air_brigade = {
+                air_attack = 0.15
+            }
+            mot_anti_air_brigade = {
+                air_attack = 0.15
+            }
+        }
+        armor_escort = {
+            cas_damage_reduction = 0.1
+            anti_air = {
+                max_organisation = 10
+            }
+            anti_air_brigade = {
+                max_organisation = 10
+            }
+            mot_anti_air_brigade = {
+                max_organisation = 10
+            }
+        }
+        rapid_position_setup = {
+            armored_signal = {
+                battalion_mult = {
+                    category = category_self_propelled_anti_air
+                    air_attack = 0.1
+                }
+            }
+            light_sp_anti_air_brigade = {
+                combat_width = -0.5
+            }
+            medium_sp_anti_air_brigade = {
+                combat_width = -0.5
+            }
+            heavy_sp_anti_air_brigade = {
+                combat_width = -0.5
+            }
+            modern_sp_anti_air_brigade = {
+                combat_width = -0.5
+            }
+            category_self_propelled_anti_air = {
+                air_attack = 0.1
+                default_morale = 0.1
+            }
+        }
+        multi_barrel_rapid_fire = {
+            enemy_army_bonus_air_superiority_factor = -0.05
+            anti_air_brigade = {
+                air_attack = 0.1
+            }
+            mot_anti_air_brigade = {
+                air_attack = 0.1
+            }
+            anti_air = {
+                air_attack = 0.1
+                battalion_mult = {
+                    category = category_anti_air
+                    air_attack = 0.1
+                }
+                battalion_mult = {
+                    category = category_self_propelled_anti_air
+                    air_attack = 0.05
+                }
+            }
+        }
+        auxiliary_blind_spot_filling = {
+            static_anti_air_damage_factor = 0.2
+            static_anti_air_hit_chance_factor = 0.25
+            equipment_bonus = {
+                anti_air_equipment = {
+                    air_attack = 0.1
+                    defense = 0.1
+                    instant = yes
+                }
+            }
+        }
+    }
+}

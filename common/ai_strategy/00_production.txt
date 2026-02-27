@@ -1,0 +1,853 @@
+division_limiter = {
+	allowed = {
+		NOT = { has_game_rule = { rule = unit_limit_options option = NONE } }
+	}
+	enable = {
+		has_reached_maximum_divisions = yes
+		NOT = {
+			has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	#AI roles
+	ai_strategy = { type = build_army id = armor_role			value = -1000 }
+	ai_strategy = { type = build_army id = infantry				value = -1000 }
+	ai_strategy = { type = build_army id = marine				value = -1000 }
+	ai_strategy = { type = build_army id = mountaineer			value = -1000 }
+	ai_strategy = { type = build_army id = rangers_role			value = -1000 }
+	ai_strategy = { type = build_army id = suppression			value = -1000 }
+	ai_strategy = { type = build_army id = motorized			value = -1000 }
+	ai_strategy = { type = build_army id = anti_armor				value = -1000 }
+}
+
+default_unit_production = {
+	enable = { 
+		#always = yes
+		country_is_in_challenge_mode = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = 100
+	}
+}
+
+more_guns_in_the_early_game = {
+	enable = {
+		date < 1939.1.1
+		country_is_in_challenge_mode = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 40
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 25
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = support_equipment
+		value = 15
+	}
+}
+
+default_transition_production = {
+	enable = {
+		num_of_military_factories > 9
+		country_is_in_challenge_mode = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = infantry
+		value = 2
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = artillery_equipment
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = anti_air
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = motorized_equipment
+		value = 1
+	}
+}
+
+default_specialised_production = {
+	enable = {
+		num_of_military_factories > 19
+		country_is_in_challenge_mode = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = infantry
+		value = 2
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = artillery_equipment
+		value = 3
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 50
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = anti_air
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_air
+		value = 15
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = motorized_equipment
+		value = 1
+	}
+
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 20
+	}
+}
+
+default_marine_production = {
+	allowed = {
+		NOT = {
+			original_tag = IMP
+			original_tag = NFA
+			original_tag = ENG
+			original_tag = JAP
+			original_tag = HOL
+			is_american_tag = yes
+		}
+	}
+	enable = {
+		ai_wants_divisions > 49
+		num_of_naval_factories > 1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = marine
+		value = 3
+	}
+}
+
+default_anti_armor_production = {
+	allowed = {
+		NOT = {
+			original_tag = FRA
+			original_tag = IMP
+			original_tag = ENG
+			is_american_tag = yes
+		}
+	}
+	enable = {
+		country_is_in_challenge_mode = no
+		is_actual_major = yes
+		ai_wants_divisions > 79
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = anti_armor
+		value = 12
+	}
+}
+
+special_forces_marine_production = {
+	allowed = {
+		is_major = yes
+	}
+	enable = {
+		has_tech = special_forces_marines
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = marines
+		value = 2
+	}
+}
+
+extra_marine_production = {
+	allowed = {
+		OR = {
+			original_tag = IMP
+			original_tag = NFA
+			#original_tag = ENG -- handled in ENG file
+			original_tag = JAP
+			original_tag = HOL
+			is_american_tag = yes
+		}
+	}
+	enable = {
+		has_tech = marines
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = marine
+		value = 5
+	}
+	ai_strategy = {
+		type = template_prio
+		id = marine
+		value = 100
+	}
+}
+
+default_mountaineers_production = {
+	enable = {
+		ai_wants_divisions > 24
+		has_terrain = mountain
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = mountaineer
+		value = 3
+	}
+}
+
+default_rangers_production = {
+	enable = {
+		ai_wants_divisions > 24
+		has_tech = rangers_tech
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = rangers_role
+		value = 3
+	}
+}
+
+more_mountaineer_focused_nation = {
+	allowed = {
+		OR = {
+			original_tag = SWI
+			original_tag = AUS
+			#original_tag = FIN
+			original_tag = NOR
+			original_tag = NEP
+			original_tag = CHL
+			original_tag = GRE
+			original_tag = TIB
+			is_chinese_tag = yes
+		}
+	}
+	enable = {
+		has_tech = tech_mountaineers
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = mountaineer
+		value = 5
+	}
+	ai_strategy = {
+		type = template_prio
+		id = mountaineer
+		value = 100
+	}
+}
+
+default_paratrooper_production = {
+	#allowed = {
+	#	original_tag = RUS
+	#}
+	enable = {
+		is_actual_major = yes
+		has_tech = paratroopers
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = paratrooper
+		value = 1			#very little
+	}
+}
+
+default_tank_production = {
+	enable = {
+		is_eligible_for_armor_production = yes
+		#num_divisions > 49 #build enough infantry first
+		country_is_in_challenge_mode = no
+	}
+	abort_when_not_enabled = yes
+	#ai_strategy = {
+	#	type = equipment_variant_production_factor
+	#	id = light_tank_chassis
+	#	value = -50
+	#}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 20
+	}
+	#ai_strategy = {
+	#	type = role_ratio
+	#	id = armor_role
+	#	value = 8
+	#}
+	ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = 30
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = 25
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -25
+	}
+}
+
+super_boost_light_for_med_armor = {
+	enable = {
+		OR = {
+			has_tech = basic_medium_tank
+			has_tech = basic_medium_tank_chassis
+		}
+		country_is_in_challenge_mode = no
+		is_eligible_for_armor_production = yes
+		NOT = { has_template_ai_majority_unit = medium_armor }
+	}
+
+	abort = {
+		has_template_ai_majority_unit = medium_armor
+	}
+
+	ai_strategy = {
+		type = land_xp_spend_priority
+		id = division_template
+		value = 100
+	}
+	#ai_strategy = {
+	#	type = template_prio
+	#	id = light_armor
+	#	value = 100
+	#}
+	ai_strategy = {
+		type = template_prio
+		id = medium_armor
+		value = 250
+	}
+	ai_strategy = {
+		type = template_prio
+		id = medium_sp_artillery_brigade
+		value = 150
+	}
+	ai_strategy = {
+		type = template_prio
+		id = motorized
+		value = 200
+	}
+	ai_strategy = {
+		type = template_prio
+		id = paratrooper
+		value = -100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = mountaineers
+		value = -100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = marine
+		value = -100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = ranger_battalion
+		value = -100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = anti_tank
+		value = -100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = infantry
+		value = -50
+	}
+	ai_strategy = {
+		type = template_prio
+		id = artillery_brigade
+		value = -75
+	}
+}
+
+#less_use_light_tank = {
+#	enable = {
+#		NOT = { has_template_ai_majority_unit = medium_armor }
+#		date < 1938.1.1
+#		country_is_in_challenge_mode = no
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = { type = build_army id = armor_role			value = -200 }
+#	ai_strategy = {
+#		type = role_ratio
+#		id = armor_role
+#		value = -30
+#	}
+#}
+
+halt_light_armor_production_in_transitioning = {
+	enable = {
+		has_template_majority_unit = medium_armor
+		OR = {
+			has_equipment = { light_tank_chassis > 600 }
+			date > 1938.1.1
+		}
+		country_is_in_challenge_mode = no
+	}
+	abort = {
+		always = no  # once we start we never go back to light armor
+	}
+
+	#ai_strategy = {
+	#	type = equipment_variant_production_factor
+	#	id = light_tank_chassis
+	#	value = -50
+	#}
+
+	#ai_strategy = {
+	#	type = equipment_variant_production_factor
+	#	id = light_tank_flame_chassis
+	#	value = 50
+	#}
+
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 20
+	}
+
+}
+
+later_tank_production = {
+	enable = {
+		is_eligible_for_armor_production = yes
+		#num_divisions > 49 #build enough infantry first
+		country_is_in_challenge_mode = no
+		OR = {
+			date > 1942.1.1
+			has_global_flag = second_weltkrieg_has_ended
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 25
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = 15
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = 10
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -30
+	}
+}
+
+#increased_tank_production_1 = {
+#	enable = {
+#		num_of_military_factories > 49
+#		num_divisions > 19 #build enough infantry first
+#		country_is_in_challenge_mode = no
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = role_ratio
+#		id = armor_role
+#		value = 8
+#	}
+#}
+
+#increased_tank_production_2 = {
+#	enable = {
+#		num_of_military_factories > 99
+#		country_is_in_challenge_mode = no
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = equipment_variant_production_factor
+#		id = medium_tank_chassis
+#		value = 25
+#	}
+
+#	ai_strategy = {
+#		type = role_ratio
+#		id = armor_role
+#		value = 8
+#	}
+#}
+
+#increased_tank_production_3 = {
+#	enable = {
+#		num_of_military_factories > 119
+#		country_is_in_challenge_mode = no
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = role_ratio
+#		id = armor_role
+#		value = 8
+#	}
+#}
+
+#increased_tank_production_4 = {
+#	enable = {
+#		num_of_military_factories > 149
+#		country_is_in_challenge_mode = no
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = role_ratio
+#		id = armor_role
+#		value = 8
+#	}
+#}
+
+#increased_tank_production_5 = {
+#	enable = {
+#		num_of_military_factories > 179
+#		country_is_in_challenge_mode = no
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = role_ratio
+#		id = armor_role
+#		value = 10
+#	}
+#}
+
+#increased_tank_production_6 = {
+#	enable = {
+#		num_of_military_factories > 199
+#		country_is_in_challenge_mode = no
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = role_ratio
+#		id = armor_role
+#		value = 10
+#	}
+#}
+
+stockpile_less_early_game = {
+	enable = {
+		date < 1940.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_stockpile_surplus_ratio
+		value = -20
+	}
+}
+
+#division_upgrades_are_very_important = {		#no need do it, because ai dont like change division in field.
+#	enable = {
+#		has_war = yes
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = land_xp_spend_priority
+#		id = division_template
+#		value = 100
+#	}
+#}
+
+DEFAULT_template_design_low_factories = {
+	enable = {
+		is_eligible_for_armor_production = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = template_prio
+		id = infantry
+		value = 70
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = medium_armor
+		value = -100
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = motorized
+		value = -100
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = mechanized
+		value = -100
+	}
+}
+
+DEFAULT_template_design_industrial_country = {
+	enable = {
+		date < 1940.1.1
+		is_eligible_for_armor_production = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = template_prio
+		id = motorized
+		value = 30
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = medium_armor
+		value = 100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = medium_sp_artillery_brigade
+		value = 50
+	}
+	ai_strategy = {
+		type = template_prio
+		id = infantry
+		value = 0
+	}
+	ai_strategy = {
+		type = template_prio
+		id = artillery_brigade
+		value = 0
+	}
+	ai_strategy = {
+		type = template_prio
+		id = anti_tank_brigade
+		value = 0
+	}
+	ai_strategy = {
+		type = template_prio
+		id = anti_air_brigade
+		value = 0
+	}
+}
+
+LATE_template_design_industrial_country = {
+	enable = {
+		date > 1940.1.1
+		is_eligible_for_armor_production = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = template_prio
+		id = motorized
+		value = 30
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = mechanized
+		value = 50
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = medium_armor
+		value = 120
+	}
+	ai_strategy = {
+		type = template_prio
+		id = medium_sp_artillery_brigade
+		value = 50
+	}
+	ai_strategy = {
+		type = template_prio
+		id = modern_armor
+		value = 50
+	}
+	ai_strategy = {
+		type = template_prio
+		id = infantry
+		value = 0
+	}
+	ai_strategy = {
+		type = template_prio
+		id = artillery_brigade
+		value = 0
+	}
+	ai_strategy = {
+		type = template_prio
+		id = anti_tank_brigade
+		value = 0
+	}
+	ai_strategy = {
+		type = template_prio
+		id = anti_air_brigade
+		value = 0
+	}
+}
+breakthrought_armor_production = {
+	enable = {
+		is_eligible_for_breakthrought_armor_production = yes
+		NOT = { 
+			has_country_flag = country_already_challenge_mode
+			has_country_flag = country_already_funny_challenge_mode
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -10
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = breakthrought_armor_role
+		value = 10
+	}
+}
+
+heavy_breakthrought_armor_production = {
+	enable = {
+		is_eligible_for_breakthrought_heavy_armor_production = yes
+		NOT = { 
+			has_country_flag = country_already_challenge_mode
+			has_country_flag = country_already_funny_challenge_mode
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -5
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = heavy_breakthrought_armor_role
+		value = 5
+	}
+}
+
+default_unit_production_super_heavies = {
+	enable = {
+		is_eligible_for_super_heavy_production = yes
+		date > 1943.1.1 # Lets wait until late war
+		NOT = { has_tech = main_battle_tank_chassis } # Abandon Super heavy projects if we start doing modern tanks instead
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = super_heavy_role
+		value = 1
+	}
+}
+
+default_unit_production_land_cruiser = {
+	enable = {
+		is_eligible_for_landcruiser_production = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = landcruiser_role
+		value = 2
+	}
+}
+
+better_equipment_design_block_unused_technology = {
+	enable = {
+		has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
+		date < 1945.1.1
+	}
+	abort_when_not_enabled = yes
+	#ai_strategy = { type = research_weight_factor	id = sp_armored_signal_tech		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = sp_helicopter_transport_pods_tech		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = sp_helicopter_artillery_observers_tech		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = sp_helicopter_med_evac_tech		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = rocket_artillery		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = rocket_artillery2		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = rocket_artillery3		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = rocket_artillery4		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_medium_battery	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_medium_shell		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_depth_charges		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = improved_depth_charges		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = advanced_depth_charges		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = modern_depth_charges		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = airsweep_mines_bba		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = airdrop_mines_bba		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = airdrop_mines		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = armor_piercing_bombs		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = photo_reconnaisance		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = bba_improved_transport_plane		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = bba_strategic_airlifter		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = land_fort_tech_1		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = land_fort_tech_2		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = coastal_fort_tech_1		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = coastal_fort_tech_2		value = -1000 }
+}

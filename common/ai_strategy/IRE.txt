@@ -1,0 +1,148 @@
+IRE_focus_on_defense = {
+	allowed = {
+		original_tag = IRE
+	}
+	enable = {
+		NOT = { NIR = { controls_state = 119 } }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = garrison
+		value = 70
+	}
+}
+IRE_send_lads_home = {
+	allowed = {
+		original_tag = IRE
+	}
+	enable = {
+		surrender_progress < 0.01
+		NOT = { NIR = { controls_state = 119 } }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = garrison
+		value = 100
+	}
+}
+IRE_save_pp = {
+	allowed = {
+		original_tag = IRE
+	}
+	enable = {
+		OR = {
+			AND = {
+				date < 1938.3.28
+				IRE_balanced_influence = no
+			}
+			date < 1937.6.1
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = pp_spend_priority
+		id = idea
+		value = -200
+	}
+	ai_strategy = {
+		type = pp_spend_priority
+		id = relation
+		value = -200
+	}
+}
+IRE_upgrade_shipyard = {
+	allowed = {
+		original_tag = IRE
+	}
+	enable = {
+		has_completed_focus = IRE_harland_wolff_loans
+		has_country_flag = IRE_harland_wolff_renovated
+		NOT = {
+			has_country_flag = IRE_harland_wolff_expanding
+			has_country_flag = IRE_harland_wolff_expanded
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = pp_spend_amount
+		id = decision
+		value = 200
+	}
+	ai_strategy = {
+		type = pp_spend_priority
+		id = idea
+		value = -200
+	}
+	ai_strategy = {
+		type = pp_spend_priority
+		id = relation
+		value = -200
+	}
+}
+IRE_get_advisors = {
+	allowed = {
+		original_tag = IRE
+	}
+	enable = {
+		date > 1938.3.28
+		IRE_has_bm = no
+		has_any_political_advisor = no
+		is_subject = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = pp_spend_amount
+		id = idea
+		value = 200
+	}
+	ai_strategy = {
+		type = pp_spend_priority
+		id = decision
+		value = -200
+	}
+	ai_strategy = {
+		type = pp_spend_priority
+		id = relation
+		value = -200
+	}
+}
+IRE_let_ENG_deal_with_NIR = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		is_in_faction_with = IRE
+		has_war_with = NIR
+		NIR = {
+			exists = yes
+			has_capitulated = no
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		tag = NIR
+		value = 1000
+	}
+	ai_strategy = {
+		type = front_control
+		tag = NIR
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = IRE
+		value = 1000
+	}
+	ai_strategy = { type = strategic_air_importance id = 4 value = 35000 }		#Ireland
+}

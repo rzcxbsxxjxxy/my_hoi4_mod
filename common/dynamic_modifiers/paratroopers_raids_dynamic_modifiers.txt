@@ -1,0 +1,19 @@
+paratrooper_raided_critical_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	max_dig_in_factor = -0.5
+	land_bunker_effectiveness_factor = -0.75
+}
+
+paratrooper_raided_success_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	max_dig_in_factor = -0.25
+	land_bunker_effectiveness_factor = -0.75
+}  
+
+paratrooper_raided_limited_success_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	land_bunker_effectiveness_factor = -0.5
+} 

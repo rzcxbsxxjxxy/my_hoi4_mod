@@ -1,0 +1,71 @@
+challenge_mode_heavy_tank_sp_artillary_destroyer_generic = {
+	role = armor_role
+	front_role_override = offence
+
+	upgrade_prio = {
+		base = 10
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_country_flag = country_already_challenge_mode }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer }
+		}
+	}
+
+	challenge_mode_tank_destroyer_template_1 = {
+		reinforce_prio = 2
+		upgrade_prio = {
+			base = 1
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				heavy_sp_artillery_brigade = 2
+				heavy_tank_destroyer_brigade = 6
+				mountaineers = 8
+				heavy_sp_anti_air_brigade = 2
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				field_hospital = 1
+				armored_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_2
+	}
+	challenge_mode_tank_destroyer_template_2 = {
+		reinforce_prio = 2
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				heavy_sp_artillery_brigade = 2
+				heavy_tank_destroyer_brigade = 6
+				mechanized = 8
+				heavy_sp_anti_air_brigade = 2
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				field_hospital = 1
+				armored_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+}

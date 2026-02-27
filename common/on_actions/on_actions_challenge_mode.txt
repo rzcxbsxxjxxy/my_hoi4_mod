@@ -1,0 +1,158 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            random_country = {
+                if = {
+                    limit = {
+                        game_rule_is_in_challenge_mode = yes
+                    }
+                    set_global_flag = enable_challenge_mode
+                    challenge_mode_set_ai_buff_dynamic_modifiers = yes
+                    if = {
+                        limit = {
+                            has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN }
+                        }
+                        set_variable = { global.challenge_mode_ai_desperate_defense_free_division_num = 0 }
+                        set_variable = { global.challenge_mode_ai_desperate_defense_free_infantry_division_num = 0 }
+                        set_variable = { global.challenge_mode_ai_desperate_defense_free_armor_division_num = 0 }
+                        set_variable = { global.challenge_mode_ai_desperate_defense_free_infantry_equipment_num = 0 }
+                        set_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = 0 }
+                    }
+                }
+            }
+            every_possible_country = {
+                if = {
+                    limit = {
+                        game_rule_is_in_challenge_mode = yes
+                    }
+                    add_ideas = challenge_mode_license_purchase_cost_debuff
+                }
+            }
+        }
+    }
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    is_ai = yes
+                    has_country_flag = challenge_mode_ai_desperate_defense_buff_flag
+                }
+                calculate_challenge_mode_ai_desperate_defense_buff = yes
+            }
+        }
+    }
+    on_monthly = {
+        effect = {
+            if = {
+                limit = {
+                    is_ai = no
+                    has_country_flag = challenge_mode_player_get_resources_bug_fix_flag
+                }
+                challenge_mode_calculate_player_get_resources_by_bug_fix = yes
+            }
+        }
+    }
+    on_unit_leader_level_up = {
+        effect = {
+            if = {
+                limit = {
+					FROM = {
+						has_country_flag = challenge_mode_ai_buff_level_three
+					}
+				}
+                character = {
+					if = {
+						limit = {
+							is_army_leader = yes
+						}
+						random_list = {
+                            40 = {
+								add_attack = 1
+							}
+							30 = {
+								add_planning = 1
+							}
+							30 = {
+                                add_logistics = 1
+							}
+						}
+					}
+				}
+            }
+            else_if = {
+                limit = {
+					FROM = {
+						has_country_flag = challenge_mode_ai_buff_level_two
+					}
+				}
+                character = {
+					if = {
+						limit = {
+							is_army_leader = yes
+						}
+						random_list = {
+                            24 = {
+								add_attack = 1
+							}
+							18 = {
+								add_planning = 1
+							}
+							18 = {
+                                add_logistics = 1
+							}
+                            40 = {}
+						}
+					}
+				}
+            }
+        }
+    }
+    on_mio_size_increased = {
+        effect = {
+            if = {
+                limit = {
+					FROM = {
+						has_country_flag = challenge_mode_ai_buff_level_three
+					}
+				}
+                FROM = {
+                    add_cic = 2000
+                }
+            }
+            else_if = {
+                limit = {
+					FROM = {
+						has_country_flag = challenge_mode_ai_buff_level_two
+					}
+				}
+                FROM = {
+                    add_cic = 1000
+                }
+            }
+        }
+    }
+    on_mio_tech_reseach_completed = {
+        effect = {
+            if = {
+                limit = {
+					FROM = {
+						has_country_flag = challenge_mode_ai_buff_level_three
+					}
+				}
+                FROM = {
+                    add_cic = 1000
+                }
+            }
+            else_if = {
+                limit = {
+					FROM = {
+						has_country_flag = challenge_mode_ai_buff_level_two
+					}
+				}
+                FROM = {
+                    add_cic = 600
+                }
+            }
+        }
+    }
+}

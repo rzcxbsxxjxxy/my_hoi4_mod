@@ -1,0 +1,465 @@
+######################
+#	Breakthrought Armor ROLE
+######################
+
+breakthrought_armour_generic = {
+
+	role = breakthrought_armor_role #super war machine
+    front_role_override = offence
+
+	upgrade_prio = {
+		base = 0
+        modifier = {
+			add = 2
+			is_eligible_for_breakthrought_armor_production = yes
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = motorised_infantry }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = basic_medium_tank }
+			NOT = { has_tech = basic_medium_tank_chassis }
+		}
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		modifier = {
+			factor = 0
+			country_is_in_challenge_mode = yes
+		}
+	}
+
+	breakthrought_armour_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+		}
+		
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 1
+				medium_armor = 6
+				motorized = 6
+			}
+
+			support = {
+				assault_engineer = 1
+				light_tank_recon = 1
+				anti_tank = 1
+				artillery = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	breakthrought_armour_template_1_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 135 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 2
+				medium_armor = 8
+				motorized = 8
+			}
+
+			support = {
+				assault_engineer = 1
+				light_tank_recon = 1
+				anti_tank = 1
+				artillery = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	breakthrought_armour_template_2 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				num_of_military_factories < 120 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 1
+				medium_armor = 6
+				mechanized = 6
+			}
+
+			support = {
+				assault_engineer = 1
+				light_tank_recon = 1
+				anti_tank = 1
+				artillery = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	breakthrought_armour_template_2_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 3
+			modifier = {
+				factor = 0
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 160 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 2
+				medium_armor = 8
+				mechanized = 8
+			}
+
+			support = {
+				assault_engineer = 1
+				light_tank_recon = 1
+				anti_tank = 1
+				artillery = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	modern_breakthrought_armour_template = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 4
+			modifier = {
+				factor = 0
+				num_of_military_factories < 200 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				modern_sp_artillery_brigade = 1
+				modern_armor = 6
+				mechanized = 6
+			}
+
+			support = {
+				assault_engineer = 1
+				light_tank_recon = 1
+				anti_tank = 1
+				artillery = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	modern_breakthrought_armour_template_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 5
+			modifier = {
+				factor = 0
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 200 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				modern_sp_artillery_brigade = 2
+				modern_armor = 8
+				mechanized = 8
+			}
+
+			support = {
+				assault_engineer = 1
+				light_tank_recon = 1
+				anti_tank = 1
+				artillery = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+}
+
+heavy_breakthrought_armour_generic = {
+    role = heavy_breakthrought_armor_role 			#super war machine
+    front_role_override = offence
+
+	upgrade_prio = {
+		base = 0
+        modifier = {
+			add = 2
+			is_eligible_for_breakthrought_heavy_armor_production = yes
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = motorised_infantry }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = basic_medium_tank }
+			NOT = { has_tech = basic_medium_tank_chassis }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = basic_heavy_tank }
+			NOT = { has_tech = basic_heavy_tank_chassis }
+		}
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		modifier = {
+			factor = 0
+			OR = {
+				has_manpower < 1000000
+				manpower_per_military_factory < 5001
+			}
+		}
+		modifier = {
+			factor = 0
+			has_country_flag = country_already_challenge_mode
+		}
+	}
+
+	heavy_armor_mid_late_gtd = {
+		upgrade_prio = {
+			base = 1
+		}
+		reinforce_prio = 2
+		custom_icon = 32
+
+		target_template = {
+
+			support = {
+				armored_engineer = 1
+				light_tank_recon = 1
+				armored_maintenance = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+			regiments = {
+				medium_sp_artillery_brigade = 2
+				heavy_armor = 4
+				medium_armor =  4
+				motorized = 8
+			}
+		}
+	}
+
+	heavy_armor_mid_late_gtd_2 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				num_of_military_factories < 240
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+		}
+		reinforce_prio = 2
+		custom_icon = 32
+
+		target_template = {
+
+			support = {
+				armored_engineer = 1
+				light_tank_recon = 1
+				armored_maintenance = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+			regiments = {
+				medium_sp_artillery_brigade = 2
+				heavy_armor = 4
+				medium_armor =  4
+				mechanized = 8
+			}
+		}
+	}
+
+    modern_armor_mid_late_gtd = {
+		upgrade_prio = {
+			base = 3
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 270
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+		reinforce_prio = 2
+		custom_icon = 32
+		target_template = {
+
+			support = {
+				armored_engineer = 1
+				light_tank_recon = 1
+				armored_maintenance = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+			regiments = {
+				modern_sp_artillery_brigade = 2
+				heavy_armor = 4
+				modern_armor =  4
+				mechanized = 8
+			}
+		}
+	}
+}
+
+super_heavy_generic = {
+
+	role = super_heavy_role
+	
+	upgrade_prio = {
+		base = 0
+
+        modifier = {
+            add = 1
+            is_eligible_for_super_heavy_production = yes
+        }
+		modifier = {
+			factor = 0
+			is_special_project_completed = sp:sp_land_land_cruiser # Lets stop this if and when we have landcruisers
+		}
+	}
+	 
+	super_heavy_default = {
+	
+		upgrade_prio = {
+			base = 1
+
+			modifier = {
+				factor = 1
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				anti_air = 1
+				super_heavy_armor = 1
+                logistics_company = 1
+                maintenance_company = 1
+			}
+			
+			regiments = {
+				medium_armor = 4
+				mechanized = 14
+			}
+		}
+	}
+}

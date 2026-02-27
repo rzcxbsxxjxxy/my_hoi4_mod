@@ -1,0 +1,537 @@
+#################
+### Diplomacy ###
+#################
+FRA_hates_reichspakt = {
+	reversed = yes
+
+	enable = {
+		is_in_faction_with = GER
+		GER = {
+			is_faction_leader = yes
+			has_socialist_government = no
+		}
+		FRA = { has_socialist_government = yes }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = antagonize
+		id = FRA
+		value = 1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		target = market_access_rights
+		id = FRA
+		value = -1000
+	}
+}
+FRA_hates_entente = {
+	reversed = yes
+
+	enable_reverse = {
+	}
+	enable = {
+		is_in_faction_with = ENT
+		ENT = { is_faction_leader = yes }
+		FRA = { has_socialist_government = yes }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = antagonize
+		id = FRA
+		value = 1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		target = market_access_rights
+		id = FRA
+		value = -1000
+	}
+}
+FRA_dont_justify_on_benesam = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		NOT = { has_government = totalist }
+		OR = {
+			BEL = {
+				is_faction_leader = yes
+				has_idea = generic_neutral_foreign_policy
+			}
+			HOL = {
+				is_faction_leader = yes
+				has_idea = generic_neutral_foreign_policy
+			}
+		}
+		OR = {
+			has_war = yes
+			GER = {
+				exists = yes
+				is_subject = no
+				has_socialist_government = no
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = ignore_claim id = BEL value = 1 }
+	ai_strategy = { type = ignore_claim id = WAL value = 1 }
+	ai_strategy = { type = ignore_claim id = FLA value = 1 }
+	ai_strategy = { type = ignore_claim id = HOL value = 1 }
+}
+
+################
+### Military ###
+################
+FRA_focus_on_germany = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		has_war = no
+		is_neighbor_of = GER
+		GER = {
+			is_faction_leader = yes
+			has_capitulated = no
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = conquer
+		id = GER
+		value = 200
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = GER
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 29 #Dunkirk
+		state = 6 #Flanders
+		state = 34 #Hainaut
+
+		value = 500
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 28 #Alsace-Lorraine
+
+		value = -500
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 29 #Dunkirk
+		state = 6 #Flanders
+		state = 34 #Hainaut
+
+		value = 500
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 28 #Alsace-Lorraine
+
+		value = -500
+	}
+}
+
+FRA_prepare_protect_north = {
+	allowed = {
+		tag = FRA
+	}
+	enable = {
+		focus_progress = {
+			focus = FRA_take_down_germany
+			progress > 0
+		}
+		NOT = { has_completed_focus = FRA_take_down_germany }
+		OR = {
+			BEL = { is_in_faction_with = GER }
+			BEL = { is_in_faction_with = ENT }
+			WAL = { is_in_faction_with = GER }
+			FLA = { is_in_faction_with = GER }
+			FLA = { is_in_faction_with = ENT }
+			HOL = { is_in_faction_with = GER }
+			HOL = { is_in_faction_with = ENT }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		# french states bordering benelux
+		states = {
+			17		#pas-de-calais
+			980		#lille
+			24		#picardy
+			785		#lorraine
+		}
+		ratio = 0.15
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+FRA_continue_protect_north = {
+	allowed = {
+		tag = FRA
+	}
+	enable = {
+		any_enemy_country = {
+			OR = {
+				controls_state = 29    	#dunkirk
+				controls_state = 6    	#flanders
+				controls_state = 925    #brabant
+				controls_state = 948    #liege
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		# french states bordering benelux
+		states = {
+			17		#pas-de-calais
+			980		#lille
+			24		#picardy
+			785		#lorraine
+		}
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+#FRA_build_bunker_in_front_supply_hub = {
+#	allowed = {
+#		tag = FRA
+#	}
+#	enable = {
+#		date > 1939.1.1
+#		NOT = { has_war_with = GER }
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = {
+#		type = build_building
+#		id = bunker  # Type of building
+#		target = 11483   #lille
+#		value = 1000
+#	}
+#	ai_strategy = {
+#		type = build_building
+#		id = bunker  # Type of building
+#		target = 11516   #nancy
+#		value = 1000
+#	}
+#}
+
+#FRA_build_bunker_in_lille = {
+#	allowed = {
+#		original_tag = FRA
+#	}
+#	enable = {
+#		date > 1939.1.1
+#		is_special_project_completed = sp:sp_land_stronghold_network
+#		has_dlc = "Gotterdammerung"
+#	}
+#	abort_when_not_enabled = yes
+#
+#	ai_strategy = {
+#		type = build_building
+#		id = stronghold_network
+#		target = 980	#lille
+#		value = 100
+#	}
+#}
+
+FRA_destroy_entente_beachheads = {
+	allowed = {
+		tag = FRA
+	}
+	enable = {
+		has_war = yes
+		any_home_area_neighbor_country = { original_tag = NFA }
+		is_faction_leader = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = NFA
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush_weak
+		execute_order = yes
+	}
+}
+
+FRA_we_are_weaker_than_germany = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		OR = {
+			war_length_with = { tag = GER months < 12 }
+			AND = {
+				focus_progress = {
+					focus = FRA_take_down_germany
+					progress > 0
+				}
+				NOT = { has_completed_focus = FRA_take_down_germany }
+			}
+			GER = {
+				AND = {
+					focus_progress = {
+						focus = GER_invade_france
+						progress > 0
+					}
+					NOT = { has_completed_focus = GER_invade_france }
+				}
+			}
+		}
+	}
+	abort = {
+		OR = {
+			GER = { surrender_progress > 0.1 }
+			10 = { controller = { has_war_with = GER } }		#poland
+			war_length_with = { tag = GER months > 12 }
+			strength_ratio = { tag = GER ratio < 1.5 }
+		}
+	}
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		priority = 1000
+		execution_type = careful
+		ordertype = front
+		manual_attack = no
+	}
+}
+
+FRA_endsieg = { #If losing, focus everything on defence and don't do stupid attacks
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		surrender_progress > 0.25
+		stockpile_ratio = { archetype = infantry_equipment ratio < 0.1 }
+		GER = {
+			has_war_with = ROOT
+			has_capitulated = no
+			surrender_progress < 0.1
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		priority = 150
+		ordertype = front
+		execute_order = no
+	}
+	ai_strategy = {
+		type = invasion_unit_request
+		area = globally
+		value = -500
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = SRI
+		value = 100
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = SWF
+		value = 100
+	}
+}
+
+FRA_less_troops_on_iberia = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		has_war_with = POR
+		has_war_with = GER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		strategic_region = 236 #Southern Iberia
+		strategic_region = 237 #Western Iberia
+		value = -30
+	}
+}
+
+################
+### Industry ###
+################
+FRA_industrial_strategy_early = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		date < 1938.1.1
+		has_war = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 49
+	}
+	ai_strategy = {
+		type = air_factory_balance
+		value = 15
+	}
+	ai_strategy = { type = research_tech id = basic_fortification_tech value = 1500 }
+}
+
+FRA_build_more_cas = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		is_in_faction_with = ENG
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = unit_ratio id = cas value = 20 }
+}
+
+FRA_industrial_strategy_war = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		OR = {
+			date > 1938.1.1
+			has_war = yes
+		}
+		num_of_military_factories < 150
+	}
+	abort = {
+		num_of_military_factories > 150
+	}
+
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = 50
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 150
+	}
+}
+
+#FRA_industrial_strategy_war_late = {
+#	allowed = {
+#		original_tag = FRA
+#	}
+#	enable = {
+#		num_of_military_factories > 150
+#	}
+#	abort_when_not_enabled = yes
+
+#	ai_strategy = {
+#		type = added_military_to_civilian_factory_ratio
+#		value = 20
+#	}
+#}
+
+FRA_build_radars_lorraine = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		date > 1939.7.1
+		is_special_project_completed = sp:sp_air_radar
+		785 = { #Lorraine
+			controller = { is_ally_with = FROM }
+			free_building_slots = { building = radar_station size > 0 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = radar_station
+		target = 785 #Lorraine
+		value = 2000
+	}
+}
+
+FRA_build_radars_picardy = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		date > 1939.7.1
+		is_special_project_completed = sp:sp_air_radar
+		24 = { #Picardy
+			controller = { is_ally_with = FROM }
+			free_building_slots = { building = radar_station size > 0 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = radar_station
+		target = 24 #Picardy
+		value = 2000
+	}
+}
+
+FRA_build_radars_paris = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		date > 1939.7.1
+		is_special_project_completed = sp:sp_air_radar
+		16 = { #Île de France
+			controller = { is_ally_with = FROM }
+			free_building_slots = { building = radar_station size > 0 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = radar_station
+		target = 16 #Île de France
+		value = 2000
+	}
+}
+
+FRA_build_radars_provence = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		date > 1939.7.1
+		is_special_project_completed = sp:sp_air_radar
+		21 = { #Provence
+			controller = { is_ally_with = FROM }
+			free_building_slots = { building = radar_station size > 0 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = radar_station
+		target = 21 #Provence
+		value = 2000
+	}
+}

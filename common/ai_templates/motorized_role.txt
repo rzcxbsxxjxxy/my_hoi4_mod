@@ -1,0 +1,455 @@
+#motorised								#3
+#motorised_bigger						#4
+#mechanised							#4
+#mechanised_tank						#5
+#mechanised_tank_modern				#6
+#mechanised_bigger						#5
+#mechanised_bigger_tank				#6
+#mechanised_bigger_tank_modern			#7
+
+motorized_role = {
+
+	role = motorized
+
+	upgrade_prio = {
+		base = 9
+        modifier = {
+            factor = 0
+            NOT = { has_tech = motorised_infantry }
+        }
+		modifier = {
+			factor = 0
+			country_is_in_challenge_mode = yes
+		}
+	}
+
+	motorized_default = {
+		upgrade_prio = {
+			base = 1
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				motorized = 9
+				mot_artillery_brigade = 3
+			}
+
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	motorized_bigger = {
+		upgrade_prio = {
+			base = 1			#more manpower 4, else 3
+			modifier = {
+				factor = 0
+				num_of_military_factories < 60 #90% of previous threshold
+			}
+			modifier = {
+				add = 2
+				OR = {
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 99
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				has_country_flag = ai_strategy_use_bigger_width_division_flag
+			}
+			modifier = {
+				add = -0.5
+				has_war = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = motorised_infantry }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				motorized = 12
+				mot_artillery_brigade = 4
+			}
+
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	mechanised_default = {
+		upgrade_prio = {
+			base = 1			#more factory 4, else 3
+			modifier = {
+				factor = 0
+				num_of_military_factories < 60 #90% of previous threshold
+			}
+			modifier = {
+				add = 2
+				OR = {
+					date > 1940.1.1
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 99
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				mechanized = 9
+				mot_artillery_brigade = 3
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	mechanised_tank = {
+		upgrade_prio = {
+			base = 1			#more factory 4, else 3
+			modifier = {
+				factor = 0
+				num_of_military_factories < 90 #90% of previous threshold
+			}
+			modifier = {
+				add = 3
+				OR = {
+					date > 1943.1.1
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 129
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = improved_medium_tank }
+				NOT = { has_tech = improved_medium_tank_chassis }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				mechanized = 9
+				medium_sp_artillery_brigade = 4
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	mechanised_tank_modern = {
+		upgrade_prio = {
+			base = 1			#more factory 4, else 3
+			modifier = {
+				factor = 0
+				num_of_military_factories < 120 #90% of previous threshold
+			}
+			modifier = {
+				add = 4
+				OR = {
+					date > 1945.1.1
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 149
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				mechanized = 9
+				modern_sp_artillery_brigade = 4
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	mechanised_bigger = {
+		upgrade_prio = {
+			base = 1			#should 5
+			
+			modifier = {
+				factor = 0
+				num_of_military_factories < 120 #90% of previous threshold
+			}
+			modifier = {
+				add = 3
+				OR = {
+					date > 1940.1.1
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 149
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				has_country_flag = ai_strategy_use_bigger_width_division_flag
+			}
+			modifier = {
+				add = -0.5
+				has_war = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				mechanized = 12
+				mot_artillery_brigade = 6
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	mechanised_bigger_tank = {
+		upgrade_prio = {
+			base = 1			#should 5
+			
+			modifier = {
+				factor = 0
+				num_of_military_factories < 140 #90% of previous threshold
+			}
+			modifier = {
+				add = 4
+				OR = {
+					date > 1943.1.1
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 169
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				has_country_flag = ai_strategy_use_bigger_width_division_flag
+			}
+			modifier = {
+				add = -0.5
+				has_war = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = improved_medium_tank }
+				NOT = { has_tech = improved_medium_tank_chassis }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				mechanized = 12
+				medium_sp_artillery_brigade = 6
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	mechanised_bigger_tank_modern = {
+		upgrade_prio = {
+			base = 1			#should 5
+			
+			modifier = {
+				factor = 0
+				num_of_military_factories < 160 #90% of previous threshold
+			}
+			modifier = {
+				add = 5
+				OR = {
+					date > 1945.1.1
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 189
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				has_country_flag = ai_strategy_use_bigger_width_division_flag
+			}
+			modifier = {
+				add = -0.5
+				has_war = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				mechanized = 12
+				modern_sp_artillery_brigade = 6
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	#TODO:mot_artillery_brigade upgrade medium_tank_artillery or modern_tank_artillery
+}

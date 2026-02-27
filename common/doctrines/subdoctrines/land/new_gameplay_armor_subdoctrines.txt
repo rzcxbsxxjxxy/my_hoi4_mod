@@ -1,0 +1,224 @@
+
+self_propelled_anti_air_force_subdoctrine = {           #need rework
+    track = armor
+    name = SUBDOCTRINE_SELF_PROPELLED_ANTI_AIR_FORCE
+    description = SUBDOCTRINE_SELF_PROPELLED_ANTI_AIR_FORCE_DESC
+    icon = GFX_idea_generic_anti_air
+
+    xp_cost = 100
+    xp_type = army
+
+    visible = {
+        has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+    category_all_armor = {
+        defense = 0.1
+        hard_attack = 0.05
+        soft_attack = 0.05
+        air_attack = 0.1
+    }
+    rewards = {
+        mobile_anti_air = {
+            mot_anti_air_brigade = {
+                max_organisation = 8
+                air_attack = 0.15
+            }
+        }
+        committed_operational_units = {
+            assault_engineer = {
+                battalion_mult = {
+                    category = category_self_propelled_anti_air
+                    reliability = 0.02
+                    breakthrough = 0.15
+                }
+            }
+        }
+        redeployment_priority = {
+            category_self_propelled_anti_air = {
+                default_morale = 0.2
+            }
+        }
+        independent_counterattacks = {
+            category_self_propelled_anti_air = {
+                max_organisation = 6
+                initiative = 0.01
+            }
+        }
+        selfsufficient_battalion = {
+            armored_signal = {
+                battalion_mult = {
+                    category = category_self_propelled_anti_air
+                    air_attack = 0.2
+                }
+            }
+        }
+    }
+}
+
+huge_armor_subdoctrine = {
+    track = armor
+    name = SUBDOCTRINE_HUGE_ARMOR
+    description = SUBDOCTRINE_HUGE_ARMOR_DESC
+    icon = GFX_sp_armored_lc_weapon_fire_control_tech_medium      #TODO
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        if = {
+            limit = {
+                NOT = { has_dlc = "By Blood Alone" }
+            }
+            has_tech = super_heavy_tank
+        }
+        else = {
+            has_tech = super_heavy_tank_chassis
+        }
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+	}
+    ai_will_do = {
+		base = 0
+	}
+    effect = {
+        if = {
+            limit = {
+                has_dlc = "Gotterdammerung"
+                NOT = { is_special_project_completed = sp:sp_land_land_cruiser }
+            }
+            sp:sp_land_land_cruiser = { add_project_progress_ratio = 0.1 }
+        }
+        add_breakthrough_progress = {
+            specialization = specialization_land
+            value = 0.5
+        }
+        hidden_effect = {
+			play_song = "apocalyptic_weapons"
+		}
+    }
+    army_fuel_consumption_factor = 0.15
+    super_heavy_armor = {
+        supply_consumption = -0.1
+        max_strength = 3
+    }
+    land_cruiser = {
+        supply_consumption = -0.2
+        max_strength = 3
+    }
+    rewards = {
+        armored_breaching_spear = {
+            equipment_bonus = {
+                super_heavy_tank_chassis = {
+                    build_cost_ic = 0.15
+                    reliability = 0.1
+					instant = yes
+				}
+				land_cruiser_chassis = {
+					build_cost_ic = 0.15
+                    reliability = 0.1
+					instant = yes
+				}
+			}
+            category_all_armor = {
+                reliability = 0.1
+				soft_attack = 0.1
+            }
+        }
+        spec_ops_guided_assault = {
+            super_heavy_armor = {
+                max_organisation = 15
+                battalion_mult = {
+					category = category_special_forces
+					max_strength = 2
+					add = yes
+				}
+                battalion_mult = {
+					category = category_special_forces
+                    breakthrough = 0.1
+				}
+            }
+            land_cruiser = {
+                max_organisation = 15
+                battalion_mult = {
+					category = category_special_forces
+					max_strength = 2
+					add = yes
+				}
+                battalion_mult = {
+					category = category_special_forces
+                    breakthrough = 0.1
+				}
+            }
+        }
+        fortification_demolition_hammer = {
+            category_all_armor = {
+				hard_attack = 0.1
+                ap_attack = 0.1
+            }
+            super_heavy_armor = {
+                urban = {
+                    attack = 0.15
+                }
+                fort = {
+                    attack = 0.1
+                }
+            }
+            land_cruiser = {
+                urban = {
+                    attack = 0.15
+                }
+                fort = {
+                    attack = 0.1
+                }
+            }
+        }
+        infantry_tank_coordinated_hunt = {
+            super_heavy_armor = {
+                initiative = 0.1
+                battalion_mult = {
+					category = category_special_forces
+					initiative = 0.02
+				}
+            }
+            land_cruiser = {
+                initiative = 0.1
+                battalion_mult = {
+					category = category_special_forces
+					initiative = 0.02
+				}
+            }
+        }
+        behind_lines_decapitation_shield = {
+            equipment_bonus = {
+                super_heavy_tank_chassis = {
+                    armor_value = 0.1
+					instant = yes
+				}
+				land_cruiser_chassis = {
+                    armor_value = 0.1
+					instant = yes
+				}
+			}
+            super_heavy_armor = {
+                default_morale = 0.1
+                battalion_mult = {
+					category = category_army
+					defense = 0.1
+				}
+            }
+            land_cruiser = {
+                default_morale = 0.1
+                battalion_mult = {
+					category = category_army
+					defense = 0.1
+				}
+            }
+        }
+    }
+}

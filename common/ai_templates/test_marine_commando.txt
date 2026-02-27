@@ -1,0 +1,66 @@
+marine_commando_generic = {
+	role = marine_commando
+
+	upgrade_prio = {
+		factor = 5
+		modifier = {
+			factor = 0
+			NOT = { has_tech = marines_commandoes }
+		}
+	}
+
+	marine_commando_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+		}
+
+		target_template = {
+			regiments = {
+				marine_commando = 9
+			}
+
+			support = {
+				artillery = 1
+				pioneer_support = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+	marine_commando_template_2 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				NOT = { has_tech = amphibious_drive }
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				marine_commando = 9
+				amphibious_medium_armor = 4
+			}
+
+			support = {
+				artillery = 1
+				pioneer_support = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+}

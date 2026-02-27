@@ -1,0 +1,78 @@
+
+sea_subdoctrine_kantai_kessen_screens = {
+    track = screens
+    name = SUBDOCTRINE_KANTAI_KESSEN
+    description = SUBDOCTRINE_KANTAI_KESSEN_DESC
+    icon = GFX_ideas_icon_war_for_the_oceans
+
+    xp_cost = 100
+	xp_type = navy
+
+    available = {
+        has_navy_size = {
+            size > 0
+            type = capital_ship
+            archetype = ship_hull_heavy
+        }
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+	}
+
+    ai_will_do = {
+        base = 0
+    }
+    effect = {
+        custom_effect_tooltip = new_gameplay_kantai_kessen_effect_tooltip_tt_1
+        custom_effect_tooltip = new_gameplay_kantai_kessen_effect_tooltip_tt_2
+        custom_effect_tooltip = new_gameplay_kantai_kessen_effect_tooltip_tt_3
+        custom_effect_tooltip = new_gameplay_kantai_kessen_effect_tooltip_tt_4
+    }
+    navy_screen_defence_factor = -0.1
+    navy_max_range_factor = 0.1
+    rewards = {
+        night_raid_torpedo_attack = {
+            naval_night_attack = 0.25
+            destroyer = {
+				torpedo_attack = 0.2
+			}
+            light_cruiser = {
+				torpedo_attack = 0.2
+			}
+        }
+        forward_reconnaissance_and_harassment = {
+            convoy_escort_efficiency = -0.05
+            naval_coordination = 0.10
+            destroyer = {
+				sub_detection = 0.10
+                surface_detection = 0.10
+			}
+            light_cruiser = {
+				sub_detection = 0.10
+                surface_detection = 0.10
+			}
+        }
+        formation_breakthrough = {
+            destroyer = {
+				max_organisation = 20
+                naval_speed = 0.1
+			}
+            light_cruiser = {
+				max_organisation = 20
+                naval_speed = 0.1
+			}
+        }
+        torpedo_saturation_strike = {
+            convoy_escort_efficiency = -0.05
+            naval_torpedo_cooldown_factor = -0.2
+            naval_torpedo_hit_chance_factor = 0.15
+        }
+        reinforcement_interdiction_and_delay = {
+            naval_torpedo_reveal_chance_factor = -0.2
+            destroyer = {
+				convoy_raiding_coordination = 0.1
+			}
+        }
+    }
+}

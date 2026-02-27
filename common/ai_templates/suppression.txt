@@ -1,0 +1,136 @@
+######################
+#	SUPPRESSION ROLE - this template is never built!
+######################
+
+cavalry_role = { # To stop AI from upgrading fielded cavalry to suppression templates
+	role = cavalry
+	upgrade_prio = { 
+		base = 0
+	}
+	CAVALRY_TEMPLATE = {
+		upgrade_prio = { base = 10 }
+		reinforce_prio = 1
+		target_template = {
+			regiments = {
+				cavalry = 4
+			}
+		}
+	}
+	CAVALRY_TEMPLATE_2 = {
+		upgrade_prio = { base = 10 }
+		reinforce_prio = 1
+		target_template = {
+			regiments = {
+				cavalry = 6
+			}
+		}
+	}
+}
+
+suppression_generic = {
+	role = suppression
+
+	upgrade_prio = {
+		base = 0
+		#modifier = {
+		#	add = 10
+		#	OR = {
+		#		date > 1939.1.1
+		#		has_war = yes 
+		#	}
+		#}
+		modifier = {
+			add = 20
+			OR = {
+				has_army_experience > 250
+				check_variable = { num_occupied_states > 15 }
+			}
+		}
+		modifier = {
+			factor = 0
+			country_is_in_challenge_mode = yes
+		}
+	}
+	suppression_template_0 = {
+		reinforce_prio = 0
+		custom_icon = 13
+
+		upgrade_prio = {
+			base = 1
+		}
+
+		target_template = {
+
+			regiments = {
+				cavalry = 4
+			}
+		}
+	}
+	suppression_template_1 = {
+		reinforce_prio = 0
+		custom_icon = 13
+
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 2
+				date > 1940.1.1
+			}
+		}
+
+		target_template = {
+			support = {
+				military_police = 1
+			}
+
+			regiments = {
+				cavalry = 20
+			}
+		}
+	}
+	suppression_template_2 = {
+		reinforce_prio = 0
+		custom_icon = 13
+
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 3
+				date > 1941.1.1
+			}
+		}
+
+		target_template = {
+			support = {
+				military_police = 1
+			}
+
+			regiments = {
+				cavalry = 25
+			}
+		}
+	}
+
+	suppression_template_3 = {
+		reinforce_prio = 0
+		custom_icon = 13
+
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 4
+				has_tech = sp_armored_motorized_military_police_tech
+			}
+		}
+
+		target_template = {
+			support = {
+				motorized_military_police = 1
+			}
+
+			regiments = {
+				cavalry = 25
+			}
+		}
+	}
+}

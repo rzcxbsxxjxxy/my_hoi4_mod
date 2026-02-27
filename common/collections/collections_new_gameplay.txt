@@ -1,0 +1,119 @@
+
+world_player_or_subject_countries = {
+	input = game:all_countries
+	name = COLLECTION_WORLD_PLAYER_OR_SUBJECTS_COUNTRIES
+	operators = {
+		limit = {
+            OR = {
+                is_ai = no
+                AND = {
+                    is_ai = yes
+                    is_subject = yes
+                    overlord = {
+                        is_ai = no
+                    }
+                }
+            }
+		}
+	}
+}
+
+world_player_or_subject_countries = {
+	input = game:all_countries
+	name = COLLECTION_WORLD_PLAYER_OR_SUBJECTS_COUNTRIES
+	operators = {
+		limit = {
+            OR = {
+                is_ai = no
+                AND = {
+                    is_ai = yes
+                    is_subject = yes
+                    overlord = {
+                        is_ai = no
+                    }
+                }
+            }
+		}
+	}
+}
+
+world_player_or_subject_states = {
+	input = game:all_states
+	name = COLLECTION_WORLD_PLAYER_OR_SUBJECTS_STATES
+	operators = {
+		limit = {
+            controller = {
+                OR = {
+                    is_ai = no
+                    AND = {
+                        is_ai = yes
+                        is_subject = yes
+                        overlord = {
+                            is_ai = no
+                        }
+                    }
+                }
+            }
+		}
+	}
+}
+
+states_on_my_continent = {
+	input = game:all_states
+	operators = {
+		limit = {
+			is_on_same_continent_as = ROOT
+		}
+	}
+	name = COLLECTION_STATES_MY_CONTINENT
+}
+
+countries_on_my_continent = {
+	input = game:all_countries
+	operators = {
+		limit = {
+			is_on_same_continent_as = ROOT
+		}
+	}
+	name = COLLECTION_COUNTRIES_MY_CONTINENT
+}
+
+continent_player_or_subject_countries = {
+    input = collection:countries_on_my_continent
+	operators = {
+		limit = {
+			OR = {
+                is_ai = no
+                AND = {
+                    is_ai = yes
+                    is_subject = yes
+                    overlord = {
+                        is_ai = no
+                    }
+                }
+            }
+		}
+	}
+	name = COLLECTION_CONTINENT_PLAYER_OR_SUBJECTS_COUNTRIES
+}
+
+continent_player_or_subject_states = {
+    input = collection:states_on_my_continent
+	operators = {
+		limit = {
+			controller = {
+                OR = {
+                    is_ai = no
+                    AND = {
+                        is_ai = yes
+                        is_subject = yes
+                        overlord = {
+                            is_ai = no
+                        }
+                    }
+                }
+            }
+		}
+	}
+	name = COLLECTION_CONTINENT_PLAYER_OR_SUBJECTS_STATES
+}

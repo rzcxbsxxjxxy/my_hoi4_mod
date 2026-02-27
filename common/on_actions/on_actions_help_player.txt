@@ -1,0 +1,15 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            if = {
+                limit = {
+                    NOT = { has_game_rule = { rule = RUS_mio_upgrade_simplify_the_operation_options option = RUS_MIO_UPGRADE_SIMPLIFY_THE_OPERATION_OPTIONS_CLOSE } }
+                    RUS = { is_ai = no }
+                }
+                RUS = {
+                    hidden_effect = { country_event = { id = simplify_the_operation_events.1 days = 1095 } } #1939
+			    }
+            }
+        }
+    }
+}

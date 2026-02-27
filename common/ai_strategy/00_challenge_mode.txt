@@ -1,0 +1,862 @@
+#1.unit ratio
+#2.research
+#3.for each country
+
+####################
+### 1.unit ratio ###
+####################
+#challenge_mode_unit_ratio_infantry
+#challenge_mode_unit_ratio_get_boost_buff
+#challenge_mode_unit_ratio_0
+#challenge_mode_unit_ratio_offense
+#challenge_mode_unit_ratio_balance
+#challenge_mode_unit_ratio_defense
+#challenge_mode_twilight_of_the_gods_default
+#challenge_mode_division_limiter_for_land_cruiser
+#challenge_mode_navy_init
+#challenge_mode_navy_for_fleet_in_being
+#challenge_mode_navy_for_trade_interdiction
+#challenge_mode_navy_for_base_strike
+
+challenge_mode_unit_ratio_infantry = {
+    enable = {
+		country_is_in_challenge_mode = yes
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio	id = infantry value = 200 }
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = infantry
+		value = 2
+	}
+	#ai_strategy = {
+	#	type = equipment_production_min_factories
+	#	id = support_equipment
+	#	value = 1
+	#}
+}
+
+challenge_mode_unit_ratio_get_boost_buff = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		#has_country_flag = country_already_challenge_mode_and_get_boost_buff
+		OR = {
+			is_actual_major = yes
+			is_eligible_for_armor_production = yes
+		}
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	id = infantry value = -200 }
+}
+
+challenge_mode_unit_ratio_0 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		OR = {
+			is_actual_major = yes
+			is_eligible_for_armor_production = yes
+		}
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	id = armor_role	value = 200 }
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = support_equipment
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_air
+		value = 15
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_chassis
+		value = 10
+	}
+}
+
+challenge_mode_unit_ratio_offense = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		OR = {
+			has_tech = basic_medium_tank
+			has_tech = basic_medium_tank_chassis
+		}
+		is_eligible_for_armor_production = yes
+		has_country_flag = challenge_mode_offense
+		NOT = {
+			has_country_flag = challenge_mode_tank_type_medium_tank_destroyer 
+			has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+			has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+		}
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio	id = armor_role	value = -15 }
+	ai_strategy = { type = role_ratio	id = anti_armor	value = 15 }
+}
+
+challenge_mode_unit_ratio_balance = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		OR = {
+			has_tech = basic_medium_tank
+			has_tech = basic_medium_tank_chassis
+		}
+		is_eligible_for_armor_production = yes
+		has_country_flag = challenge_mode_balance
+		NOT = {
+			has_country_flag = challenge_mode_tank_type_medium_tank_destroyer 
+			has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+			has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+		}
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio	id = armor_role	value = -40 }
+	ai_strategy = { type = role_ratio	id = anti_armor	value = 40 }
+}
+
+challenge_mode_unit_ratio_defense = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		OR = {
+			has_tech = basic_medium_tank
+			has_tech = basic_medium_tank_chassis
+		}
+		is_eligible_for_armor_production = yes
+		has_country_flag = challenge_mode_defense
+		NOT = {
+			has_country_flag = challenge_mode_tank_type_medium_tank_destroyer 
+			has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+			has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+		}
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio	id = armor_role	value = -70 }
+	ai_strategy = { type = role_ratio	id = anti_armor	value = 70 }
+}
+
+challenge_mode_division_limiter_for_land_cruiser = {
+	allowed = {
+		NOT = { has_game_rule = { rule = unit_limit_options option = NONE } }
+	}
+	enable = {
+		has_reached_maximum_divisions = yes
+		has_country_flag = challenge_mode_tank_type_land_cruiser
+	}
+
+	abort_when_not_enabled = yes
+
+	#AI roles
+	ai_strategy = { type = build_army id = landcruiser_role				value = -1000 }
+}
+
+challenge_mode_twilight_of_the_gods_default = {
+	enable = {
+		has_country_flag = country_already_challenge_mode
+		has_country_flag = challenge_mode_tank_type_land_cruiser
+		OR = {
+			is_actual_major = yes
+			is_eligible_for_armor_production = yes
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	 id = landcruiser_role		value = 200 }
+	ai_strategy = { type = role_ratio	id = armor_role		value = -200 }
+	ai_strategy = { type = role_ratio	id = anti_armor		value = -200 }
+	ai_strategy = {
+		type = equipment_production_factor
+		id = land_cruiser_equipment
+		value = 50
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = self_propelled_super_heavy_artillery_equipment
+		value = 50
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = helicopter_equipment
+		value = 30
+	}
+	ai_strategy = {
+		type = save_equipment
+		id = land_cruiser_chassis
+		value = 100
+	}
+	ai_strategy = {
+		type = save_equipment
+		id = self_propelled_super_heavy_artillery_equipment
+		value = 300
+	}
+}
+
+challenge_mode_navy_init = {
+    enable = {
+		OR = {
+			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+		}
+		OR = {
+			num_of_naval_factories < 11
+			NOT = {
+				has_doctrine = new_fleet_in_being
+				has_doctrine = new_trade_interdiction
+				has_doctrine = new_base_strike
+				has_doctrine = challenge_mode_navy_grand_doctrine
+			}
+		}
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio	id = naval_screen	value = 50 }
+	ai_strategy = { type = role_ratio	id = naval_submarine	value = 50 }
+}
+
+challenge_mode_navy_for_fleet_in_being = {
+    enable = {
+		OR = {
+			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+		}
+		has_doctrine = new_fleet_in_being
+		num_of_naval_factories > 10
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio 	id = naval_carrier 		 	value = 10 }
+	ai_strategy = { type = role_ratio 	id = naval_capital_bb		value = 15 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_heavy		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_light		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_screen			value = 75 }
+	ai_strategy = { type = role_ratio	id = naval_submarine			value = 25 }
+}
+
+challenge_mode_navy_for_trade_interdiction = {
+    enable = {
+		OR = {
+			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+		}
+		has_doctrine = new_trade_interdiction
+		num_of_naval_factories > 10
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio 	id = naval_carrier 		 	value = 8 }
+	ai_strategy = { type = role_ratio 	id = naval_capital_bb		value = 8 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_heavy		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_light		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_screen			value = 50 }
+	ai_strategy = { type = role_ratio	id = naval_submarine			value = 50 }
+}
+
+challenge_mode_navy_for_base_strike = {
+    enable = {
+		OR = {
+			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+		}
+		has_doctrine = new_base_strike
+		num_of_naval_factories > 10
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio 	id = naval_carrier 		 	value = 15 }
+	ai_strategy = { type = role_ratio 	id = naval_capital_bb		value = 10 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_heavy		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_light		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_screen			value = 75 }
+	ai_strategy = { type = role_ratio	id = naval_submarine			value = 25 }
+}
+
+challenge_mode_navy_for_challenge_mode_navy_grand_doctrine = {
+    enable = {
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+		has_doctrine = challenge_mode_navy_grand_doctrine
+		num_of_naval_factories > 10
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio 	id = naval_carrier 		 	value = 12 }
+	ai_strategy = { type = role_ratio 	id = naval_capital_bb		value = 12 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_heavy		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_cruiser_light		value = 0 }
+	ai_strategy = { type = role_ratio 	id = naval_screen			value = 55 }
+	ai_strategy = { type = role_ratio	id = naval_submarine			value = 30 }
+}
+
+challenge_mode_navy_build_super_heavy_battleship = {
+    enable = {
+		OR = {
+			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+		}
+		num_of_naval_factories > 30
+		is_special_project_completed = sp:sp_naval_super_heavy_battleship
+		has_doctrine = new_fleet_in_being
+		NOT = { has_tech = advanced_ship_hull_heavy }		#We prefer the Iowa-class battleships to the Yamato-class ones
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio 	id = naval_capital_bb		value = -3 }
+    ai_strategy = { type = role_ratio 	id = naval_capital_shbb		value = 3 }
+}
+
+#challenge_mode_navy_build_escort_carrier = {
+#    enable = {
+#		OR = {
+#			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+#			has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+#		}
+#		is_special_project_completed = sp:sp_naval_escort_carrier
+#		num_of_naval_factories > 10
+#	}
+#    abort_when_not_enabled = yes
+#	ai_strategy = { type = role_ratio 	id = naval_carrier		value = -5 }
+#    ai_strategy = { type = role_ratio 	id = naval_carrier_light		value = 5 }
+#}
+
+challenge_mode_level_four_build_army = {
+	enable = {
+		#has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+	}
+
+	abort_when_not_enabled = yes
+
+	#AI roles
+	ai_strategy = { type = build_army id = armor_role			value = 2999 }
+	ai_strategy = {
+		type = equipment_production_factor
+		id = mechanized
+		value = 20
+	}
+	ai_strategy = { #added to railway gun define (set to 0 by default, increased in default strategies)
+		type = railway_gun_divisions_ratio
+		value = 2
+	}
+}
+
+challenge_mode_level_four_build_army_infantry = {
+	enable = {
+		#has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+		is_major = no
+		is_eligible_for_armor_production = no
+	}
+
+	abort_when_not_enabled = yes
+
+	#AI roles
+	ai_strategy = { type = build_army id = infantry			value = 1999 }
+}
+
+##################
+### 2.research ###
+##################
+#challenge_mode_research_basic_medium_tank
+#challenge_mode_research_interwar_antitank
+#challenge_mode_research_antitank1
+#challenge_mode_research_antitank2
+#challenge_mode_research_antitank3
+#challenge_mode_research_mechanised_infantry
+#challenge_mode_research_tech_maintenance_company
+#challenge_mode_research_tech_maintenance_company2
+#challenge_mode_research_tech_field_hospital
+#challenge_mode_research_tech_logistics_company
+#challenge_mode_research_tech_engineers2
+#challenge_mode_superior_firepower
+
+challenge_mode_research_basic_medium_tank = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		is_eligible_for_armor_production = yes
+		date > 1937.6.1
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = basic_medium_tank	value = 1000 }
+	ai_strategy = { type = research_tech	id = basic_medium_tank_chassis	value = 1000 }
+}
+
+challenge_mode_research_interwar_antitank = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = interwar_antitank
+		}
+		is_eligible_for_armor_production = yes
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = interwar_antitank	value = 1000 }
+}
+
+challenge_mode_research_antitank1 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = antitank1
+		}
+		date > 1939.1.1
+		is_eligible_for_armor_production = yes
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = antitank1	value = 1000 }
+}
+
+challenge_mode_research_antitank2 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = antitank2
+		}
+		date > 1939.11.16
+		is_eligible_for_armor_production = yes
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = antitank2	value = 1000 }
+}
+
+challenge_mode_research_antitank3 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = antitank3
+		}
+		date > 1940.10.1
+		is_eligible_for_armor_production = yes
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = antitank3	value = 1000 }
+}
+
+challenge_mode_research_mechanised_infantry = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = mechanised_infantry
+		}
+		date > 1939.7.1
+		is_eligible_for_armor_production = yes
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = mechanised_infantry	value = 1000 }
+}
+
+challenge_mode_research_tech_maintenance_company = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = tech_maintenance_company
+		}
+		date > 1937.1.1
+		is_eligible_for_armor_production = yes
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = tech_maintenance_company	value = 1000 }
+}
+
+challenge_mode_research_tech_maintenance_company2 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = tech_maintenance_company2
+		}
+		date > 1939.1.1
+		is_eligible_for_armor_production = yes
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = tech_maintenance_company2	value = 1000 }
+}
+
+challenge_mode_research_tech_field_hospital = {
+    enable = {
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+		NOT = {
+			has_tech = tech_field_hospital
+		}
+		date > 1936.6.1
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = tech_field_hospital	value = 1000 }
+}
+
+challenge_mode_research_tech_logistics_company = {
+    enable = {
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+		NOT = {
+			has_tech = tech_logistics_company
+		}
+		date > 1936.6.1
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = tech_logistics_company	value = 1000 }
+}
+
+challenge_mode_research_tech_engineers2 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		NOT = {
+			has_tech = tech_engineers2
+		}
+		date > 1938.11.1
+		is_eligible_for_armor_production = yes
+		has_country_flag = challenge_mode_defense
+		amount_research_slots > 3
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = research_tech	id = tech_engineers2	value = 1000 }
+}
+
+challenge_mode_block_unused_technology = {
+	enable = {
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+		date < 1945.1.1
+	}
+	abort_when_not_enabled = yes
+	#ai_strategy = { type = research_weight_factor	id = early_ship_hull_cruiser	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_ship_hull_cruiser	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = improved_ship_hull_cruiser	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = advanced_ship_hull_cruiser	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_medium_battery	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_medium_shell	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = improved_medium_battery	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = improved_medium_shell	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = advanced_medium_battery	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = sp_armored_signal_tech		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = sp_helicopter_transport_pods_tech		value = -1000 }				#use decision
+	#ai_strategy = { type = research_weight_factor	id = sp_helicopter_artillery_observers_tech		value = -1000 }			#use decision
+	#ai_strategy = { type = research_weight_factor	id = sp_helicopter_med_evac_tech		value = -1000 }					#use decision
+	#ai_strategy = { type = research_weight_factor	id = rocket_artillery		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = rocket_artillery2		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = rocket_artillery3		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = rocket_artillery4		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_medium_battery	value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_medium_shell		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = basic_depth_charges		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = improved_depth_charges		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = advanced_depth_charges		value = -1000 }
+	#ai_strategy = { type = research_weight_factor	id = modern_depth_charges		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = airsweep_mines_bba		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = airdrop_mines_bba		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = airdrop_mines		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = armor_piercing_bombs		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = photo_reconnaisance		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = bba_improved_transport_plane		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = bba_strategic_airlifter		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = land_fort_tech_1		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = land_fort_tech_2		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = coastal_fort_tech_1		value = -1000 }
+	ai_strategy = { type = research_weight_factor	id = coastal_fort_tech_2		value = -1000 }
+}
+##########################
+### 3.for each country ###
+##########################
+#ENG_challenge_mode_build_more_strategic_bomber
+#ENG_challenge_mode_bomb_to_germany
+#ENG_challenge_mode_research_large_airframe_1940
+#challenge_mode_dont_need_build_synthetic_oil
+#challenge_mode_dont_build_no_useful_early
+#GER_challenge_mode_adjust_air
+#GER_challenge_mode_continue_build_mic
+#FRA_challenge_mode_dont_concentrate_divs
+#RUS_challenge_mode_build_army
+
+ENG_challenge_mode_build_more_strategic_bomber = {
+    allowed = {
+		original_tag = ENG
+	}
+    enable = {
+		has_game_rule = { rule = ENG_ai_strategy_strategic_bombing_options option = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS_OPEN }
+		has_idea = challenge_mode_mass_strategic_bomber_production
+		GER = { exists = yes }
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = { type = unit_ratio id = fighter value = -30 }
+	ai_strategy = { type = unit_ratio id = cas value = -20 }
+    ai_strategy = { type = unit_ratio id = heavy_fighter value = 50 }
+    ai_strategy = { type = unit_ratio id = strategic_bomber value = 10 }
+	ai_strategy = { type = unit_ratio id = tactical_bomber value = -10 }
+	ai_strategy = {
+		type = air_factory_balance
+		value = -20
+	}
+}
+
+ENG_challenge_mode_bomb_to_germany = {
+    allowed = {
+		original_tag = ENG
+	}
+    enable = {
+		has_game_rule = { rule = ENG_ai_strategy_strategic_bombing_options option = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS_OPEN }
+		has_idea = challenge_mode_mass_strategic_bomber_production
+        has_war_with = GER
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 6 value = 35000 }		#Rhineland
+ 	ai_strategy = { type = strategic_air_importance id = 7 value = 35000 }		#Upper Germany
+	ai_strategy = { type = strategic_air_importance id = 8 value = 35000 }		#Lower Germany
+	ai_strategy = { type = strategic_air_importance id = 21 value = 35000 }		#Austria
+	ai_strategy = { type = strategic_air_importance id = 22 value = 35000 }		#
+    ai_strategy = {
+        type = raid_target_country
+        id = GER
+        value = 300 # +300% more likely to target GER
+    }
+}
+
+ENG_challenge_mode_research_large_airframe_1940 = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_game_rule = { rule = ENG_ai_strategy_strategic_bombing_options option = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS_OPEN }
+		date > 1939.1.1
+		has_idea = challenge_mode_mass_strategic_bomber_production
+		NOT = {
+			OR = {
+				has_tech = improved_large_airframe
+				has_tech = strategic_bomber2
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_tech
+		id = improved_large_airframe
+		value = 1000
+	}
+	ai_strategy = {
+		type = research_tech
+		id = strategic_bomber2
+		value = 1000
+	}
+}
+
+ENG_challenge_mode_build_garrison = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_country_flag = country_already_challenge_mode
+		GER = { exists = yes }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = garrison
+		value = 200
+	}
+}
+
+challenge_mode_dont_need_build_synthetic_oil = {
+	enable = {
+		has_idea = challenge_mode_basic_buff
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = synthetic_refinery
+		value = -99
+	}
+}
+
+challenge_mode_dont_build_no_useful_early = {
+	enable = {
+		has_country_flag = country_already_challenge_mode
+		date < 1940.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = infrastructure
+		value = -100
+	}
+	ai_strategy = {
+		type = building_target
+		id = air_base
+		value = -100
+	}
+	ai_strategy = {
+		type = building_target
+		id = rail_way
+		value = -100
+	}
+}
+
+GER_challenge_mode_adjust_air = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		country_is_in_challenge_mode = yes
+		date > 1938.1.1
+	}
+	abort={
+		date > 1940.1.1
+	}
+	abort_when_not_enabled = yes
+
+	#ai_strategy = {
+	#	type = air_factory_balance
+	#	value = -15
+	#}
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = -50
+	}
+}
+
+GER_challenge_mode_continue_build_mic = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_global_flag = second_weltkrieg_has_started }
+		has_country_flag = country_already_challenge_mode_and_get_boost_buff
+		num_of_military_factories < 275
+		date > 1939.1.1
+	}
+	abort={
+		OR = {
+			has_global_flag = second_weltkrieg_has_started
+			num_of_military_factories > 275
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 275
+	}
+}
+
+FRA_challenge_mode_dont_concentrate_divs = {
+    allowed = {
+		original_tag = FRA
+	}
+    enable = {
+		date < 1941.3.1
+		OR = {
+			has_war_with = GER
+			AND = {
+				focus_progress = {
+					focus = FRA_take_down_germany
+					progress > 0
+				}
+				NOT = { has_completed_focus = FRA_take_down_germany }
+			}
+			GER = {
+				AND = {
+					focus_progress = {
+						focus = GER_invade_france
+						progress > 0
+					}
+					NOT = { has_completed_focus = GER_invade_france }
+				}
+			}
+		}
+	}
+    abort = {
+		OR = {
+			GER = { surrender_progress > 0.1 }
+			10 = { controller = { has_war_with = GER } }		#poland
+			date > 1941.3.1
+			strength_ratio = { tag = GER ratio < 1.5 }
+		}
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = -100
+	}
+}
+
+#challenge_mode_test_naval_blockade_ai_strategy = {
+#	allowed = {
+#		OR = {
+#			original_tag = FRA
+#			original_tag = ENG
+#		}
+#	}
+#	enable = {
+#		has_dlc = "No Compromise, No Surrender"
+#		country_is_in_challenge_mode = yes
+#		GER = { is_ai = no }
+#		has_war = no
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = {
+#		type = naval_dominance
+#		id = 18
+#		value = 100
+#	}
+#	ai_strategy = {
+#		type = naval_blockade
+#		target_country = GER
+#		id = 18 # Strategic region Id
+#		value = 100 # Percentage between 0 and 100
+#	}
+#	ai_strategy = {
+#		type = naval_dominance
+#		id = 16
+#		value = 100
+#	}
+#	ai_strategy = {
+#		type = naval_blockade
+#		target_country = GER
+#		id = 16 # Strategic region Id
+#		value = 100 # Percentage between 0 and 100
+#	}
+#	ai_strategy = {
+#		type = naval_dominance
+#		id = 174
+#		value = 100
+#	}
+#	ai_strategy = {
+#		type = naval_blockade
+#		target_country = GER
+#		id = 174 # Strategic region Id
+#		value = 100 # Percentage between 0 and 100
+#	}
+#}
+
+##############################
+### 4.funny challenge mode ###
+##############################
+funny_challenge_mode_unit_ratio = {
+    enable = {
+		has_country_flag = country_already_funny_challenge_mode
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	id = infantry value = 200 }
+}
+
+funny_challenge_mode_elephanty_template = {
+    enable = {
+		has_country_flag = country_already_funny_challenge_mode
+		has_country_flag = funny_challenge_mode_use_elephant
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = template_prio	id = elephantry			value = 200 }
+	ai_strategy = { type = template_prio	id = infantry			value = -200 }
+}

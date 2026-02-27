@@ -1,0 +1,59 @@
+player_bug_fix_decision_category = {
+	player_bug_fix_fuel_reduce_decision = {
+        icon = oil
+        available = {
+			custom_override_tooltip = {
+				tooltip = player_bug_fix_fuel_reduce_decision_tt
+				OR = {
+					check_variable = { modifier@army_fuel_consumption_factor < -0.99 }
+					check_variable = { modifier@air_fuel_consumption_factor < -0.99 }
+					check_variable = { modifier@navy_fuel_consumption_factor < -0.99 }
+				}
+			}
+        }
+        visible = {
+            OR = {
+				check_variable = { modifier@army_fuel_consumption_factor < -0.99 }
+				check_variable = { modifier@air_fuel_consumption_factor < -0.99 }
+				check_variable = { modifier@navy_fuel_consumption_factor < -0.99 }
+			}
+			OR = {
+				has_idea = challenge_mode_player_fuel_reduce_5
+				has_idea = challenge_mode_player_fuel_reduce_4
+				has_idea = challenge_mode_player_fuel_reduce_3
+				has_idea = challenge_mode_player_fuel_reduce_2
+				has_idea = challenge_mode_player_fuel_reduce_1
+			}
+        }
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            effect_player_bug_fix_fuel_reduce = yes
+        }
+    }
+}
+
+ai_bug_fix_decision_category = {
+	#fix_bug_embargo_cost_factor_decision = {
+    #    icon = CHL_carabineros
+    #    visible = {
+    #        is_ai = yes
+    #    }
+    #    days_remove = -1
+    #    cost = 0
+    #    ai_will_do = {
+    #        base = 1000
+    #    }
+    #    complete_effect = {
+    #        add_ideas = fix_bug_embargo_cost_factor
+    #    }
+    #    remove_trigger = {
+    #        is_ai = no
+    #    }
+    #    remove_effect = {
+    #        remove_ideas = fix_bug_embargo_cost_factor
+    #    }
+    #}
+}

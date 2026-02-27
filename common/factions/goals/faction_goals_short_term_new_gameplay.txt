@@ -1,0 +1,607 @@
+@production_plus_ratio = 2.0
+@improve_faction_research_add_values = 12
+
+faction_goal_challenge_mode_player_send_army_volunteers = {
+	name = challenge_mode_player_send_army_volunteers_goal_name
+	description = challenge_mode_player_send_army_volunteers_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_ARMY_XP
+	visible = {
+        OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		#FROM = {
+        #    is_ai = no
+		#}
+	}
+	completed = {
+		any_country = {
+			has_volunteers_amount_from = { tag = FROM count > 0 }
+		}
+	}
+	complete_effect = {
+        add_faction_power_projection = 20
+        custom_effect_tooltip = generic_skip_one_line_tt
+        custom_effect_tooltip = MEMBER_IS_PLAYER
+		every_faction_member = {
+			limit = {	
+				is_ai = no	
+			}
+            add_faction_initiative = 1
+			add_doctrine_cost_reduction = {
+                name = challenge_mode_player_send_army_volunteers_goal_name
+                cost_reduction = 1
+                uses = 1
+                category = land_doctrine
+            }
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_get_max_fuel_ratio = {
+	name = get_max_fuel_ratio_goal_name
+	description = get_max_fuel_ratio_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {
+        OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		#FROM = {
+        #    is_ai = no
+		#}
+	}
+	completed = {
+		scope:faction = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { total_number_fuel_ratio_unlock_compare = 0 }
+				set_temp_variable = { total_number_num_unlock_compare = 0 }		
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators =  { faction_members }
+					}
+					add_to_temp_variable = { total_number_fuel_ratio_unlock_compare = fuel_ratio }
+					add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+				}
+				set_temp_variable = { total_number_fuel_ratio_average_unlock_compare = total_number_fuel_ratio_unlock_compare }
+				if = {
+					limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+					divide_temp_variable = { total_number_fuel_ratio_average_unlock_compare = total_number_num_unlock_compare }
+				}
+				else = {
+					set_temp_variable = { total_number_fuel_ratio_average_unlock_compare = 0 }
+				}
+			}
+			check_variable = {
+				var = total_number_fuel_ratio_average_unlock_compare
+				value = 0.95
+				compare = greater_than
+				tooltip = "faction_goal_get_max_fuel_ratio_trigger_tt"
+			}
+		}
+	}
+	complete_effect = {
+        add_faction_power_projection = 50
+        custom_effect_tooltip = generic_skip_one_line_tt
+        custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+		every_faction_member = {
+			limit = {
+				OR = {
+					is_ai = no
+					is_major = yes
+				}
+			}
+            add_faction_initiative = 1
+			add_tech_bonus = {
+				name = faction_goal_get_max_fuel_ratio
+				bonus = 1
+				uses = 1
+				category = synth_resources
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+##################################
+############Production############
+##################################
+faction_goal_new_gameplay_the_very_more_tank = {
+	name = new_gameplay_the_very_more_tank_goal_name
+	description = new_gameplay_the_very_more_tank_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+		threat > 0.6
+		hidden_trigger = {
+			tooltip_evaluation = eval
+			set_temp_variable = { total_equipment_produced_armor_in_faction = 0 }
+			all_collection_elements = {
+				collection = {
+					input = game:scope
+					operators =  { faction_members }
+				}
+				add_to_temp_variable = { total_equipment_produced_armor_in_faction = total_equipment_produced_armor }
+			}
+		}
+		check_variable = {
+			var = total_equipment_produced_armor_in_faction
+			value = 4999	# accepts variables
+			compare = greater_than
+			tooltip = "faction_goal_the_very_more_tank_trigger_tt"
+		}
+	}
+	select_effect = {
+		set_temp_variable = { total_equipment_produced_armor_in_faction = 0 }
+		every_collection_element = {
+			input = {
+				input = game:scope
+				operators =  {
+					faction_members
+				}
+			}
+			add_to_temp_variable = { total_equipment_produced_armor_in_faction = total_equipment_produced_armor }
+		}
+		
+		multiply_temp_variable = {
+			var = total_equipment_produced_armor_in_faction
+			value = @production_plus_ratio
+		}
+		scope:faction = {
+			set_variable = { total_equipment_produced_armor_unlock_target = total_equipment_produced_armor_in_faction }
+		}
+	}
+	completed = {
+		scope:faction = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { total_equipment_produced_armor_unlock_compare = 0 }			
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators =  { faction_members }
+					}
+					add_to_temp_variable = { total_equipment_produced_armor_unlock_compare = total_equipment_produced_armor }
+					set_temp_variable = { total_equipment_produced_armor_compare_temp_target = total_equipment_produced_armor_unlock_compare }
+					multiply_temp_variable = { total_equipment_produced_armor_compare_temp_target = 1.75 }
+				}
+			}
+			if = {
+				limit = {
+					has_variable = total_equipment_produced_armor_unlock_target
+				}
+				check_variable = {
+					var = total_equipment_produced_armor_unlock_compare
+					value = total_equipment_produced_armor_unlock_target
+					compare = greater_than
+					tooltip = "faction_goal_the_very_more_tank_trigger_tt"
+				}
+			}
+			else = {
+				check_variable = {
+					var = total_equipment_produced_armor_unlock_compare
+					value = total_equipment_produced_armor_compare_temp_target
+					compare = greater_than
+					tooltip = "faction_goal_the_very_more_tank_trigger_tt"
+				}
+			}
+		}
+		#count_in_collection = {
+		#	collection = {
+		#		input = game:scope
+		#		operators = { faction_members }
+		#		name = FACTION_NAME
+		#	}
+		#	unit = armor
+		#	size > 599
+		#}
+	}
+	complete_effect = {
+		add_faction_power_projection = 150
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+		every_faction_member = {
+			limit = {	
+				OR = {
+					is_major = yes
+					is_ai = no
+				}		
+			}
+			add_faction_initiative = 1
+			add_faction_influence_ratio = 0.05
+			army_experience = 50
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_the_very_more_tank_random_three_generals_get_panzer_leader_tt
+			every_army_leader = {
+				limit = {
+					NOT = { has_trait = panzer_leader }
+					OR = {
+						is_leading_army = yes
+						is_leading_army_group = yes
+					}
+				}
+				random_select_amount = 3
+				add_trait = { trait = panzer_leader }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_the_very_more_tank_random_one_army_leader_get_armoured_genius_tt
+			random_character = {
+				limit = {
+					is_assigned = yes
+                    is_army_leader = yes
+					#NOT = { has_trait = KR_MHC_armoured_1 }
+					#NOT = { has_trait = KR_MHC_armoured_2 }
+					NOT = { has_trait = KR_MHC_armoured_3 }
+				}
+				add_trait = {
+					slot = high_command 
+					trait = KR_MHC_armoured_3
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_the_very_more_fighter = {
+	name = new_gameplay_the_very_more_fighter_goal_name
+	description = new_gameplay_the_very_more_fighter_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+		threat > 0.6
+		hidden_trigger = {
+			tooltip_evaluation = eval
+			set_temp_variable = { total_equipment_produced_fighter_in_faction = 0 }
+			all_collection_elements = {
+				collection = {
+					input = game:scope
+					operators =  { faction_members }
+				}
+				add_to_temp_variable = { total_equipment_produced_fighter_in_faction = total_equipment_produced_fighter }
+			}
+		}
+		check_variable = {
+			var = total_equipment_produced_fighter_in_faction
+			value = 2999	# accepts variables
+			compare = greater_than
+			tooltip = "faction_goal_the_very_more_tank_trigger_tt"
+		}
+	}
+	select_effect = {
+		set_temp_variable = { total_equipment_produced_fighter_in_faction = 0 }
+		every_collection_element = {
+			input = {
+				input = game:scope
+				operators =  {
+					faction_members
+				}
+			}
+			add_to_temp_variable = { total_equipment_produced_fighter_in_faction = total_equipment_produced_fighter }
+		}
+		
+		multiply_temp_variable = {
+			var = total_equipment_produced_fighter_in_faction
+			value = @production_plus_ratio
+		}
+		scope:faction = {
+			set_variable = { total_equipment_produced_fighter_unlock_target = total_equipment_produced_fighter_in_faction }
+		}
+	}
+	completed = {
+		scope:faction = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { total_equipment_produced_fighter_unlock_compare = 0 }			
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators =  { faction_members }
+					}
+					add_to_temp_variable = { total_equipment_produced_fighter_unlock_compare = total_equipment_produced_fighter }
+					set_temp_variable = { total_equipment_produced_fighter_compare_temp_target = total_equipment_produced_fighter_unlock_compare }
+					multiply_temp_variable = { total_equipment_produced_fighter_compare_temp_target = 1.75 }
+				}
+			}
+			if = {
+				limit = {
+					has_variable = total_equipment_produced_fighter_unlock_target
+				}
+				check_variable = {
+					var = total_equipment_produced_fighter_unlock_compare
+					value = total_equipment_produced_fighter_unlock_target
+					compare = greater_than
+					tooltip = "faction_goal_the_very_more_fighter_trigger_tt"
+				}
+			}
+			else = {
+				check_variable = {
+					var = total_equipment_produced_fighter_unlock_compare
+					value = total_equipment_produced_fighter_compare_temp_target
+					compare = greater_than
+					tooltip = "faction_goal_the_very_more_fighter_trigger_tt"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 150
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+		every_faction_member = {
+			limit = {	
+				OR = {
+					is_major = yes
+					is_ai = no
+				}		
+			}
+			add_faction_initiative = 1
+			add_faction_influence_ratio = 0.05
+			air_experience = 50
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
+			}
+			custom_effect_tooltip = faction_goal_the_very_more_fighter_random_one_air_chief_get_ground_support_genius_tt
+			random_character = {
+				limit = {
+					is_hired_as_advisor = yes
+                    is_air_chief = yes 
+					NOT = { has_trait = KR_air_chief_ground_support_1 }
+					NOT = { has_trait = KR_air_chief_ground_support_2 }
+					NOT = { has_trait = KR_air_chief_ground_support_3 }
+				}
+				hidden_effect = { remove_advisor_role = { slot = air_chief } }
+				add_advisor_role = {
+					activate = yes
+					advisor = {
+						slot = air_chief
+						traits = { KR_air_chief_ground_support_3 }
+						cost = 200
+						can_be_fired = yes
+					}
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_improve_faction_research = {
+	name = new_gameplay_improve_faction_research_goal_name
+	description = new_gameplay_improve_faction_research_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_RESEARCH
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+		is_in_technology_sharing_group_KR = yes
+	}
+	select_effect = {
+		set_temp_variable = { total_techs_researched_in_faction = 0 }
+		set_temp_variable = { total_number_num_in_faction = 0 }
+		every_collection_element = {
+			input = {
+				input = game:scope
+				operators =  {
+					faction_members
+				}
+			}
+			add_to_temp_variable = { total_techs_researched_in_faction = num_researched_technologies }
+			add_to_temp_variable = { total_number_num_in_faction = 1 }
+		}
+		set_temp_variable = { total_techs_researched_average_in_faction = total_techs_researched_in_faction }
+		if = {
+			limit = { check_variable = { total_number_num_in_faction > 0 } }
+			divide_temp_variable = { total_techs_researched_average_in_faction = total_number_num_in_faction }
+		}
+		else = {
+			set_temp_variable = { total_techs_researched_average_in_faction = 0 }
+		}
+		add_to_temp_variable = { total_techs_researched_average_in_faction = @improve_faction_research_add_values }
+		scope:faction = {
+			set_variable = { total_techs_researched_average_unlock_target = total_techs_researched_average_in_faction }
+		}
+		every_collection_element = {
+			input = {
+				input = game:scope
+				operators =  {
+					faction_members
+					limit = {
+						NOT = { has_variable = total_techs_researched_average_unlock_target }
+					}
+				}
+			}
+			set_variable = { total_techs_researched_average_unlock_target = total_techs_researched_average_in_faction }
+		}
+	}
+	completed = {
+		scope:faction = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { total_techs_researched_unlock_compare = 0 }
+				set_temp_variable = { total_number_num_unlock_compare = 0 }
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators =  { faction_members }
+					}
+					add_to_temp_variable = { total_techs_researched_unlock_compare = num_researched_technologies }
+					add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+				}
+				set_temp_variable = { total_techs_researched_average_unlock_compare = total_techs_researched_unlock_compare }
+				if = {
+					limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+					divide_temp_variable = { total_techs_researched_average_unlock_compare = total_number_num_unlock_compare }
+				}
+				else = {
+					set_temp_variable = { total_techs_researched_average_unlock_compare = 0 }
+				}
+				set_temp_variable = { total_techs_researched_average_compare_temp_target = total_techs_researched_average_unlock_compare }
+				add_to_temp_variable = { total_techs_researched_average_compare_temp_target = @improve_faction_research_add_values }
+			}
+			if = {
+				limit = {
+					has_variable = total_techs_researched_average_unlock_target
+				}
+				check_variable = {
+					var = total_techs_researched_average_unlock_compare
+					value = total_techs_researched_average_unlock_target
+					compare = greater_than
+					tooltip = "faction_goal_new_gameplay_improve_faction_research_trigger_tt"
+				}
+			}
+			else = {
+				check_variable = {
+					var = total_techs_researched_average_unlock_compare
+					value = total_techs_researched_average_compare_temp_target
+					compare = greater_than
+					tooltip = "faction_goal_new_gameplay_improve_faction_research_trigger_tt"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 150
+		custom_effect_tooltip = generic_skip_one_line_tt
+		scope:faction = {
+			custom_effect_tooltip = MEMBER_IS_ABOVE_AVERAGE_TECH_LEVEL
+			effect_tooltip = {
+				add_faction_initiative = 1
+				if = {
+					limit = { has_idea = generic_research_advances }
+					modify_timed_idea = {
+						idea = generic_research_advances
+						days = 365
+					}
+				}
+				else = {
+					add_timed_idea = {
+						idea = generic_research_advances
+						days = 365
+					}
+				}
+			}
+			hidden_effect = { 
+				every_collection_element = {
+					input = {
+						input = game:scope
+						operators =  { 
+							faction_members
+							limit = {
+								if = {
+									limit = {
+										has_variable = total_techs_researched_average_unlock_target
+									}
+									num_researched_technologies > total_techs_researched_average_unlock_target
+								}
+								else = {
+									always = no
+								}
+							}
+						}
+						#name = MEMBER_IS_ABOVE_AVERAGE_TECH_LEVEL
+					}
+					add_faction_initiative = 1
+					if = {
+						limit = { has_idea = generic_research_advances }
+						modify_timed_idea = {
+							idea = generic_research_advances
+							days = 365
+						}
+					}
+					else = {
+						add_timed_idea = {
+							idea = generic_research_advances
+							days = 365
+						}
+					}
+					clear_variable = total_techs_researched_average_unlock_target
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = MEMBER_IS_BELOW_AVERAGE_TECH_LEVEL
+			effect_tooltip = {
+				custom_effect_tooltip = new_gameplay_add_bonus_in_technology_sharing_group_tip_tt
+			}
+			hidden_effect = {
+				every_collection_element = {
+					input = {
+						input = game:scope
+						operators =  { 
+							faction_members
+							limit = {
+								if = {
+									limit = {
+										has_variable = total_techs_researched_average_unlock_target
+									}
+									num_researched_technologies < total_techs_researched_average_unlock_target
+								}
+								else = {
+									always = no
+								}
+							}
+						}
+						#name = MEMBER_IS_BELOW_AVERAGE_TECH_LEVEL
+					}
+					new_gameplay_add_bonus_in_technology_sharing_group_KR = yes
+					clear_variable = total_techs_researched_average_unlock_target
+				}
+			}
+			
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}

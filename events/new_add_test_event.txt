@@ -1,0 +1,885 @@
+add_namespace = new_add_test_event
+add_namespace = new_gameplay_mio_event
+add_namespace = new_gameplay_faction_event
+add_namespace = new_gameplay_manevuer_warfare_operational_planning_debug_event
+add_namespace = new_gameplay_first_strike_principle_subdoctrine_country_debug_event
+add_namespace = new_gameplay_kantai_kessen_subdoctrine_country_debug_event
+add_namespace = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event
+
+country_event = {
+	id = new_add_test_event.1
+    hidden = yes
+    trigger = {
+    }
+	is_triggered_only = yes
+    immediate = {
+		set_research_slots = 2
+        every_core_state = {
+            if = {
+                limit = { dockyard  > 0 }
+                random_list = {
+                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
+                    80 = { remove_building = { type = dockyard level = 1 } }
+                    20 = { FROM = { add_stability = -0.02 } }
+                }
+            }
+            if = {
+                limit = { arms_factory  > 0 }
+                random_list = {
+                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
+                    80 = { remove_building = { type = arms_factory level = 1 } }
+                    20 = { FROM = { add_stability = -0.02 } }
+                }
+            }
+            if = {
+                limit = { industrial_complex  > 0 }
+                random_list = {
+                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
+                    80 = { remove_building = { type = industrial_complex level = 1 } }
+                    20 = { FROM = { add_stability = -0.02 } }
+                }
+            }
+            if = {
+                limit = { infrastructure > 1 }
+                random_list = {
+                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
+                    80 = { remove_building = { type = infrastructure level = 2 } }
+                    20 = { FROM = { add_stability = -0.02 } }
+                }
+            }
+            else_if = {
+                limit = { infrastructure > 0 }
+                random_list = {
+                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
+                    80 = { remove_building = { type = infrastructure level = 1 } }
+                    20 = { FROM = { add_stability = -0.01 } }
+                }
+            }
+            add_dynamic_modifier = {
+                modifier = semi_autonomous_state
+                days = 1430
+            }
+            random_list = {
+                seed = random #if specified, it will use this seed instead of scope seed for picking a random
+                80 = { add_extra_state_shared_building_slots = -1 }
+                20 = { FROM = { add_stability = -0.02 } }
+            }
+        }
+        country_event = { id = new_add_test_event.2 days = 1825 }
+	}
+	option = {
+		name = new_add_test_event.1.a
+        add_stability = -0.1
+	}
+}
+
+country_event = {
+	id = new_add_test_event.2
+    hidden = yes
+    trigger = {
+        RAJ = { is_ai = yes }
+        HND = { is_ai = yes }
+        PRF = { is_ai = yes }
+    }
+	is_triggered_only = yes
+    immediate = {
+		add_research_slot_until_five = yes
+        add_stability = 0.1
+        #every_core_state = {
+        #    
+        #}
+	}
+	option = {
+		name = new_add_test_event.2.a
+	}
+}
+
+country_event = {
+	id = new_gameplay_mio_event.1
+    hidden = yes
+    trigger = {
+        has_country_flag = new_gameplay_mio_general_policy_reduce_size_up_requirement_flag
+        has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
+        check_variable = { mio_has_reduce_size_up_requirement > -0.1 }
+    }
+	is_triggered_only = yes
+	option = {
+		name = new_gameplay_mio_event.1.a
+        new_gameplay_mio_general_policy_reduce_size_up_requirement_effect = yes
+        country_event = { id = new_gameplay_mio_event.1 days = 40 }
+	}
+}
+
+country_event = {
+	id = new_gameplay_mio_event.2
+    hidden = yes
+    trigger = {
+        has_country_flag = new_gameplay_mio_general_policy_increase_funds_gain_flag
+        has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
+        check_variable = { mio_has_increase_funds_gain < 0.5 }
+    }
+	is_triggered_only = yes
+	option = {
+		name = new_gameplay_mio_event.2.a
+        new_gameplay_mio_general_policy_increase_funds_gain_effect = yes
+        country_event = { id = new_gameplay_mio_event.2 days = 8 }
+	}
+}
+
+country_event = {
+	id = new_gameplay_mio_event.3
+    title = new_gameplay_faction_event.3.title
+	desc = new_gameplay_faction_event.3.desc
+    is_triggered_only = yes
+	option = {
+		name = new_gameplay_mio_event.3.a
+        trigger = {
+            has_country_flag = CHN_integrate_upstream_and_downstream_flag_1
+        }
+        clr_country_flag = CHN_integrate_upstream_and_downstream_flag_1
+        mio:CHN_armour_industry_tank_refurbishment_plant_organisation = {
+            add_mio_size_up_requirement_factor = 0.5
+            add_mio_size = 1
+            set_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_2
+        }
+	}
+    option = {
+		name = new_gameplay_mio_event.3.b
+        trigger = {
+            has_country_flag = CHN_integrate_upstream_and_downstream_flag_2
+        }
+        clr_country_flag = CHN_integrate_upstream_and_downstream_flag_2
+        mio:CHN_armour_industry_infantry_tank_organisation = {
+            add_mio_size_up_requirement_factor = 0.5
+            add_mio_size = 1
+            set_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_1
+        }
+	}
+    option = {
+		name = new_gameplay_mio_event.3.c
+        trigger = {
+            has_country_flag = CHN_integrate_upstream_and_downstream_flag_2
+        }
+        clr_country_flag = CHN_integrate_upstream_and_downstream_flag_2
+        mio:CHN_armour_industry_assault_guns_organisation = {
+            add_mio_size_up_requirement_factor = 0.5
+            add_mio_size = 1
+            set_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_1
+        }
+	}
+    option = {
+		name = new_gameplay_mio_event.3.d
+        trigger = {
+            has_country_flag = CHN_integrate_upstream_and_downstream_flag_2
+        }
+        clr_country_flag = CHN_integrate_upstream_and_downstream_flag_2
+        mio:CHN_armour_industry_mass_tank_organisation = {
+            add_mio_size_up_requirement_factor = 0.5
+            add_mio_size = 1
+            set_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_1
+        }
+	}
+}
+
+country_event = {
+	id = new_gameplay_faction_event.0
+	title = new_gameplay_faction_event.0.title
+	desc = new_gameplay_faction_event.0.desc
+    is_triggered_only = yes
+	trigger = {
+		is_ai = no
+    }
+
+	option = {
+		name = new_gameplay_faction_event.0.a
+        set_country_flag = faction_manifest_player_choose_by_puppet
+		set_faction_manifest = faction_manifest_player_dominate_world_stage_zero
+	}
+	option = {
+		name = new_gameplay_faction_event.0.b
+        set_country_flag = faction_manifest_player_choose_directly
+		set_faction_manifest = faction_manifest_player_dominate_world_stage_zero
+	}
+}
+
+country_event = {
+	id = new_gameplay_faction_event.1
+	title = new_gameplay_faction_event.1.title
+	desc = new_gameplay_faction_event.1.desc
+    is_triggered_only = yes
+	trigger = {
+		is_ai = no
+    }
+
+	option = {
+		name = new_gameplay_faction_event.1.a
+		add_faction_goal_slot = {
+            category = short_term        # options: short_term, medium_term, long_term
+            value = 1
+        }
+	}
+	option = {
+		name = new_gameplay_faction_event.1.b
+		add_faction_goal_slot = {
+            category = short_term        # options: short_term, medium_term, long_term
+            value = 2
+        }
+	}
+	#option = {
+	#	name = new_gameplay_faction_event.1.c
+	#	add_faction_goal_slot = {
+    #        category = short_term        # options: short_term, medium_term, long_term
+    #        value = 3
+    #    }
+	#}
+}
+
+country_event = {
+	id = new_gameplay_faction_event.2
+	title = new_gameplay_faction_event.2.title
+	desc = new_gameplay_faction_event.2.desc
+    is_triggered_only = yes
+	trigger = {
+		is_ai = no
+    }
+
+	option = {
+		name = new_gameplay_faction_event.2.a
+		add_faction_goal_slot = {
+            category = medium_term        # options: short_term, medium_term, long_term
+            value = 1
+        }
+	}
+	option = {
+		name = new_gameplay_faction_event.2.b
+		add_faction_goal_slot = {
+            category = medium_term        # options: short_term, medium_term, long_term
+            value = 2
+        }
+	}
+	#option = {
+	#	name = new_gameplay_faction_event.2.c
+	#	add_faction_goal_slot = {
+    #        category = medium_term        # options: short_term, medium_term, long_term
+    #        value = 3
+    #    }
+	#}
+}
+
+country_event = {
+	id = new_gameplay_faction_event.3
+	title = new_gameplay_faction_event.3.title
+	desc = new_gameplay_faction_event.3.desc
+    is_triggered_only = yes
+	trigger = {
+		is_ai = no
+    }
+
+	option = {
+		name = new_gameplay_faction_event.3.a
+		add_faction_goal_slot = {
+            category = long_term        # options: short_term, medium_term, long_term
+            value = 1
+        }
+	}
+	option = {
+		name = new_gameplay_faction_event.3.b
+		add_faction_goal_slot = {
+            category = long_term        # options: short_term, medium_term, long_term
+            value = 2
+        }
+	}
+	#option = {
+	#	name = new_gameplay_faction_event.3.c
+	#	add_faction_goal_slot = {
+    #        category = long_term        # options: short_term, medium_term, long_term
+    #        value = 3
+    #    }
+	#}
+}
+
+country_event = { #clear country flag so we can do more Operational Planning
+	id = new_gameplay_manevuer_warfare_operational_planning_debug_event.1
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        if = {
+            limit = { has_country_flag = new_gameplay_manevuer_warfare_has_already_operational_planning_flag }
+            clr_country_flag = new_gameplay_manevuer_warfare_has_already_operational_planning_flag
+        }
+	}
+}
+
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.1
+    desc = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.1.desc
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_1.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.2
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_2.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.3
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_3.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.4
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_4.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.5
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_5.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.6
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_6.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.7
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_7.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.8
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_8.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.9
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_9.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.10
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_first_strike_principle_subdoctrine_target_10.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.1
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_1.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.2
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_2.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.3
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_3.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.4
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_4.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.5
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_5.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.6
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_6.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.7
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_7.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.8
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_8.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.9
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_9.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.10
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_10.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.1
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_1.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.2
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_2.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.3
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_3.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.4
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_4.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.5
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_5.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.6
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_6.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.7
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_7.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.8
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_8.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.9
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_8.GetTag]"
+        }
+	}
+}
+country_event = {
+	id = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.10
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        meta_effect = { # The actual meta effect. This can go anywhere you need it: in a decision, in a scripted effect, in a scripted GUI click effect, etc...
+            text = {
+                remove_relation_modifier = {
+                    modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+                    target = [TARGET_TAG]
+                }
+            }
+            TARGET_TAG = "[?ROOT.new_gameplay_kantai_kessen_subdoctrine_target_10.GetTag]"
+        }
+	}
+}

@@ -1,0 +1,290 @@
+challenge_mode_mountaineer_generic = {
+	role = mountaineer
+
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 5
+			has_country_flag = country_already_challenge_mode
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = tech_mountaineers }
+		}
+	}
+	mountainer_template_0 = {
+		reinforce_prio = 1
+
+		upgrade_prio = {
+			base = 1
+			modifier = {
+				factor = 0
+				OR = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				mountaineers = 12
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	mountainer_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				mountaineers = 12
+				medium_armor = 4
+				anti_air_brigade = 3
+			}
+
+			support = {
+				logistics_company = 1
+				rangers_support = 1
+				field_hospital = 1
+				armored_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+}
+
+challenge_mode_marine_generic = {
+	role = marine
+
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 5
+			has_country_flag = country_already_challenge_mode
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = marines }
+		}
+	}
+	marine_template_0 = {
+		reinforce_prio = 1
+
+		upgrade_prio = {
+			base = 1
+			modifier = {
+				factor = 0
+				OR = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				marine = 12
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+
+	marine_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				marine = 12
+				medium_armor = 4
+				anti_air_brigade = 3
+			}
+
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				field_hospital = 1
+				pioneer_support = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+
+	marine_template_2 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				NOT = { has_tech = amphibious_drive }
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				marine = 9
+				amphibious_medium_armor = 9
+			}
+
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				field_hospital = 1
+				pioneer_support = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+
+	marine_template_3 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 3
+			modifier = {
+				factor = 0
+				NOT = { has_tech = amphibious_mechanized_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				amphibious_mechanized = 9
+				amphibious_medium_armor = 9
+			}
+
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				field_hospital = 1
+				pioneer_support = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+}
+
+challenge_mode_rangers_generic = {
+	role = rangers_role
+
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 5
+			has_country_flag = country_already_challenge_mode
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = rangers_tech }
+		}
+	}
+	ranger_template_0 = {
+		reinforce_prio = 1
+
+		upgrade_prio = {
+			base = 1
+			modifier = {
+				factor = 0
+				OR = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				ranger_battalion = 12
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+	ranger_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					is_actual_major = yes
+					is_eligible_for_armor_production = yes
+				}
+			}
+		}
+
+		target_template = {
+			regiments = {
+				ranger_battalion = 12
+				medium_armor = 4
+				anti_air_brigade = 3
+			}
+
+			support = {
+				logistics_company = 1
+				rangers_support = 1
+				field_hospital = 1
+				armored_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+}

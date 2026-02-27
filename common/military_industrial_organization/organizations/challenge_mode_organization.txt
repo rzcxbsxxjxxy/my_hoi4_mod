@@ -1,0 +1,34 @@
+challenge_mode_AI_land_cruiser_MIO = {
+    name = challenge_mode_AI_land_cruiser_MIO_name
+
+    icon = GFX_idea_GER_wunderwaffen
+
+    allowed = {
+        always = yes
+    }
+
+	visible = {
+		FROM = { has_country_flag = challenge_mode_ai_can_use_land_cruiser_mio }
+    }
+
+	available = {
+        FROM = { is_ai = yes }
+    }
+
+	equipment_type = {
+        #mio_cat_eq_all_equipments
+		land_cruiser_chassis
+    }
+	ai_will_do = {
+        base = 999999			# very high priority
+    }
+    initial_trait = {
+        name = challenge_mode_AI_land_cruiser_MIO_initial_trait
+		limit_to_equipment_type = {
+			land_cruiser_chassis
+		}
+        production_bonus = {
+            production_resource_need_factor = -0.85
+        }
+    }
+}

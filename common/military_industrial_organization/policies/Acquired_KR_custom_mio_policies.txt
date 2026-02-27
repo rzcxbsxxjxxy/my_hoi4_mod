@@ -1,0 +1,53 @@
+Acquired_RUS_mio_policy_showcase_production_methods = { #Policy that increases Max Funds
+	name = RUS_mio_policy_showcase_production_methods
+	icon = GFX_idea_gre_schachtplan
+	allowed = {
+		is_military_industrial_organization = RUS_av_organisation_acquired
+	}
+	organization_modifier = {
+		military_industrial_organization_funds_gain = 0.05
+	}
+	on_add = {
+		add_to_variable = { Funds_Bonus = 0.5 tooltip = RUS_av_max_decaying_funds_bonus_tt }
+	}
+	on_remove = {
+		subtract_from_variable = { Funds_Bonus = 0.5 }
+	}
+	ai_will_do = { base = 0 }
+}
+
+Acquired_RUS_mio_policy_share_design_innovations = { #Policy that decreases Funds decay
+	name = RUS_mio_policy_share_design_innovations
+	icon = GFX_idea_gre_schachtplan
+	allowed = {
+		is_military_industrial_organization = RUS_av_organisation_acquired
+	}
+	organization_modifier = {
+		military_industrial_organization_funds_gain = 0.05
+	}
+	on_add = {
+		add_to_variable = { Weekly_funds_decay = -0.01 tooltip = RUS_av_reduce_decaying_funds_bonus_tt }
+	}
+	on_remove = {
+		add_to_variable = { Weekly_funds_decay = 0.01 }
+	}
+	ai_will_do = { base = 0 }
+}
+
+Acquired_RUS_mio_policy_offer_fiscal_opportunities = { #Policy that increases random MIOs that are given decaying funds bonus
+	name = RUS_mio_policy_offer_fiscal_opportunities
+	icon = GFX_idea_gre_schachtplan
+	allowed = {
+		is_military_industrial_organization = RUS_av_organisation_acquired
+	}
+	organization_modifier = {
+		military_industrial_organization_funds_gain = 0.05
+	}
+	on_add = {
+		add_to_variable = { Number_of_funds_decay_granted = 1 tooltip = RUS_AV_double_whammy_tt }
+	}
+	on_remove = {
+		subtract_from_variable = { Number_of_funds_decay_granted = 1 }
+	}
+	ai_will_do = { base = 0 }
+}

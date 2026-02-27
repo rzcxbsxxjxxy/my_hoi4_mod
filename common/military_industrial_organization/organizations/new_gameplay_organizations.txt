@@ -1,0 +1,3540 @@
+
+@new_gameplay_custom_mio_wunderwaffen_sp_speed_factor = 0.5
+@new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain = 0.05
+@new_gameplay_custom_mio_wunderwaffen_sp_give_mio_size_up_requirement = -0.05
+@new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain = -0.1
+@new_gameplay_custom_mio_wunderwaffen_trait_increase_mio_size_up_requirement = 0.05
+
+new_gameplay_custom_mio_wunderwaffen_organizations = {
+    name = new_gameplay_custom_mio_wunderwaffen_organizations_name
+
+    icon = GFX_idea_GER_wunderwaffen
+
+    allowed = {
+        always = yes
+    }
+
+    visible = {
+        has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
+        #is_ai = no
+    } 
+
+    available = {
+        hidden_trigger = { FROM = { is_ai = no } }
+    }
+
+    equipment_type = {
+        mio_cat_eq_all_equipments
+    }
+
+    research_categories = {
+        infantry_weapons
+        cat_special_forces_generic
+        night_vision
+        mio_cat_tech_all_motorized_mechanized
+        armor
+        support_tech
+        train_tech
+        artillery
+        rocketry
+        naval_equipment
+        air_equipment
+        electronics
+        cat_fortification
+        nuclear
+        industry
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    initial_trait = {
+        name = new_gameplay_custom_mio_wunderwaffen_initial_trait
+        production_bonus = {
+            production_resource_need_factor = -0.1
+        }
+        organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+    }
+    tree_header_text = {
+        text = new_gameplay_custom_mio_wunderwaffen_land_loc_key
+        x = 2
+    }
+    tree_header_text = {
+        text = new_gameplay_custom_mio_wunderwaffen_naval_loc_key
+        x = 7
+    }
+    tree_header_text = {
+        text = new_gameplay_custom_mio_wunderwaffen_air_loc_key
+        x = 19
+    }
+    tree_header_text = {
+        text = new_gameplay_custom_mio_wunderwaffen_nuclear_loc_key
+        x = 27
+    }
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_init_mio
+		name = new_gameplay_custom_mio_wunderwaffen_init_mio
+		icon = GFX_generic_mio_trait_icon_supply_consumption
+        special_trait_background  = yes
+		position = { x = 0 y = 0 }
+
+		on_complete = {
+			FROM = {
+				hidden_effect = { new_gameplay_custom_mio_wunderwaffen_modifier_init = yes }
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_init_mio_tt
+                #reduce_20_build_ic_facility_effect = yes           #remove
+			}
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_flamethrower_tank
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_flamethrower_tank
+		icon = GFX_mio_new_gameplay_mio_icons_unit_medium_flamethrower_tank_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 0 y = 1 }
+        available = {
+            FROM = {
+			    has_tech = tech_engineers
+		    }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_flamethrower_tank } } }
+                FROM = { 
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_flamethrower_tank_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_flamethrower_tank_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_military_engineering_vehicles
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_military_engineering_vehicles
+		icon = GFX_mio_new_gameplay_mio_icons_sp_armored_engineer_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 1 y = 1 }
+        available = {
+            FROM = {
+			    has_tech = tech_engineers
+		    }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_military_engineering_vehicles } } }
+                FROM = { 
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_military_engineering_vehicles_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_military_engineering_vehicles_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_land_cruiser
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_land_cruiser
+		icon = GFX_mio_new_gameplay_mio_icons_unit_land_cruiser_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 2 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            if = {
+                limit = {
+                    has_dlc = "No Step Back"
+                }
+                FROM = {
+                    has_tech = super_heavy_tank_chassis
+                }
+            }
+            else = {
+                FROM = {
+                    has_tech = super_heavy_tank
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_land_cruiser } } }
+                FROM = { 
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 3
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_land_cruiser_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_land_cruiser_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_howitzer
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_howitzer
+		icon = GFX_generic_mio_trait_icon_ap_attack
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 3 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                has_tech = gw_artillery
+		    }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_super_heavy_howitzer } } }
+                FROM = { 
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_howitzer_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_super_heavy_howitzer_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_self_propelled_super_heavy_howitzer
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_self_propelled_super_heavy_howitzer
+		icon = GFX_mio_new_gameplay_mio_icons_unit_self_propelled_super_heavy_artillery_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_land_military_engineering_vehicles new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_howitzer }
+		position = { x = 3 y = 2 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_self_propelled_super_heavy_howitzer } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_self_propelled_super_heavy_howitzer_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_self_propelled_super_heavy_howitzer_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_railway_gun
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_railway_gun
+		icon = GFX_mio_new_gameplay_mio_icons_unit_super_heavy_railway_gun_unit_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 4 y = 1 }
+        available = {
+            FROM = {
+			    has_tech = railway_gun
+		    }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_super_heavy_railway_gun } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_railway_gun_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_super_heavy_railway_gun_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_multi_charge_large_caliber_gun
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_multi_charge_large_caliber_gun
+		icon = GFX_mio_new_gameplay_mio_icons_land_multi_charge_large_caliber_gun_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_land_super_heavy_howitzer }
+		position = { x = 3 y = 3 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_multi_charge_large_caliber_gun } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_multi_charge_large_caliber_gun_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_multi_charge_large_caliber_gun_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_land_stronghold_network
+		name = new_gameplay_custom_mio_wunderwaffen_sp_land_stronghold_network
+		icon = GFX_mio_new_gameplay_mio_icons_land_stronghold_network_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 5 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                has_tech = basic_fortification_tech
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_land_stronghold_network } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_land
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_land_stronghold_network_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_land_stronghold_network_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_cruiser_submarine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_cruiser_submarine
+		icon = GFX_mio_new_gameplay_mio_icons_cruiser_submarine_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 6 y = 1 }
+        
+        available = {
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = early_ship_hull_submarine
+                }
+                else = {
+                    has_tech = early_submarine
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_cruiser_submarine } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_cruiser_submarine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_cruiser_submarine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_fleet_submarine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_fleet_submarine
+		icon = GFX_mio_new_gameplay_mio_icons_fleet_submarine_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 7 y = 1 }
+        
+        available = {
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = improved_ship_hull_submarine
+                }
+                else = {
+                    has_tech = improved_submarine 
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_fleet_submarine} } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_fleet_submarine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_fleet_submarine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_submarine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_submarine
+		icon = GFX_mio_new_gameplay_mio_icons_modern_submarine_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_naval_fleet_submarine new_gameplay_custom_mio_wunderwaffen_sp_nuclear_engines }
+		position = { x = 7 y = 2 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_nuclear_submarine } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 3
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_submarine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_nuclear_submarine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_rocket_launching_submarine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_rocket_launching_submarine
+		icon = GFX_mio_new_gameplay_mio_icons_sub_missile_launcher_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_naval_fleet_submarine new_gameplay_custom_mio_wunderwaffen_sp_rockets_ballistic_missile }
+		position = { x = 8 y = 2 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_rocket_launching_submarine } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_rocket_launching_submarine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_rocket_launching_submarine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_missile_submarine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_missile_submarine
+		icon = GFX_mio_new_gameplay_mio_icons_sub_missile_launcher_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_submarine new_gameplay_custom_mio_wunderwaffen_sp_naval_rocket_launching_submarine }
+		position = { x = 8 y = 3 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_nuclear_missile_submarine } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_missile_submarine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_nuclear_missile_submarine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_torpedo
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_torpedo
+		icon = GFX_mio_new_gameplay_mio_icons_nuclear_torpedo_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_submarine }
+		position = { x = 7 y = 3 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_nuclear_torpedo } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_nuclear_torpedo_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_nuclear_torpedo_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_midget_submarine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_midget_submarine
+		icon = GFX_mio_new_gameplay_mio_icons_midget_submarine_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 8 y = 1 }
+        available = {
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = early_ship_hull_submarine
+                }
+                else = {
+                    has_tech = early_submarine
+                }
+		    }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_midget_submarine } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_midget_submarine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_midget_submarine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_aip_engine 
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_aip_engine 
+		icon = GFX_mio_new_gameplay_mio_icons_submarine_aip_engine_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 9 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = basic_ship_hull_submarine
+                }
+                else = {
+                    has_tech = basic_submarine 
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_aip_engine } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_aip_engine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_aip_engine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_anechoic_tiles
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_anechoic_tiles
+		icon = GFX_mio_new_gameplay_mio_icons_submarine_anechoic_tile_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 10 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = basic_ship_hull_submarine
+                }
+                else = {
+                    has_tech = basic_submarine 
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_anechoic_tiles } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_anechoic_tiles_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_anechoic_tiles_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_torpedo_cruiser
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_torpedo_cruiser
+		icon = GFX_mio_new_gameplay_mio_icons_torpedo_cruiser_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 11 y = 1 }
+        
+        available = {
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = early_ship_hull_cruiser
+                }
+                else = {
+                    has_tech = early_light_cruiser
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_torpedo_cruiser } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_torpedo_cruiser_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_torpedo_cruiser_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_super_heavy_battleship
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_super_heavy_battleship
+		icon = GFX_mio_new_gameplay_mio_icons_sh_battleship_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 12 y = 1 }
+        
+        available = {
+            FROM = {
+                if = {
+                    limit = { 
+                        has_dlc = "Man the Guns"
+                        }
+                    has_tech = early_ship_hull_heavy
+                }
+                else = {
+                    has_tech = early_battleship
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_super_heavy_battleship } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_super_heavy_battleship_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_super_heavy_battleship_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_modern_battleship
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_modern_battleship
+		icon = GFX_mio_new_gameplay_mio_icons_modern_battleship_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 13 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                if = {
+                    limit = { 
+                        has_dlc = "Man the Guns"
+                        }
+                has_tech = advanced_ship_hull_heavy
+                    
+                }
+                else = {
+                    has_tech = advanced_battleship
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_modern_battleship } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_modern_battleship_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_modern_battleship_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_modern_carrier
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_modern_carrier
+		icon = GFX_mio_new_gameplay_mio_icons_modern_carrier_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 14 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = advanced_ship_hull_carrier
+                }
+                else = {
+                    has_tech = advanced_carrier
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_modern_carrier } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_modern_carrier_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_modern_carrier_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_ice_carrier 
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_ice_carrier 
+		icon = GFX_mio_new_gameplay_mio_icons_ice_carrier_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 15 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                if = {
+                    limit = {
+                        has_dlc = "Man the Guns"
+                    }  
+                    has_tech = improved_ship_hull_carrier
+                }
+                else = {
+                    has_tech = improved_carrier
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_ice_carrier } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_ice_carrier_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_ice_carrier_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_underway_replenishment
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_underway_replenishment
+		icon = GFX_generic_mio_trait_icon_max_strength
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 16 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            #FROM = {
+            #    OR = {
+            #        has_tech = base_strike
+            #        has_tech = fleet_in_being
+            #    }
+            #}
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_underway_replenishment } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_underway_replenishment_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_underway_replenishment_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_proximity_fuze
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_proximity_fuze
+		icon = GFX_mio_new_gameplay_mio_icons_proximity_fuze_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 17 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                has_tech = improved_radio
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_proximity_fuze } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_proximity_fuze_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_proximity_fuze_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_support_ships
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_support_ships
+		icon = GFX_mio_new_gameplay_mio_icons_support_ships_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 18 y = 1 }
+        available = {
+            has_dlc = "No Compromise, No Surrender"
+            FROM = {
+                if = {
+                    limit = { 
+                        has_dlc = "Man the Guns"
+                    }
+                has_tech = mtg_transport				
+                }
+                else = {
+                    has_tech = transport
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_support_ships } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_support_ships_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_support_ships_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_naval_escort_carrier
+		name = new_gameplay_custom_mio_wunderwaffen_sp_naval_escort_carrier
+		icon = GFX_mio_new_gameplay_mio_icons_escort_carrier_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 19 y = 1 }
+        available = {
+            has_dlc = "No Compromise, No Surrender"
+            FROM = {
+                if = {
+                    limit = { 
+                        has_dlc = "Man the Guns"
+                    }
+                    has_tech = basic_ship_hull_carrier				
+                }
+                else = {
+                    has_tech = basic_carrier
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_naval_escort_carrier } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_naval 
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_naval_escort_carrier_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_naval_escort_carrier_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_radar
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_radar
+		icon = GFX_mio_new_gameplay_mio_icons_radar_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 20 y = 1 }
+        
+        available = {
+            FROM = { has_tech = electronic_mechanical_engineering }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_radar } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_tag_radar_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_tag_radar_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_rockets_flying_bomb
+		name = new_gameplay_custom_mio_wunderwaffen_sp_rockets_flying_bomb
+		icon = GFX_mio_new_gameplay_mio_icons_guided_missile_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 21 y = 1 }
+        
+        available = {
+            FROM = { has_tech = experimental_rockets }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_rockets_flying_bomb } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_rockets_flying_bomb_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_rockets_flying_bomb_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_rockets_ballistic_missile
+		name = new_gameplay_custom_mio_wunderwaffen_sp_rockets_ballistic_missile
+		icon = GFX_mio_new_gameplay_mio_icons_ballistic_missile_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 22 y = 1 }
+        
+        available = {
+            FROM = { has_tech = experimental_rockets }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_rockets_ballistic_missile } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 3
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_rockets_ballistic_missile_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_rockets_ballistic_missile_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_rockets_medium_range_ballistic_missile
+		name = new_gameplay_custom_mio_wunderwaffen_sp_rockets_medium_range_ballistic_missile
+		icon = GFX_mio_new_gameplay_mio_icons_ballistic_missile_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_rockets_ballistic_missile }
+		position = { x = 22 y = 2 }
+        
+        available = {
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_rockets_medium_range_ballistic_missile } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_rockets_medium_range_ballistic_missile_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_rockets_medium_range_ballistic_missile_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_rockets_long_range_ballistic_missile
+		name = new_gameplay_custom_mio_wunderwaffen_sp_rockets_long_range_ballistic_missile
+		icon = GFX_mio_new_gameplay_mio_icons_ballistic_missile_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_rockets_medium_range_ballistic_missile new_gameplay_custom_mio_wunderwaffen_sp_nuclear_warheads }
+		position = { x = 22 y = 3 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_rockets_long_range_ballistic_missile } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_rockets_long_range_ballistic_missile_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_rockets_long_range_ballistic_missile_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_rockets_ground_to_air_missile
+		name = new_gameplay_custom_mio_wunderwaffen_sp_rockets_ground_to_air_missile
+		icon = GFX_mio_new_gameplay_mio_icons_guided_missile_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_rockets_ballistic_missile }
+		position = { x = 21 y = 2 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                has_tech = experimental_rockets
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_rockets_long_range_ballistic_missile } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_rockets_ground_to_air_missile_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_rockets_ground_to_air_missile_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_rocket_interceptor
+		name = new_gameplay_custom_mio_wunderwaffen_sp_rocket_interceptor
+		icon = GFX_mio_new_gameplay_mio_icons_rocket_interceptor_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_rockets_ballistic_missile }
+		position = { x = 23 y = 2 }
+        
+        available = {
+            FROM = {
+                has_tech = experimental_rockets
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_rocket_interceptor } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_rocket_interceptor_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_rocket_interceptor_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_bouncing_bomb
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_bouncing_bomb
+		icon = GFX_generic_mio_trait_icon_strategic_attack
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 23 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+                FROM = {
+                    has_tech = heavy_bombs
+                }
+            }
+            else = {
+                OR = {
+                    FROM = { has_tech = tactical_bomber2 }
+                    FROM = { has_tech = strategic_bomber2 }
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_bouncing_bomb } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_bouncing_bomb_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_bouncing_bomb_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_earthshaker_bomb 
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_earthshaker_bomb 
+		icon = GFX_mio_new_gameplay_mio_icons_earthshaker_bomb_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 24 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            if = {
+                limit = { has_dlc = "By Blood Alone" }
+                FROM = {
+                    has_tech = heavy_bombs
+                }
+            }
+            else = {
+                FROM = {
+                    has_tech = strategic_bomber2
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_earthshaker_bomb  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_earthshaker_bomb_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_earthshaker_bomb_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_intercontinental_bomber
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_intercontinental_bomber
+		icon = GFX_mio_new_gameplay_mio_icons_intercontinental_bomber_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 25 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                if = {
+                    limit = { 
+                        has_dlc = "By Blood Alone"
+                    }
+                    has_tech = improved_large_airframe
+                }
+                else = {
+                    has_tech = strategic_bomber2
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_intercontinental_bomber  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_intercontinental_bomber_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_intercontinental_bomber_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_mothership_aircraft
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_mothership_aircraft
+		icon = GFX_mio_new_gameplay_mio_icons_mothership_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 26 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            if = {
+                limit = {
+                    has_dlc = "By Blood Alone"
+                }
+                FROM = {
+                    has_tech = improved_large_airframe
+                }
+            }
+            else = {
+                FROM = { 
+                    has_tech = strategic_bomber2
+                }
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_mothership_aircraft  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_mothership_aircraft_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_mothership_aircraft_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_jet_engine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_jet_engine
+		icon = GFX_mio_new_gameplay_mio_icons_jet_engine_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 27 y = 1 }
+        
+        available = {
+            FROM = {
+                if = {
+                    limit = { has_dlc = "By Blood Alone" }
+                    has_tech = engines_2
+                    OR = {
+                        has_tech = improved_small_airframe
+                        has_tech = improved_medium_airframe
+                    }
+                }
+                else = {
+                    OR = {
+                        has_tech = fighter2
+                        has_tech = tactical_bomber2
+                    }
+                }	
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_jet_engine  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_jet_engine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_jet_engine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_axial_jet_engine
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_axial_jet_engine
+		icon = GFX_mio_new_gameplay_mio_icons_jet_engine_axial_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_air_jet_engine }
+		position = { x = 27 y = 2 }
+        
+        available = {
+            FROM = {
+                if = {
+                    limit = { has_dlc = "By Blood Alone" }
+                    has_tech = engines_3
+                    OR = {
+                        has_tech = advanced_small_airframe
+                        has_tech = advanced_medium_airframe
+                    }
+                }
+                else = {
+                    OR = {
+                        has_tech = jet_fighter1
+                        has_tech = jet_tactical_bomber1
+                    }
+                }	
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_axial_jet_engine  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_axial_jet_engine_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_axial_jet_engine_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_supersonic_jet
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_supersonic_jet
+		icon = GFX_mio_new_gameplay_mio_icons_supersonic_jet_plane_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_air_axial_jet_engine }
+		position = { x = 26 y = 2 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_supersonic_jet  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_supersonic_jet_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_supersonic_jet_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_air_helicopter
+		name = new_gameplay_custom_mio_wunderwaffen_sp_air_helicopter
+		icon = GFX_generic_mio_department_icon_helicopter
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 28 y = 1 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_funds_gain
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_air_helicopter  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_air
+                        value = 2
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_air_helicopter_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_air_helicopter_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_reactor
+		name = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_reactor
+		icon = GFX_mio_new_gameplay_mio_icons_nuclear_reactor_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+		position = { x = 29 y = 1 }
+        
+        available = {
+            FROM = { has_tech = atomic_research }
+        }
+		organization_modifier = {
+            military_industrial_organization_size_up_requirement = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_size_up_requirement
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_nuclear_reactor  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_nuclear
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = {
+                        new_gameplay_custom_mio_wunderwaffen_sp_nuclear_reactor_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_nuclear_reactor_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_commercial_nuclear_reactor
+		name = new_gameplay_custom_mio_wunderwaffen_sp_commercial_nuclear_reactor
+		icon = GFX_mio_new_gameplay_mio_icons_commercial_nuclear_reactor_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_nuclear_reactor }
+		position = { x = 28 y = 2 }
+        available = {
+            has_dlc = "Gotterdammerung"
+            FROM = {
+                has_tech = construction4
+            }
+        }
+		organization_modifier = {
+            military_industrial_organization_size_up_requirement = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_size_up_requirement
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_commercial_nuclear_reactor  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_nuclear
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_commercial_nuclear_reactor_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_commercial_nuclear_reactor_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_engines
+		name = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_engines
+		icon = GFX_mio_new_gameplay_mio_icons_nuclear_engine_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_commercial_nuclear_reactor }
+		position = { x = 27 y = 3 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_size_up_requirement = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_size_up_requirement
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_nuclear_engines  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_nuclear
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_nuclear_engines_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_nuclear_engines_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_bomb
+		name = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_bomb
+		icon = GFX_mio_new_gameplay_mio_icons_nuclear_strike_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_nuclear_reactor }
+		position = { x = 29 y = 2 }
+        
+        available = {
+        }
+		organization_modifier = {
+            military_industrial_organization_size_up_requirement = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_size_up_requirement
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_nuclear_bomb  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_nuclear
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_nuclear_bomb_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_nuclear_bomb_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_thermo_nuclear_bomb
+		name = new_gameplay_custom_mio_wunderwaffen_sp_thermo_nuclear_bomb
+		icon = GFX_mio_new_gameplay_mio_icons_nuclear_strike_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_nuclear_bomb }
+		position = { x = 29 y = 3 }
+        available = {
+            has_dlc = "Gotterdammerung"
+        }
+		organization_modifier = {
+            military_industrial_organization_size_up_requirement = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_size_up_requirement
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_thermo_nuclear_bomb  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_nuclear
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_thermo_nuclear_bomb_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_thermo_nuclear_bomb_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_warheads
+		name = new_gameplay_custom_mio_wunderwaffen_sp_nuclear_warheads
+		icon = GFX_mio_new_gameplay_mio_icons_nuclear_missile_icon
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_sp_nuclear_bomb new_gameplay_custom_mio_wunderwaffen_sp_rockets_medium_range_ballistic_missile }
+		position = { x = 28 y = 3 }
+        
+		organization_modifier = {
+            military_industrial_organization_size_up_requirement = @new_gameplay_custom_mio_wunderwaffen_sp_give_mio_size_up_requirement
+        }
+		on_complete = {
+            if = {
+                limit = { FROM = { NOT = { is_special_project_completed = sp:sp_nuclear_warheads  } } }
+                FROM = {
+                    add_breakthrough_progress = {
+                        specialization = specialization_nuclear
+                        value = 1
+                    }
+                    custom_effect_tooltip = tooltip_white_line
+                    custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                    add_to_variable = { 
+                        new_gameplay_custom_mio_wunderwaffen_sp_nuclear_warheads_speed_factor = @new_gameplay_custom_mio_wunderwaffen_sp_speed_factor
+                        tooltip = sp_nuclear_warheads_speed_factor_tt
+                    }
+                }
+            }
+            else = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_complete_sp_tt
+                add_mio_size = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_add_production_cap
+		name = new_gameplay_custom_mio_wunderwaffen_add_production_cap
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+        special_trait_background  = yes
+		position = { x = 1 y = 2 }
+        available = {
+            has_mio_size > 9
+        }
+        organization_modifier = {
+            military_industrial_organization_size_up_requirement = @new_gameplay_custom_mio_wunderwaffen_trait_increase_mio_size_up_requirement
+        }
+		production_bonus = {
+            production_cost_factor = -0.1
+            production_capacity_factor = 0.1
+            production_efficiency_cap_factor = 0.1
+        }
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_5
+		name = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement
+		icon = GFX_generic_mio_department_icon_facilities
+        special_trait_background = yes
+		position = { x = 3 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_5
+                    }
+                }
+			}
+		}
+        available = {
+            FROM = {
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_init_mio
+                }
+			}
+        }
+        organization_modifier = {
+            military_industrial_organization_size_up_requirement = -0.10
+        }
+        on_complete = {
+            FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_4
+		name = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement
+		icon = GFX_generic_mio_department_icon_facilities
+        special_trait_background = yes
+		position = { x = 3 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_4
+                    }
+                }
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_5
+                }
+			}
+		}
+        available = {
+            has_mio_size > 9
+        }
+        organization_modifier = {
+            military_industrial_organization_size_up_requirement = -0.09
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_3
+		name = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement
+		icon = GFX_generic_mio_department_icon_facilities
+        special_trait_background = yes
+		position = { x = 3 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_3
+                    }
+                }
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_4
+                }
+			}
+		}
+        available = {
+            has_mio_size > 19
+        }
+        organization_modifier = {
+            military_industrial_organization_size_up_requirement = -0.08
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_2
+		name = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement
+		icon = GFX_generic_mio_department_icon_facilities
+        special_trait_background = yes
+		position = { x = 3 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_2
+                    }
+                }
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_3
+                }
+			}
+		}
+        available = {
+            has_mio_size > 29
+        }
+        organization_modifier = {
+            military_industrial_organization_size_up_requirement = -0.07
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_1
+		name = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement
+		icon = GFX_generic_mio_department_icon_facilities
+        special_trait_background = yes
+		position = { x = 3 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain }
+        visible = {
+            FROM = {
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_2
+                }
+            }
+        }
+        available = {
+            has_mio_size > 39
+        }
+        organization_modifier = {
+            military_industrial_organization_size_up_requirement = -0.06
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times }
+                }
+                clear_variable = new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement_num_times
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_5
+		name = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+        special_trait_background = yes
+		position = { x = 4 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_5
+                    }
+                }
+			}
+		}
+        available = {
+            FROM = {
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_init_mio
+                }
+			}
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = 0.25
+        }
+        on_complete = {
+            FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_4
+		name = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+        special_trait_background = yes
+		position = { x = 4 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_4
+                    }
+                }
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_5
+                }
+			}
+		}
+        available = {
+            has_mio_size > 9
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = 0.3
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_3
+		name = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+        special_trait_background = yes
+		position = { x = 4 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_3
+                    }
+                }
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_4
+                }
+			}
+		}
+        available = {
+            has_mio_size > 19
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = 0.35
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_2
+		name = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+        special_trait_background = yes
+		position = { x = 4 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement }
+        visible = {
+			FROM = {
+				NOT = {
+                    mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                        is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_2
+                    }
+                }
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_3
+                }
+			}
+		}
+        available = {
+            has_mio_size > 29
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = 0.4
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times }
+                }
+                subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times = 1 tooltip = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times_tt }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_1
+		name = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+        special_trait_background = yes
+		position = { x = 4 y = 4 }
+        #mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_reduce_size_up_requirement }
+        visible = {
+			FROM = {
+                mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+                    is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_2
+                }
+			}
+		}
+        available = {
+            has_mio_size > 39
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = 0.45
+        }
+        on_complete = {
+			FROM = {
+                if = {
+                    limit = { has_variable = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times }
+                }
+                clear_variable = new_gameplay_custom_mio_wunderwaffen_increase_funds_gain_num_times
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_reduce_build_cost_ic
+		name = new_gameplay_custom_mio_wunderwaffen_reduce_build_cost_ic
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+        special_trait_background  = yes
+		position = { x = 5 y = 2 }
+        available = {
+            has_mio_size > 9
+        }
+        #organization_modifier = {
+        #    military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        #}
+        equipment_bonus = {
+            build_cost_ic = -0.05
+        }
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_tactic_breakthrough
+		name = new_gameplay_custom_mio_wunderwaffen_tactic_breakthrough
+		icon = GFX_generic_mio_department_icon_tank_general_spg
+        special_trait_background  = yes
+		position = { x = 1 y = 0 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_init_mio }
+        available = {
+            has_mio_size > 9
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_tactic_breakthrough_preferred_weight_factor = 3
+                    tooltip = tactic_breakthrough_preferred_weight_factor_tt
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_give_adaptable_tt
+                every_army_leader = {
+                    limit = {
+                        NOT = { has_trait = adaptable }
+                        OR = {
+                            is_leading_army = yes
+                            is_leading_army_group = yes
+                        }
+                    }
+                    random_select_amount = 3
+                    add_trait = { trait = adaptable }
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_force_attack_and_last_stand
+		name = new_gameplay_custom_mio_wunderwaffen_force_attack_and_last_stand
+		icon = GFX_mio_new_gameplay_mio_icons_force_attack_icon
+        special_trait_background  = yes
+		position = { x = 6 y = 4 }
+        available = {
+            has_mio_size > 9
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_rule = can_use_kamikaze_pilots }
+                    }
+                    set_rule = { can_use_kamikaze_pilots = yes }
+                }
+                ability_75_cheaper_force_attack_effect = yes
+                ability_75_cheaper_last_stand_effect = yes
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_cheaper_abilities
+		name = new_gameplay_custom_mio_wunderwaffen_cheaper_abilities
+		icon = GFX_mio_new_gameplay_mio_icons_staff_plans_icon
+        special_trait_background  = yes
+		position = { x = 7 y = 4 }
+        available = {
+            has_mio_size > 9
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        on_complete = {
+            FROM = {
+                ability_75_cheaper_staff_office_plan_effect = yes
+                ability_75_cheaper_siege_artillery_effect = yes
+                ability_75_cheaper_glider_planes_effect = yes
+                ability_75_cheaper_faster_naval_invasion_planning_effect = yes
+                ability_75_cheaper_probing_attack_effect = yes
+                ability_75_cheaper_makeshift_bridges_effect = yes
+                ability_75_cheaper_extra_suplies_effect = yes
+                ability_75_cheaper_requisition_winter_gear_effect = yes
+                ability_75_cheaper_quinine_effect = yes
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_research_bonus
+		name = new_gameplay_custom_mio_wunderwaffen_research_bonus
+		icon = GFX_generic_mio_trait_icon_naval_range
+        special_trait_background  = yes
+		position = { x = 8 y = 4 }
+        available = {
+            has_mio_size > 5
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+            military_industrial_organization_research_bonus = 0.20
+        }
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_buff_army_equipment
+		name = new_gameplay_custom_mio_wunderwaffen_buff_army_equipment
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_technology
+        special_trait_background  = yes
+		position = { x = 4 y = 3 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_reduce_build_cost_ic }
+        mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_buff_navy_equipment new_gameplay_custom_mio_wunderwaffen_buff_air_equipment }
+        #available = {
+        #    has_mio_size > 9
+        #}
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        #limit_to_equipment_type = {
+        #    amphibious_mechanized_equipment
+        #    anti_air_equipment
+        #    anti_tank_equipment
+        #    armored_car_equipment
+        #    artillery_equipment
+        #    rocket_artillery_equipment
+        #    motorized_rocket_equipment
+        #    super_heavy_artillery_equipment
+        #    self_propelled_super_heavy_artillery_equipment
+        #    infantry_equipment
+        #    mechanized_equipment
+        #    motorized_equipment
+        #    motorbike_equipment
+        #    railway_gun_equipment
+        #    armored_support_vehicle
+        #    super_heavy_railway_gun_equipment
+        #    support_equipment
+        #    light_tank_chassis
+        #    medium_tank_chassis
+        #    heavy_tank_chassis
+        #    modern_tank_chassis
+        #    super_heavy_tank_chassis
+        #    amphibious_tank_chassis
+        #    land_cruiser_chassis
+        #    train_equipment
+        #}
+        equipment_bonus = {
+			maximum_speed = 0.1
+            defense = 0.1
+            breakthrough = 0.1
+            armor_value = 0.1
+            soft_attack = 0.1
+            hard_attack = 0.1
+            ap_attack = 0.1
+            air_attack = 0.1
+            armor_value = 0.1
+            railway_gun_attack = 0.1
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_buff_navy_equipment
+		name = new_gameplay_custom_mio_wunderwaffen_buff_navy_equipment
+		icon = GFX_generic_mio_department_icon_ship_carrier
+        special_trait_background  = yes
+		position = { x = 5 y = 3 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_reduce_build_cost_ic }
+        mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_buff_army_equipment new_gameplay_custom_mio_wunderwaffen_buff_air_equipment }
+        #available = {
+        #    has_mio_size > 9
+        #}
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        #limit_to_equipment_type = {
+        #    convoy
+        #    explosive_ammo_equipment
+        #    floating_harbor_equipment
+        #    ship_hull_carrier
+        #    ship_hull_cruiser
+        #    ship_hull_heavy
+        #    ship_hull_light
+        #    ship_hull_submarine
+        #}
+        equipment_bonus = {
+			lg_armor_piercing = 0.1
+            lg_attack = 0.1
+            hg_armor_piercing = 0.1
+            hg_attack = 0.1
+            torpedo_attack = 0.1
+            sub_attack = 0.1
+            anti_air_attack = 0.1
+            armor_value = 0.1
+            surface_detection = 0.1
+            sub_detection = 0.1
+            sub_visibility = -0.1
+            surface_visibility = -0.1
+            naval_speed = 0.1
+            naval_range = 0.1
+            max_strength = 0.1
+            naval_supremacy_factor = 0.1
+            naval_torpedo_enemy_critical_chance_factor = -0.1
+            naval_torpedo_damage_reduction_factor = 0.1
+            carrier_size = 1
+            mines_sweeping = 0.1
+            mines_planting = 0.1
+            naval_torpedo_hit_chance_factor = 0.1
+            naval_light_gun_hit_chance_factor = 0.1
+            naval_heavy_gun_hit_chance_factor = 0.1
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_buff_air_equipment
+		name = new_gameplay_custom_mio_wunderwaffen_buff_air_equipment
+		icon = GFX_generic_mio_department_icon_plane_fighter_technology
+        special_trait_background  = yes
+		position = { x = 6 y = 3 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_reduce_build_cost_ic }
+        mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_buff_army_equipment new_gameplay_custom_mio_wunderwaffen_buff_navy_equipment }
+        #available = {
+        #    has_mio_size > 9
+        #}
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        #limit_to_equipment_type = {
+        #    ballistic_missile_equipment
+        #    guided_missile_equipment
+        #    helicopter_equipment
+        #    strat_bomber_intercontinental_equipment
+        #    mothership_equipment
+        #    nuclear_missile_equipment
+        #    small_plane_airframe
+        #    cv_small_plane_airframe
+        #    medium_plane_airframe
+        #    large_plane_airframe
+        #    transport_plane_equipment
+        #    sam_missile_equipment
+        #}
+        equipment_bonus = {
+			air_superiority = 0.1
+            naval_strike_attack = 0.1
+            naval_strike_targetting = 0.1
+            thrust = 0.1
+            weight = -0.1
+            maximum_speed = 0.1
+            air_range = 0.1
+            air_agility = 0.1
+            air_attack = 0.1
+            air_defence = 0.1
+            surface_detection = 0.1
+            sub_detection = 0.1
+            air_ground_attack = 0.1
+            air_bombing = 0.1
+            mines_planting = 0.1
+            mines_sweeping = 0.1
+            night_penalty = -0.1
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_cheap_mic
+		name = new_gameplay_custom_mio_wunderwaffen_cheap_mic
+		icon = GFX_mio_new_gameplay_mio_icons_military_factory_icon
+        special_trait_background  = yes
+		position = { x = 0 y = 3 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_add_production_cap }
+        mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_cheap_civ }
+        #available = {
+        #    has_mio_size > 9
+        #}
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_production_cost_arms_factory_factor = -0.2
+                    tooltip = production_cost_arms_factory_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_cheap_civ
+		name = new_gameplay_custom_mio_wunderwaffen_cheap_civ
+		icon = GFX_mio_new_gameplay_mio_icons_civilian_factory_icon
+        special_trait_background  = yes
+		position = { x = 1 y = 3 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_add_production_cap }
+        mutually_exclusive = { new_gameplay_custom_mio_wunderwaffen_cheap_mic }
+        #available = {
+        #    has_mio_size > 9
+        #}
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_production_cost_industrial_complex_factor = -0.2
+                    tooltip = production_cost_industrial_complex_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_cheap_supply_node
+		name = new_gameplay_custom_mio_wunderwaffen_cheap_supply_node
+		icon = GFX_mio_new_gameplay_mio_icons_supply_icon
+        special_trait_background  = yes
+		position = { x = 2 y = 3 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_add_production_cap }
+        #available = {
+        #    has_mio_size > 5
+        #}
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_production_cost_supply_node_factor = -0.5
+                    tooltip = production_cost_supply_node_factor_tt
+                }
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_production_cost_naval_supply_hub_factor = -0.5
+                    tooltip = production_cost_naval_supply_hub_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_wunderwaffen_cheap_nuclear_reactor
+		name = new_gameplay_custom_mio_wunderwaffen_cheap_nuclear_reactor
+		icon = GFX_mio_new_gameplay_mio_icons_nuclear_reactor_icon
+        special_trait_background  = yes
+		position = { x = 1 y = 4 }
+        all_parents = { new_gameplay_custom_mio_wunderwaffen_cheap_supply_node }
+        any_parent = { new_gameplay_custom_mio_wunderwaffen_cheap_mic new_gameplay_custom_mio_wunderwaffen_cheap_civ }
+        available = {
+            FROM = { is_special_project_completed = sp:sp_commercial_nuclear_reactor }
+        }
+        organization_modifier = {
+            military_industrial_organization_funds_gain = @new_gameplay_custom_mio_wunderwaffen_trait_reduce_mio_funds_gain
+        }
+        on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_production_cost_nuclear_reactor_factor = -0.2
+                    tooltip = production_cost_nuclear_reactor_factor_tt
+                }
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_production_cost_nuclear_reactor_heavy_water_factor = -0.2
+                    tooltip = production_cost_nuclear_reactor_heavy_water_factor_tt
+                }
+                add_to_variable = { 
+                    new_gameplay_custom_mio_wunderwaffen_production_cost_commercial_nuclear_reactor_factor = -0.2
+                    tooltip = production_cost_commercial_nuclear_reactor_factor_tt
+                }
+            }
+		}
+	}
+}
+
+
+
+new_gameplay_custom_mio_autarky_organizations = {
+    name = new_gameplay_custom_mio_autarky_organizations_name
+
+    icon = GFX_idea_GER_autarky
+
+    allowed = {
+        always = yes
+    }
+
+    visible = {
+        has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
+        #is_ai = no
+    } 
+
+    available = {
+        hidden_trigger = { FROM = { is_ai = no } }
+    }
+
+    equipment_type = {
+        armor
+        capital_ship
+        mio_cat_eq_all_large_plane
+    }
+
+    research_categories = {
+        mio_cat_tech_all_motorized_mechanized
+        armor
+        train_tech
+        naval_equipment
+        air_equipment
+        electronics
+        rocketry
+        nuclear
+        industry
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    initial_trait = {
+        name = new_gameplay_custom_mio_autarky_initial_trait
+        production_bonus = {
+            production_cost_factor = -0.1
+        }
+        organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+    }
+    trait = {
+		token = new_gameplay_custom_mio_autarky_init_mio
+		name = new_gameplay_custom_mio_autarky_init_mio
+		icon = GFX_generic_mio_trait_icon_supply_consumption
+        special_trait_background  = yes
+		position = { x = 4 y = 0 }
+
+		on_complete = {
+			FROM = {
+				hidden_effect = { new_gameplay_custom_mio_autarky_modifier_init = yes }
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_init_mio_tt
+			}
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_reduce_cost_refine
+		name = new_gameplay_custom_mio_autarky_reduce_cost_refine
+		icon = GFX_mio_new_gameplay_mio_icons_refinery_icon
+        all_parents = { new_gameplay_custom_mio_autarky_init_mio }
+		position = { x = 7 y = 1 }
+        available = {
+            FROM = {
+			    has_tech = synth_oil_experiments
+		    }
+        }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_production_cost_synthetic_refinery_factor = -0.2
+                    tooltip = production_cost_synthetic_refinery_factor_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_production_cost_fuel_silo_factor = -0.2
+                    tooltip = production_cost_fuel_silo_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_reduce_fuel_consumption
+		name = new_gameplay_custom_mio_autarky_reduce_fuel_consumption
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+        all_parents = { new_gameplay_custom_mio_autarky_reduce_cost_refine }
+		position = { x = 7 y = 2 }
+        available = {
+            FROM = {
+			    has_war = yes
+		    }
+        }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_army_fuel_consumption_factor = -0.1
+                    tooltip = army_fuel_consumption_factor_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_navy_fuel_consumption_factor = -0.1
+                    tooltip = navy_fuel_consumption_factor_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_air_fuel_consumption_factor = -0.1
+                    tooltip = air_fuel_consumption_factor_tt
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                activate_mission = new_gameplay_custom_mio_autarky_reduce_fuel_consumption_mission
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_if_achieve_mission_tt
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_reduce_resource_need
+		name = new_gameplay_custom_mio_autarky_reduce_resource_need
+		icon = GFX_generic_mio_trait_icon_resources
+        all_parents = { new_gameplay_custom_mio_autarky_init_mio }
+		position = { x = 8 y = 1 }
+        production_bonus = {
+            production_resource_need_factor = -0.3
+        }
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_excavation
+		name = new_gameplay_custom_mio_autarky_get_excavation
+		icon = GFX_generic_mio_trait_icon_entrenchment
+        all_parents = { new_gameplay_custom_mio_autarky_reduce_resource_need }
+		position = { x = 8 y = 2 }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_local_resources_factor = 0.15
+                    tooltip = local_resources_factor_tt
+                }
+                custom_effect_tooltip = tooltip_white_line
+                add_tech_bonus = {
+                    name = new_gameplay_custom_mio_autarky_get_excavation
+                    uses = 1
+                    bonus = 1
+                    ahead_reduction = 2
+                    category = excavation_tech
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_resource_trade
+		name = new_gameplay_custom_mio_autarky_resource_trade
+		icon = GFX_generic_mio_trait_icon_production_capacity
+        any_parent = { new_gameplay_custom_mio_autarky_reduce_fuel_consumption new_gameplay_custom_mio_autarky_get_excavation }
+		position = { x = 7 y = 3 }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_resource_trade_cost_bonus_per_factory = 2
+                    tooltip = resource_trade_cost_bonus_per_factory_tt
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                activate_mission = new_gameplay_custom_mio_autarky_resource_trade_mission
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_if_achieve_mission_tt
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_special_land_cruiser
+		name = new_gameplay_custom_mio_autarky_special_land_cruiser
+		icon = GFX_mio_new_gameplay_mio_icons_unit_land_cruiser_icon
+        all_parents = { new_gameplay_custom_mio_autarky_reduce_resource_need }
+		position = { x = 9 y = 2 }
+        available = {
+            FROM = {
+			    is_special_project_completed = sp:sp_land_land_cruiser
+		    }
+        }
+		limit_to_equipment_type = {
+			land_cruiser_chassis
+		}
+        production_bonus = {
+            production_resource_need_factor = -0.5
+            production_efficiency_cap_factor = 0.1
+        }
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_coal_mining
+		name = new_gameplay_custom_mio_autarky_coal_mining
+		icon = GFX_mio_new_gameplay_mio_icons_coal_icon
+        all_parents = { new_gameplay_custom_mio_autarky_init_mio }
+		position = { x = 5 y = 1 }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_local_resources_coal_factor = 0.15
+                    tooltip = local_resources_coal_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_crisis_propaganda
+		name = new_gameplay_custom_mio_autarky_crisis_propaganda
+		icon = GFX_mio_new_gameplay_mio_icons_popularity_boost_icon
+        all_parents = { new_gameplay_custom_mio_autarky_init_mio }
+		position = { x = 3 y = 1 }
+        available = {
+            OR = {
+                threat > 0.15
+                FROM = { has_war = yes }
+            }
+        }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_stability_weekly = 0.003
+                    tooltip = stability_weekly_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_war_support_weekly = 0.003
+                    tooltip = war_support_weekly_tt
+                }
+                if = {
+                    limit = { #Must be one economy law away from the next one and fulfill the next law's criterias
+                        has_game_rule = { rule = new_gameplay_allow_war_economy_before_war_options option = NEW_GAMEPLAY_ALLOW_WAR_ECONOMY_BEFORE_WAR_OPTIONS_OPEN }
+                        OR = {
+                            has_idea = partial_economic_mobilisation
+                            has_idea = low_economic_mobilisation
+                            has_idea = civilian_economy
+                        }
+                        has_war_support > 0.5
+                        OR = {
+                            has_government = totalist
+                            has_government = paternal_autocrat
+                            has_government = national_populist
+                            AND = {
+                                has_war = yes
+                                any_enemy_country = {
+                                    ic_ratio = {
+                                        tag = ROOT
+                                        ratio > 0.4
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    add_ideas = war_economy_before_war
+                }
+                else = {
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_crisis_propaganda_for_economy_laws_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_oil
+		name = new_gameplay_custom_mio_autarky_get_oil
+		icon = GFX_mio_new_gameplay_mio_icons_oil_icon
+        all_parents = { new_gameplay_custom_mio_autarky_crisis_propaganda }
+		position = { x = 0 y = 2 }
+		on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+                    }
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_start_get_resources_tt
+                    set_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag }
+                    }
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_oil = 0.25
+                        tooltip = new_gameplay_custom_mio_autarky_get_oil_tt
+                    }
+                }
+                else = {
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_oil = 0.375
+                        tooltip = new_gameplay_custom_mio_autarky_get_oil_tt
+                    }
+                }
+                hidden_effect = { new_gameplay_custom_mio_autarky_modifier_update = yes }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_aluminium
+		name = new_gameplay_custom_mio_autarky_get_aluminium
+		icon = GFX_mio_new_gameplay_mio_icons_aluminum_icon
+        all_parents = { new_gameplay_custom_mio_autarky_crisis_propaganda }
+		position = { x = 1 y = 2 }
+		on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+                    }
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_start_get_resources_tt
+                    set_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag }
+                    }
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_aluminium = 0.20
+                        tooltip = new_gameplay_custom_mio_autarky_get_aluminium_tt
+                    }
+                }
+                else = {
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_aluminium = 0.30
+                        tooltip = new_gameplay_custom_mio_autarky_get_aluminium_tt
+                    }
+                }
+                hidden_effect = { new_gameplay_custom_mio_autarky_modifier_update = yes }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_rubber
+		name = new_gameplay_custom_mio_autarky_get_rubber
+		icon = GFX_mio_new_gameplay_mio_icons_rubber_icon
+        all_parents = { new_gameplay_custom_mio_autarky_crisis_propaganda }
+		position = { x = 2 y = 2 }
+		on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+                    }
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_start_get_resources_tt
+                    set_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag }
+                    }
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_rubber = 0.20
+                        tooltip = new_gameplay_custom_mio_autarky_get_rubber_tt
+                    }
+                }
+                else = {
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_rubber = 0.30
+                        tooltip = new_gameplay_custom_mio_autarky_get_rubber_tt
+                    }
+                }
+                hidden_effect = { new_gameplay_custom_mio_autarky_modifier_update = yes }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_tungsten
+		name = new_gameplay_custom_mio_autarky_get_tungsten
+		icon = GFX_mio_new_gameplay_mio_icons_tungsten_icon
+        all_parents = { new_gameplay_custom_mio_autarky_crisis_propaganda }
+		position = { x = 3 y = 2 }
+		on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+                    }
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_start_get_resources_tt
+                    set_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag }
+                    }
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_tungsten = 0.20
+                        tooltip = new_gameplay_custom_mio_autarky_get_tungsten_tt
+                    }
+                }
+                else = {
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_tungsten = 0.30
+                        tooltip = new_gameplay_custom_mio_autarky_get_tungsten_tt
+                    }
+                }
+                hidden_effect = { new_gameplay_custom_mio_autarky_modifier_update = yes }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_steel
+		name = new_gameplay_custom_mio_autarky_get_steel
+		icon = GFX_mio_new_gameplay_mio_icons_steel_icon
+        all_parents = { new_gameplay_custom_mio_autarky_crisis_propaganda }
+		position = { x = 4 y = 2 }
+		on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+                    }
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_start_get_resources_tt
+                    set_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag }
+                    }
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_steel = 0.5
+                        tooltip = new_gameplay_custom_mio_autarky_get_steel_tt
+                    }
+                }
+                else = {
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_steel = 0.75
+                        tooltip = new_gameplay_custom_mio_autarky_get_steel_tt
+                    }
+                }
+                hidden_effect = { new_gameplay_custom_mio_autarky_modifier_update = yes }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_chromium
+		name = new_gameplay_custom_mio_autarky_get_chromium
+		icon = GFX_mio_new_gameplay_mio_icons_chromium_icon
+        all_parents = { new_gameplay_custom_mio_autarky_crisis_propaganda }
+		position = { x = 5 y = 2 }
+		on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+                    }
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_start_get_resources_tt
+                    set_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag }
+                    }
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_chromium = 0.16
+                        tooltip = new_gameplay_custom_mio_autarky_get_chromium_tt
+                    }
+                }
+                else = {
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_chromium = 0.25
+                        tooltip = new_gameplay_custom_mio_autarky_get_chromium_tt
+                    }
+                }
+                hidden_effect = { new_gameplay_custom_mio_autarky_modifier_update = yes }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_get_coal
+		name = new_gameplay_custom_mio_autarky_get_coal
+		icon = GFX_mio_new_gameplay_mio_icons_coal_icon
+        all_parents = { new_gameplay_custom_mio_autarky_crisis_propaganda }
+		position = { x = 6 y = 2 }
+		on_complete = {
+            FROM = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag }
+                    }
+                    custom_effect_tooltip = new_gameplay_custom_mio_autarky_start_get_resources_tt
+                    set_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag }
+                    }
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_coal = 0.20
+                        tooltip = new_gameplay_custom_mio_autarky_get_coal_tt
+                    }
+                }
+                else = {
+                    set_variable = {
+                        new_gameplay_custom_mio_autarky_factor_coal = 0.30
+                        tooltip = new_gameplay_custom_mio_autarky_get_coal_tt
+                    }
+                }
+                hidden_effect = { new_gameplay_custom_mio_autarky_modifier_update = yes }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_bonus_get_resources
+		name = new_gameplay_custom_mio_autarky_bonus_get_resources
+		icon = GFX_mio_new_gameplay_mio_icons_upgrade_icon
+        any_parent = {
+            new_gameplay_custom_mio_autarky_get_oil
+            new_gameplay_custom_mio_autarky_get_aluminium
+            new_gameplay_custom_mio_autarky_get_rubber
+            new_gameplay_custom_mio_autarky_get_tungsten
+            new_gameplay_custom_mio_autarky_get_steel
+            new_gameplay_custom_mio_autarky_get_chromium
+            new_gameplay_custom_mio_autarky_get_coal
+        }
+		position = { x = 3 y = 3 }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_bonus_get_resources_tt
+                set_country_flag = new_gameplay_custom_mio_autarky_bonus_get_resources_flag
+                hidden_effect = {
+                    if = {
+                        limit = { has_variable = new_gameplay_custom_mio_autarky_factor_oil }
+                        multiply_variable = { new_gameplay_custom_mio_autarky_factor_oil = 2 }
+                    }
+                    if = {
+                        limit = { has_variable = new_gameplay_custom_mio_autarky_factor_aluminium }
+                        multiply_variable = { new_gameplay_custom_mio_autarky_factor_aluminium = 2 }
+                    }
+                    if = {
+                        limit = { has_variable = new_gameplay_custom_mio_autarky_factor_rubber }
+                        multiply_variable = { new_gameplay_custom_mio_autarky_factor_rubber = 2 }
+                    }
+                    if = {
+                        limit = { has_variable = new_gameplay_custom_mio_autarky_factor_tungsten }
+                        multiply_variable = { new_gameplay_custom_mio_autarky_factor_tungsten = 2 }
+                    }
+                    if = {
+                        limit = { has_variable = new_gameplay_custom_mio_autarky_factor_steel }
+                        multiply_variable = { new_gameplay_custom_mio_autarky_factor_steel = 2 }
+                    }
+                    if = {
+                        limit = { has_variable = new_gameplay_custom_mio_autarky_factor_chromium }
+                        multiply_variable = { new_gameplay_custom_mio_autarky_factor_chromium = 2 }
+                    }
+                    if = {
+                        limit = { has_variable = new_gameplay_custom_mio_autarky_factor_coal }
+                        multiply_variable = { new_gameplay_custom_mio_autarky_factor_coal = 2 }
+                    }
+                }
+                custom_effect_tooltip = tooltip_white_line
+                custom_effect_tooltip = tooltip_white_line
+                activate_mission = new_gameplay_custom_mio_autarky_bonus_get_resources_mission
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_if_achieve_mission_tt
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_save_energy
+		name = new_gameplay_custom_mio_autarky_save_energy
+		icon = GFX_generic_mio_trait_icon_resources
+        any_parent = { new_gameplay_custom_mio_autarky_bonus_get_resources new_gameplay_custom_mio_autarky_resource_trade }
+        mutually_exclusive= { new_gameplay_custom_mio_autarky_expand_production }
+		position = { x = 5 y = 4 }
+        available = {
+            FROM = {
+                OR = {
+                    if = {
+						limit = {
+							has_game_rule = { rule = new_gameplay_allow_war_economy_before_war_options option = NEW_GAMEPLAY_ALLOW_WAR_ECONOMY_BEFORE_WAR_OPTIONS_OPEN }
+							has_idea = war_economy_before_war
+						}
+						has_idea = war_economy_before_war
+					}
+					else = {
+						has_idea = war_economy
+					}
+                    #has_idea = war_economy
+					has_idea = tot_economic_mobilisation
+                }
+		    }
+        }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_factory_energy_consumption = -0.25
+                    tooltip = factory_energy_consumption_tt
+                }
+                #add_to_variable = {
+                #    new_gameplay_custom_mio_autarky_out_of_power_impact_factor = 0.2
+                #    tooltip = out_of_power_impact_factor_tt
+                #}
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_expand_production
+		name = new_gameplay_custom_mio_autarky_expand_production
+		icon = GFX_generic_mio_department_icon_facilities
+        any_parent = { new_gameplay_custom_mio_autarky_bonus_get_resources new_gameplay_custom_mio_autarky_resource_trade }
+        mutually_exclusive= { new_gameplay_custom_mio_autarky_save_energy }
+		position = { x = 6 y = 4 }
+        available = {
+            FROM = {
+                OR = {
+                    if = {
+						limit = {
+							has_game_rule = { rule = new_gameplay_allow_war_economy_before_war_options option = NEW_GAMEPLAY_ALLOW_WAR_ECONOMY_BEFORE_WAR_OPTIONS_OPEN }
+							has_idea = war_economy_before_war
+						}
+						has_idea = war_economy_before_war
+					}
+					else = {
+						has_idea = war_economy
+					}
+                    #has_idea = war_economy
+					has_idea = tot_economic_mobilisation
+                }
+		    }
+        }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_factory_energy_consumption = 0.25
+                    tooltip = factory_energy_consumption_tt
+                }
+                #add_to_variable = {
+                #    new_gameplay_custom_mio_autarky_out_of_power_impact_factor = -0.2
+                #    tooltip = out_of_power_impact_factor_tt
+                #}
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_production_speed_buildings_powered_factor = 0.2
+                    tooltip = production_speed_buildings_powered_factor_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_industrial_capacity_dockyard_powered = 0.3
+                    tooltip = industrial_capacity_dockyard_powered_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_industrial_capacity_factory_powered = 0.3
+                    tooltip = industrial_capacity_factory_powered_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_trade_opinion_factor
+		name = new_gameplay_custom_mio_autarky_trade_opinion_factor
+		icon = GFX_mio_new_gameplay_mio_icons_funds_icon
+        all_parents = { new_gameplay_custom_mio_autarky_bonus_get_resources new_gameplay_custom_mio_autarky_resource_trade }
+		position = { x = 3 y = 4 }
+        available = {
+            FROM = {
+                has_war = no
+		    }
+        }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_trade_opinion_factor = 3
+                    tooltip = trade_opinion_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_production_max_and_gain
+		name = new_gameplay_custom_mio_autarky_production_max_and_gain
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+        all_parents = { new_gameplay_custom_mio_autarky_bonus_get_resources new_gameplay_custom_mio_autarky_resource_trade }
+        mutually_exclusive= { new_gameplay_custom_mio_autarky_only_production_max }
+		position = { x = 0 y = 4 }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_production_factory_max_efficiency_factor = 0.1
+                    tooltip = production_factory_max_efficiency_factor_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_production_factory_efficiency_gain_factor = 0.2
+                    tooltip = production_factory_efficiency_gain_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_only_production_max
+		name = new_gameplay_custom_mio_autarky_only_production_max
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+        all_parents = { new_gameplay_custom_mio_autarky_bonus_get_resources new_gameplay_custom_mio_autarky_resource_trade }
+        mutually_exclusive= { new_gameplay_custom_mio_autarky_production_max_and_gain }
+		position = { x = 1 y = 4 }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_production_factory_max_efficiency_factor = 0.2
+                    tooltip = production_factory_max_efficiency_factor_tt
+                }
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_production_factory_efficiency_gain_factor = -0.2
+                    tooltip = production_factory_efficiency_gain_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_research_speed
+		name = new_gameplay_custom_mio_autarky_research_speed
+		icon = GFX_mio_new_gameplay_mio_icons_research_speed_icon
+        all_parents = { new_gameplay_custom_mio_autarky_bonus_get_resources new_gameplay_custom_mio_autarky_resource_trade }
+        mutually_exclusive= { new_gameplay_custom_mio_autarky_research_slot }
+		position = { x = 8 y = 4 }
+		on_complete = {
+            FROM = {
+                custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+                add_to_variable = {
+                    new_gameplay_custom_mio_autarky_research_speed_factor = 0.2
+                    tooltip = research_speed_factor_tt
+                }
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_autarky_research_slot
+		name = new_gameplay_custom_mio_autarky_research_slot
+		icon = GFX_mio_new_gameplay_mio_icons_research_icon
+        all_parents = { new_gameplay_custom_mio_autarky_bonus_get_resources new_gameplay_custom_mio_autarky_resource_trade }
+        mutually_exclusive= { new_gameplay_custom_mio_autarky_research_speed }
+		position = { x = 9 y = 4 }
+        available = {
+            FROM = {
+                amount_research_slots < 6
+		    }
+        }
+		on_complete = {
+            FROM = {
+                add_research_slot = 1
+            }
+		}
+	}
+}
+
+new_gameplay_custom_mio_tank_designer_organizations = {
+    name = new_gameplay_custom_mio_tank_designer_organizations_name
+
+    icon = GFX_idea_GER_aufrustung
+
+    allowed = {
+        always = no             #no finish, block
+    }
+
+    visible = {
+        has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
+        #is_ai = no
+    } 
+
+    available = {
+        hidden_trigger = { FROM = { is_ai = no } }
+    }
+
+    equipment_type = {
+        armor
+    }
+
+    research_categories = {
+        armor
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    initial_trait = {
+        name = new_gameplay_custom_mio_tank_designer_initial_trait
+        organization_modifier = {
+			military_industrial_organization_research_bonus = 0.15
+		}
+    }
+    trait = {
+		token = new_gameplay_custom_mio_tank_designer_focus_on_armor_value
+		name = new_gameplay_custom_mio_tank_designer_focus_on_armor_value
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 1 y = 1 }
+		on_complete = {
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_tank_designer_focus_on_breakthrough
+		name = new_gameplay_custom_mio_tank_designer_focus_on_breakthrough
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = 2 y = 1 }
+		on_complete = {
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_tank_designer_focus_on_defense
+		name = new_gameplay_custom_mio_tank_designer_focus_on_defense
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = 3 y = 1 }
+		on_complete = {
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_tank_designer_focus_on_entrenchment
+		name = new_gameplay_custom_mio_tank_designer_focus_on_entrenchment
+		icon = GFX_generic_mio_trait_icon_entrenchment
+		position = { x = 4 y = 1 }
+		on_complete = {
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_tank_designer_focus_on_hard_attack
+		name = new_gameplay_custom_mio_tank_designer_focus_on_hard_attack
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 5 y = 1 }
+		on_complete = {
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_tank_designer_focus_on_hardness
+		name = new_gameplay_custom_mio_tank_designer_focus_on_hardness
+		icon = GFX_generic_mio_trait_icon_hardness
+		position = { x = 6 y = 1 }
+		on_complete = {
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_tank_designer_focus_on_soft_attack
+		name = new_gameplay_custom_mio_tank_designer_focus_on_soft_attack
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 7 y = 1 }
+		on_complete = {
+		}
+	}
+}

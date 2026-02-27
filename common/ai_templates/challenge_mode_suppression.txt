@@ -1,0 +1,31 @@
+######################
+#	challenge mode SUPPRESSION ROLE - this template is never built!
+######################
+
+suppression_generic = {
+	role = suppression
+
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 100
+			country_is_in_challenge_mode = yes
+		}
+	}
+
+	challenge_mode_suppression_template = {
+		reinforce_prio = 0
+		custom_icon = 13
+
+		upgrade_prio = {
+			base = 2
+		}
+
+		target_template = {
+
+			regiments = {
+				fake_intel_unit = 10
+			}
+		}
+	}
+}

@@ -1,0 +1,235 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_mio_cat_eq_all_equipments"
+		texturefile = "gfx/interface/military_industrial_organization/department_icons/generic_mio_department_icon_facilities.dds"
+	}
+	spriteType = {
+		name = "GFX_military_industrial_organization_land_cruiser_chassis"
+		texturefile = "gfx/interface/military_industrial_organization/department_icons/generic_mio_department_icon_tank_general_quality.dds"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_aluminum_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/aluminum_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_chromium_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/chromium_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_civilian_factory_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/civilian_factory_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_funds_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/funds_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_military_factory_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/military_factory_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_oil_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/oil_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_popularity_boost_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/popularity_boost_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_refinery_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/refinery_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_research_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/research_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_research_speed_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/research_speed_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_rubber_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/rubber_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_steel_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/steel_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_tungsten_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/tungsten_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_coal_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/coal_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_upgrade_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/upgrade_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_supply_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/supply_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_nuclear_reactor_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/nuclear_reactor_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_radar_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/radar_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_unit_land_cruiser_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/unit_land_cruiser_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_unit_medium_flamethrower_tank_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/unit_medium_flamethrower_tank_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_jet_engine_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/jet_engine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_jet_engine_axial_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/jet_engine_axial_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_earthshaker_bomb_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/earthshaker_bomb_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_submarine_aip_engine_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/submarine_aip_engine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_staff_plans_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/staff_plans_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_force_attack_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/force_attack_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_nuclear_engine_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/nuclear_engine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_sp_armored_engineer_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/sp_armored_engineer_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_land_multi_charge_large_caliber_gun_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/land_multi_charge_large_caliber_gun_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_land_stronghold_network_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/land_stronghold_network_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_commercial_nuclear_reactor_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/commercial_nuclear_reactor_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_unit_self_propelled_super_heavy_artillery_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/unit_self_propelled_super_heavy_artillery_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_unit_super_heavy_railway_gun_unit_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/unit_super_heavy_railway_gun_unit_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_cruiser_submarine_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/cruiser_submarine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_fleet_submarine_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/fleet_submarine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_midget_submarine_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/midget_submarine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_submarine_anechoic_tile_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/submarine_anechoic_tile_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_ice_carrier_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/ice_carrier_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_ballistic_missile_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/ballistic_missile_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_supersonic_jet_plane_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/supersonic_jet_plane_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_nuclear_strike_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/nuclear_strike_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_nuclear_missile_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/nuclear_missile_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_mothership_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/mothership_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_intercontinental_bomber_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/intercontinental_bomber_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_rocket_interceptor_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/rocket_interceptor_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_guided_missile_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/guided_missile_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_proximity_fuze_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/proximity_fuze_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_modern_carrier_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/modern_carrier_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_modern_battleship_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/modern_battleship_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_sh_battleship_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/sh_battleship_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_torpedo_cruiser_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/torpedo_cruiser_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_nuclear_torpedo_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/nuclear_torpedo_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_sub_missile_launcher_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/sub_missile_launcher_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_modern_submarine_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/modern_submarine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_support_ships_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/support_ships_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_escort_carrier_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/escort_carrier_icon.png"
+	}
+}

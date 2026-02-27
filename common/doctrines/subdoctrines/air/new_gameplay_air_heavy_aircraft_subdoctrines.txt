@@ -1,0 +1,103 @@
+air_subdoctrine_strategic_nuclear_strike = {
+    track = heavy_aircraft
+    name = SUBDOCTRINE_STRATEGIC_NUCLEAR_STRIKE
+    description = SUBDOCTRINE_STRATEGIC_NUCLEAR_STRIKE_DESC
+    icon = GFX_nukes_medium
+
+    xp_cost = 100
+	xp_type = air
+
+    available = {
+        is_special_project_completed = sp:sp_nuclear_bomb
+        #NOT = { has_doctrine = land_subdoctrine_tactical_nuclear_strike }       #why this no effect?
+        #NOT = { has_country_flag = new_gameplay_subdoctrine_nuclear_strike_choose_flag }
+        NOT = { has_country_flag = new_gameplay_subdoctrine_nuclear_strike_choose_tactical_flag }
+        
+	}
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+        #NOT = { has_doctrine = land_subdoctrine_tactical_nuclear_strike }
+        #NOT = { has_country_flag = new_gameplay_subdoctrine_nuclear_strike_choose_flag }
+        NOT = { has_country_flag = new_gameplay_subdoctrine_nuclear_strike_choose_tactical_flag }
+	}
+    mastery = {
+        multiplier = 3
+        equipment = {
+            submarine
+            strategic_bomber
+            #nuclear_missile_equipment_1
+        }
+    }
+    ai_will_do = {
+        base = 0
+    }
+    effect = {
+        custom_effect_tooltip = new_gameplay_subdoctrine_tactical_strategic_nuclear_strike_choose_one_tt
+        #set_country_flag = new_gameplay_subdoctrine_nuclear_strike_choose_flag
+        set_country_flag = new_gameplay_subdoctrine_nuclear_strike_choose_strategic_flag
+        if = {
+            limit = {
+                has_dlc = "Gotterdammerung"
+                NOT = { is_special_project_completed = sp:sp_thermo_nuclear_bomb }
+            }
+            sp:sp_thermo_nuclear_bomb = { add_project_progress_ratio = 0.1 }
+        }
+        if = {
+            limit = {
+                has_dlc = "Gotterdammerung"
+                NOT = { is_special_project_completed = sp:sp_nuclear_warheads }
+            }
+            sp:sp_nuclear_warheads = { add_project_progress_ratio = 0.1 }
+        }
+        hidden_effect = {
+            play_song = "apocalyptic_weapons"
+        }
+        #add_breakthrough_progress = {
+        #    specialization = specialization_nuclear
+        #    value = 0.5
+        #}
+    }
+    production_cost_nuclear_reactor_factor = -0.2
+    production_cost_nuclear_reactor_heavy_water_factor = -0.2
+    war_support_factor = -0.15
+    rewards = {
+        triad_strike_system = {
+            air_range_factor = 0.1
+            category_strat_bomber = {
+				air_range = 0.1
+			}
+            nuclear_missile = {
+				air_range = 0.2
+			}
+        }
+        global_deterrence = {
+            air_strategic_bomber_bombing_factor = 0.2
+            rocket_attack_factor = 0.5
+            war_stability_factor = -0.2
+        }
+        precision_nuclear_detonation = {
+            air_bombing_targetting = 0.2
+            air_mission_efficiency = 0.1
+            ace_effectiveness_factor = 0.2
+        }
+        second_strike_capability = {
+            nuclear_production_factor = 0.25
+            thermonuclear_production_factor = 0.25
+        }
+        demilitarization = {
+            mastery = 200
+            effect = {
+                #hidden_effect = { set_country_flag = country_nuclear_bomb_can_remove_military_factory }
+                custom_effect_tooltip = air_subdoctrine_strategic_nuclear_strike_demilitarization_tooltip_tt
+                if = {
+                    limit = { NOT = { has_country_flag = country_nuclear_bomb_can_remove_civilian_factory_and_dockyard } }
+                    unlock_decision_tooltip = {
+                        decision = new_gameplay_air_subdoctrine_strategic_nuclear_strike_can_civilian_factory_and_dockyard_decision
+                        show_effect_tooltip = no
+                        show_modifiers = no
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,113 @@
+StrikeForce_challenge_mode_navy_for_fleet_in_being = {
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			OR = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+				has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+			}
+			has_doctrine = new_fleet_in_being
+		}
+	}
+	mission = { naval_strike }
+	min_composition = {
+		destroyer = {
+			amount = 6
+		}
+	}
+
+	optimal_composition = {
+		carrier = {
+			amount = 3
+		}
+		battleship = {
+			amount = 4
+		}
+		heavy_cruiser = {
+			amount = 3
+		}
+		light_cruiser = {
+			amount = 3
+		}
+		destroyer = {
+			amount = 24
+		}
+	}
+}
+
+challenge_mode_navy_for_trade_interdiction = {
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			OR = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+				has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+			}
+			has_doctrine = new_convoy_raiding
+		}
+	}
+	mission = { naval_strike }
+	min_composition = {
+		destroyer = {
+			amount = 6
+		}
+	}
+
+	optimal_composition = {
+		carrier = {
+			amount = 3
+		}
+		battleship = {
+			amount = 3
+		}
+		heavy_cruiser = {
+			amount = 3
+		}
+		light_cruiser = {
+			amount = 3
+		}
+		destroyer = {
+			amount = 24
+		}
+	}
+}
+
+StrikeForce_challenge_mode_navy_for_base_strike = {
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			OR = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+				has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+			}
+			has_doctrine = new_base_strike
+		}
+	}
+	mission = { naval_strike }
+	min_composition = {
+		destroyer = {
+			amount = 6
+		}
+	}
+
+	optimal_composition = {
+		carrier = {
+			amount = 4
+		}
+		battleship = {
+			amount = 3
+		}
+		heavy_cruiser = {
+			amount = 3
+		}
+		light_cruiser = {
+			amount = 3
+		}
+		destroyer = {
+			amount = 24
+		}
+	}
+}

@@ -1,0 +1,52 @@
+leader_traits = {
+    new_gameplay_war_industrialist = {
+        name = KR_war_industrialist
+		sprite = 10
+		random = no
+		production_cost_arms_factory_factor = -0.15
+		production_cost_dockyard_factor = -0.15
+		production_cost_fuel_silo_factor = -0.15
+
+		ai_will_do = { factor = 10 }
+	}
+    new_gameplay_fortification_engineer = {
+        name = KR_fortification_engineer
+		sprite = 10
+		random = no
+        static_anti_air_hit_chance_factor = 0.1
+		production_cost_bunker_factor = -0.25
+		production_cost_coastal_bunker_factor = -0.25
+		production_cost_anti_air_building_factor = -0.25
+
+		ai_will_do = { factor = 1 }
+	}
+    new_gameplay_railway_magnate = {
+        name = KR_railway_magnate
+		sprite = 10
+		random = no
+		production_cost_rail_way_factor = -0.25
+		production_cost_supply_node_factor = -0.25
+		equipment_bonus = {
+			train_equipment = {
+				build_cost_ic = -0.10
+				instant = yes
+			}
+			railway_gun_equipment = {
+				build_cost_ic = -0.10
+				instant = yes
+			}
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+    new_gameplay_captain_of_industry = {
+        name = KR_captain_of_industry
+		sprite = 10
+		random = no
+		production_cost_industrial_complex_factor = -0.15
+		production_cost_infrastructure_factor = -0.15
+		production_cost_synthetic_refinery_factor = -0.15
+
+		ai_will_do = { factor = 1 }
+	}
+}

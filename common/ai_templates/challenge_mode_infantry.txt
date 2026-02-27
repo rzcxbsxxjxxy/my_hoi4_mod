@@ -1,0 +1,69 @@
+
+mass_infantry = {
+
+	role = infantry
+
+	upgrade_prio = {
+		base = 0
+		#modifier = {
+		#	factor = 0
+		#	is_eligible_for_armor_production = yes
+		#}
+		modifier = {
+			add = 10
+			has_country_flag = country_already_challenge_mode
+		}
+	}
+
+	infantry_default = {
+		upgrade_prio = {
+			base = 1			#1
+		}
+
+		can_upgrade_in_field = {
+			surrender_progress < 0.15
+		}
+
+		target_template = {
+			regiments = {
+				infantry = 10
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = infantry_upgraded
+	}
+
+	infantry_upgraded = {
+		upgrade_prio = {
+			base = 2
+		}
+		enable = {
+			has_manpower > 3000000
+		}
+		can_upgrade_in_field = {
+			surrender_progress < 0.15
+		}
+
+		target_template = {
+			regiments = {
+				infantry = 15
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+}

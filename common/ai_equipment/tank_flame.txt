@@ -1,0 +1,127 @@
+light_tank_flame = {
+	category = land
+
+	roles = {
+		land_light_tank_flame
+	}
+
+	priority = {
+		base = 2000
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+		modifier = {
+			factor = 0
+			NOT = { is_special_project_completed = sp:sp_land_flamethrower_tank }
+		}
+		modifier = {
+			factor = 0
+			has_country_flag = country_already_challenge_mode
+		}
+	}
+	light_tank_flame_1 = { #Panzer II (Flamm)
+		priority = {
+			factor = 100
+		}
+		enable = {
+			is_special_project_completed = sp:sp_land_flamethrower_tank
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = light_tank_flame_chassis
+			modules = {
+				main_armament_slot = { any_of = { advanced_flamethrower flamethrower } }
+				turret_type_slot = tank_light_one_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+				
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade =0
+			}
+		}
+
+		allowed_modules = {
+			flamethrower
+			advanced_flamethrower
+			tank_light_one_man_tank_turret
+			tank_bogie_suspension
+			tank_riveted_armor
+			tank_gasoline_engine
+			tank_radio_module
+			additional_machine_guns
+		}
+	}
+}
+
+medium_tank_flame = {
+	category = land
+
+	roles = {
+		land_medium_tank_flame
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 1003
+			has_country_flag = country_already_challenge_mode
+		}
+		modifier = {
+			add = 1000
+			has_country_flag = country_already_funny_challenge_mode			#different
+			has_country_flag = funny_challenge_mode_use_armored_car
+		}
+	}
+	medium_tank_flame_1 = { #Panzer II (Flamm)
+		enable = {
+			has_tech = basic_medium_tank_chassis
+		}
+		priority = {
+			factor = 500
+		}
+		enable = {
+			is_special_project_completed = sp:sp_land_flamethrower_tank
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = medium_tank_flame_chassis
+			modules = {
+				main_armament_slot = { any_of = { advanced_flamethrower flamethrower } }
+				turret_type_slot = tank_light_one_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = extra_ammo_storage
+				special_type_slot_2 = extra_ammo_storage
+				special_type_slot_3 = extra_ammo_storage
+				special_type_slot_4 = easy_maintenance
+			}
+				
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+
+		allowed_modules = {
+			flamethrower
+			advanced_flamethrower
+			tank_light_one_man_tank_turret
+			tank_bogie_suspension
+			tank_riveted_armor
+			tank_gasoline_engine
+			tank_radio_module
+			additional_machine_guns
+		}
+	}
+}

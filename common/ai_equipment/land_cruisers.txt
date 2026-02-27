@@ -1,0 +1,37 @@
+land_cruisers = {
+	category = land
+
+	roles = {
+		land_cruiser
+	}
+
+	priority = {
+		factor = 100 # minus quadrillion
+	}
+
+	basic_land_cruisers_default = {
+		priority = {
+			factor = 100
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = land_cruiser_chassis
+			modules = {
+				lc_main_armament_slot = { any_of = { lc_high_impact_obliterator_cannon lc_heavy_naval_guns } }
+				lc_secondary_armament_slot = lc_super_heavy_howitzer
+				lc_special_features_slot_1 = lc_wet_ammunition_storage
+				lc_special_features_slot_2 = lc_helipad
+				lc_special_features_slot_3 = lc_radar
+				lc_additional_armament_slot_1 = lc_high_velocity_cannon_turret
+				lc_additional_armament_slot_2 = lc_light_anti_air_battery
+				lc_additional_armament_slot_3 = lc_light_anti_air_battery
+				lc_additional_armament_slot_4 = lc_light_anti_air_battery
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 8
+			}
+		}
+	}
+}

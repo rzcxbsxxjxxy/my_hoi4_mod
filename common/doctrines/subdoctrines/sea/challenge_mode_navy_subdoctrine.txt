@@ -1,0 +1,272 @@
+@challenge_mode_doctrine_required_mastery = 10
+
+challenge_mode_submarine_subdoctrine = {
+    track = submarines
+    name = CHALLENGE_MODE_SUBDOCTRINE_SUBMARINE
+    description = CHALLENGE_MODE_SUBDOCTRINE_SUBMARINE_DESC
+    icon = GFX_doctrine_challenge_mode_submarine_subdoctrine
+
+    xp_cost = 100
+    xp_type = navy
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_navy_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    submarine = {
+		max_organisation = 30
+        max_strength = 0.1
+        sub_detection = 0.2
+	}
+
+    rewards = {
+        submarine_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            submarine_attack = 10
+            submarine = {
+				surface_detection = 0.25
+				convoy_raiding_coordination = 0.25
+			}
+        }
+        submarine_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            navy_submarine_attack_factor = 0.15
+            equipment_bonus = {
+                ship_hull_submarine = {
+				    naval_weather_penalty_factor = -0.25
+                    torpedo_attack = 0.2
+		        }
+            }
+        }
+        submarine_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            naval_torpedo_screen_penetration_factor = 0.2
+            navy_submarine_attack_factor = 0.15
+        }
+        submarine_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            naval_torpedo_reveal_chance_factor = -0.25
+            submarine = {
+    			naval_torpedo_hit_chance_factor = 0.15
+                torpedo_attack = 0.15
+    		}
+        }
+        submarine_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            equipment_bonus = {
+                ship_hull_fleet_submarine = {
+                    sub_visibility = -0.2
+                    torpedo_attack = 0.15
+                    instant = yes
+                }
+            }
+            submarine = {
+				naval_range = 0.15
+			}
+        }
+    }
+}
+challenge_mode_screen_subdoctrine = {
+    track = screens
+    name = CHALLENGE_MODE_SUBDOCTRINE_SCREEN
+    description = CHALLENGE_MODE_SUBDOCTRINE_SCREEN_DESC
+    icon = GFX_doctrine_challenge_mode_screen_subdoctrine
+
+    xp_cost = 100
+    xp_type = navy
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_navy_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    destroyer = {
+        max_organisation = 30
+    }
+    convoy_escort_efficiency = 0.25
+    navy_org = 10
+    rewards = {
+        screen_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            positioning = 0.2
+            destroyer = {
+				surface_detection = 0.15
+                naval_torpedo_damage_reduction_factor = -0.15
+			}
+			light_cruiser = {
+				surface_detection = 0.15
+                naval_torpedo_damage_reduction_factor = -0.15
+			}
+        }
+        screen_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            naval_coordination = 0.10
+            destroyer = {
+				sub_attack = 0.25
+                patrol_coordination = 0.20
+			}
+        }
+        screen_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            destroyer = {
+    			torpedo_attack = 0.25
+    		}
+            naval_night_attack = 0.25
+        }
+        screen_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            screening_efficiency = 0.15
+            destroyer = {
+                max_strength = 0.1
+    			anti_air_attack = 0.25
+    			lg_attack = 0.25
+    		}
+        }
+        screen_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            convoy_retreat_speed = 0.10
+            destroyer = {
+    			naval_range = 0.1
+                convoy_raiding_coordination = 0.15
+                naval_speed = 0.15
+    		}
+        }
+    }
+}
+challenge_mode_carrier_subdoctrine = {
+    track = carriers
+    name = CHALLENGE_MODE_SUBDOCTRINE_CARRIER
+    description = CHALLENGE_MODE_SUBDOCTRINE_CARRIER_DESC
+    icon = GFX_doctrine_challenge_mode_carrier_subdoctrine
+
+    xp_cost = 100
+    xp_type = navy
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_navy_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    carrier = {
+        max_organisation = 60
+        carrier_surface_detection = 0.20
+    }
+
+    rewards = {
+        carrier_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            navy_max_range_factor = 0.15
+            navy_carrier_air_targetting_factor = 0.15
+            port_strike = 0.20
+        }
+        carrier_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            carrier_capacity_penalty_reduction = -0.25
+            equipment_bonus = {
+                mio_cat_eq_all_carrier = {
+                    carrier_size = 4
+                    instant = yes
+                }
+            }
+        }   
+        carrier_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            ships_at_battle_start = 0.15
+            naval_morale_factor	= 0.2
+            strike_force_movement_org_loss = -0.2
+        }
+        carrier_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            carrier = {
+    			reliability = 0.05
+    			naval_range = 0.2
+                surface_visibility = -0.15
+    		}
+        }
+        carrier_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            sortie_efficiency = 0.3
+            carrier_traffic = 0.3
+    		carrier_night_traffic = 0.3
+        }
+    }
+}
+challenge_mode_battleship_subdoctrine = {
+    track = capital_ships
+    name = CHALLENGE_MODE_SUBDOCTRINE_BATTLESHIP
+    description = CHALLENGE_MODE_SUBDOCTRINE_BATTLESHIP_DESC
+    icon = GFX_doctrine_challenge_mode_battleship_subdoctrine
+
+    xp_cost = 100
+    xp_type = navy
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_navy_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    naval_has_potf_in_combat_attack = 0.15
+    battleship= {
+        max_organisation = 60
+    }
+    rewards = {
+        battleship_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            naval_critical_score_chance_factor = 0.1
+            battleship = {
+				hg_attack = 0.15
+				lg_attack = 0.15
+				hg_armor_piercing = 0.1
+			}
+        }
+        battleship_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            
+            battleship = {
+				naval_torpedo_damage_reduction_factor = 0.33
+                surface_detection = 0.2
+			}
+        }
+        battleship_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            equipment_bonus = {
+                capital_ship = {
+                    naval_range = 0.10
+                    armor_value = 0.15
+    				max_strength = 0.1
+                    instant = yes
+                }
+            }
+        }
+        battleship_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            shore_bombardment_bonus = 0.33
+            naval_invasion_planning_bonus_speed = 0.25
+        }
+        battleship_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            ships_at_battle_start = 0.15
+            battleship = {
+    			surface_visibility = -0.15
+                anti_air_attack = 0.33
+			}
+        }
+    }
+}

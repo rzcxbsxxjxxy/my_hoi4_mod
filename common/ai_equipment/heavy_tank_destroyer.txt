@@ -1,0 +1,102 @@
+heavy_tank_destroyer = {		#TODO
+	category = land
+
+	roles = {
+		land_heavy_tank_destroyer
+	}
+
+	priority = {
+		base = 0 #dont use temporary
+		modifier = {
+			num_of_military_factories < 199
+			factor = 0
+		}
+	}
+	heavy_tank_destroyer_1 = { #SU-100-Y
+		priority = {
+			factor = 50 #10
+			modifier = {
+				has_tech = improved_heavy_tank_chassis
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = heavy_tank_destroyer_chassis_1
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_3 tank_high_velocity_cannon_2 tank_high_velocity_cannon } }
+				turret_type_slot = tank_light_fixed_superstructure_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+
+	heavy_tank_destroyer_2 = { #KV-7
+		priority = {
+			factor = 100 #10
+			modifier = {
+				has_tech = advanced_heavy_tank_chassis
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 1500
+			type = heavy_tank_destroyer_chassis_2
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_3 tank_high_velocity_cannon_2 tank_high_velocity_cannon } }
+				turret_type_slot = tank_heavy_fixed_superstructure_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = squeezebore_adaptor
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 14
+				tank_nsb_armor_upgrade = 14
+			}
+		}
+	}
+
+	heavy_tank_destroyer_3 = { #ISU-122
+		priority = {
+			factor = 150 #10
+		}
+
+		target_variant = {
+			match_value = 2000
+			type = heavy_tank_destroyer_chassis_3
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_3 tank_high_velocity_cannon_2 tank_high_velocity_cannon } }
+				turret_type_slot = tank_heavy_fixed_superstructure_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = squeezebore_adaptor
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 14
+				tank_nsb_armor_upgrade = 14
+			}
+		}
+	}
+
+}
+

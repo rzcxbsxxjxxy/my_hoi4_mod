@@ -1,0 +1,350 @@
+#list supply hub in europe.(from france to russia)(province ID-state ID-name)
+#france(12)
+#11483-980-lille    #11548-17-calais    #11516-785-nancy    #11506-16-paris
+#454-24-amiens      #6623-20-lyon       #9909-762-nice      #3768-763-grenoble
+#11834-21-marseille     #743-779-bayonne    #9853-817-perpignan     #6766-31-toulouse
+#beligum(1)
+#516-925-brussels
+#netherland(2)
+#391-7-amsterdam        #9335-36-leeuwarden
+#germany(17)
+#6583-8-luxemburg       #9503-28-strassburg         #678-28-mulhausen
+#9681-53-stuttgart          #692-52-munich          #6488-55-krankfurt
+#587-781-cologne        #495-57-dortmund        #11544-54-nuremberg
+#9347-58-hamburg        #3522-147-magdeburg     #6559-65-dresden
+#6521-64-berlin        #9570-66-breslau        #6558-86-posen
+#362-776-danzig         #6332-5-konigsberg
+#austria(4)
+#11618-153-lnnsbruck     #11666-4-vienna     #13575-775-graz     #6626-488-trieste
+#poland
+#3544-10-warsaw         #9508-10-lodz
+#lithuania
+#3320-96-vilnius
+#latvia
+#9340-842-riga
+#estonia
+#3512-13-reval
+#belarus
+#11370-206-minsk
+#ukraine(6)
+#418-221-kharkiv        #525-202-kyiv       #11437-226-katerinoslav
+#11670-192-odessa           #3686-137-sebastopol        #488-203-cherkasy
+#russia(12)
+#9417-218-rostov        #3580-220-kursk         #306-242-smolensk
+#3529-217-tsaritsyn         #6262-223-tula          #6174-195-petregrad
+#6380-219-moscow        #11241-755-vitebsk      #3734-234-ekaterinodar
+#9355-222-orel          #11202-209-pskov        #3335-224-bryansk
+
+#europe_build_bunker_in_supply_hub_and_city = {
+#	allowed = {
+#		OR = {
+#			original_tag = FRA
+#			original_tag = BEL
+#			original_tag = HOL
+#			original_tag = GER
+#			original_tag = AUS
+#			original_tag = POL
+#			original_tag = LIT
+#			original_tag = EST
+#			original_tag = BAT
+#			original_tag = BLR
+#			original_tag = UKR
+#			original_tag = RUS
+#		}
+#	}
+#	enable = {
+#		date > 1939.6.1
+#		date < 1941.3.1
+#		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = { type = build_building       id = bunker       target = 11483     value = 1000}       #lille
+#    ai_strategy = { type = build_building       id = bunker       target = 11548     value = 1000}       #calais
+#    ai_strategy = { type = build_building       id = bunker       target = 11516     value = 1000}       #nancy
+#    ai_strategy = { type = build_building       id = bunker       target = 454     value = 1000}       #amiens
+#    ai_strategy = { type = build_building       id = bunker       target = 6623     value = 1000}       #lyon
+#    ai_strategy = { type = build_building       id = bunker       target = 9909     value = 1000}       #nice
+#    ai_strategy = { type = build_building       id = bunker       target = 3768     value = 1000}       #grenoble
+#    ai_strategy = { type = build_building       id = bunker       target = 11834     value = 1000}       #marseille
+#    ai_strategy = { type = build_building       id = bunker       target = 743     value = 1000}       #bayonne
+#    ai_strategy = { type = build_building       id = bunker       target = 9853     value = 1000}       #perpignan
+#    ai_strategy = { type = build_building       id = bunker       target = 6766     value = 1000}       #toulouse
+#    ai_strategy = { type = build_building       id = bunker       target = 516     value = 1000}       #brussels
+#    ai_strategy = { type = build_building       id = bunker       target = 391     value = 1000}       #amsterdam
+#    ai_strategy = { type = build_building       id = bunker       target = 9335     value = 1000}       #leeuwarden
+#    ai_strategy = { type = build_building       id = bunker       target = 6583     value = 1000}       #luxemburg
+#    ai_strategy = { type = build_building       id = bunker       target = 9503     value = 1000}       #strassburg
+#    ai_strategy = { type = build_building       id = bunker       target = 678     value = 1000}       #mulhausen
+#    ai_strategy = { type = build_building       id = bunker       target = 9681     value = 1000}       #stuttgart
+#    ai_strategy = { type = build_building       id = bunker       target = 692     value = 1000}       #munich
+#    ai_strategy = { type = build_building       id = bunker       target = 6488     value = 1000}       #krankfurt
+#    ai_strategy = { type = build_building       id = bunker       target = 587     value = 1000}       #cologne
+#    ai_strategy = { type = build_building       id = bunker       target = 495     value = 1000}       #dortmund
+#    ai_strategy = { type = build_building       id = bunker       target = 11544     value = 1000}       #nuremberg
+#    ai_strategy = { type = build_building       id = bunker       target = 9347     value = 1000}       #hamburg
+#    ai_strategy = { type = build_building       id = bunker       target = 3522     value = 1000}       #magdeburg
+#    ai_strategy = { type = build_building       id = bunker       target = 6559     value = 1000}       #dresden
+#    ai_strategy = { type = build_building       id = bunker       target = 6521     value = 1000}       #berlin
+#    ai_strategy = { type = build_building       id = bunker       target = 9570     value = 1000}       #breslau
+#    ai_strategy = { type = build_building       id = bunker       target = 6558     value = 1000}       #posen
+#    ai_strategy = { type = build_building       id = bunker       target = 362     value = 1000}       #danzig
+#    ai_strategy = { type = build_building       id = bunker       target = 6332     value = 1000}       #konigsberg
+#    ai_strategy = { type = build_building       id = bunker       target = 11666     value = 1000}       #vienna
+#    ai_strategy = { type = build_building       id = bunker       target = 13575     value = 1000}       #graz
+#    ai_strategy = { type = build_building       id = bunker       target = 6626     value = 1000}       #trieste
+#    ai_strategy = { type = build_building       id = bunker       target = 3544     value = 1000}       #warsaw
+#    ai_strategy = { type = build_building       id = bunker       target = 9508     value = 1000}       #lodz
+#    ai_strategy = { type = build_building       id = bunker       target = 3320     value = 1000}       #vilnius
+#    ai_strategy = { type = build_building       id = bunker       target = 9340     value = 1000}       #riga
+#    ai_strategy = { type = build_building       id = bunker       target = 3512     value = 1000}       #reval
+#    ai_strategy = { type = build_building       id = bunker       target = 11370     value = 1000}       #minsk
+#    ai_strategy = { type = build_building       id = bunker       target = 418     value = 1000}       #kharkiv
+#    ai_strategy = { type = build_building       id = bunker       target = 525     value = 1000}       #kyiv
+#    ai_strategy = { type = build_building       id = bunker       target = 11437     value = 1000}       #katerinoslav
+#    ai_strategy = { type = build_building       id = bunker       target = 11670     value = 1000}       #odessa
+#    ai_strategy = { type = build_building       id = bunker       target = 3686     value = 1000}       #sebastopol
+#    ai_strategy = { type = build_building       id = bunker       target = 488     value = 1000}       #cherkasy
+#    ai_strategy = { type = build_building       id = bunker       target = 9417     value = 1000}       #rostov
+#    ai_strategy = { type = build_building       id = bunker       target = 3580     value = 1000}       #kursk
+#    ai_strategy = { type = build_building       id = bunker       target = 306     value = 1000}       #smolensk
+#    ai_strategy = { type = build_building       id = bunker       target = 3529     value = 1000}       #tsaritsyn
+#    ai_strategy = { type = build_building       id = bunker       target = 6262     value = 1000}       #tula 
+#    ai_strategy = { type = build_building       id = bunker       target = 6174     value = 1000}       #petregrad
+#    ai_strategy = { type = build_building       id = bunker       target = 6380     value = 1000}       #moscow
+#    ai_strategy = { type = build_building       id = bunker       target = 11241     value = 1000}       #vitebsk
+#    ai_strategy = { type = build_building       id = bunker       target = 3734     value = 1000}       #ekaterinodar
+#    ai_strategy = { type = build_building       id = bunker       target = 9355     value = 1000}       #orel
+#    ai_strategy = { type = build_building       id = bunker       target = 11202     value = 1000}       #pskov
+#    ai_strategy = { type = build_building       id = bunker       target = 3335     value = 1000}       #bryansk
+#}
+
+FRA_protect_supply_hub = {
+	allowed = {
+		tag = FRA
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 980 17 785 16 24 20 762 763 21 779 817 31}
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+BEL_protect_supply_hub = {
+	allowed = {
+		tag = BEL
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 925 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+HOL_protect_supply_hub = {
+	allowed = {
+		tag = HOL
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 7 36 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+GER_protect_supply_hub = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 8 28 53 52 55 781 57 54 58 147 65 64 66 86 776 5 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+AUS_protect_supply_hub = {
+	allowed = {
+		tag = AUS
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 153 4 775 488 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+POL_protect_supply_hub = {
+	allowed = {
+		tag = POL
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 10 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+LIT_protect_supply_hub = {
+	allowed = {
+		tag = LIT
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 96 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+EST_protect_supply_hub = {
+	allowed = {
+        tag = EST
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 13 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+BAT_protect_supply_hub = {
+	allowed = {
+        tag = BAT
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 842 13 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+LAT_protect_supply_hub = {
+	allowed = {
+        tag = LAT
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 842 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+BLR_protect_supply_hub = {
+	allowed = {
+        tag = BLR
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 206 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+UKR_protect_supply_hub = {
+	allowed = {
+        tag = UKR
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 221 202 226 192 137 203 }
+		ratio = 0.1
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+RUS_protect_supply_hub = {
+	allowed = {
+        tag = RUS
+	}
+	enable = {
+		threat > 0.75
+		has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 218 220 242 217 223 195 219 755 234 222 209 224 }
+		ratio = 0.07
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}

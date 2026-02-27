@@ -1,0 +1,1183 @@
+#turn to socialist
+#change: russia_events.12
+#
+#change2: russia_events.32(#Navy demands funds, Savinkov always agree navy demand)
+#
+#
+#RUS strategy plan list
+#1. RUS_socialist_focuses_plan
+#2. RUS_socialist_focuses_plan_2
+#3. RUS_PLSR_plan			#(2 path:zdobnov, kamkov)
+#4. RUS_republic_empire_plan_begin
+#5. RUS_maklakov_plan
+#6. RUS_solonevich_plan
+#7. RUS_maximalist_plan
+#8. RUS_abramovich_plan
+#9. RUS_levitsky_plan
+#10. RUS_kamenev_plan
+#11. RUS_zinovyev_plan
+#12. RUS_sulimov_plan
+#13. RUS_titov_plan_1
+#14. RUS_titov_plan_2
+#15. RUS_sr_empire_plan
+#16. RUS_savinkov_old_svobodnik_or_ideocrat_plan
+#17. RUS_savinkov_solidarist_plan
+#18. RUS_sr_rikhter_plan
+
+#A1. RUS_moscow_economic_council_ASAP
+#A2. RUS_ally_baltic
+#A3. RUS_ally_caucasus
+#A4. RUS_army_science_of_victory_ASAP
+#A5. RUS_get_5th_research_slot
+#A6. RUS_complete_industry_national_focus
+#A7. RUS_non_socialist_path_should_make_army_decision_ASAP
+#A8. RUS_get_an_air_facility_by_national_focus
+#A9. RUS_non_socialist_path_solve_center_asia_question
+#A10. RUS_no_useful_focus_list
+
+RUS_socialist_focuses_plan = {
+	name = "RUS socialist focuses plan"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_socialist_ai
+	}
+	abort = {
+		has_completed_focus = RUS_military_production
+	}
+
+	ai_national_focuses = { #been having some issues with socialists doing this correctly, so this should be foolproof
+		RUS_evaluate_VVFR
+		RUS_control_supreme_court
+		RUS_relief_work
+		RUS_savinkov_constitution			#200pp, thanks savinkov
+		RUS_address_the_army
+		RUS_military_production				#become reds
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_socialist_focuses_plan_2 = {
+	name = "RUS_socialist_focuses_plan_2"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_socialist_ai
+		has_completed_focus = RUS_military_production
+		OR = {
+			has_country_flag = RUS_ustinov_ai
+			has_country_flag = RUS_abramovich_ai
+			has_country_flag = RUS_levitsky_ai
+			has_country_flag = RUS_kamenev_ai
+			has_country_flag = RUS_zinovyev_ai
+			has_country_flag = RUS_sulimov_ai
+		}
+	}
+	abort = {
+		OR = {
+			has_completed_focus = RUS_radsocs
+			has_completed_focus = RUS_syndicalists
+		}
+	}
+
+	ai_national_focuses = { #been having some issues with socialists doing this correctly, so this should be foolproof
+		RUS_nationalise_industries
+		RUS_peoples_security_apparatus
+		RUS_slay_militarism
+		RUS_russian_congress
+		RUS_radsocs
+		RUS_syndicalists
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_PLSR_plan = {
+	name = "RUS_PLSR_plan"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_socialist_ai
+		has_completed_focus = RUS_military_production
+		OR = {
+			has_country_flag = RUS_zdobnov_ai
+			has_country_flag = RUS_kamkov_ai
+		}
+	}
+	abort = {
+		has_completed_focus = RUS_empower_the_soviets
+	}
+
+	ai_national_focuses = { #been having some issues with socialists doing this correctly, so this should be foolproof
+		RUS_nationalise_industries
+		RUS_slay_militarism
+		RUS_rehabilitate_red_army
+		RUS_military_marxism				#get more pp
+		RUS_peoples_security_apparatus
+		RUS_russian_congress
+		RUS_radsocs
+		RUS_rebuild_the_party
+		RUS_land_socialisation
+		RUS_our_commitments_to_democracy
+		RUS_future_for_the_rural_regions	#decrease resistance
+		RUS_self_determination
+		RUS_eastern_vanguard
+		RUS_each_according_ability
+		RUS_modernise_transsiberian
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences				#5th research
+		RUS_industrialise_siberia
+		RUS_industrialise_urals
+		RUS_embolden_the_revolutionary_spirit
+		RUS_denounce_bourgeois_tendencies
+		RUS_create_the_democratic_bloc
+		RUS_union_of_peasants_and_workers
+		RUS_reforming_the_weapons_of_state
+		RUS_end_army_factionalism
+		RUS_universal_labour_service
+		RUS_great_labour_republic
+		RUS_dictatorship_of_the_peasantry
+		RUS_empower_the_soviets
+	}
+	ideas = {
+		RUS_isaak_steinberg = 10
+	}
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_republic_empire_plan_begin = {
+	name = "RUS_republic_empire_plan_begin"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		OR = {
+			has_country_flag = RUS_republic_ai
+			has_country_flag = RUS_empire_ai
+		}
+		
+	}
+	abort = {
+		has_completed_focus = RUS_privatisation
+	}
+
+	ai_national_focuses = {
+		RUS_address_the_army
+		RUS_control_supreme_court
+		RUS_relief_work
+		RUS_savinkov_constitution			#200pp, thanks savinkov
+		RUS_third_europe
+		RUS_end_vilnius_agreement
+		RUS_franco_russian_treaty
+		RUS_sponsor_belgrade				#I don't like help Serbia, but it's unfriendly
+		RUS_maintain_strong_executive
+		RUS_privatisation
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_maklakov_plan = {
+	name = "RUS_maklakov_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_leader = { character = RUS_vasily_maklakov }
+		has_country_flag = RUS_maklakov_ai
+		NOT = { has_completed_focus = RUS_academy_of_sciences }
+		has_completed_focus = RUS_end_vilnius_agreement
+	}
+	abort = {
+		has_completed_focus = RUS_academy_of_sciences
+	}
+
+	ai_national_focuses = {
+		RUS_maintain_strong_executive
+		RUS_privatisation
+		RUS_goseko
+		RUS_future_direction_of_liberalism
+		RUS_balance_of_powers
+		RUS_free_fair_russia
+		RUS_coalition_of_idealists
+		RUS_controlling_the_military
+		RUS_ally_army
+		RUS_crimes_of_the_past
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences			#5th research slot
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_solonevich_plan = {
+	name = "RUS_solonevich_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_leader = { character = RUS_ivan_solonevich }
+		has_country_flag = RUS_solonevich_ai
+		has_active_mission = RUS_VPP_tension
+		has_completed_focus = RUS_end_vilnius_agreement
+	}
+	abort = {
+		NOT = { has_active_mission = RUS_VPP_tension }
+		has_completed_focus = RUS_symphony_of_authorities
+		has_completed_focus = RUS_ally_army
+	}
+
+	ai_national_focuses = {
+		RUS_goseko
+		RUS_restrict_foreign_business
+		RUS_empower_MVD
+		#RUS_controlling_the_military
+		#RUS_ally_army
+		RUS_streamline_autonomies
+		RUS_honour_romanovs
+		#RUS_cut_parliamentary_red_tape
+		#RUS_law_and_order
+		RUS_national_education
+		RUS_state_orthodoxy
+		#RUS_symphony_of_authorities
+	}
+	focus_factors = {
+		RUS_controlling_the_military = 10
+		RUS_ally_army = 10
+		RUS_cut_parliamentary_red_tape = 10
+		RUS_law_and_order = 10
+		RUS_symphony_of_authorities = 10
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_maximalist_plan = {
+	name = "RUS_maximalist_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_ustinov_ai
+		has_completed_focus = RUS_radsocs
+	}
+	abort = {
+		has_completed_focus = RUS_end_army_factionalism
+	}
+
+	ai_national_focuses = {
+		RUS_self_determination
+		RUS_eastern_vanguard
+		RUS_each_according_ability
+		RUS_rebuild_the_party
+		RUS_embolden_the_revolutionary_spirit
+		RUS_great_labour_republic
+		RUS_defencism
+		RUS_denounce_bourgeois_tendencies
+		RUS_dictatorship_of_the_peasantry
+		RUS_universal_labour_service
+		RUS_empower_the_soviets
+		RUS_integral_socialism
+		RUS_our_commitments_to_democracy
+		RUS_union_of_peasants_and_workers
+		RUS_land_socialisation
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences
+		RUS_future_for_the_rural_regions
+		RUS_negotiate_with_the_faithful
+		RUS_socialist_education_in_the_countryside
+		RUS_comrades_abroad
+		RUS_address_the_army
+		RUS_military_production
+		RUS_rehabilitate_red_army
+		RUS_end_army_factionalism
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_abramovich_plan = {
+	name = "RUS_abramovich_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_abramovich_ai
+		has_completed_focus = RUS_syndicalists
+	}
+	abort = {
+		has_completed_focus = RUS_end_army_factionalism
+	}
+
+	ai_national_focuses = {
+		RUS_science_of_marxism
+		RUS_chamber_of_unions
+		RUS_self_determination
+		RUS_defencism
+		RUS_eastern_vanguard
+		RUS_each_according_ability
+		RUS_new_russian_socialism
+		RUS_agrarian_industrialisation
+		RUS_municipalisation_of_farms
+		RUS_eser_deal
+		RUS_decentralised_planning
+		RUS_socialism_through_democracy
+		RUS_empower_local_soviets
+		RUS_reject_state_terror
+		RUS_invite_zeller
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences
+		RUS_worker_and_peasant
+		RUS_social-narodism
+		RUS_small_business_primacy
+		RUS_encourage_innovation
+		RUS_comrades_abroad
+		RUS_address_the_army
+		RUS_military_production
+		RUS_rehabilitate_red_army
+		RUS_end_army_factionalism
+
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_levitsky_plan = {
+	name = "RUS_levitsky_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_levitsky_ai
+		has_completed_focus = RUS_syndicalists
+	}
+	abort = {
+		has_completed_focus = RUS_end_army_factionalism
+	}
+
+	ai_national_focuses = {
+		RUS_science_of_marxism
+		RUS_chamber_of_unions
+		RUS_self_determination
+		RUS_defencism
+		RUS_eastern_vanguard
+		RUS_each_according_ability
+		RUS_labour_and_defence
+		RUS_agrarian_industrialisation
+		RUS_municipalisation_of_farms
+		RUS_eser_deal
+		RUS_state_surveillance
+		RUS_decentralised_planning
+		RUS_workers_coalition_dialogue
+		RUS_victory_of_socialism
+		RUS_countryside_concession
+		RUS_devolution_party
+		RUS_mend_marxist_rift
+		RUS_urban_housing_projects
+		RUS_worker_and_peasant
+		RUS_academy_of_sciences
+		RUS_encourage_innovation
+		RUS_comrades_abroad
+		RUS_address_the_army
+		RUS_military_production
+		RUS_rehabilitate_red_army
+		RUS_end_army_factionalism
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_kamenev_plan = {
+	name = "RUS_kamenev_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_kamenev_ai
+		has_completed_focus = RUS_syndicalists
+	}
+	abort = {
+		has_completed_focus = RUS_end_army_factionalism
+	}
+
+	ai_national_focuses = {
+		RUS_science_of_marxism
+		RUS_chamber_of_unions
+		RUS_self_determination
+		RUS_defencism
+		RUS_eastern_vanguard
+		RUS_each_according_ability
+		RUS_labour_and_defence
+		RUS_agrarian_industrialisation
+		RUS_municipalisation_of_farms
+		RUS_eser_deal
+		RUS_state_surveillance
+		RUS_planning_directory
+		RUS_dictatorship_proletariat
+		RUS_taking_over_vtssps
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences
+		RUS_invite_sverdlov
+		RUS_proletarian_consciousness
+		RUS_law_on_unions
+		RUS_red_intelligentsia
+		RUS_technocratic_syndicalism
+		RUS_comrades_abroad
+		RUS_address_the_army
+		RUS_military_production
+		RUS_rehabilitate_red_army
+		RUS_end_army_factionalism
+
+	}
+	ideas = {
+		RUS_aleksandr_elyashevich = -1000
+		RUS_boris_kamkov = -1000
+		RUS_vladimir_karelin = -1000
+		RUS_aleksandr_finn_yenotayevsky = -1000
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_zinovyev_plan = {
+	name = "RUS_zinovyev_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_zinovyev_ai
+		has_completed_focus = RUS_syndicalists
+	}
+	abort = {
+		has_completed_focus = RUS_preserve_revolution_within
+	}
+
+	ai_national_focuses = {
+		RUS_science_of_marxism
+		RUS_chamber_of_unions
+		RUS_self_determination
+		RUS_defencism
+		RUS_eastern_vanguard
+		RUS_each_according_ability
+		RUS_labour_and_defence
+		RUS_agrarian_industrialisation
+		RUS_municipalisation_of_farms
+		RUS_eser_deal
+		RUS_state_surveillance
+		RUS_planning_directory
+		RUS_democratic_dictatorship
+		RUS_taking_over_vtssps
+		RUS_invite_sverdlov
+		RUS_urban_housing_projects
+		RUS_law_on_unions
+		RUS_academy_of_sciences
+		RUS_encourage_collectivisation
+		RUS_red_intelligentsia
+		RUS_bolshevik_gamble
+		RUS_comrades_abroad
+		RUS_address_the_army
+		RUS_military_production
+		RUS_rehabilitate_red_army
+		RUS_end_army_factionalism
+		RUS_preserve_revolution_within
+
+	}
+	ideas = {
+		RUS_aleksandr_elyashevich = -1000
+		RUS_boris_kamkov = -1000
+		RUS_vladimir_karelin = -1000
+		RUS_aleksandr_finn_yenotayevsky = -1000
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_sulimov_plan = {			#mod
+	name = "RUS_sulimov_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_sulimov_ai
+		has_completed_focus = RUS_syndicalists
+	}
+	abort = {
+		date > 1940.1.1
+	}
+
+	ai_national_focuses = {
+		RUS_science_of_marxism
+		RUS_chamber_of_unions
+		RUS_self_determination
+		RUS_defencism
+		RUS_eastern_vanguard
+		RUS_each_according_ability
+		RUS_labour_and_defence
+		RUS_agrarian_industrialisation
+		RUS_municipalisation_of_farms
+		RUS_eser_deal
+		RUS_state_surveillance
+		RUS_decentralised_planning
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences
+		RUS_workers_coalition_dialogue
+		RUS_protect_revolution
+		RUS_formalise_emergency_powers
+		RUS_prepare_war_machine
+		RUS_comrades_abroad
+		RUS_address_the_army
+		RUS_military_production
+		RUS_update_equipment
+		#RUS_artillery_production
+		RUS_rehabilitate_red_army
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_titov_plan_1 = {
+	name = "RUS_titov_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_rdp_ai
+		has_country_flag = RUS_titov_ai
+		if = {
+			limit = { NOT = { has_government = paternal_autocrat } }
+			is_in_coalition_with_social_liberal = yes
+		}
+		NOT = { has_government = national_populist }
+		has_completed_focus = RUS_end_vilnius_agreement
+	}
+	abort = {
+		has_completed_focus = RUS_coalition_of_idealists
+	}
+	ai_national_focuses = {
+		RUS_relief_work
+		RUS_privatisation
+		RUS_maintain_strong_executive
+		RUS_sponsor_belgrade
+		RUS_urban_housing_projects
+		RUS_new_russian_capitalism
+		RUS_controlling_the_military
+		RUS_republicanisation_of_army
+		RUS_progressive_literature_clubs
+		RUS_democratic_education
+		RUS_legal_reform
+		RUS_sorokin_reforms
+		RUS_franco_russian_treaty
+		RUS_against_radicalism
+		RUS_democratisation_of_artels
+		RUS_restrict_foreign_business
+		RUS_trade
+		RUS_coalition_of_idealists
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_titov_plan_2 = {
+	name = "RUS_titov_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_rdp_ai
+		has_country_flag = RUS_titov_ai
+		if = {
+			limit = { NOT = { has_government = paternal_autocrat } }
+			is_in_coalition_with_market_liberal = yes
+		}
+		NOT = { has_government = national_populist }
+		has_completed_focus = RUS_end_vilnius_agreement
+	}
+	abort = {
+		has_completed_focus = RUS_coalition_of_idealists
+	}
+	ai_national_focuses = {
+		RUS_relief_work
+		RUS_privatisation
+		RUS_maintain_strong_executive
+		RUS_sponsor_belgrade
+		RUS_urban_housing_projects
+		RUS_goseko
+		RUS_controlling_the_military
+		RUS_republicanisation_of_army
+		RUS_progressive_literature_clubs
+		RUS_democratic_education
+		RUS_franco_russian_treaty
+		RUS_against_radicalism
+		RUS_democratisation_of_artels
+		RUS_restrict_foreign_business
+		RUS_empower_autonomies
+		RUS_legal_reform
+		RUS_tripartite_labour_negotiation
+		RUS_sorokin_reforms
+		RUS_coalition_of_idealists
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_sr_empire_plan = {
+	name = "RUS_sr_empire_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_sr_ai
+		has_country_flag = RUS_empire_ai
+		has_government = social_liberal
+		has_completed_focus = RUS_end_vilnius_agreement
+	}
+	abort = {
+		has_completed_focus = RUS_trade
+	}
+	ai_national_focuses = {
+		RUS_sponsor_belgrade
+		RUS_new_russian_capitalism
+		RUS_win_back_peasants
+		RUS_promote_grassroots_business
+		RUS_labour_democracy
+		RUS_all-russian_equality
+		RUS_progressive_literature_clubs
+		RUS_democratic_education
+		RUS_legal_reform
+		RUS_coalition_of_idealists
+		RUS_trade
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_savinkov_old_svobodnik_or_ideocrat_plan = {
+	name = "RUS_savinkov_old_svobodnik_or_ideocrat_plan"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_savinkov_ai
+		OR = {
+			has_country_flag = RUS_ideocrat_ai
+			has_country_flag = RUS_old_svobodnik_ai
+		}
+		has_government = national_populist
+	}
+	abort = {
+		has_completed_focus = RUS_academy_of_sciences
+	}
+	ai_national_focuses = {
+		RUS_address_the_army
+		RUS_control_supreme_court
+		RUS_establish_the_VES
+		RUS_voskhod
+		RUS_artelizatsiya
+		RUS_third_europe
+		RUS_end_vilnius_agreement
+		RUS_sponsor_belgrade			#I don't like help Serbia, but it's unfriendly
+		RUS_franco_russian_treaty
+		RUS_savinkov_constitution
+		RUS_undercut_monarchists
+		RUS_necessary_revenge
+		RUS_declare_russian_state
+		RUS_vanguard_of_knights_of_terror
+		RUS_gosstrazha
+		#RUS_artelizatsiya					#move fifth
+		RUS_science_of_victory				#AI use it will be strongest, because AI like artillery
+		#RUS_military_production
+		RUS_inspect_VMFR
+		RUS_permanent_stavka
+		RUS_academy_of_black_epaulettes
+		RUS_labour_conscription
+		RUS_teleological_planning
+		RUS_relief_work
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences		#5th research slot
+	}
+	focus_factors = {
+		RUS_expand_okhrana = 10000
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_savinkov_solidarist_plan = {
+	name = "RUS_savinkov_solidarist_plan"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_savinkov_ai
+		has_country_flag = RUS_solidarist_ai
+		has_government = national_populist
+	}
+	abort = {
+		has_completed_focus = RUS_academy_of_sciences
+	}
+	ai_national_focuses = {
+		RUS_address_the_army
+		RUS_control_supreme_court
+		RUS_establish_the_VES
+		RUS_voskhod
+		RUS_artelizatsiya
+		RUS_third_europe
+		RUS_end_vilnius_agreement
+		RUS_sponsor_belgrade			#I don't like help Serbia, but it's unfriendly
+		RUS_franco_russian_treaty
+		RUS_savinkov_constitution
+		RUS_undercut_monarchists
+		RUS_necessary_revenge
+		RUS_declare_russian_state
+		RUS_vanguard_of_knights_of_terror
+		RUS_gosstrazha
+		RUS_science_of_victory			#AI use it will be strongest, because AI like artillery
+		#RUS_military_production
+		RUS_inspect_VMFR
+		RUS_permanent_stavka
+		RUS_academy_of_black_epaulettes
+		RUS_labour_conscription
+		RUS_solidarist_representation
+		RUS_relief_work
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences			#5th research slot
+	}
+	focus_factors = {
+		RUS_expand_okhrana = 1000
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_finish_science_of_victory_plan = {
+	name = "RUS_finish_science_of_victory_plan"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_savinkov_ai
+		has_completed_focus = RUS_motorisation
+		date > 1939.1.1
+	}
+	abort = {
+		OR = {
+			has_completed_focus = RUS_battle_of_destruction
+			second_weltkrieg_can_start = yes
+		}
+	}
+	ai_national_focuses = {
+		RUS_hammer_of_suvorov
+		RUS_russian_auftragstaktik
+		RUS_reform_yunker_schools
+		RUS_unity_of_doctrine
+		RUS_operation_yekaterina
+		RUS_maskirovka
+		RUS_battle_of_destruction
+	}
+}
+
+RUS_sr_rikhter_plan = {
+	name = "RUS_sr_rikhter_plan"
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		has_country_flag = RUS_sr_ai
+		has_country_flag = RUS_rikhter_ai
+		has_government = social_liberal
+		has_completed_focus = RUS_end_vilnius_agreement
+	}
+	abort = {
+		has_completed_focus = RUS_labour_democracy
+	}
+	ai_national_focuses = {
+		RUS_sponsor_belgrade
+		RUS_new_russian_capitalism
+		RUS_controlling_the_military
+		RUS_republicanisation_of_army
+		RUS_progressive_literature_clubs
+		RUS_democratic_education
+		#RUS_legal_reform
+		RUS_against_radicalism
+		RUS_democratisation_of_artels
+		RUS_woo_spiridonova
+		#RUS_win_back_peasants
+		#RUS_promote_grassroots_business
+		#RUS_all-russian_equality
+		#RUS_coalition_of_idealists
+		#RUS_trade
+		#RUS_narodovolets
+		#RUS_labour_democracy
+	}
+	focus_factors = {
+		RUS_legal_reform = 10
+		RUS_win_back_peasants = 10
+		RUS_promote_grassroots_business = 10
+		RUS_all-russian_equality = 10
+		#RUS_coalition_of_idealists = 10
+		RUS_trade = 10
+		RUS_narodovolets = 10
+		RUS_labour_democracy = 10
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_moscow_economic_council_ASAP = {
+	name = "RUS_moscow_economic_council"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		NOT = { has_country_flag = RUS_socialist_ai }
+		is_faction_leader = yes
+		num_faction_members > 2
+		RUS_has_black_monday = no
+		check_variable = { RUS_power_projection > 14 }
+	}
+	abort = {
+		has_completed_focus = RUS_moscow_economic_council
+	}
+	ai_national_focuses = {
+		RUS_moscow_economic_council
+	}
+	weight = {
+		factor = 2.0
+	}
+}
+
+RUS_ally_baltic = {
+	name = "RUS_ally_baltic"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1938.1.1
+		NOT = { has_country_flag = RUS_socialist_ai }
+		OR = {
+			AND = {
+				country_exists = EST
+				EST = { is_in_faction = no }
+			}
+			LAT = {
+				exists = yes
+				has_socialist_government = no
+			}
+			FIN = {
+				is_in_faction = no
+			}
+			LIT = {
+				is_in_faction = no
+			}
+		}
+	}
+	abort = {
+		has_completed_focus = RUS_petrograd_security
+	}
+	focus_factors = {
+		RUS_petrograd_security = 1000
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_ally_caucasus = {
+	name = "RUS_ally_caucasus"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1938.1.1
+		NOT = { has_country_flag = RUS_socialist_ai }
+		GEO = {
+			is_in_faction = no
+		}
+	}
+	abort = {
+		has_completed_focus = RUS_caucasus
+	}
+	focus_factors = {
+		RUS_caucasus = 1000
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_army_science_of_victory_ASAP = {
+	name = "RUS_army_science_of_victory"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1937.10.1
+		NOT = { has_country_flag = RUS_socialist_ai }
+		has_completed_focus = RUS_science_of_victory
+		NOT = { has_completed_focus = RUS_permanent_stavka }
+	}
+	abort = {
+		has_completed_focus = RUS_permanent_stavka
+	}
+	ai_national_focuses = {
+		RUS_permanent_stavka
+	}
+	weight = {
+		factor = 5.0
+	}
+}
+
+RUS_get_5th_research_slot = {
+	name = "RUS_get_5th_research_slot"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1938.1.1
+		NOT = { has_completed_focus = RUS_academy_of_sciences }
+		NOT = { has_country_flag = RUS_socialist_ai }		#RUS socialist has its own plan get 5th research slot
+	}
+	abort = {
+		has_completed_focus = RUS_academy_of_sciences
+	}
+	ai_national_focuses = {
+		RUS_relief_work
+		RUS_urban_housing_projects
+		RUS_academy_of_sciences			#5th research slot
+	}
+	weight = {
+		factor = 2.0
+	}
+}
+
+RUS_complete_industry_national_focus = {
+	name = "RUS_complete_industry_national_focus"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1938.1.1
+		OR = {
+			political_power_daily > 2.8
+			date > 1941.1.1
+			has_political_power > 250
+		}
+		has_completed_focus = RUS_academy_of_sciences			#5th research slot
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_kamenev_ai
+					has_country_flag = RUS_zinovyev_ai
+				}
+				has_completed_focus = RUS_taking_over_vtssps
+			}
+		}
+		OR = {
+			NOT = { has_completed_focus = RUS_industrialise_eastern_europe }
+			NOT = { has_completed_focus = RUS_industrialise_urals }
+			NOT = { has_completed_focus = RUS_industrialise_siberia }
+		}
+	}
+	abort = {
+		OR = {
+			AND = {
+				has_completed_focus = RUS_industrialise_eastern_europe
+				has_completed_focus = RUS_industrialise_urals
+				has_completed_focus = RUS_industrialise_siberia
+			}
+			political_power_daily < 2.8
+		}
+	}
+	ai_national_focuses = {
+		RUS_modernise_transsiberian
+		RUS_industrialise_eastern_europe
+		RUS_industrialise_urals
+		RUS_industrialise_siberia
+	}
+	weight = {
+		factor = 2.0
+	}
+}
+
+RUS_non_socialist_path_should_make_army_decision_ASAP = {
+	name = "RUS_non_socialist_path_should_make_army_decision_ASAP"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1937.9.1
+		NOT = { has_country_flag = RUS_socialist_ai }
+		NOT = { has_completed_focus = RUS_spirit_of_victory }
+		NOT = { has_completed_focus = RUS_science_of_victory }
+	}
+	abort = {
+		OR = {
+			has_completed_focus = RUS_spirit_of_victory
+			has_completed_focus = RUS_science_of_victory
+		}
+	}
+	weight = {
+		factor = 2.0
+	}
+	focus_factors = {
+		RUS_spirit_of_victory = 1000
+		RUS_science_of_victory = 1000
+	}
+}
+
+RUS_get_an_air_facility_by_national_focus = {
+	name = "RUS_get_an_air_facility_by_national_focus"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1938.6.1
+		air_facility < 1 # one is enough
+	}
+	abort = {
+		NOT = { air_facility < 1 }
+	}
+	ai_national_focuses = {
+		RUS_military_production
+		RUS_nizhegorodsky_avtomobilny_focus
+		RUS_expand_ird
+	}
+	#focus_factors = {
+	#	RUS_military_production = 1000
+	#	RUS_nizhegorodsky_avtomobilny_focus = 1000
+	#	RUS_expand_ird = 1000
+	#}
+	weight = {
+		factor = 2.0
+	}
+}
+
+RUS_non_socialist_path_solve_center_asia_question = {
+	name = "RUS_non_socialist_path_solve_center_asia_question"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		date > 1938.1.1
+		has_socialist_government = no
+		has_idea = RUS_kazakh_unrest
+	}
+	abort = {
+		NOT = { has_idea = RUS_kazakh_unrest }
+	}
+	ai_national_focuses = {
+		RUS_annex_the_bandit_states
+		RUS_pacify_the_frontier
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+
+RUS_no_useful_focus_list = {
+	name = "RUS_no_useful_focus_list"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		always = yes
+	}
+	abort = {
+		date > 1940.1.1
+	}
+	weight = {
+		factor = 10.0
+	}
+	focus_factors = {
+		RUS_american_revolution = 0
+		RUS_liberate_central_asia = 0
+		RUS_the_american_ice_march = 0
+		RUS_white_sun_of_desert = 0
+		#RUS_restrict_foreign_business = 0
+		RUS_press_controls = 0
+	}
+}
+
+RUS_choose_more_tank = {		#If normal AI can build more total tank IC than total artillery IC, then use this plan
+	name = "RUS choose more tank"
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		always = yes
+	}
+	abort = {
+		has_completed_focus = RUS_motorisation
+	}
+	weight = {
+		factor = 2.0
+	}
+	focus_factors = {
+		RUS_nizhegorodsky_avtomobilny_focus = 100
+		RUS_motorisation = 100
+		RUS_artillery_production = 0
+	}
+}
+

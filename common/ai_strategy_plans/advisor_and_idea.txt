@@ -1,0 +1,1074 @@
+ai_choose_better_advisor_plan = {
+    name = "AI choose better advisor plan"
+    desc = "We like use economic, industrial and military production advisors."
+    allowed = {
+		NOT = {
+            original_tag = GER
+            original_tag = RUS
+        }
+	}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+		amount_taken_ideas = {
+            amount < 3
+            slots = { political_advisor }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        KR_happy_amateur = 2
+        KR_naive_optimist = 2
+        KR_agricultural_economist = 10
+        KR_austere_finance_advocate = 10
+        KR_bank_president = 3
+        KR_collectivisation_specialist = 10
+        KR_council_communist = 2
+        KR_economic_reformer = 3
+        KR_industrialiser = 20
+        KR_inflation_finance_advocate = 2
+        KR_interventionist_economist = 3
+        KR_laissez_faire_capitalist = 5
+        KR_mixed_economy_proponent = 20
+        KR_traditionalist_economist = 15
+        KR_adventurous_daredevil = 2
+        KR_air_superiority_proponent = 12
+        KR_armaments_organiser = 15
+        KR_battlefield_support_proponent = 12
+        KR_battlefleet_proponent = 12
+        KR_carrier_proponent = 12
+        KR_general_staffer = 2
+        KR_infantry_proponent = 12
+        KR_naval_aviation_proponent = 12
+        KR_old_admiral = 2
+        KR_old_air_marshal = 2
+        KR_old_general = 2
+        KR_reformist_soldier = 3
+        KR_respected_war_hero = 3
+        KR_strategic_destruction_proponent = 12
+        KR_submarine_proponent = 12
+        KR_education_reformer = 5
+        KR_technocrat = 20
+        KR_theoretical_scientist = 2
+        KR_captain_of_industry = 5
+        KR_war_industrialist = 20
+        KR_ambitious_union_boss = 3
+        KR_administrative_genius = 15
+        KR_corporate_suit = 3
+        KR_head_of_intelligence = 3
+        KR_health_and_safety_adherent = 2
+        KR_resource_industrialist = 2
+        KR_shipping_magnate = 2
+        KR_social_revolutionary = 2
+        KR_steel_magnate = 3
+        KR_chief_justice = 15
+        KR_stylistic_architect = 20
+        KR_medical_expert = 2
+        KR_landeswehr_interest_group = 18
+        ### BHU ###
+        KR_chogyal_of_sikkim = 20
+        KR_master_quartermaster = 15
+        KR_je_khenpo = 5
+        ### BLR ###
+        KR_mtsg_chair = 5
+        ### BUK ###
+        KR_tireless_meddler = 2
+        KR_revolutionary_pioneer = 2
+        KR_patron_of_progressives = 2
+        KR_islamic_modernist = 20
+        KR_father_of_the_tajiks = 2
+        ### BUL ###
+        KR_etatist_ideologue = 10
+        KR_zveno_mastermind = 10
+        ### CAN ###
+        KR_minister_of_everything = 20
+        ### CEY ###
+        CEY_genteel_historian = 2
+        ### CHI ###
+        KR_state_capitalist = 2
+        ### GBR ###
+        GBR_germanophobic_businessman = 5
+        ### GER ###
+        KR_left_wing_theoretician = 5
+        KR_foreign_affairs_expert = 2
+        KR_marxist_economist = 20
+        KR_heer_advocate = 12
+        KR_tank_advocate = 15
+        KR_head_of_kw_society = 5
+        KR_prussian_silent_nonpartisan = 15
+        KR_rathenauplan_advocate = 12
+        KR_tarnow_baade_advocate = 10
+        KR_adgb_chairman = 10
+        KR_yellow_unionist = 10
+        KR_spartanist_socialist = 20
+        KR_bridge = 15
+        KR_autarky_proponent = 15
+        KR_socialist_economist = 15
+        KR_catholic_unionist = 15
+        ### HNN ###
+        KR_the_executioner = 3
+        KR_king_of_xiangxi = 20
+        KR_king_of_xiangxi_1 = 25
+        ### INC ###
+        INC_rent_maintained_egalitarian = 10
+        ### IRE ###
+        KR_agrarian_firebrand = 5
+        KR_passionate_feminist_2 = 3
+        ### JAP ###
+        KR_governor_of_bank_of_japan = 15
+        ### KAZ ###
+        KR_kemalist_visionary = 10
+        KR_liberator_of_captive_turks = 5
+        KR_moderniser = 20
+        ### LEC ###
+        KR_nationalist_industrialist = 15
+        KR_enlightened_academic = 5
+        KR_reformist_administrator = 3
+        ### LIT ###
+        KR_daimler_benz_engineer = 15
+        ### NFA
+        KR_the_pilot = 10
+        KR_staunch_corporatist = 5
+        KR_centrist_educator = 3
+        KR_patriotic_socialist = 5
+        ### PAP ###
+        KR_pious_entrepreneur = 20
+        ### PER ###
+        KR_red_star = 15
+        ### POL ###
+        KR_folk_researcher = 2
+        KR_president_of_lewiatan = 15
+        ### QIE ###
+        KR_hero_of_chinese_liberalism = 20
+        KR_conductor_of_the_banking_clans = 20
+        KR_devout_constitutionalist = 10
+        KR_leftist_lawyer = 15
+        KR_detested_educator = 5
+        QIE_king_of_baoding = 10
+        QIE_king_of_baoding_2 = 15
+        QIE_automotive_innovator = 10
+        ### RAJ ###
+        KR_aga_khan_advisor_trait = 15
+        ### RUS ###
+        KR_dynamic_moderniser = 15
+        KR_teleological_planner = 20
+        KR_cooperatives_proponent_steinberg = 15
+        KR_king_of_artillery = 15
+        KR_eurasianist_theorist = 2
+        KR_red_countess = 2
+        KR_banker_prince = 10
+        KR_communist_syndicalist = 15
+        KR_young_firebrand = 3
+        KR_socialist_realist = 2
+        KR_statistician_economist = 20
+        KR_union_advocate = 10
+        KR_peasant_populist_2 = 10
+        KR_market_socialist = 15
+        ### SAF ###
+        SAF_industrial_electrifier = 20
+        SAF_orange_administrator = 20
+        SAF_political_pioneer = 15
+        SAF_administrator_of_south_rhodesia = 10
+        ### SCO ###
+        KR_ambitious_engineer = 20
+        KR_cooperative_advocate = 15
+        ### SER ###
+        KR_socialism_proponent = 20
+        KR_conspiracy_puppet = 10
+        KR_republican_firebrand = 5
+        ### SRI ###
+        KR_nuclear_research_group = 5
+        ### SZC ###
+        KR_gentleman_polymath_sic = 5
+        KR_establishment_navigator_sic =10
+        ### TRK ###
+        KR_worldly_intellectual = 10
+        KR_responsible_russian = 10
+        KR_responsible_russian_2 = 15
+        KR_tobacco_baron = 15
+        KR_tobacco_baron_2 = 20
+        KR_language_reformer = 15
+        ### UKR ###
+        KR_representatives_of_protofis_1 = 10
+        KR_representatives_of_protofis_2 = 10
+        KR_exceptional_acamedician = 5
+        KR_establishment_navigator = 8
+        KR_cooperatives_proponent = 15
+        KR_socialist_moderate = 15
+        KR_collectocrat = 10
+        KR_commissioner_of_poale_zion = 20
+        KR_mathematical_pioneer = 10
+        KR_marxist_doctrinaire = 20
+        KR_cooperative_advocate_2 = 10
+        KR_agricultural_economist_2 = 10
+        KR_marxist_doctrinaire_2 = 20
+        ### USA ###
+        KR_agrarian_expert = 10
+        KR_catholic_anarchist = 10
+        KR_compassionate_priest = 10
+        KR_master_engineer = 20
+        KR_father_of_the_assembly_line = 15
+        ### YUN ###
+        YUN_defence_commissioner_of_kunming = 6
+	}
+}
+
+ai_choose_better_company_plan = {
+    name = "AI choose better company plan"
+    desc = "We like use industrial manufacturer company."
+    allowed = {
+		NOT = {
+            original_tag = GER
+            original_tag = RUS
+        }
+	}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+		amount_taken_ideas = {
+            amount < 1
+            slots = { industrial_concern }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        industrial_manufacturer = 30
+        construction_company = 8
+        mining_company = 5
+        steelworks = 5
+	}
+}
+
+ai_choose_army_chief_plan = {
+    name = "AI choose army chief plan"
+    desc = "AI should choose army chief plan first, very very high priority! To choose army doctrine and get the mastery"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        amount_taken_ideas = {
+            amount < 1
+            slots = { army_chief }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        KR_army_chief_defensive_1 = 20000
+        KR_army_chief_defensive_2 = 30000
+        KR_army_chief_defensive_3 = 40000
+        KR_army_chief_offensive_1 = 20000
+        KR_army_chief_offensive_2 = 30000
+        KR_army_chief_offensive_3 = 40000
+        KR_army_chief_old_guard = 2000
+        KR_army_chief_drill_1 = 10000
+        KR_army_chief_drill_2 = 20000
+        KR_army_chief_drill_3 = 30000
+        KR_army_chief_reform_1 = 2000
+        KR_army_chief_reform_2 = 2000
+        KR_army_chief_reform_3 = 2000
+        KR_army_chief_organisational_1 = 20000
+        KR_army_chief_organisational_2 = 30000
+        KR_army_chief_organisational_3 = 40000
+        KR_army_chief_planning_1 = 20000
+        KR_army_chief_planning_2 = 30000
+        KR_army_chief_planning_3 = 40000
+        KR_army_chief_morale_1 = 20000
+        KR_army_chief_morale_2 = 30000
+        KR_army_chief_morale_3 = 40000
+        KR_army_chief_manoeuvre_1 = 10000
+        KR_army_chief_manoeuvre_2 = 10000
+        KR_army_chief_manoeuvre_3 = 10000
+        KR_army_chief_entrenchment_1 = 10000
+        KR_army_chief_entrenchment_2 = 10000
+        KR_army_chief_entrenchment_3 = 10000
+        KR_army_chief_imperial_commissioner = 30000
+        KR_resented_attache = 10000
+        KR_marshal_of_tianjin = 30000
+        RUS_tsar_maker = 10000
+        RUS_court_schemer = 10000
+        KR_army_leadership_kornilov = 50000
+        KR_army_management_2 = 30000
+        KR_army_breakthrough_2 = 30000
+        KR_army_chief_kurbashi = 30000
+        KR_army_chief_old_hussar = 10000
+	}
+}
+
+ai_choose_navy_chief_plan = {
+    name = "AI choose navy chief plan"
+    desc = "Navy is no useful in hoi4."
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        amount_taken_ideas = {
+            amount < 1
+            slots = { navy_chief }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {           # navy is unimportant in hoi4.
+        KR_navy_chief_naval_aviation_1 = 1
+        KR_navy_chief_naval_aviation_2 = 1
+        KR_navy_chief_naval_aviation_3 = 1
+        KR_navy_chief_decisive_battle_1 = 1
+        KR_navy_chief_decisive_battle_2 = 1
+        KR_navy_chief_decisive_battle_3 = 1
+        KR_navy_chief_commerce_raiding_1 = 1
+        KR_navy_chief_commerce_raiding_2 = 1
+        KR_navy_chief_commerce_raiding_3 = 1
+        KR_navy_chief_old_guard = 0.2
+        KR_navy_chief_reform_1 = 0.2
+        KR_navy_chief_reform_2 = 0.2
+        KR_navy_chief_reform_3 = 0.2
+        KR_navy_chief_manoeuvre_1 = 1
+        KR_navy_chief_manoeuvre_2 = 1
+        KR_navy_chief_manoeuvre_3 = 1
+        KR_navy_chief_navy_council = 0.2
+        KR_navy_leadership_kolchak = 1
+        KR_opportunistic_naval_reformer = 1
+	}
+}
+
+ai_choose_air_chief_plan = {
+    name = "AI choose air chief plan"
+    desc = "choose air chief to help army."
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        amount_taken_ideas = {
+            amount < 1
+            slots = { air_chief }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        KR_air_chief_reform_1 = 0.2
+        KR_air_chief_reform_2 = 0.2
+        KR_air_chief_reform_3 = 0.2
+        KR_air_chief_safety_1 = 1
+        KR_air_chief_safety_2 = 1
+        KR_air_chief_safety_3 = 1
+        KR_air_chief_old_guard = 0.2
+        KR_air_chief_night_operations_1 = 1
+        KR_air_chief_night_operations_2 = 1
+        KR_air_chief_night_operations_3 = 1
+        KR_air_chief_ground_support_1 = 1
+        KR_air_chief_ground_support_2 = 2
+        KR_air_chief_ground_support_3 = 3
+        KR_air_chief_all_weather_1 = 1
+        KR_air_chief_all_weather_2 = 1
+        KR_air_chief_all_weather_3 = 1
+        KR_air_chief_pursuit_doctrine_1 = 1
+        KR_air_chief_pursuit_doctrine_2 = 1
+        KR_air_chief_pursuit_doctrine_3 = 1
+        KR_air_chief_air_council = 0.2
+        KR_air_chief_red_baron = 2
+        KR_air_chief_strategic_bomber = 1
+	}
+}
+
+ai_dont_choose_high_command_early_plan = {
+    name = "AI dont choose high command early plan"
+    desc = "Dont choose high command early, we need use pp to other thing."
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+		has_political_power < 250
+        date < 1939.1.1
+		NOT = { any_enemy_country = { ic_ratio = { tag = ROOT ratio > 0.25 } } }
+        amount_taken_ideas = {
+            amount < 3
+            slots = { high_command }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        KR_MHC_entrenchment_1 = 0
+        KR_MHC_entrenchment_2 = 0
+        KR_MHC_entrenchment_3 = 0
+        KR_MHC_armoured_1 = 0
+        KR_MHC_armoured_2 = 0
+        KR_MHC_armoured_3 = 0
+        KR_MHC_artillery_1 = 0
+        KR_MHC_artillery_2 = 0
+        KR_MHC_artillery_3 = 0
+        KR_MHC_infantry_1 = 0
+        KR_MHC_infantry_2 = 0
+        KR_MHC_infantry_3 = 0
+        KR_MHC_commando_1 = 0
+        KR_MHC_commando_2 = 0
+        KR_MHC_commando_3 = 0
+        KR_MHC_cavalry_1 = 0
+        KR_MHC_cavalry_2 = 0
+        KR_MHC_cavalry_3 = 0
+        KR_MHC_CombinedArms_1 = 0
+        KR_MHC_CombinedArms_2 = 0
+        KR_MHC_CombinedArms_3 = 0
+        KR_MHC_army_regrouping_1 = 0
+        KR_MHC_army_regrouping_2 = 0
+        KR_MHC_army_regrouping_3 = 0
+        KR_MHC_concealment_1 = 0
+        KR_MHC_concealment_2 = 0
+        KR_MHC_concealment_3 = 0
+        KR_MHC_army_logistics_1 = 0
+        KR_MHC_army_logistics_2 = 0
+        KR_MHC_army_logistics_3 = 0
+        KR_MHC_army_radio_intelligence_1 = 0
+        KR_MHC_army_radio_intelligence_2 = 0
+        KR_MHC_army_radio_intelligence_3 = 0
+        KR_MHC_army_surveyor_1 = 0
+        KR_MHC_army_surveyor_2 = 0
+        KR_MHC_army_surveyor_3 = 0
+        KR_MHC_army_engineering_1 = 0
+        KR_MHC_army_engineering_2 = 0
+        KR_MHC_army_engineering_3 = 0
+        KR_MHC_army_staffer_1 = 0
+        KR_MHC_army_staffer_2 = 0
+        KR_MHC_army_staffer_3 = 0
+        KR_MHC_irregular_1 = 0
+        KR_MHC_irregular_2 = 0
+        KR_MHC_irregular_3 = 0
+        KR_MHC_anti_submarine_1 = 0
+        KR_MHC_anti_submarine_2 = 0
+        KR_MHC_anti_submarine_3 = 0
+        KR_MHC_naval_air_defence_1 = 0
+        KR_MHC_naval_air_defence_2 = 0
+        KR_MHC_naval_air_defence_3 = 0
+        KR_MHC_fleet_logistics_1 = 0
+        KR_MHC_fleet_logistics_2 = 0
+        KR_MHC_fleet_logistics_3 = 0
+        KR_MHC_amphibious_assault_1 = 0
+        KR_MHC_amphibious_assault_2 = 0
+        KR_MHC_amphibious_assault_3 = 0
+        KR_MHC_submarine_1 = 0
+        KR_MHC_submarine_2 = 0
+        KR_MHC_submarine_3 = 0
+        KR_MHC_capital_ship_1 = 0
+        KR_MHC_capital_ship_2 = 0
+        KR_MHC_capital_ship_3 = 0
+        KR_MHC_screen_1 = 0
+        KR_MHC_screen_2 = 0
+        KR_MHC_screen_3 = 0
+        KR_MHC_carrier_1 = 0
+        KR_MHC_carrier_2 = 0
+        KR_MHC_carrier_3 = 0
+        KR_MHC_navy_council = 0
+        KR_MHC_air_combat_training_1 = 0
+        KR_MHC_air_combat_training_2 = 0
+        KR_MHC_air_combat_training_3 = 0
+        KR_MHC_naval_strike_1 = 0
+        KR_MHC_naval_strike_2 = 0
+        KR_MHC_naval_strike_3 = 0
+        KR_MHC_bomber_interception_1 = 0
+        KR_MHC_bomber_interception_2 = 0
+        KR_MHC_bomber_interception_3 = 0
+        KR_MHC_air_superiority_1 = 0
+        KR_MHC_air_superiority_2 = 0
+        KR_MHC_air_superiority_3 = 0
+        KR_MHC_close_air_support_1 = 0
+        KR_MHC_close_air_support_2 = 0
+        KR_MHC_close_air_support_3 = 0
+        KR_MHC_strategic_bombing_1 = 0
+        KR_MHC_strategic_bombing_2 = 0
+        KR_MHC_strategic_bombing_3 = 0
+        KR_MHC_tactical_bombing_1 = 0
+        KR_MHC_tactical_bombing_2 = 0
+        KR_MHC_tactical_bombing_3 = 0
+        KR_MHC_airborne_1 = 0
+        KR_MHC_airborne_2 = 0
+        KR_MHC_airborne_3 = 0
+        KR_MHC_pilot_training_1 = 0
+        KR_MHC_pilot_training_2 = 0
+        KR_MHC_pilot_training_3 = 0
+        KR_MHC_air_council = 0
+        KR_MHC_maknovite = 0
+        KR_MHC_propaganda = 0
+        KR_MHC_chief_otaman = 0
+        KR_MHC_chief_otaman_2 = 0
+        KR_MHC_chief_otaman_3 = 0
+        KR_MHC_chief_otaman_4 = 0
+        KR_shock_assault_2 = 0
+        KR_head_of_staff_2 = 0
+        KR_ataman_high_command_2 = 0
+        RUS_rival_commander = 0
+        KR_MHC_organiser = 0
+	}
+    weight = {
+		factor = 2.0
+	}
+}
+
+ai_choose_high_command_plan_normal = {
+    name = "AI choose high command plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+		OR = {
+            has_political_power > 250
+            date > 1939.1.1
+            any_enemy_country = { ic_ratio = { tag = ROOT ratio > 0.25 } }
+        }
+        amount_taken_ideas = {
+            amount < 3
+            slots = { high_command }
+        }
+        NOT = { has_country_flag = country_already_challenge_mode }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        KR_MHC_entrenchment_1 = 0.5
+        KR_MHC_entrenchment_2 = 0.5
+        KR_MHC_entrenchment_3 = 0.5
+        KR_MHC_armoured_1 = 3
+        KR_MHC_armoured_2 = 4
+        KR_MHC_armoured_3 = 5
+        KR_MHC_artillery_1 = 0.5
+        KR_MHC_artillery_2 = 0.75
+        KR_MHC_artillery_3 = 1
+        KR_MHC_infantry_1 = 0.5
+        KR_MHC_infantry_2 = 0.75
+        KR_MHC_infantry_3 = 1
+        KR_MHC_commando_1 = 1.5
+        KR_MHC_commando_2 = 2
+        KR_MHC_commando_3 = 2.5
+        KR_MHC_cavalry_1 = 0.2
+        KR_MHC_cavalry_2 = 0.2
+        KR_MHC_cavalry_3 = 0.2
+        KR_MHC_CombinedArms_1 = 0.5
+        KR_MHC_CombinedArms_2 = 1
+        KR_MHC_CombinedArms_3 = 1.5
+        KR_MHC_army_regrouping_1 = 1.5
+        KR_MHC_army_regrouping_2 = 2
+        KR_MHC_army_regrouping_3 = 2.5
+        KR_MHC_concealment_1 = 1.5
+        KR_MHC_concealment_2 = 2
+        KR_MHC_concealment_3 = 2.5
+        KR_MHC_army_logistics_1 = 2
+        KR_MHC_army_logistics_2 = 2.5
+        KR_MHC_army_logistics_3 = 3
+        KR_MHC_army_radio_intelligence_1 = 0.5
+        KR_MHC_army_radio_intelligence_2 = 0.5
+        KR_MHC_army_radio_intelligence_3 = 0.5
+        KR_MHC_army_surveyor_1 = 0.5
+        KR_MHC_army_surveyor_2 = 0.5
+        KR_MHC_army_surveyor_3 = 0.5
+        KR_MHC_army_engineering_1 = 0.5
+        KR_MHC_army_engineering_2 = 0.5
+        KR_MHC_army_engineering_3 = 0.5
+        KR_MHC_army_staffer_1 = 0.5
+        KR_MHC_army_staffer_2 = 0.5
+        KR_MHC_army_staffer_3 = 0.5
+        KR_MHC_irregular_1 = 0.5
+        KR_MHC_irregular_2 = 0.5
+        KR_MHC_irregular_3 = 0.5
+        KR_MHC_anti_submarine_1 = 0.5
+        KR_MHC_anti_submarine_2 = 0.5
+        KR_MHC_anti_submarine_3 = 0.5
+        KR_MHC_naval_air_defence_1 = 0.5
+        KR_MHC_naval_air_defence_2 = 0.5
+        KR_MHC_naval_air_defence_3 = 0.5
+        KR_MHC_fleet_logistics_1 = 0.5
+        KR_MHC_fleet_logistics_2 = 0.5
+        KR_MHC_fleet_logistics_3 = 0.5
+        KR_MHC_amphibious_assault_1 = 0.5
+        KR_MHC_amphibious_assault_2 = 0.5
+        KR_MHC_amphibious_assault_3 = 0.5
+        KR_MHC_submarine_1 = 0.5
+        KR_MHC_submarine_2 = 0.5
+        KR_MHC_submarine_3 = 0.5
+        KR_MHC_capital_ship_1 = 0.5
+        KR_MHC_capital_ship_2 = 0.5
+        KR_MHC_capital_ship_3 = 0.5
+        KR_MHC_screen_1 = 0.5
+        KR_MHC_screen_2 = 0.5
+        KR_MHC_screen_3 = 0.5
+        KR_MHC_carrier_1 = 0.5
+        KR_MHC_carrier_2 = 0.5
+        KR_MHC_carrier_3 = 0.5
+        KR_MHC_navy_council = 0.5
+        KR_MHC_air_combat_training_1 = 0.5
+        KR_MHC_air_combat_training_2 = 0.5
+        KR_MHC_air_combat_training_3 = 0.5
+        KR_MHC_naval_strike_1 = 0.5
+        KR_MHC_naval_strike_2 = 0.5
+        KR_MHC_naval_strike_3 = 0.5
+        KR_MHC_bomber_interception_1 = 0.5
+        KR_MHC_bomber_interception_2 = 0.5
+        KR_MHC_bomber_interception_3 = 0.5
+        KR_MHC_air_superiority_1 = 0.5
+        KR_MHC_air_superiority_2 = 0.5
+        KR_MHC_air_superiority_3 = 0.5
+        KR_MHC_close_air_support_1 = 1
+        KR_MHC_close_air_support_2 = 2
+        KR_MHC_close_air_support_3 = 3
+        KR_MHC_strategic_bombing_1 = 0.5
+        KR_MHC_strategic_bombing_2 = 0.5
+        KR_MHC_strategic_bombing_3 = 0.5
+        KR_MHC_tactical_bombing_1 = 0.5
+        KR_MHC_tactical_bombing_2 = 0.5
+        KR_MHC_tactical_bombing_3 = 0.5
+        KR_MHC_airborne_1 = 0.5
+        KR_MHC_airborne_2 = 0.5
+        KR_MHC_airborne_3 = 0.5
+        KR_MHC_pilot_training_1 = 0.5
+        KR_MHC_pilot_training_2 = 0.5
+        KR_MHC_pilot_training_3 = 0.5
+        KR_MHC_air_council = 0.5
+        KR_MHC_maknovite = 0.5
+        KR_MHC_propaganda = 0.5
+        KR_MHC_chief_otaman = 0.5
+        KR_MHC_chief_otaman_2 = 0.5
+        KR_MHC_chief_otaman_3 = 0.5
+        KR_MHC_chief_otaman_4 = 0.5
+        KR_shock_assault_2 = 0.5
+        KR_head_of_staff_2 = 0.5
+        KR_ataman_high_command_2 = 0.5
+        RUS_rival_commander = 0.5
+        KR_MHC_organiser = 0.5
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_high_command_plan_challenge_mode = {
+    name = "AI choose high command plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+		OR = {
+            has_political_power > 250
+            date > 1939.1.1
+            any_enemy_country = { ic_ratio = { tag = ROOT ratio > 0.25 } }
+        }
+        amount_taken_ideas = {
+            amount < 3
+            slots = { high_command }
+        }
+        has_country_flag = country_already_challenge_mode
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        KR_MHC_entrenchment_1 = 0.2
+        KR_MHC_entrenchment_2 = 0.2
+        KR_MHC_entrenchment_3 = 0.2
+        KR_MHC_armoured_1 = 10
+        KR_MHC_armoured_2 = 20
+        KR_MHC_armoured_3 = 30
+        KR_MHC_artillery_1 = 0.2
+        KR_MHC_artillery_2 = 0.2
+        KR_MHC_artillery_3 = 0.2
+        KR_MHC_infantry_1 = 0.2
+        KR_MHC_infantry_2 = 0.2
+        KR_MHC_infantry_3 = 0.2
+        KR_MHC_commando_1 = 0.5
+        KR_MHC_commando_2 = 1
+        KR_MHC_commando_3 = 1.5
+        KR_MHC_cavalry_1 = 0.2
+        KR_MHC_cavalry_2 = 0.2
+        KR_MHC_cavalry_3 = 0.2
+        KR_MHC_CombinedArms_1 = 0.5
+        KR_MHC_CombinedArms_2 = 1
+        KR_MHC_CombinedArms_3 = 1.5
+        KR_MHC_army_regrouping_1 = 1.5
+        KR_MHC_army_regrouping_2 = 2
+        KR_MHC_army_regrouping_3 = 2.5
+        KR_MHC_concealment_1 = 1.5
+        KR_MHC_concealment_2 = 2
+        KR_MHC_concealment_3 = 2.5
+        KR_MHC_army_logistics_1 = 2
+        KR_MHC_army_logistics_2 = 2.5
+        KR_MHC_army_logistics_3 = 3
+        KR_MHC_army_radio_intelligence_1 = 0.2
+        KR_MHC_army_radio_intelligence_2 = 0.2
+        KR_MHC_army_radio_intelligence_3 = 0.2
+        KR_MHC_army_surveyor_1 = 0.2
+        KR_MHC_army_surveyor_2 = 0.2
+        KR_MHC_army_surveyor_3 = 0.2
+        KR_MHC_army_engineering_1 = 0.2
+        KR_MHC_army_engineering_2 = 0.2
+        KR_MHC_army_engineering_3 = 0.2
+        KR_MHC_army_staffer_1 = 0.2
+        KR_MHC_army_staffer_2 = 0.2
+        KR_MHC_army_staffer_3 = 0.2
+        KR_MHC_irregular_1 = 0.2
+        KR_MHC_irregular_2 = 0.2
+        KR_MHC_irregular_3 = 0.2
+        KR_MHC_anti_submarine_1 = 0.2
+        KR_MHC_anti_submarine_2 = 0.2
+        KR_MHC_anti_submarine_3 = 0.2
+        KR_MHC_naval_air_defence_1 = 0.2
+        KR_MHC_naval_air_defence_2 = 0.2
+        KR_MHC_naval_air_defence_3 = 0.2
+        KR_MHC_fleet_logistics_1 = 0.2
+        KR_MHC_fleet_logistics_2 = 0.2
+        KR_MHC_fleet_logistics_3 = 0.2
+        KR_MHC_amphibious_assault_1 = 0.2
+        KR_MHC_amphibious_assault_2 = 0.2
+        KR_MHC_amphibious_assault_3 = 0.2
+        KR_MHC_submarine_1 = 0.2
+        KR_MHC_submarine_2 = 0.2
+        KR_MHC_submarine_3 = 0.2
+        KR_MHC_capital_ship_1 = 0.2
+        KR_MHC_capital_ship_2 = 0.2
+        KR_MHC_capital_ship_3 = 0.2
+        KR_MHC_screen_1 = 0.2
+        KR_MHC_screen_2 = 0.2
+        KR_MHC_screen_3 = 0.2
+        KR_MHC_carrier_1 = 0.2
+        KR_MHC_carrier_2 = 0.2
+        KR_MHC_carrier_3 = 0.2
+        KR_MHC_navy_council = 0.2
+        KR_MHC_air_combat_training_1 = 0.2
+        KR_MHC_air_combat_training_2 = 0.2
+        KR_MHC_air_combat_training_3 = 0.2
+        KR_MHC_naval_strike_1 = 0.2
+        KR_MHC_naval_strike_2 = 0.2
+        KR_MHC_naval_strike_3 = 0.2
+        KR_MHC_bomber_interception_1 = 0.2
+        KR_MHC_bomber_interception_2 = 0.2
+        KR_MHC_bomber_interception_3 = 0.2
+        KR_MHC_air_superiority_1 = 0.2
+        KR_MHC_air_superiority_2 = 0.2
+        KR_MHC_air_superiority_3 = 0.2
+        KR_MHC_close_air_support_1 = 1
+        KR_MHC_close_air_support_2 = 2
+        KR_MHC_close_air_support_3 = 3
+        KR_MHC_strategic_bombing_1 = 0.2
+        KR_MHC_strategic_bombing_2 = 0.2
+        KR_MHC_strategic_bombing_3 = 0.2
+        KR_MHC_tactical_bombing_1 = 0.2
+        KR_MHC_tactical_bombing_2 = 0.2
+        KR_MHC_tactical_bombing_3 = 0.2
+        KR_MHC_airborne_1 = 0.2
+        KR_MHC_airborne_2 = 0.2
+        KR_MHC_airborne_3 = 0.2
+        KR_MHC_pilot_training_1 = 0.2
+        KR_MHC_pilot_training_2 = 0.2
+        KR_MHC_pilot_training_3 = 0.2
+        KR_MHC_air_council = 0.2
+        KR_MHC_maknovite = 0.2
+        KR_MHC_propaganda = 0.2
+        KR_MHC_chief_otaman = 0.2
+        KR_MHC_chief_otaman_2 = 0.2
+        KR_MHC_chief_otaman_3 = 0.2
+        KR_MHC_chief_otaman_4 = 0.2
+        KR_shock_assault_2 = 0.2
+        KR_head_of_staff_2 = 0.2
+        KR_ataman_high_command_2 = 0.2
+        RUS_rival_commander = 0.2
+        KR_MHC_organiser = 0.2
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_academy_spirit_plan = {
+    name = "AI choose academy spirit plan"
+    desc = "Choose 'bold attack spirit', 'theatre training spirit' or 'professional officer corps spirit'."
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { academy_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        bold_attack_spirit = 1
+        tenacious_defense_spirit = 0
+        meticulous_preparation_spirit = 0
+        best_of_the_best_spirit = 0
+        academy_scholarships_spirit = 0
+        political_loyalty_spirit = 0
+        inventive_leadership_spirit = 0
+        mobile_warfare_academy_spirit = 0
+        superior_firepower_academy_spirit = 0
+        theatre_training_spirit = 1
+        mass_assault_academy_spirit = 0
+        cult_of_heroism_army_spirit = 0
+        professional_officer_corps_spirit = 1
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_army_spirit_plan = {
+    name = "AI choose army spirit plan"
+    desc = "Choose 'relief of command spirit', 'grand battleplan army spirit' or 'living off the land army spirit'."
+    allowed = {
+        NOT = {             #less manpower countries has another choice
+            tag = ICE
+            tag = LAT
+            tag = NOR
+            tag = FIN
+            tag = IRE
+        }
+	}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { army_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        elevated_engineering_corps_spirit = 0
+        proper_heritage_spirit = 0
+        relief_of_command_spirit = 5
+        ideological_loyalty_spirit_KR = 0
+        state_serves_the_military_spirit = 0
+        mobile_warfare_army_spirit = 0
+        superior_firepower_army_spirit = 0
+        grand_battleplan_army_spirit = 2
+        mass_assault_army_spirit = 0
+        heritage_of_accomplishment = 0
+        living_off_the_land_army_spirit = 1
+        subsidized_contracts_army_spirit = 0
+        subsidized_contracts_no_lar_army_spirit = 0
+        spirit_of_defiance_army_spirit = 0
+        proxy_wars_army_spirit = 0
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_army_spirit_plan_if_less_manpower = {
+    name = "AI choose army spirit plan if less manpower"
+    desc = "We have less manpower, first choose 'ideological loyalty spirit'."
+    allowed = {
+        OR = {			#A small country with a limited manpower
+            tag = ICE
+            tag = LAT
+            tag = NOR
+            tag = FIN
+            tag = IRE
+        }
+	}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { army_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        elevated_engineering_corps_spirit = 0
+        proper_heritage_spirit = 0
+        relief_of_command_spirit = 5
+        ideological_loyalty_spirit_KR = 10000
+        state_serves_the_military_spirit = 0
+        mobile_warfare_army_spirit = 0
+        superior_firepower_army_spirit = 0
+        grand_battleplan_army_spirit = 2
+        mass_assault_army_spirit = 0
+        heritage_of_accomplishment = 0
+        living_off_the_land_army_spirit = 1
+        subsidized_contracts_army_spirit = 0
+        subsidized_contracts_no_lar_army_spirit = 0
+        spirit_of_defiance_army_spirit = 0
+        proxy_wars_army_spirit = 0
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_division_command_spirit_plan = {
+    name = "AI choose division command spirit plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { division_command_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        static_warfare_spirit = 0
+        flexible_organization_spirit = 1
+        aggressive_reconnaisance_spirit = 0
+        reserve_officers_spirit = 0
+        victory_or_death_spirit = 0
+        maneuver_warfare_spirit = 0
+        smoke_and_fire_spirit = 0
+        logistical_focus_spirit = 5
+        operational_reserve_spirit = 2
+        all_arms_at_defense_army_spirit = 0
+        direct_fire_support_army_spirit = 1
+        rapid_emplacement_army_spirit = 1
+        quick_improvisation_spirit = 1
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_naval_academy_spirit_plan = {
+    name = "AI choose naval academy spirit plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { naval_academy_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        instilled_aggression_spirit = 0
+        calculated_restraint_spirit = 0
+        signals_training_spirit = 0
+        fleet_in_being_academy_spirit = 0
+        trade_interdiction_academy_spirit = 0
+        base_strike_academy_spirit = 0
+        best_of_the_best_naval_academy_spirit = 1
+        naval_academy_scholarships_spirit = 0
+        ship_to_shore_navy_spirit = 0
+        stay_at_your_posts_navy_spirit = 0
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_navy_spirit_plan = {
+    name = "AI choose navy spirit plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { navy_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        jeune_ecole_spirit = 0
+        flexible_contracts_spirit = 0
+        integrated_designers_spirit = 0
+        naval_reform_spirit = 100
+        naval_refit_yards_spirit = 0
+        fleet_in_being_navy_spirit = 0
+        trade_interdiction_navy_spirit = 1
+        base_strike_navy_spirit = 0
+        sea_lane_denial_navy_spirit = 0
+        fleet_interoperability_navy_spirit = 0
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_naval_command_spirit_plan = {
+    name = "AI choose naval command spirit plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { naval_command_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        close_combat_navy_spirit = 0
+        night_fighting_spirit = 1
+        surprise_attacks_spirit = 0
+        efficient_communications_spirit = 0
+        surface_raiders_spirit = 1
+        decisive_battle_spirit = 0
+        inclimate_weather_experience_spirit = 0
+        brave_commanders_spirit = 0
+        bureau_of_ordnance_spirit = 0
+        naval_tripwire_navy_spirit = 0
+        scouting_force_navy_spirit = 0
+        fleet_defense_navy_spirit = 0
+        rapid_concentration_navy_spirit = 0
+        aa_curtain_navy_spirit = 0
+        selective_engagement_navy_spirit = 100
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_air_force_spirit_plan = {
+    name = "AI choose air force spirit plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { air_force_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        independent_air_force_spirit = 0
+        industrial_destruction_spirit = 0
+        dive_bombing_spirit = 0
+        material_destruction_spirit = 0
+        industry_liasons_spirit = 0
+        effective_training_programs_spirit = 0
+        branch_independence_spirit = 0
+        air_crew_surveys_spirit = 10
+	}
+    weight = {
+		factor = 1.0
+	}
+}
+
+ai_choose_air_force_command_spirit_plan = {
+    name = "AI choose air force command spirit plan"
+    #allowed = {
+	#}
+    enable = {
+        has_game_rule = { rule = general_ai_strategy_better_choose_advisor_options option = GENERAL_AI_STRATEGY_BETTER_CHOOSE_ADVISOR_OPTIONS_OPEN }
+        has_dlc = "No Step Back"
+        amount_taken_ideas = {
+            amount < 1
+            slots = { air_force_command_spirit }
+        }
+	}
+    abort_when_not_enabled = yes
+    ideas = {
+        battlefield_air_interdiction_spirit = 0
+        cag_night_fighting_spirit = 0
+        veteran_air_instructors_spirit = 0
+        centralized_control_spirit = 1
+        steel_wings_steel_hearts_spirit = 0
+        home_defence_spirit = 0
+        air_power_projection_spirit = 0
+        massed_strike_spirit = 0
+        continuous_strike_spirit = 1
+        strategic_strike_spirit = 0
+	}
+    weight = {
+		factor = 1.0
+	}
+}

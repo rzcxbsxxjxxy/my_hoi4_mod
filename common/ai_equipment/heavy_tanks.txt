@@ -1,0 +1,105 @@
+heavy_tanks = {
+	category = land
+
+	roles = {
+		land_heavy_tank
+	}
+
+	priority = {
+		base = 100 #200
+		modifier = {
+			num_of_military_factories < 199
+			factor = 0
+		}
+		modifier = {
+			factor = 0
+			has_country_flag = country_already_challenge_mode
+		}
+	}
+
+	basic_heavy_tank_default = { #T-100
+		priority = {
+			factor = 50 #10
+			modifier = {
+				has_tech = improved_heavy_tank_chassis
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = heavy_tank_chassis_1			#1936 heavy tank
+			modules = {
+				main_armament_slot = { any_of = { tank_heavy_cannon_3 tank_heavy_cannon_2 tank_heavy_cannon } }
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 2
+			}
+		}
+	}
+
+	improved_heavy_tank_default = { #KV-1
+		priority = {
+			factor = 100 #10
+			modifier = {
+				has_tech = advanced_heavy_tank_chassis
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 2000
+			type = heavy_tank_chassis_2		#1940 heavy tank
+			modules = {
+				main_armament_slot = { any_of = { tank_heavy_cannon_3 tank_heavy_cannon_2 tank_heavy_cannon } }
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot =tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 5
+				tank_nsb_armor_upgrade = 12
+			}
+		}
+	}
+
+	advanced_heavy_tank_default = { #IS-2
+		priority = {
+			factor = 150 #10
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = heavy_tank_chassis_3
+			modules = {
+				main_armament_slot = { any_of = { tank_heavy_cannon_3 tank_heavy_cannon_2 tank_heavy_cannon } }
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot =tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 20
+			}
+		}
+	}
+}

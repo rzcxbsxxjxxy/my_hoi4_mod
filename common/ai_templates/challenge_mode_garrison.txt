@@ -1,0 +1,73 @@
+
+garrison_template = {
+	
+	role = garrison
+	
+	upgrade_prio = {
+		base = 0
+
+		modifier = {
+			add = 5
+            has_country_flag = country_already_challenge_mode
+		}
+	}
+
+
+	garrison_1 = {
+
+		reinforce_prio = 1
+		custom_icon = 7
+	
+		upgrade_prio = {
+			factor = 1
+		}
+		
+		target_template = {
+			
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+			
+			regiments = {
+				infantry = 9
+                light_tank_destroyer_brigade = 9
+			}
+		}
+		replace_at_match = 0.9
+		replace_with = garrison_mechanized
+	}
+    
+    garrison_mechanized = {
+
+		reinforce_prio = 1
+		custom_icon = 7
+	
+		upgrade_prio = {
+			factor = 2
+            modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+		
+		target_template = {
+			
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+			
+			regiments = {
+				mechanized = 9
+                light_tank_destroyer_brigade = 9
+			}
+		}
+	}
+}

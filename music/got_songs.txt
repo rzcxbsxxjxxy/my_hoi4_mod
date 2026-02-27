@@ -1,0 +1,114 @@
+
+music_station = "base_music"
+
+music = {
+	song = "apocalyptic_weapons"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "austria_peace"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "austria_war"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "belgium_peace"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "belgium_war"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "commando_raid"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "germany_freedom"
+
+	chance = {
+		base = 1
+		modifier = {
+			factor = 0.05
+			NOT = { original_tag = GER }
+		}
+		modifier = {
+			factor = 2
+			original_tag = GER
+			GER_is_du_path = yes
+		}
+		modifier = {
+			factor = 2
+			original_tag = GER
+			GER_is_du_path = yes
+			has_war = yes
+		}
+		modifier = {
+			factor = 10
+			NOT = { original_tag = GER }
+			NOT = { original_tag = GRU }
+			is_in_faction_with = GRU
+			GRU = {
+				has_dictatorship_government = no
+			}
+		}
+	}
+}
+
+music = {
+	song = "germany_war"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "great_empire_rises_again"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "hungary_peace"
+
+	chance = {
+		base = 1
+	}
+}
+
+music = {
+	song = "hungary_war"
+
+	chance = {
+		base = 1
+	}
+}

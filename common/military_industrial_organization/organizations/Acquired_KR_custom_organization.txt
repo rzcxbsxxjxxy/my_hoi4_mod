@@ -1,0 +1,651 @@
+
+USA_boeing_organisation_acquired = {
+	name = USA_boeing_organisation_acquired
+	icon = GFX_idea_boeing
+	include = USA_boeing_organisation
+	allowed = {
+ 		is_american_tag = no
+ 	}
+	#delete_included_values = { available visible }
+ 	available = { #Maryland
+        has_mio_flag = new_gameplay_mio_is_acquired
+		OR = {
+			361 = { is_owned_and_controlled_by = FROM }
+			var:361.owner = { is_subject_of = FROM }
+		}
+ 	}
+    visible = {
+		FROM = { has_country_flag = new_gameplay_enable_acquire_custom_mio_flag }
+        OR = {
+			361 = { is_owned_and_controlled_by = FROM }
+			var:361.owner = { is_subject_of = FROM }
+		}
+	}
+	initial_trait = {
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.3
+			military_industrial_organization_research_bonus = 0.1
+		}
+	}
+	override_trait = {
+	    token = boeing_upgrade_1
+		equipment_bonus = {
+			air_attack = 1
+			build_cost_ic = -0.05
+		}
+		delete_included_values = { on_complete }
+	}
+	remove_trait = { boeing_upgrade_3 }
+	remove_trait = { boeing_upgrade_4 }
+	remove_trait = { boeing_upgrade_1_4 }
+	remove_trait = { boeing_upgrade_1_5 }
+	remove_trait = { boeing_upgrade_2_6 }
+	remove_trait = { boeing_upgrade_2_7 }
+    #remove_trait = { KR_MIO_Trait_Maintain_Independence }
+}
+
+USA_remington_organisation_acquired = {
+	name = USA_remington_organisation_acquired
+	icon = GFX_idea_USA_remington
+	include = USA_remington_organisation
+	allowed = {
+ 		is_american_tag = no
+ 	}
+	#delete_included_values = { available visible }
+ 	available = { #Maryland
+        has_mio_flag = new_gameplay_mio_is_acquired
+		OR = {
+			796 = { is_owned_and_controlled_by = FROM }
+			var:796.owner = { is_subject_of = FROM }
+		}
+ 	}
+    visible = {
+		FROM = { has_country_flag = new_gameplay_enable_acquire_custom_mio_flag }
+        OR = {
+			796 = { is_owned_and_controlled_by = FROM }
+			var:796.owner = { is_subject_of = FROM }
+		}
+	}
+	initial_trait = {
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.3
+			military_industrial_organization_research_bonus = 0.1
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_1
+		available = {
+			796 = { is_fully_controlled_by = var:796.owner }
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+		}
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+		equipment_bonus = {
+			build_cost_ic = -0.05
+		}
+		delete_included_values = { on_complete }
+	}
+	override_trait = {
+	    token = remington_upgrade_2
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+		}
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_3
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+		}
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_4
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+		}
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_5
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+		}
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_6
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+		}
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_1_1
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_1_2
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	remove_trait = { remington_upgrade_1_3 }
+	override_trait = {
+	    token = remington_upgrade_1_4
+		delete_included_values = { available }
+	}
+	override_trait = {
+	    token = remington_upgrade_2_1
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_normal
+		visible = {
+			NOT = {
+				has_mio_flag = remington_normal_upgrades
+				has_mio_flag = remington_improved_upgrades
+			}
+		}
+		on_complete = {
+			custom_effect_tooltip = USA_upgrade_normal
+			set_mio_flag = remington_normal_upgrades
+			custom_effect_tooltip = tooltip_white_line
+			add_mio_size = 1
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_2_2
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	override_trait = {
+	    token = remington_upgrade_improved
+		visible = {
+			NOT = {
+				has_mio_flag = remington_normal_upgrades
+				has_mio_flag = remington_improved_upgrades
+			}
+		}
+		delete_included_values = { available }
+		on_complete = {
+			custom_effect_tooltip = USA_upgrade_improved_civs_and_mils
+			set_mio_flag = remington_improved_upgrades
+			custom_effect_tooltip = tooltip_white_line
+			add_mio_size = 1
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_2_3
+		visible = { NOT = { has_mio_flag = remington_improved_upgrades } }
+	}
+	remove_trait = { remington_upgrade_2_4 }
+	remove_trait = { remington_upgrade_2_5 }
+	override_trait = {
+	    token = remington_upgrade_1_improved
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		equipment_bonus = {
+			build_cost_ic = -0.05
+		}
+		delete_included_values = { on_complete }
+	}
+	override_trait = {
+	    token = remington_upgrade_2_improved
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				arms_factory > 2
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { arms_factory > 2 }
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_3_improved
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				arms_factory > 2
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { arms_factory > 2 }
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_4_improved
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				arms_factory > 2
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { arms_factory > 2 }
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_5_improved
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				arms_factory > 2
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { industrial_complex > 4 }
+						remove_building = {
+							type = industrial_complex
+							level = 5
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_6_improved
+		available = {
+			custom_override_tooltip = {
+				tooltip = USA_MIO_upgrade_chosen
+				OR = {
+					has_mio_flag = remington_normal_upgrades
+					has_mio_flag = remington_improved_upgrades
+				}
+			}
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				industrial_complex > 4
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { industrial_complex > 4 }
+						remove_building = {
+							type = industrial_complex
+							level = 5
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_1_1_improved
+		available = {
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				arms_factory > 2
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { arms_factory > 2 }
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_1_2_improved
+		available = {
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				arms_factory > 2
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { arms_factory > 2 }
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_2_1_improved
+		available = {
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				industrial_complex > 4
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { industrial_complex > 4 }
+						remove_building = {
+							type = industrial_complex
+							level = 5
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_2_2_improved
+		available = {
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				arms_factory > 2
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { arms_factory > 2 }
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	override_trait = {
+	    token = remington_upgrade_2_3_improved
+		available = {
+			796 = { #Albany
+				is_owned_and_controlled_by = var:796.owner
+				industrial_complex > 4
+			}
+		}
+		visible = { has_mio_flag = remington_improved_upgrades }
+		on_complete = {
+			var:796.owner = {
+				796 = {
+					if = {
+						limit = { industrial_complex > 4 }
+						remove_building = {
+							type = industrial_complex
+							level = 5
+						}
+					}
+				}
+			}
+		}
+	}
+    #remove_trait = { KR_MIO_Trait_Maintain_Independence }
+}
+
+RUS_av_organisation_acquired = {
+    name = RUS_av_organisation_acquired
+	icon = GFX_idea_av
+	include = RUS_av_organisation
+	allowed = {
+ 		is_russian_tag = no
+ 	}
+ 	available = { #Petergrad
+        has_mio_flag = new_gameplay_mio_is_acquired
+		OR = {
+			195 = { is_owned_and_controlled_by = FROM }
+			var:195.owner = { is_subject_of = FROM }
+		}
+ 	}
+    visible = {
+		FROM = { has_country_flag = new_gameplay_enable_acquire_custom_mio_flag }
+        OR = {
+			195 = { is_owned_and_controlled_by = FROM }
+			var:195.owner = { is_subject_of = FROM }
+		}
+	}
+	initial_trait = {
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.3
+			military_industrial_organization_research_bonus = 0.1
+		}
+	}
+    override_trait = {
+		token = av_upgrade_1
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_2
+        delete_included_values = { on_complete }
+        on_complete = {
+            add_to_variable = { Weekly_funds_decay = -0.01 tooltip = RUS_av_reduce_decaying_funds_bonus_tt }
+			custom_effect_tooltip = tooltip_white_line
+			RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_3
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+			custom_effect_tooltip = tooltip_white_line
+		}
+	}
+    override_trait = {
+		token = av_upgrade_4
+        delete_included_values = { on_complete }
+        on_complete = {
+            add_to_variable = { Funds_Bonus = 0.5 tooltip = RUS_av_max_decaying_funds_bonus_tt }
+			custom_effect_tooltip = tooltip_white_line
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_1_1
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_1_3
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_2_1
+        delete_included_values = { available }
+        delete_included_values = { on_complete }
+        on_complete = {
+			RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+			custom_effect_tooltip = tooltip_white_line
+			FROM = { unlock_decision_tooltip = { decision = RUS_acquired_AV_Repeatable_Random_Funds show_effect_tooltip = yes } }
+			hidden_effect = { FROM = { activate_targeted_decision = { decision = RUS_acquired_AV_Repeatable_Random_Funds target = FROM } } }
+		}
+	}
+    override_trait = {
+		token = av_upgrade_3_1
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_3_2
+        delete_included_values = { on_complete }
+        on_complete = {
+            set_temp_variable = { RUS_funds_decay_granted_temp = Number_of_funds_decay_granted }
+			multiply_temp_variable = { RUS_funds_decay_granted_temp = 3 }
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = RUS_AV_Number_Of_Funds_Bonus_Granted_tt
+					FUNDS_DECAY_GRANT_NUM = "[?RUS_funds_decay_granted_temp]"
+				}
+				RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+				RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+				RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+			}
+		}
+	}
+    override_trait = {
+		token = av_upgrade_3_3
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_3_4
+        delete_included_values = { on_complete }
+        on_complete = {
+            add_to_variable = { Number_of_funds_decay_granted = 1 tooltip = RUS_AV_double_whammy_tt }
+			custom_effect_tooltip = tooltip_white_line
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_4_1
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_4_2
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+    override_trait = {
+		token = av_upgrade_4_3
+        delete_included_values = { on_complete }
+        on_complete = {
+            RUS_acquired_AV_set_random_decaying_funds_bonus = yes
+		}
+	}
+}
+

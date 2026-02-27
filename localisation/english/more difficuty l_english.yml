@@ -1,0 +1,9 @@
+﻿l_english:
+
+ custom_diff_strong_all_usa: "£KR_game_rule_flag_USA  £KR_game_rule_flag_WCA  £KR_game_rule_flag_APG  £KR_game_rule_flag_ACC  £KR_game_rule_flag_NEE  Strengthen all American Tags"
+ custom_diff_strong_ma: "£KR_game_rule_flag_RUS  £KR_game_rule_flag_SER_republic  £KR_game_rule_flag_ROM  £KR_game_rule_flag_GRE  Strengthen Russia and Belgrade Pact"
+ custom_diff_strong_ee: "£KR_game_rule_flag_POL  £KR_game_rule_flag_UKR  £KR_game_rule_flag_BLR  £KR_game_rule_flag_LIT  £KR_game_rule_flag_LAT  £KR_game_rule_flag_EST  Strengthen Eastern European nation"
+ custom_diff_strong_sac: "£KR_game_rule_flag_SWE  £KR_game_rule_flag_NOR  £KR_game_rule_flag_DEN  £KR_game_rule_flag_FIN  £KR_game_rule_flag_ICE  £KR_game_rule_flag_SCA  Strengthen Northern European nation"
+ custom_diff_strong_ce: "£KR_game_rule_flag_AUS  £KR_game_rule_flag_SWI  £KR_game_rule_flag_BUL  Strengthen Center European nation (except £KR_game_rule_flag_GER )"
+ custom_diff_strong_all_italy: "£KR_game_rule_flag_ITA  £KR_game_rule_flag_SIC  £KR_game_rule_flag_PAP  £KR_game_rule_flag_LOM  £KR_game_rule_flag_VNC  Strengthen all Italian Tags (except £KR_game_rule_flag_SRI  and  £KR_game_rule_flag_SRD )"
+ custom_diff_strong_we: "£KR_game_rule_flag_HOL  £KR_game_rule_flag_BEL  £KR_game_rule_flag_IRE  £KR_game_rule_flag_SPA_kingdom  Strengthen Western European nation (except £KR_game_rule_flag_ENG  and  £KR_game_rule_flag_FRA )"

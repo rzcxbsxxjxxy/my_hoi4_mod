@@ -1,0 +1,207 @@
+add_namespace = challenge_mode_event
+
+country_event = {
+	id = challenge_mode_event.1
+	title = challenge_mode_event.1.t
+	desc = challenge_mode_event.1.d
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { is_ai = yes }
+
+	option = { #infantry_tank
+		name = challenge_mode_event.1.a
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_infantry_tank_template_and_equipment = yes
+	}
+
+	option = { #fast_tank
+		name = challenge_mode_event.1.b
+		ai_chance = {
+			base = 0
+		}
+		challenge_mode_fast_tank_template_and_equipment = yes
+	}
+
+	option = { #howitzer_tank
+		name = challenge_mode_event.1.c
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_howitzer_tank_template_and_equipment = yes
+	}
+
+	option = { #assault_guns
+		name = challenge_mode_event.1.d
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_assault_guns_template_and_equipment = yes
+	}
+
+	option = { #heavy_tank
+		name = challenge_mode_event.1.e
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_heavy_tank_template_and_equipment = yes
+	}
+
+	option = { #amphibious_medium_tank
+		name = challenge_mode_event.1.f
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_amphibious_medium_tank_template_and_equipment = yes
+	}
+
+	option = { #medium_tank_destroyer
+		name = challenge_mode_event.1.g
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_medium_tank_destroyer_template_and_equipment = yes
+	}
+
+	option = { #heavy_tank_destroyer
+		name = challenge_mode_event.1.h
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_heavy_tank_destroyer_template_and_equipment = yes
+	}
+
+	option = { #medium_tank_sp_artillary_destroyer
+		name = challenge_mode_event.1.i
+		ai_chance = {
+			base = 100
+		}
+		challenge_mode_medium_tank_sp_artillary_destroyer_template_and_equipment = yes
+	}
+
+}
+
+country_event = {
+	id = challenge_mode_event.2
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+        challenge_mode_get_heavy_tank_sp_artillary_destroyer_equipment_1943 = yes
+	}
+}
+
+country_event = {			#For player buff
+	id = challenge_mode_event.1000
+	title = challenge_mode_event.1000.title
+	desc = challenge_mode_event.1000.desc
+    is_triggered_only = yes
+	trigger = {
+		game_rule_is_in_challenge_mode = yes
+		is_ai = no
+    }
+
+	option = {
+		name = challenge_mode_event.1000.fuel_reduce			#fuel reduce
+		trigger = {
+			NOT = { has_country_flag = challenge_mode_player_fuel_reduce }
+		}
+		set_country_flag = challenge_mode_player_fuel_reduce
+		add_ideas = challenge_mode_player_fuel_reduce
+		country_event = challenge_mode_event.1000
+	}
+	option = {
+		name = challenge_mode_event.1000.increase_rubber			#increase rubber
+		trigger = {
+			NOT = { has_country_flag = challenge_mode_player_increase_rubber }
+		}
+		set_country_flag = challenge_mode_player_increase_rubber
+		if = {
+			limit = { NOT = { has_tech = synth_oil_experiments } }
+			set_technology = { synth_oil_experiments = 1 }
+		}
+		modify_building_resources = {
+			building = synthetic_refinery
+			resource = rubber
+			amount = 5
+		}
+		add_ideas = challenge_mode_player_increase_rubber
+		country_event = challenge_mode_event.1000
+	}
+	option = {
+		name = challenge_mode_event.1000.increase_resources			#increase else resources
+		trigger = {
+			NOT = { has_country_flag = challenge_mode_player_increase_resources }
+		}
+		set_country_flag = challenge_mode_player_increase_resources
+		random_list = {
+            100 = { 
+				modify_building_resources = {
+					building = industrial_complex
+					resource = aluminium
+					amount = 2
+				}
+			}
+            100 = { 
+				modify_building_resources = {
+					building = industrial_complex
+					resource = tungsten
+					amount = 1
+				}
+			}
+			100 = { 
+				modify_building_resources = {
+					building = industrial_complex
+					resource = chromium
+					amount = 1
+				}
+			}
+			100 = { 
+				modify_building_resources = {
+					building = industrial_complex
+					resource = steel
+					amount = 3
+				}
+			}
+        }
+		country_event = challenge_mode_event.1000
+	}
+	option = {
+		name = challenge_mode_event.1000.close			#close
+	}
+}
+
+country_event = {			#For player buff
+	id = challenge_mode_event.1001
+	title = challenge_mode_event.1001.title
+	desc = challenge_mode_event.1001.desc
+    is_triggered_only = yes
+	trigger = {
+		game_rule_is_in_challenge_mode = yes
+		is_ai = no
+    }
+
+	option = {
+		name = challenge_mode_event.1000.a
+		add_ideas = challenge_mode_player_fuel_reduce_1
+	}
+	option = {
+		name = challenge_mode_event.1000.b
+		add_ideas = challenge_mode_player_fuel_reduce_2
+	}
+	option = {
+		name = challenge_mode_event.1000.c
+		add_ideas = challenge_mode_player_fuel_reduce_3
+	}
+	option = {
+		name = challenge_mode_event.1000.d
+		add_ideas = challenge_mode_player_fuel_reduce_4
+	}
+	option = {
+		name = challenge_mode_event.1000.e
+		add_ideas = challenge_mode_player_fuel_reduce_5
+	}
+}

@@ -1,0 +1,807 @@
+ENG_help_player_decision_category = {
+	#ENG_get_france_aluminium_decision = {
+    #    icon = aluminium
+    #    available = { 
+    #        FRA = { NOT = { is_special_project_completed = sp:sp_air_radar } }
+    #    }
+    #    fire_only_once = yes
+	#	ai_will_do = { base = 0 }
+    #    visible = {
+    #        is_ai = no
+    #    }
+    #    complete_effect = {
+    #        FRA = { country_event = help_player_events.1 }
+	#		custom_effect_tooltip = if_they_accept_tt
+	#		effect_tooltip = {
+	#			FRA = { give_resource_rights = { state = 21 receiver = ENG } }
+	#			custom_effect_tooltip = tooltip_white_line
+	#			FRA = { 
+    #                if = {
+    #                    limit = { NOT = { is_special_project_completed = sp:sp_air_radar } }
+    #                    complete_special_project = sp:sp_air_radar
+    #                }
+    #            }
+	#		}
+    #    }
+    #}
+}
+
+RUS_mio_upgrade_simplify_the_operation_decision_category = {
+	RUS_mio_upgrade_simplify_the_operation_putilovets = {
+        #RUS_putilovets_organisation
+        icon = GFX_decision_generic_merge_plant_tank
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_putilovets_organisation = {
+                add_mio_size = 8
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_okmo = {
+        #RUS_okmo_kr_organisation
+        icon = GFX_decision_generic_merge_plant_tank
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_okmo_kr_organisation = {
+                add_mio_size = 10
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_uztm = {
+        #RUS_uztm_organisation
+        icon = GFX_decision_generic_merge_plant_tank
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_uztm_organisation = {
+                add_mio_size = 10
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_tstz = {
+        #RUS_tstz_organisation
+        icon = GFX_decision_generic_merge_plant_tank
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_tstz_organisation = {
+                add_mio_size = 25
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_chtz = {
+        #RUS_chtz_organisation
+        icon = GFX_decision_generic_merge_plant_tank
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_chtz_organisation = {
+                add_mio_size = 11           #max size
+                set_mio_research_bonus = 1
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_dalzavod = {
+        #RUS_dalzavod_organisation
+        icon = GFX_decision_generic_merge_plant_ship
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_dalzavod_organisation = {
+                add_mio_size = 11
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_bz = {
+        #RUS_bz_organisation
+        icon = GFX_decision_generic_merge_plant_ship
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_bz_organisation = {
+                add_mio_size = 13
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_duks = {
+        #RUS_duks_organisation
+        icon = GFX_decision_generic_merge_plant_aircraft
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_duks_organisation = {
+                add_mio_size = 9
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_osoavia = {
+        #RUS_osoavia_organisation
+        icon = GFX_decision_generic_merge_plant_aircraft
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_osoavia_organisation = {
+                add_mio_size = 9
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_skorost = {
+        #RUS_skorost_organisation
+        icon = GFX_decision_generic_merge_plant_aircraft
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_skorost_organisation = {
+                add_mio_size = 13
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_sokol = {
+        #RUS_sokol_organisation
+        icon = GFX_decision_generic_merge_plant_aircraft
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_sokol_organisation = {
+                add_mio_size = 12
+            }
+            hidden_effect = {
+                mio:RUS_sokol_construction_organisation = {
+                    add_mio_size = 12
+                }
+                mio:RUS_sokol_production_organisation = {
+                    add_mio_size = 12
+                }
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_obukhov = {
+        #RUS_obukhov_organisation
+        icon = GFX_decision_generic_merge_plant_materiel
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_obukhov_organisation = {
+                add_mio_size = 13
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_naz = {
+        #RUS_naz_organisation
+        icon = GFX_decision_generic_merge_plant_materiel
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_naz_organisation = {
+                add_mio_size = 13
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_laz = {
+        #RUS_laz_organisation
+        icon = GFX_decision_generic_merge_plant_materiel
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_laz_organisation = {
+                add_mio_size = 9
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+    RUS_mio_upgrade_simplify_the_operation_amo = {
+        #RUS_amo_organisation
+        icon = GFX_decision_generic_merge_plant_materiel
+        allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+			mio:RUS_amo_organisation = {
+                add_mio_size = 9
+            }
+            hidden_effect = { 
+                if = {
+                    limit = { check_variable = { RUS_mio_upgrade_simplify_the_operation_times = 0 } }
+                    RUS_mio_upgrade_simplify_the_operation_remove_decision = yes
+                }
+            }
+		}
+    }
+}
+
+GER_black_monday_simplify_the_operation_decision_category = {
+    GER_bm_cardgame_turn_timer_simplify_the_operation = {
+		icon = generic_inflation
+		priority = 100
+
+		allowed = { always = no }
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		fixed_random_seed = no
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = GER_bm_game_turn_timer_days
+
+		timeout_effect = {
+			log = "[GetLogRoot]: Decision timeout GER_bm_cardgame_turn_timer"
+			GER_bm_cardgame_turn_end_simplify_the_operation_decision = yes
+		}
+	}
+    GER_bm_cardgame_get_bonus_simplify_the_operation = {
+		icon = GFX_decision_card
+		priority = 100
+
+		allowed = { always = no }
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+
+		complete_effect = {
+			add_ideas = GER_price_monitoring_idea
+            custom_effect_tooltip = tooltip_white_line
+            random_owned_controlled_state = {
+				limit = {
+					is_core_of = GER
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = GER
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = GER
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
+
+INT_reduce_focus_completion_cost_decision_category = {
+	FRA_reduce_economic_focus_cost_completion_decision = {
+        icon = generic_civil_support
+        allowed = {
+            original_tag = FRA
+	    }
+        available = {
+			date < 1936.6.1
+		}
+        visible = {
+            is_ai = no
+            date < 1936.6.1
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            FRA_reduce_economic_focus_completion_cost_effect = yes
+        }
+    }
+    FRA_reduce_army_focus_cost_completion_decision = {
+        icon = generic_civil_support
+        allowed = {
+            original_tag = FRA
+	    }
+        available = {
+			date < 1936.6.1
+		}
+        visible = {
+            is_ai = no
+            date < 1936.6.1
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            FRA_reduce_army_focus_completion_cost_effect = yes
+        }
+    }
+    FRA_reduce_navy_and_air_focus_cost_completion_decision = {
+        icon = generic_civil_support
+        allowed = {
+            original_tag = FRA
+	    }
+        available = {
+			date < 1936.6.1
+		}
+        visible = {
+            is_ai = no
+            date < 1936.6.1
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            FRA_reduce_navy_and_air_focus_completion_cost_effect = yes
+        }
+    }
+    FRA_reduce_other_focus_cost_completion_decision = {
+        icon = generic_civil_support
+        allowed = {
+            original_tag = FRA
+	    }
+        available = {
+			date < 1936.6.1
+		}
+        visible = {
+            is_ai = no
+            date < 1936.6.1
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            FRA_reduce_other_focus_completion_cost_effect = yes
+        }
+    }
+    ENG_reduce_focus_cost_completion_decision = {
+        icon = generic_civil_support
+        allowed = {
+            original_tag = ENG
+	    }
+        available = {
+			date < 1936.6.1
+		}
+        visible = {
+            is_ai = no
+            date < 1936.6.1
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            ENG_reduce_focus_completion_cost_effect = yes
+        }
+    }
+    INT_exchange_resource_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = {
+            OR = {
+                original_tag = ENG
+                original_tag = FRA
+            }
+	    }
+        available = {
+			date < 1936.6.1
+		}
+        visible = {
+            is_ai = no
+            if = {
+                limit = {
+                    original_tag = ENG
+                }
+                NOT = { has_dynamic_modifier = { modifier = new_gameplay_INT_exchange_resource_idea } }
+            }
+            else = {}
+            if = {
+                limit = {
+                    original_tag = FRA
+                }
+                NOT = { has_dynamic_modifier = { modifier = new_gameplay_INT_exchange_resource_idea } }
+            }
+            else = {}
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            custom_effect_tooltip = INT_exchange_resource_decision_tt
+            hidden_effect = {
+                ENG = {
+                    add_dynamic_modifier = { modifier = new_gameplay_INT_exchange_resource_idea }
+                    new_gameplay_INT_ENG_exchange_resource_effect = yes
+                }
+                FRA = {
+                    add_dynamic_modifier = { modifier = new_gameplay_INT_exchange_resource_idea }
+                    new_gameplay_INT_FRA_exchange_resource_effect = yes
+                }
+            }
+        }
+    }
+    enable_ENG_ai_air_support_decision = {
+        icon = GFX_decision_SWE_set_air_budget
+        allowed = {
+            original_tag = FRA
+	    }
+        available = {
+			has_war_with = GER
+            ENG = { is_ai = yes }
+		}
+        visible = {
+            has_war_with = GER
+            is_ai = no
+            ENG = { is_ai = yes }
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            activate_targeted_decision = { target = 7 decision = ENG_ai_air_support_on_strategic_regions_decision }
+            activate_targeted_decision = { target = 16 decision = ENG_ai_air_support_on_strategic_regions_decision }
+            activate_targeted_decision = { target = 51 decision = ENG_ai_air_support_on_strategic_regions_decision }
+            activate_targeted_decision = { target = 52 decision = ENG_ai_air_support_on_strategic_regions_decision }
+            activate_targeted_decision = { target = 64 decision = ENG_ai_air_support_on_strategic_regions_decision }
+            activate_targeted_decision = { target = 126 decision = reset_ENG_ai_air_support_on_strategic_regions_decision }
+        }
+    }
+    ENG_ai_air_support_on_strategic_regions_decision = {
+		icon = GFX_decision_SWE_set_air_budget
+		allowed = { always = no }
+        available = {
+			#NOT = { has_country_flag = ENG_already_ai_air_support_on_strategic_regions }
+            has_war_with = GER
+            has_capitulated = no
+		}
+		visible = {
+            is_ai = no
+            ENG = { is_ai = yes }
+			has_war_with = GER
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+
+		on_map_mode = map_only
+		days_remove = 90
+		cost = 0
+		state_target = yes
+
+		complete_effect = {
+			set_ENG_ai_air_support_on_strategic_regions_effects = yes
+		}
+        cancel_trigger = {
+            OR = {
+                NOT= { has_war_with = GER }
+                has_capitulated = yes
+            }
+        }
+        cancel_effect = {
+			clear_ENG_ai_air_support_on_strategic_regions_effects = yes
+		}
+		remove_effect = {
+			clear_ENG_ai_air_support_on_strategic_regions_effects = yes
+		}
+		fixed_random_seed = no
+	}
+    reset_ENG_ai_air_support_on_strategic_regions_decision = {
+        icon = GFX_decision_generic_operation
+		allowed = { always = no }
+        available = {
+            has_war_with = GER
+            has_capitulated = no
+		}
+		visible = {
+            is_ai = no
+            ENG = { is_ai = yes }
+			has_war_with = GER
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+
+		on_map_mode = map_only
+		days_remove = 3
+		cost = 0
+		state_target = yes
+
+		complete_effect = {
+			hidden_effect = {
+                remove_targeted_decision = { target = 7 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                remove_targeted_decision = { target = 16 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                remove_targeted_decision = { target = 51 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                remove_targeted_decision = { target = 52 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                remove_targeted_decision = { target = 64 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                clear_all_ENG_ai_air_support_on_strategic_regions_effects = yes
+            }
+		}
+		remove_effect = {
+			hidden_effect = {
+                activate_targeted_decision = { target = 7 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                activate_targeted_decision = { target = 16 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                activate_targeted_decision = { target = 51 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                activate_targeted_decision = { target = 52 decision = ENG_ai_air_support_on_strategic_regions_decision }
+                activate_targeted_decision = { target = 64 decision = ENG_ai_air_support_on_strategic_regions_decision }
+            }
+		}
+		fixed_random_seed = no
+    }
+}
+
+USA_reduce_reconstruct_focus_completion_cost_decision_category = {
+	USA_reduce_reconstruct_focus_completion_cost_decision = {
+        icon = generic_civil_support
+        allowed = {
+            OR = {
+                original_tag = USA
+                original_tag = WCA
+                original_tag = APG
+                original_tag = ACC
+                original_tag = NEE
+            }
+	    }
+        #available = {
+		#	date < 1936.6.1
+		#}
+        visible = {
+            is_ai = no
+		    has_game_rule = { rule = USA_reduce_reconstruct_focus_completion_cost_options option = USA_REDUCE_RECONSTRUCT_FOCUS_COMPLETION_COST_OPTIONS_OPEN }
+            has_global_flag = USA_civil_war_over_flag
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    original_tag = USA
+                }
+                USA_reduce_recover_focus_completion_cost_effect = yes
+            }
+            if = {
+                limit = {
+                    original_tag = WCA
+                }
+                WCA_reduce_recover_focus_completion_cost_effect = yes
+            }
+            if = {
+                limit = {
+                    original_tag = APG
+                }
+                APG_reduce_recover_focus_completion_cost_effect = yes
+            }
+            if = {
+                limit = {
+                    original_tag = ACC
+                }
+                ACC_reduce_recover_focus_completion_cost_effect = yes
+            }
+            if = {
+                limit = {
+                    original_tag = NEE
+                }
+                NEE_reduce_recover_focus_completion_cost_effect = yes
+            }
+        }
+    }
+    USA_remove_all_resistance_instantly_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = {
+            OR = {
+                original_tag = USA
+                original_tag = WCA
+                original_tag = APG
+                original_tag = ACC
+                original_tag = NEE
+            }
+	    }
+        #available = {
+		#	date < 1936.6.1
+		#}
+        visible = {
+            OR = {
+                has_idea = USA_socialist_resistance1
+                has_idea = USA_socialist_resistance2
+                has_idea = USA_socialist_resistance3
+                has_idea = USA_socialist_resistance4
+                has_idea = USA_longist_resistance1
+                has_idea = USA_longist_resistance2
+                has_idea = USA_longist_resistance3
+                has_idea = USA_longist_resistance4
+                has_idea = USA_federalist_resistance1
+                has_idea = USA_federalist_resistance2
+                has_idea = USA_federalist_resistance3
+                has_idea = USA_federalist_resistance4
+            }
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            custom_effect_tooltip = USA_remove_all_resistance_decision_tt
+            hidden_effect = {
+                if = {
+                    limit = { has_idea = USA_socialist_resistance1 }
+                    remove_ideas = USA_socialist_resistance1
+                }
+                if = {
+                    limit = { has_idea = USA_socialist_resistance2 }
+                    remove_ideas = USA_socialist_resistance2
+                }
+                if = {
+                    limit = { has_idea = USA_socialist_resistance3 }
+                    remove_ideas = USA_socialist_resistance3
+                }
+                if = {
+                    limit = { has_idea = USA_socialist_resistance4 }
+                    remove_ideas = USA_socialist_resistance4
+                }
+                if = {
+                    limit = { has_idea = USA_longist_resistance1 }
+                    remove_ideas = USA_longist_resistance1
+                }
+                if = {
+                    limit = { has_idea = USA_longist_resistance2 }
+                    remove_ideas = USA_longist_resistance2
+                }
+                if = {
+                    limit = { has_idea = USA_longist_resistance3 }
+                    remove_ideas = USA_longist_resistance3
+                }
+                if = {
+                    limit = { has_idea = USA_longist_resistance4 }
+                    remove_ideas = USA_longist_resistance4
+                }
+                if = {
+                    limit = { has_idea = USA_federalist_resistance1 }
+                    remove_ideas = USA_federalist_resistance1
+                }
+                if = {
+                    limit = { has_idea = USA_federalist_resistance2 }
+                    remove_ideas = USA_federalist_resistance2
+                }
+                if = {
+                    limit = { has_idea = USA_federalist_resistance3 }
+                    remove_ideas = USA_federalist_resistance3
+                }
+                if = {
+                    limit = { has_idea = USA_federalist_resistance4 }
+                    remove_ideas = USA_federalist_resistance4
+                }
+            }
+        }
+    }
+}
+
+
+00_change_tag_from_xxx_at_start_game_decision_category = {
+    #TODO
+}

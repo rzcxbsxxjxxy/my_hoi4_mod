@@ -1,0 +1,72 @@
+
+RUS_acquired_AV_set_random_decaying_funds_bonus = {
+	custom_effect_tooltip = {
+		localization_key = RUS_AV_Number_Of_Funds_Bonus_Granted_tt
+		FUNDS_DECAY_GRANT_NUM = "[?Number_of_funds_decay_granted]"
+	}
+	# Loop runs depending on Number_of_funds_decay_granted var
+	# Number_of_funds_decay_granted var has base 1 but can be increased by trait av_upgrade_3_4 and mio policy RUS_mio_policy_offer_fiscal_opportunities
+	# So max of 3
+	for_loop_effect = {
+		start = 0
+		end = Number_of_funds_decay_granted
+		compare = less_than
+		RUS_execute_AV_acquired = yes
+	}
+	add_to_variable = { total_campaign_funds_bonus = Number_of_funds_decay_granted }
+}
+
+RUS_execute_AV_acquired = {
+	hidden_effect = {
+		FROM = {
+			mio:RUS_av_organisation_acquired = { set_temp_variable = { Temp_Funds_Bonus = Funds_Bonus } }
+			random_military_industrial_organization = {
+				limit = {
+					NOT = { is_in_array = { PREV.RUS_decaying_funds_bonus_mios = THIS } }
+					is_mio_assigned_to_task = yes
+				}
+				# Temp_Funds_Bonus can either be 1, 1.5 or 2
+				set_variable = { RUS_decaying_funds_bonus = Temp_Funds_Bonus }
+				add_mio_funds_gain_factor = RUS_decaying_funds_bonus
+			}
+			#Reset Notification Arrays
+			clear_array = FROM.RUS_decaying_funds_bonus_mios
+			clear_array = FROM.RUS_decaying_funds_bonuses
+			every_military_industrial_organization = {
+				limit = { has_variable = RUS_decaying_funds_bonus }
+				add_to_array = { PREV.RUS_decaying_funds_bonus_mios = THIS }
+				add_to_array = { PREV.RUS_decaying_funds_bonuses = RUS_decaying_funds_bonus }
+			}
+		}
+	}
+}
+
+RUS_Update_Decaying_Funds_Bonus_acquired = {
+	mio:RUS_av_organisation_acquired = { set_temp_variable = { RUS_weekly_funds_decay_temp_1 = Weekly_funds_decay } }
+	every_military_industrial_organization = {
+		limit = { #Only update those that are currently being used by player and that have the bonus
+			is_in_array = { PREV.RUS_decaying_funds_bonus_mios = THIS }
+			is_mio_assigned_to_task = yes
+		}
+		set_temp_variable = { RUS_weekly_funds_decay_temp_2 = RUS_weekly_funds_decay_temp_1 }
+		if = { #If RUS_decaying_funds_bonus less than or equal to funds decay, clear the var
+			limit = { NOT = { check_variable = { RUS_decaying_funds_bonus > RUS_weekly_funds_decay_temp_2 } } }
+			set_temp_variable = { RUS_weekly_funds_decay_temp_2 = RUS_decaying_funds_bonus }
+			clear_variable = RUS_decaying_funds_bonus
+		}
+		else = {
+			subtract_from_variable = { RUS_decaying_funds_bonus = RUS_weekly_funds_decay_temp_2 }
+		}
+		multiply_temp_variable = { RUS_weekly_funds_decay_temp_2 = -1 }
+		add_mio_funds_gain_factor = RUS_weekly_funds_decay_temp_2
+	}
+	#Reset Notification Arrays
+	clear_array = ROOT.RUS_decaying_funds_bonus_mios
+	clear_array = ROOT.RUS_decaying_funds_bonuses
+	every_military_industrial_organization = {
+		limit = { has_variable = RUS_decaying_funds_bonus }
+		add_to_array = { PREV.RUS_decaying_funds_bonus_mios = THIS }
+		add_to_array = { PREV.RUS_decaying_funds_bonuses = RUS_decaying_funds_bonus }
+	}
+}
+

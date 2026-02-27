@@ -1,0 +1,19 @@
+﻿l_english:
+
+ cross_dnieper_river_raids_tt: "Unlocks §YParatrooper Raid§! on §YDnieper River§!"
+ generic_skip_one_line_tt: " \n"
+ raid_type_RUS_cross_dnieper_river_raid: "Dnieper River Paratrooper Raid"
+ paratrooper_raided_critical_modifier: "$paratrooper_raided_modifier$"
+ paratrooper_raided_success_modifier: "$paratrooper_raided_modifier$" 
+ paratrooper_raided_limited_success_modifier: "$paratrooper_raided_modifier$" 
+ paratrooper_raided_modifier: "Paratrooper Raided"
+ cross_dnieper_river_partial_success_ns: "Partially successful raid on Dnieper River"
+ cross_dnieper_river_success_ns: "Successful raid on Dnieper River"
+ cross_dnieper_river_partial_success_ns_desc: "$cross_dnieper_river_success_ns_desc$"
+ cross_dnieper_river_success_ns_desc: "A carefully planned strike at the fortress in Dnieper River have rendered the enemys vulnerable to our attacks. Now is a great time for us to launch a large scale offensive."
+ raid_type_JAP_pearl_harbor_strike: "Pearl Harbor Strike"
+ raid_type_JAP_pearl_harbor_strike_desc: "By sending a group of bombers to attack the enemy's main naval headquarter and fleet in the Pacific Ocean, we can boost our people's morale, while inflicting a blow to our enemy's morale and naval capabilities at the same time. Through this, our navies will be able to roam freely for 6 months!"
+ raid_type_JAP_singapore_strike: "Singapore Strike"
+ raid_type_JAP_singapore_strike_desc: "By sending a group of bombers to attack the enemy's main naval headquarter and fleet in the Pacific Ocean, we can boost our people's morale, while inflicting a blow to our enemy's morale and naval capabilities at the same time. Through this, our army will have an unimpeded path to conquer Southeast Asia!"
+
+ raid_type_new_gameplay_weapons_depot_raid: "Raid Weapon Depots"

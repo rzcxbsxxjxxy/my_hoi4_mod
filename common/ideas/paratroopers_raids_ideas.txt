@@ -1,0 +1,47 @@
+ideas = {
+    country = {
+        cross_dnieper_river_partial_success_ns = {
+
+			picture = SWE_land_air_warfare
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = UKR
+
+				river_crossing_factor_against = -0.1
+			}
+            targeted_modifier = {
+				tag = BLR
+
+				river_crossing_factor_against = -0.1
+			}
+		}
+
+		cross_dnieper_river_success_ns = {
+
+			picture = SWE_land_air_warfare
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = UKR
+
+				river_crossing_factor_against = -0.25
+			}
+            targeted_modifier = {
+				tag = BLR
+
+				river_crossing_factor_against = -0.25
+			}
+		}
+    }
+}

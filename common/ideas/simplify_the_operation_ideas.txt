@@ -1,0 +1,334 @@
+ideas = {
+    country = {
+        # GER removable Black Monday, but simplify the operation and remain best time. ( germany_black_monday_events.4 )
+
+		GER_disabled_black_monday_2_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_2"
+				set_variable = { GER_economic_health = -2 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_3"
+				clear_variable = GER_economic_health
+			}
+			modifier = {
+				consumer_goods_factor = 0.2
+			}
+		}
+		GER_disabled_black_monday_3_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_3"
+				set_variable = { GER_economic_health = -3 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_3"
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_2_simplify_the_operation
+					days = 135
+				}
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.05
+				industrial_capacity_factory = -0.05
+				production_speed_buildings_factor = -0.05
+				consumer_goods_factor = 0.3
+			}
+		}
+		GER_disabled_black_monday_4_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_4"
+				set_variable = { GER_economic_health = -4 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_4"
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_3_simplify_the_operation
+					days = 120
+				}
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.1
+				industrial_capacity_factory = -0.1
+				production_speed_buildings_factor = -0.1
+				consumer_goods_factor = 0.4
+			}
+		}
+		GER_disabled_black_monday_5_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_5"
+				set_variable = { GER_economic_health = -5 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_5"
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_4_simplify_the_operation
+					days = 105
+				}
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.15
+				industrial_capacity_factory = -0.15
+				production_speed_buildings_factor = -0.15
+				consumer_goods_factor = 0.5
+			}
+		}
+		GER_disabled_black_monday_6_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_6"
+				set_variable = { GER_economic_health = -6 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_6"
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_5_simplify_the_operation
+					days = 90
+				}
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.20
+				industrial_capacity_factory = -0.20
+				production_speed_buildings_factor = -0.20
+				consumer_goods_factor = 0.6
+			}
+		}
+		GER_disabled_black_monday_7_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_7"
+				set_variable = { GER_economic_health = -7 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_7"
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_6_simplify_the_operation
+					days = 75
+				}
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.25
+				industrial_capacity_factory = -0.25
+				production_speed_buildings_factor = -0.25
+				consumer_goods_factor = 0.7
+			}
+		}
+		GER_disabled_black_monday_8_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_8"
+				set_variable = { GER_economic_health = -8 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_8"
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_7_simplify_the_operation
+					days = 60
+				}
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.30
+				industrial_capacity_factory = -0.30
+				production_speed_buildings_factor = -0.30
+				consumer_goods_factor = 0.8
+			}
+		}
+		GER_disabled_black_monday_9_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_9"
+				set_variable = { GER_economic_health = -9 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_9"
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_8_simplify_the_operation
+					days = 45
+				}
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.35
+				industrial_capacity_factory = -0.35
+				production_speed_buildings_factor = -0.35
+				consumer_goods_factor = 0.9
+			}
+		}
+		GER_disabled_black_monday_10_simplify_the_operation = {
+			on_add = {
+				log = "[GetLogRoot]: add idea GER_disabled_black_monday_10"
+				set_variable = { GER_economic_health = -10 }
+			}
+			name = GER_black_monday
+			picture = great_depression
+			allowed = { always = no }
+			on_remove = {
+				log = "[GetLogRoot]: remove idea GER_disabled_black_monday_10"
+				set_variable = { GER_economic_health = -10 }
+				add_timed_idea = {
+					idea = GER_disabled_black_monday_9_simplify_the_operation
+					days = 30
+				}
+                add_ideas = GER_price_monitoring_idea
+                random_owned_controlled_state = {
+                    limit = {
+                        is_core_of = GER
+                    }
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+                random_owned_controlled_state = {
+                    limit = {
+                        is_core_of = GER
+                    }
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+                random_owned_controlled_state = {
+                    limit = {
+                        is_core_of = GER
+                    }
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+			}
+			modifier = {
+				production_factory_max_efficiency_factor = -0.40
+				industrial_capacity_factory = -0.40
+				production_speed_buildings_factor = -0.40
+				consumer_goods_factor = 1
+			}
+		}
+		CHN_refitting_bonus = {
+
+			name = CHN_dalian_shipbuilding_company_carrier_learners
+
+			picture = generic_the_london_naval_treaty
+
+			allowed = {
+				has_dlc = "No Compromise, No Surrender"
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				refit_speed = 0.25
+				refit_ic_cost = -0.3
+				repair_speed_factor = 0.33
+			}
+		}
+		league_eusure_CHI_win = {
+			picture = CHI_military_affairs_commission
+			available = {
+				has_global_flag = LEP_war
+				NOT = { has_global_flag = LEP_league_war_over }
+			}
+			on_remove = {
+				if = {
+					limit = { is_ai = yes }
+					if = {
+						limit = { has_country_flag = country_already_challenge_mode_and_get_boost_buff }
+						add_timed_idea = {
+							idea = league_eusure_CHI_restore_army_1
+							days = 500
+						}
+					}
+					else = {
+						add_timed_idea = {
+							idea = league_eusure_CHI_restore_army_2
+							days = 500
+						}
+					}
+				}
+			}
+			modifier = {
+				ai_focus_aggressive_factor = 2
+				surrender_limit = 1
+				army_defence_factor = 1
+				army_org_factor = 0.8
+				army_org_regain = 0.8
+				equipment_capture = 1
+				org_loss_when_moving = -0.8
+				pocket_penalty = -1.5
+				army_speed_factor = 1
+				army_claim_attack_factor = 1
+				army_claim_defence_factor = 1
+				#army_attack_factor = 1
+				#army_defence_factor = 1
+				#army_attack_against_minor_factor = 1
+				#army_defence_against_minor_factor = 1
+				modifier_army_sub_unit_irregular_infantry_attack_factor = 1
+				modifier_army_sub_unit_irregular_infantry_defence_factor = 1
+			}
+			targeted_modifier = {
+				tag = ANQ
+				attack_bonus_against = 2.0
+				defense_bonus_against = 2.0
+				breakthrough_bonus_against = 2.0
+			}
+			targeted_modifier = {
+				tag = LEP
+				attack_bonus_against = 2.0
+				defense_bonus_against = 2.0
+				breakthrough_bonus_against = 2.0
+			}
+			targeted_modifier = {
+				tag = SHD
+				attack_bonus_against = 2.0
+				defense_bonus_against = 2.0
+				breakthrough_bonus_against = 2.0
+			}
+		}
+		league_eusure_CHI_restore_army_1 = {
+			name = league_eusure_CHI_restore_army
+			picture = CHI_military_affairs_commission
+			available = {
+				is_ai = yes
+				has_war = no
+			}
+			modifier = {
+				training_time_army = -25
+				training_time_factor = -0.45
+			}
+		}
+		league_eusure_CHI_restore_army_2 = {
+			name = league_eusure_CHI_restore_army
+			picture = CHI_military_affairs_commission
+			available = {
+				is_ai = yes
+				has_war = no
+			}
+			modifier = {
+				training_time_army = -25
+				training_time_factor = -0.8
+			}
+		}
+    }
+}

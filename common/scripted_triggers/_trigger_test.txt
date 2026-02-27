@@ -1,0 +1,118 @@
+major_front_control_dont_attack_if_no_infantry_equipment_trigger = {
+    has_war = yes
+    any_enemy_country = { ic_ratio = { tag = FROM ratio > 0.4 } }
+    if = {
+        limit = { check_variable = { num_target_equipment_in_armies_k@infantry_equipment > 0 } }
+        set_temp_variable = { infantry_equipment_in_armies_ratio = num_equipment_in_armies_k@infantry_equipment }
+        divide_temp_variable = {
+            infantry_equipment_in_armies_ratio = num_target_equipment_in_armies_k@infantry_equipment
+        }
+        check_variable = { infantry_equipment_in_armies_ratio < 0.85 }      #The army is short of 15% of its equipment
+    }
+}
+
+major_front_control_dont_attack_if_no_infantry_equipment_trigger_abort = {
+    OR = {
+        has_war = no
+        NOT = { any_enemy_country = { ic_ratio = { tag = FROM ratio > 0.4 } } }
+        AND = {
+            set_temp_variable = { infantry_equipment_ratio = num_equipment@infantry_equipment }
+            divide_temp_variable = {
+                infantry_equipment_ratio = num_target_equipment_in_armies_k@infantry_equipment 
+            }
+            check_variable = { infantry_equipment_ratio > 150 }
+        }
+        check_variable = { num_target_equipment_in_armies_k@infantry_equipment = 0 }
+    }
+}
+
+major_front_control_dont_attack_if_less_manpower = {
+    has_war = yes
+    any_enemy_country = { ic_ratio = { tag = FROM ratio > 0.4 } }
+    has_manpower < 300000          #300k
+    if = {
+        limit = { check_variable = { deployed_total_manpower_k > 0 } }
+        set_temp_variable = { manpower_in_storage_and_armies_ratio = has_manpower }
+        divide_temp_variable = {
+            manpower_in_storage_and_armies_ratio = deployed_total_manpower_k
+        }
+        check_variable = { manpower_in_storage_and_armies_ratio < 150 }     #The remaining manpower is less than 15% of the in-service manpower
+    }
+}
+
+major_front_control_dont_attack_if_less_manpower_abort = {
+    OR = {
+        has_war = no
+        NOT = { any_enemy_country = { ic_ratio = { tag = FROM ratio > 0.4 } } }
+        AND = {
+            set_temp_variable = { manpower_in_storage_and_armies_ratio = has_manpower }
+            divide_temp_variable = {
+                manpower_in_storage_and_armies_ratio = deployed_total_manpower_k
+            }
+            check_variable = { manpower_in_storage_and_armies_ratio > 250 }     #25%
+        }
+        has_manpower > 499999          #500k
+        check_variable = { deployed_total_manpower_k = 0 }
+    }
+}
+
+test_custom_faction_1 = {
+    has_faction_goal = faction_manifest_player_dominate_world
+}
+
+test_custom_faction_2 = {
+    ROOT = { has_faction_goal = faction_manifest_player_dominate_world }
+}
+
+test_custom_faction_3 = {
+    scope:faction = { has_faction_goal = faction_manifest_player_dominate_world }
+}
+
+
+test_total_mob_cant_trigger_1 = {
+    set_temp_variable = { max_limit_use_coal_temp_1 = resource_produced@coal }
+    if = {
+        limit = { has_idea = free_trade }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.18 }
+    }
+    else_if = {
+        limit = { has_idea = export_focus }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.45 }
+    }
+    else_if = {
+        limit = { has_idea = limited_exports }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.675 }
+    }
+    else_if = {
+        limit = { has_idea = closed_economy }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.9 }
+    }
+    else = {				#default
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.45 }
+    }
+    check_variable = { max_limit_use_coal_temp_1 < resource_consumed@coal }
+}
+
+test_total_mob_cant_trigger_2 = {
+    set_temp_variable = { max_limit_use_coal_temp_2 = resource_produced@coal }
+    if = {
+        limit = { has_idea = free_trade }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.15 }
+    }
+    else_if = {
+        limit = { has_idea = export_focus }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.375 }
+    }
+    else_if = {
+        limit = { has_idea = limited_exports }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.5625 }
+    }
+    else_if = {
+        limit = { has_idea = closed_economy }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.75 }
+    }
+    else = {				#default
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.375 }
+    }
+    check_variable = { max_limit_use_coal_temp_2 < resource_consumed@coal }
+}

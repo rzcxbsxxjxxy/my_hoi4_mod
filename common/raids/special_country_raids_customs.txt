@@ -1,0 +1,1150 @@
+types = {
+
+	RUS_cross_dnieper_river_raid = {
+
+		days_to_prepare = 30
+
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_other_raid
+
+		ai_will_do = {
+			base = 100 # Unique raid that we really want to do
+
+			modifier = {
+				# no longer meaningful
+				factor = 0
+				OR = {
+					date > 1941.6.1
+                    AND = {
+                        is_in_faction_with = UKR
+                        is_in_faction_with = BLR
+                    }
+				}
+			}
+
+			modifier = {
+				# increase success factors
+				factor = 0
+				FRA = { NOT = { has_war_with = GER } }
+			}
+
+		}
+
+		command_power = 20
+
+		allowed = {
+			has_dlc = "Gotterdammerung"
+			original_tag = RUS
+		}
+
+		fire_only_once = yes
+
+		visible = {
+            OR = {
+                has_completed_focus = RUS_operation_yekaterina
+                has_completed_focus = RUS_prepare_march_of_liberation
+            }
+			has_tech = paratroopers
+			has_game_rule = { rule = new_gameplay_custom_military_raid_options option = NEW_GAMEPLAY_CUSTOM_MILITARY_RAID_OPTIONS_OPEN }
+		}
+
+		show_target = {
+            OR = {
+                226 = {         #sicheslav
+				    is_owned_and_controlled_by = UKR
+			    }
+                203 = {         #cherkasy
+				    is_owned_and_controlled_by = UKR
+			    }
+                202 = {         #kyiv
+				    is_owned_and_controlled_by = UKR
+			    }
+                1087 = {        #mohilev
+				    is_owned_and_controlled_by = BLR
+			    }
+            }
+		}
+
+		available = {
+			OR = {
+                226 = {         #sicheslav
+				    is_owned_and_controlled_by = UKR
+			    }
+                203 = {         #cherkasy
+				    is_owned_and_controlled_by = UKR
+			    }
+                202 = {         #kyiv
+				    is_owned_and_controlled_by = UKR
+			    }
+                1087 = {        #mohilev
+				    is_owned_and_controlled_by = BLR
+			    }
+            }
+		}
+
+		launchable = {
+            OR = {
+                has_war_with = UKR
+                has_war_with = BLR
+            }
+		}
+
+		unit_requirements = {
+			battalion_types = {
+				paratrooper = { min = 2 }
+			}
+		}
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		additional_equipment = {
+			# list of equipment archetypes and numbers
+			support_equipment = 100
+			infantry_equipment = 200
+		}
+
+		target_type = {
+			province = 11437
+            province = 488
+            province = 525
+            province = 9289
+		}
+		target_icon = GFX_eben_emael_target_icon
+		#target_loc_key = raid_target_name_eben_emael
+
+		launch_sound = raid_launch_paratrooper
+		arrow = {
+		    type = air
+		}
+        unit_model = {
+            type = transport
+        }
+
+		starting_point = {
+		    types = { air_base }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.75
+
+				# Raiding unit modifiers
+				experience = {
+					weight = 0.25
+					start_weight = -0.2
+					reference = 1.0
+				}
+
+				organisation = {
+					weight = 0.1
+					start_weight = -0.1
+					reference = 100
+				}
+				strength = {
+					weight = 0.1
+					start_weight = -0.1
+					reference = 1
+				}
+				recon = {
+					weight = 0.05
+					reference = 10
+				}
+
+				### Target Modifiers
+
+				resistance = {
+					reference = 100
+					start_reference = 20 # Resistance below 20 doesn't help
+					weight = 0.4
+				}
+				air_superiority = {
+					reference = 1
+					start_reference = 0.5
+					weight = 0.2
+				}
+
+				anti_air = {
+					reference = 5
+					weight = -0.1
+				}
+				interception = {
+					reference = 500 # More than 500 fighters won't really make any difference
+					weight = -0.2
+				}
+				enemy_units = {
+					reference = 2 # More than 2 DIVs in the target Province shouldn't make any difference
+					weight = -0.4
+				}
+				intel = {
+					weight = 0.2
+					#start_reference = 50
+					reference = 100
+				}
+			}
+		}
+
+		success_levels = {
+			failure = {
+			    victim_effects = {
+					var:target_state = {
+						IF = {
+							limit = { bunker > 0 }
+							damage_building = {
+								type = bunker
+								damage = 1 # levels of damage
+								province = var:ROOT.target_province
+							}
+						}
+					}
+			    }
+				actor_effects = {
+
+					# Damage to unit
+					raid_damage_units = {
+						org_damage = 0.95
+						str_damage = 0.95
+						ratio = yes
+					}
+
+					# Unit Experience
+					raid_add_unit_experience = 0.05
+					add_raid_history_entry = yes
+				}
+				# Other unit effects
+				division_effects = {
+					add_divisional_commander_xp = 50
+				}
+				visual_effect = {
+					entity = "raid_failed_entity"
+					animation = "attack"
+					}
+			}
+			limited_success = {
+			    victim_effects = {
+					var:target_state = {
+						IF = {
+							limit = { bunker > 0 }
+							damage_building = {
+								type = bunker
+								damage = 1 # levels of damage
+								province = var:ROOT.target_province
+								repair_speed_modifier = -0.1
+							}
+						}
+
+						add_dynamic_modifier = {
+							modifier = paratrooper_raided_limited_success_modifier
+							days = 180
+						}
+					}
+			    }
+				actor_effects = {
+
+					var:actor_country = {
+						add_timed_idea = {
+							idea = cross_dnieper_river_partial_success_ns
+							days = 180
+						}
+					}
+
+
+					# Damage to unit
+					raid_damage_units = {
+						org_damage = 0.65
+						str_damage = 0.60
+						ratio = yes
+					}
+
+					# Unit Experience
+					raid_add_unit_experience = 0.1
+					add_raid_history_entry = yes
+				}
+				# Other unit effects
+				division_effects = {
+					add_divisional_commander_xp = 50
+				}
+				visual_effect = {
+					entity = "air_raids_paradrop_limited_success_entity"
+					animation = "attack"
+					}
+			}
+			success = {
+			    victim_effects = {
+					var:target_state = {
+						IF = {
+							limit = { bunker > 0 }
+							damage_building = {
+								type = bunker
+								damage = 4 # levels of damage
+								province = var:ROOT.target_province
+								repair_speed_modifier = -0.25
+							}
+						}
+
+						add_dynamic_modifier = {
+							modifier = cross_dnieper_river_success_ns
+							days = 180
+						}
+					}
+			    }
+				actor_effects = {
+
+					var:actor_country = {
+						add_timed_idea = {
+							idea = cross_dnieper_river_partial_success_ns
+							days = 180
+						}
+					}
+
+					# Damage to unit
+					raid_damage_units = {
+						org_damage = 0.45
+						str_damage = 0.30
+						ratio = yes
+					}
+
+					# Unit Experience
+					raid_add_unit_experience = 0.2
+					add_raid_history_entry = yes
+				}
+				# Other unit effects
+				division_effects = {
+					add_divisional_commander_xp = 50
+				}
+				visual_effect = {
+					entity = "air_raids_paradrop_success_entity"
+					animation = "attack"
+					}
+			}
+			critical_success = {
+			    victim_effects = {
+					var:target_state = {
+						IF = {
+							limit = { bunker > 0 }
+							damage_building = {
+								type = bunker
+								damage = 6 # levels of damage
+								province = var:ROOT.target_province
+								repair_speed_modifier = -0.4
+							}
+						}
+
+						add_dynamic_modifier = {
+							modifier = paratrooper_raided_critical_modifier
+							days = 180
+						}
+					}
+			    }
+				actor_effects = {
+
+					var:actor_country = {
+						add_timed_idea = {
+							idea = cross_dnieper_river_partial_success_ns
+							days = 180
+						}
+					}
+
+					# Damage to unit
+					raid_damage_units = {
+						org_damage = 0.25
+						str_damage = 0.15
+						ratio = yes
+					}
+
+					# Unit Experience
+					raid_add_unit_experience = 0.35
+					add_raid_history_entry = yes
+				}
+				# Other unit effects
+				division_effects = {
+					add_divisional_commander_xp = 50
+				}
+				visual_effect = {
+					entity = "air_raids_paradrop_critical_success_entity"
+					animation = "attack"
+				}
+			}
+		}
+	}
+
+	JAP_pearl_harbor_strike = {
+
+		days_to_prepare = 35 
+
+		range_factor = 14
+		unlimited_ai_range = yes
+
+		category = air_raids
+		custom_map_icon = GFX_raid_target_icon_carrier_raid
+
+		ai_will_do = {
+			base = 100 # unique Raid
+		}
+
+		command_power = 15
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		fire_only_once = yes
+
+		visible = {
+			is_subject = no
+			OR = {
+				focus_progress = { focus = JAP_hawaii progress > 0.8 }
+				has_completed_focus = JAP_hawaii
+			}
+			has_game_rule = { rule = new_gameplay_custom_military_raid_options option = NEW_GAMEPLAY_CUSTOM_MILITARY_RAID_OPTIONS_OPEN }
+		}
+
+		show_target = {
+			629 = {
+				is_owned_and_controlled_by = 629.owner
+			}
+		}
+
+		available = {
+			is_subject = no
+		}
+
+		launchable = {
+			has_war_with = 629.owner
+		}
+
+		target_type = { 
+			province = 4180 
+		}
+		target_icon = GFX_naval_base_target_icon 
+		launch_sound = raid_launch_air
+
+		arrow = {
+		    type = air
+		}
+
+		# Two separate means OR, in same means AND  
+		unit_requirements = {
+			equipment = {
+				type = { cas }
+				amount = { min = 10 }
+			}
+		}
+		unit_requirements = {
+			equipment = {
+				type = { naval_bomber }
+				amount = { min = 10 }
+			}
+		}
+
+		starting_point = {
+		    types = { carrier }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.85
+
+				# Raiding unit modifiers
+				experience = {
+					weight = 0.05
+					start_weight = -0.05
+					reference = 1.0
+				}
+				air_agility = {
+					reference = 100.0 # As air unit agility approaches 100 (as defined by the value above), increase chance by this value
+					weight = 0.05 # At 0 agility, the modifier will have negative effect.
+					start_weight = -0.05 # The modifier will scale linearly, meaning at 50 agility, the modifier will be 0.
+				}
+				reliability = {
+					reference = 1
+					weight = 0.05
+					start_weight = -0.1
+				}
+				air_defence = {
+					reference = 100
+					weight = 0.05
+					start_weight = -0.05
+				}
+
+				air_superiority = {
+					reference = 1
+					weight = 0.1
+					start_weight = -0.1
+				}
+
+				### Target Modifiers
+				anti_air = {
+					reference = 5
+					weight = -0.1
+				}
+				interception = {
+					reference = 500 # More than 500 fighters won't really make any difference
+					weight = -0.2
+				}
+				intel = {
+					weight = 0.2
+					#start_reference = 50
+					reference = 100
+				}
+
+			}
+
+			critical = {
+				base = 0.1
+
+			}
+		}
+
+		success_levels = {
+			failure = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 0.05 # levels of damage
+							province = var:ROOT.target_province
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 5
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 629.owner } 
+								damage = 0.05
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 1 
+						ratio = yes
+					}
+
+					var:actor_country = { #a failure doesn't help morale
+						add_war_support = -0.05
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 629.owner
+								}
+							}
+							declare_war_on = {
+								target = 629.owner
+								type = take_state_focus
+								generator = { 629 }
+							}	
+						}
+					}
+					var:victim_country = {
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+					}
+				}
+				visual_effect = {
+					entity = "raid_failed_entity"
+					animation = "attack"
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 0.25 # levels of damage
+							province = var:ROOT.target_province
+							repair_speed_modifier = -0.05
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 30
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 629.owner } 
+								damage = 0.3
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.5 
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.1
+
+					var:actor_country = {
+						add_war_support = 0.02
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 629.owner
+								}
+							}
+							declare_war_on = {
+								target = 629.owner
+								type = take_state_focus
+								generator = { 629 }
+							}	
+						}
+					}
+					var:victim_country = {
+						
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+						#set_country_flag = JAP_inflicted_loss_nr_1
+						#add_timed_idea = {
+						#	idea = JAP_day_of_infamy_1 
+						#	days = 180
+						#}	
+					}
+				}
+				visual_effect = {
+					entity = "air_raids_2_limited_success_entity"
+					animation = "attack"
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 0.65 # levels of damage
+							province = var:ROOT.target_province
+							repair_speed_modifier = -0.15
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 50
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 629.owner } 
+								damage = 0.5
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.3 
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.2
+
+					var:actor_country = {
+						add_war_support = 0.05
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 629.owner
+								}
+							}
+							declare_war_on = {
+								target = 629.owner
+								type = take_state_focus
+								generator = { 629 }
+							}	
+						}
+					}
+					var:victim_country = {
+						
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+						#set_country_flag = JAP_inflicted_loss_nr_2
+						#add_timed_idea = {
+						#	idea = JAP_day_of_infamy_2 
+						#	days = 180
+						#}
+					}
+				}
+				visual_effect = {
+					entity = "air_raids_2_success_entity"
+					animation = "attack"
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 0.9 # levels of damage
+							province = var:ROOT.target_province
+							repair_speed_modifier = -0.25
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 70
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 629.owner } 
+								damage = 0.7
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.1 
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.35
+
+					var:actor_country = {
+						add_war_support = 0.05
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 629.owner
+								}
+							}
+							declare_war_on = {
+								target = 629.owner
+								type = take_state_focus
+								generator = { 629 }
+							}	
+						}
+					}
+					var:victim_country = {
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+						#set_country_flag = JAP_inflicted_loss_nr_3
+						#add_timed_idea = {
+						#	idea = JAP_day_of_infamy_3 
+						#	days = 180
+						#}	
+					}
+				}
+				visual_effect = {
+					entity = "air_raids_2_critical_success_entity"
+					animation = "attack"
+				}
+			}
+		}
+	}
+	JAP_singapore_strike = {
+
+		days_to_prepare = 35 
+
+		range_factor = 14
+		unlimited_ai_range = yes
+
+		category = air_raids
+		custom_map_icon = GFX_raid_target_icon_carrier_raid
+
+		ai_will_do = {
+			base = 10000 # unique Raid
+		}
+
+		command_power = 15
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		fire_only_once = yes
+
+		visible = {
+			is_subject = no
+			OR = {
+				FRA = { focus_progress = { focus = FRA_take_down_germany progress > 0 } }
+				var:global.russia = { focus_progress = { focus = RUS_preemptive_war progress > 0 } }
+				var:global.russia = { focus_progress = { focus = RUS_anti_capitalist_warfare progress > 0 } }
+				INT = { has_war_with = GER }
+				RUS = { has_war_with = GER }
+				has_war_with = 336.owner
+			}
+			has_game_rule = { rule = new_gameplay_custom_military_raid_options option = NEW_GAMEPLAY_CUSTOM_MILITARY_RAID_OPTIONS_OPEN }
+		}
+
+		show_target = {
+			336 = {
+				is_owned_and_controlled_by = 336.owner
+			}
+		}
+
+		available = {
+			is_subject = no
+		}
+
+		launchable = {
+			OR = {
+				has_war_with = 336.owner
+				focus_progress = { focus = JAP_ultimatum progress > 0.8 }
+			}
+		}
+
+		target_type = { 
+			province = 12299 
+		}
+		target_icon = GFX_naval_base_target_icon 
+		launch_sound = raid_launch_air
+
+		arrow = {
+		    type = air
+		}
+
+		# Two separate means OR, in same means AND  
+		unit_requirements = {
+			equipment = {
+				type = { cas }
+				amount = { min = 10 }
+			}
+		}
+		unit_requirements = {
+			equipment = {
+				type = { naval_bomber }
+				amount = { min = 10 }
+			}
+		}
+
+		starting_point = {
+		    types = { carrier }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.85
+
+				# Raiding unit modifiers
+				experience = {
+					weight = 0.05
+					start_weight = -0.05
+					reference = 1.0
+				}
+				air_agility = {
+					reference = 100.0 # As air unit agility approaches 100 (as defined by the value above), increase chance by this value
+					weight = 0.05 # At 0 agility, the modifier will have negative effect.
+					start_weight = -0.05 # The modifier will scale linearly, meaning at 50 agility, the modifier will be 0.
+				}
+				reliability = {
+					reference = 1
+					weight = 0.05
+					start_weight = -0.1
+				}
+				air_defence = {
+					reference = 100
+					weight = 0.05
+					start_weight = -0.05
+				}
+
+				air_superiority = {
+					reference = 1
+					weight = 0.1
+					start_weight = -0.1
+				}
+
+				### Target Modifiers
+				anti_air = {
+					reference = 5
+					weight = -0.1
+				}
+				interception = {
+					reference = 500 # More than 500 fighters won't really make any difference
+					weight = -0.2
+				}
+				intel = {
+					weight = 0.2
+					#start_reference = 50
+					reference = 100
+				}
+
+			}
+
+			critical = {
+				base = 0.1
+
+			}
+		}
+
+		success_levels = {
+			failure = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 1 # levels of damage
+							province = var:ROOT.target_province
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 5
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 336.owner } 
+								damage = 0.05
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 1 
+						ratio = yes
+					}
+
+					var:actor_country = { #a failure doesn't help morale
+						add_war_support = -0.05
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 336.owner
+								}
+							}
+							declare_war_on = {
+								target = 336.owner
+								type = take_state_focus
+								generator = { 336 }
+							}	
+						}
+					}
+					var:victim_country = {
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+					}
+				}
+				visual_effect = {
+					entity = "raid_failed_entity"
+					animation = "attack"
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 3 # levels of damage
+							province = var:ROOT.target_province
+							repair_speed_modifier = -0.15
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 15
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 336.owner } 
+								damage = 0.15
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.5 
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.1
+
+					var:actor_country = {
+						add_war_support = 0.02
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 336.owner
+								}
+							}
+							declare_war_on = {
+								target = 336.owner
+								type = take_state_focus
+								generator = { 336 }
+							}	
+						}
+					}
+					var:victim_country = {
+						
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+						#set_country_flag = JAP_inflicted_loss_nr_1
+						#add_timed_idea = {
+						#	idea = JAP_day_of_infamy_1 
+						#	days = 180
+						#}	
+					}
+				}
+				visual_effect = {
+					entity = "air_raids_2_limited_success_entity"
+					animation = "attack"
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 4.5 # levels of damage
+							province = var:ROOT.target_province
+							repair_speed_modifier = -0.3
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 25
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 336.owner } 
+								damage = 0.25
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.3 
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.2
+
+					var:actor_country = {
+						add_war_support = 0.05
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 336.owner
+								}
+							}
+							declare_war_on = {
+								target = 336.owner
+								type = take_state_focus
+								generator = { 336 }
+							}	
+						}
+					}
+					var:victim_country = {
+						
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+						#set_country_flag = JAP_inflicted_loss_nr_2
+						#add_timed_idea = {
+						#	idea = JAP_day_of_infamy_2 
+						#	days = 180
+						#}
+					}
+				}
+				visual_effect = {
+					entity = "air_raids_2_success_entity"
+					animation = "attack"
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = {
+							tags = naval_buildings_tag
+							damage = 6 # levels of damage
+							province = var:ROOT.target_province
+							repair_speed_modifier = -0.5
+						}
+						custom_effect_tooltip = {
+							localization_key = raid_damage_to_ships_tt
+							DAMAGE = 35
+						}
+						hidden_effect = {
+							damage_units = {
+								state = THIS 
+								limit = { tag = 336.owner } 
+								damage = 0.35
+								ratio = yes  
+								army = no
+								navy = yes
+							}
+						}
+					}
+				}
+				actor_effects = {
+					raid_damage_units = {
+						plane_loss = 0.1 
+						ratio = yes
+					}
+					raid_add_unit_experience = 0.35
+
+					var:actor_country = {
+						add_war_support = 0.05
+						# Declare the war if it's not already happened 
+						IF = {
+							limit = {
+								NOT = {
+									has_war_with = 336.owner
+								}
+							}
+							declare_war_on = {
+								target = 336.owner
+								type = take_state_focus
+								generator = { 336 }
+							}	
+						}
+					}
+					var:victim_country = {
+						#country_event = {
+						#	id = SEA_japan_foreign_policy.136
+						#	hours = 6
+						#}	
+						#set_country_flag = JAP_inflicted_loss_nr_3
+						#add_timed_idea = {
+						#	idea = JAP_day_of_infamy_3 
+						#	days = 180
+						#}	
+					}
+				}
+				visual_effect = {
+					entity = "air_raids_2_critical_success_entity"
+					animation = "attack"
+				}
+			}
+		}
+	}
+}

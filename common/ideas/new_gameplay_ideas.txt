@@ -1,0 +1,995 @@
+ideas = {
+	country = {
+		new_gameplay_subdoctrine_decisive_battles_subdoctrine_country_mass_produce_tank_1 = {
+			name = new_gameplay_subdoctrine_decisive_battles_subdoctrine_country_mass_produce_tank
+			picture = PRC_factory_617
+			allowed = {
+				always = no
+			}
+			available = {
+				has_doctrine = decisive_battles_subdoctrine
+			}
+			research_bonus = { armor = 0.25 }
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+			}
+		}
+		new_gameplay_subdoctrine_decisive_battles_subdoctrine_country_mass_produce_tank_2 = {
+			name = new_gameplay_subdoctrine_decisive_battles_subdoctrine_country_mass_produce_tank
+			picture = PRC_factory_617
+			allowed = {
+				always = no
+			}
+			available = {
+				has_doctrine = decisive_battles_subdoctrine
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+			}
+		}
+		faction_goal_new_gameplay_develop_tank_idea = {
+			name = new_gameplay_develop_tank_goal_name
+			picture = man_five_year_plan_tank
+			allowed = {
+				always = no
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+			}
+		}
+		faction_goal_new_gameplay_develop_navy_idea = {
+			name = new_gameplay_develop_navy_goal_name
+			picture = NORDIC_navy_democratic
+			allowed = {
+				always = no
+			}
+			equipment_bonus = {
+				ship_hull_heavy = {
+					build_cost_ic = -0.3 instant = yes
+				}
+				ship_hull_carrier = {
+					build_cost_ic = -0.3 instant = yes
+				}
+				ship_hull_cruiser = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				ship_hull_light = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				ship_hull_submarine = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+		faction_goal_new_gameplay_develop_air_idea = {
+			name = new_gameplay_develop_air_goal_name
+			picture = NORDIC_airforce_democratic
+			allowed = {
+				always = no
+			}
+			equipment_bonus = {
+				small_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				small_plane_cas_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_cas_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_plane_airframe = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				medium_plane_fighter_airframe = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				medium_plane_scout_plane_airframe = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				large_plane_airframe = {
+					build_cost_ic = -0.3 instant = yes
+				}
+				large_plane_maritime_patrol_plane_airframe = {
+					build_cost_ic = -0.3 instant = yes
+				}
+			}
+		}
+	}
+	economy = {
+		all_for_victory_economy_law = {
+			picture = eng_for_the_good_of_the_revolution
+			allowed = { always = no }
+			cancel = {
+				if = {
+					limit = { is_ai = yes }
+					OR = {
+						has_war_with_major = no
+						check_variable = {
+							var = resource_imported@coal
+							value = 0
+							compare = greater_than
+							tooltip = "all_for_victory_economy_law_coal_import_trigger_tt"
+						}
+					}
+				}
+				else = { always = no }
+			}
+			allowed_to_remove = {
+				OR = {
+					has_war_with_major = no
+					check_variable = {
+						var = resource_imported@coal
+						value = 0
+						compare = greater_than
+						tooltip = "all_for_victory_economy_law_coal_import_trigger_tt"
+					}
+				}
+			}
+
+			removal_cost = -1
+			cancel_if_invalid = no
+			on_remove = {
+				add_ideas = tot_economic_mobilisation
+			}
+			modifier = {
+				political_power_gain = -0.15
+				factory_energy_consumption = 1
+				consumer_goods_expected_value = 0.15
+				conscription = -0.03
+				production_speed_buildings_powered_factor = 0.2
+				industrial_capacity_dockyard_powered = 0.1
+    			industrial_capacity_factory_powered = 0.1
+				production_factory_max_efficiency_factor = 0.1
+				unit_limit_bonus = 20
+			}
+			equipment_bonus = {
+				mio_cat_eq_all_equipments = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+			ai_will_do = { #AI should remove it if no war or lack coal
+   				factor = 0
+   			}
+		}
+		all_for_victory_economy_law_improved = {
+			name = all_for_victory_economy_law
+			picture = eng_for_the_good_of_the_revolution
+			allowed = { always = no }
+			cancel = {
+				if = {
+					limit = { is_ai = yes }
+					OR = {
+						has_war_with_major = no
+						check_variable = {
+							var = resource_imported@coal
+							value = 0
+							compare = greater_than
+							tooltip = "all_for_victory_economy_law_coal_import_trigger_tt"
+						}
+					}
+				}
+				else = { always = no }
+			}
+			allowed_to_remove = {
+				OR = {
+					has_war_with_major = no
+					check_variable = {
+						var = resource_imported@coal
+						value = 0
+						compare = greater_than
+						tooltip = "all_for_victory_economy_law_coal_import_trigger_tt"
+					}
+				}
+			}
+
+			removal_cost = -1
+			cancel_if_invalid = no
+			on_remove = {
+				add_ideas = tot_economic_mobilisation
+			}
+			modifier = {
+				political_power_gain = -0.2
+				factory_energy_consumption = 1.25
+				consumer_goods_expected_value = 0.15
+				conscription = -0.03
+				production_speed_buildings_powered_factor = 0.25
+				industrial_capacity_dockyard_powered = 0.15
+    			industrial_capacity_factory_powered = 0.15
+				production_factory_max_efficiency_factor = 0.125
+				local_resources_factor = 0.1
+				unit_limit_bonus = 25
+			}
+			equipment_bonus = {
+				mio_cat_eq_all_equipments = {
+					build_cost_ic = -0.075 instant = yes
+				}
+			}
+			ai_will_do = { #AI should remove it if no war or lack coal
+   				factor = 0
+   			}
+		}
+		all_for_victory_economy_law_improved_max = {
+			name = all_for_victory_economy_law
+			picture = eng_for_the_good_of_the_revolution
+			allowed = { always = no }
+			cancel = {
+				if = {
+					limit = { is_ai = yes }
+					OR = {
+						has_war_with_major = no
+						check_variable = {
+							var = resource_imported@coal
+							value = 0
+							compare = greater_than
+							tooltip = "all_for_victory_economy_law_coal_import_trigger_tt"
+						}
+					}
+				}
+				else = { always = no }
+			}
+			allowed_to_remove = {
+				OR = {
+					has_war_with_major = no
+					check_variable = {
+						var = resource_imported@coal
+						value = 0
+						compare = greater_than
+						tooltip = "all_for_victory_economy_law_coal_import_trigger_tt"
+					}
+				}
+			}
+
+			removal_cost = -1
+			cancel_if_invalid = no
+			on_remove = {
+				add_ideas = tot_economic_mobilisation
+			}
+			modifier = {
+				political_power_gain = -0.25
+				factory_energy_consumption = 1.5
+				consumer_goods_expected_value = 0.15
+				conscription = -0.03
+				production_speed_buildings_powered_factor = 0.3
+				industrial_capacity_dockyard_powered = 0.2
+    			industrial_capacity_factory_powered = 0.2
+				production_factory_max_efficiency_factor = 0.15
+				local_resources_factor = 0.15
+				unit_limit_bonus = 30
+			}
+			equipment_bonus = {
+				mio_cat_eq_all_equipments = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+			ai_will_do = { #AI should remove it if no war or lack coal
+   				factor = 0
+   			}
+		}
+	}
+	hidden_ideas = {
+        #first strike principle subdoctrine
+		new_gameplay_first_strike_principle_subdoctrine_country_1 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.1
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_1
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_1		#
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_1_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_2 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.2
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_2
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_2
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_2_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_3 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.3
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_3
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_3
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_3_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_4 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.4
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_4
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_4
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_4_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_5 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.5
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_5
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_5
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_5_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_6 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.6
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_6
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_6
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_6_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_7 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.7
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_7
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_7
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_7_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_8 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.8
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_8
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_8
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_8_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_9 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.9
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_9
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_9
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_9_tt
+			}
+		}
+        new_gameplay_first_strike_principle_subdoctrine_country_10 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_first_strike_principle_subdoctrine_country_debug_event.10
+				clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_10
+			}
+			
+			#targeted_modifier = {
+			#	tag = ROOT.new_gameplay_first_strike_principle_subdoctrine_target_10
+			#	attack_bonus_against = 0.15
+			#	breakthrough_bonus_against = 0.15
+			#}
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_first_strike_principle_subdoctrine_country_10_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_1 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.1
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_1
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_1_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_1
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.1
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_1
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_2 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.2
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_2
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_2_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_2
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.2
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_2
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_3 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.3
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_3
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_3_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_3
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.3
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_3
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_4 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.4
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_4
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_4_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_4
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.4
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_4
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_5 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.5
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_5
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_5_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_5
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.5
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_5
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_6 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.6
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_6
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_6_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_6
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.6
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_6
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_7 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.7
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_7
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_7_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_7
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.7
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_7
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_8 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.8
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_8
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_8_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_8
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.8
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_8
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_9 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.9
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_9
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_9_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_9
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.9
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_9
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_10 = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_debug_event.10
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_10
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_10_tt
+			}
+		}
+		new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10 = {
+			name = new_gameplay_kantai_kessen_subdoctrine_country_10
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				country_event = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_debug_event.10
+				clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_10
+			}
+			
+			modifier = {
+				custom_modifier_tooltip = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10_tt
+			}
+		}
+		CHN_trait_integrate_upstream_and_downstream_flag_mio_30_days_cd = {
+			picture = PER_special_units_division_idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+			}
+		}
+    }
+}

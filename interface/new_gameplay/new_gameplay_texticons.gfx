@@ -1,0 +1,101 @@
+spriteTypes = {
+	#########resource###########
+	spriteType = {
+		name = "GFX_new_gameplay_aluminium_texticons"
+		texturefile = "gfx/texticons/resources/aluminium_texticons.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_chromium_texticons"
+		texturefile = "gfx/texticons/resources/chromium_texticons.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_coal_texticons"
+		texturefile = "gfx/texticons/resources/coal_texticons.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_oil_texticons"
+		texturefile = "gfx/texticons/resources/oil_texticons.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_rubber_texticons"
+		texturefile = "gfx/texticons/resources/rubber_texticons.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_steel_texticons"
+		texturefile = "gfx/texticons/resources/steel_texticons.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_tungsten_texticons"
+		texturefile = "gfx/texticons/resources/tungsten_texticons.png"
+		legacy_lazy_load = no
+	}
+	#########ability###########
+	spriteType = {
+		name = "GFX_new_gameplay_ability_extra_supplies_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_extra_supplies_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_force_attack_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_force_attack_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_glider_planes_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_glider_planes_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_last_stand_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_last_stand_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_makeshift_bridges_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_makeshift_bridges_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_naval_assault_plan_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_naval_assault_plan_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_probing_attack_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_probing_attack_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_requisition_winter_gear_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_requisition_winter_gear_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_siege_artillery_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_siege_artillery_texticon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_ability_staff_office_plan_texticon"
+		texturefile = "gfx/texticons/abilitylist/ability_staff_office_plan_texticon.png"
+		legacy_lazy_load = no
+	}
+	#########raids###########
+	spriteType = {
+		name = "GFX_new_gameplay_raid_target_texticons"
+		texturefile = "gfx/texticons/raids/raid_target_texticons.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_new_gameplay_texticons_land_infiltration_raids"
+		texturefile = "gfx/texticons/raids/texticons_land_infiltration_raids.png"
+		legacy_lazy_load = no
+	}
+}
+

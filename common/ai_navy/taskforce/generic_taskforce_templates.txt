@@ -1,0 +1,179 @@
+StrikeForce_1 = {
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 0
+			OR = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+				has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
+			}
+			NOT = {
+				has_doctrine = new_fleet_in_being
+				has_doctrine = new_convoy_raiding
+				has_doctrine = new_base_strike
+			}
+		}
+	}
+	mission = { naval_strike }
+	min_composition = {
+		destroyer = {
+			amount = 6
+		}
+	}
+
+	optimal_composition = {
+		carrier = {
+			amount = 2
+		}
+		battleship = {
+			amount = 3
+		}
+		heavy_cruiser = {
+			amount = 3
+		}
+		light_cruiser = {
+			amount = 3
+		}
+		destroyer = {
+			amount = 18
+		}
+	}
+}
+
+PatrolReconForce_1 = {
+	ai_will_do = {
+		base = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		light_cruiser = {
+			amount = 1
+		}
+	}
+	optimal_composition = {
+		light_cruiser = {
+			amount = 2
+		}
+	}
+}
+
+PatrolDominanceForce_CA_1 = {
+	ai_will_do = {
+		base = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+
+	optimal_composition = {
+		heavy_cruiser = {
+			amount = 2
+		}
+		destroyer = {
+			amount = 8
+		}
+	}
+}
+
+PatrolDominanceForce_BC_1 = {
+	ai_will_do = {
+		base = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+
+	optimal_composition = {
+		battle_cruiser = {
+			amount = 3
+		}
+		destroyer = {
+			amount = 12
+		}
+	}
+}
+
+ConvoyRaiding_1 = {
+	ai_will_do = {
+		base = 1
+	}
+	mission = { convoy_raiding }
+	min_composition = {
+		submarine = {
+			amount = 4
+		}
+	}
+
+	optimal_composition = {
+		submarine = {
+			amount = 12
+		}
+	}
+}
+
+ConvoySurfaceRaiding_1 = {
+	ai_will_do = {
+		base = 1
+	}
+	mission = { convoy_raiding }
+	min_composition = {
+		battle_cruiser = {
+			amount = 1
+		}
+	}
+
+	optimal_composition = {
+		battle_cruiser = {
+			amount = 2
+		}
+	}
+}
+
+ConvoyEscort_1 = {
+	ai_will_do = {
+		base = 5
+	}
+	mission = { convoy_escort }
+	min_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+
+	optimal_composition = {
+		destroyer = {
+			amount = 10
+		}
+	}
+}
+
+MineLaying_1 = {
+	ai_will_do = {
+		base = 1
+	}
+	mission = { mines_planting }
+	min_composition = {
+		destroyer = {
+			amount = 1
+			role = 4
+		}
+	}
+
+	optimal_composition = {
+		destroyer = {
+			amount = 4
+			role = 4
+		}
+
+		light_cruiser = {
+			amount = 2
+			role = 4
+		}
+	}
+}

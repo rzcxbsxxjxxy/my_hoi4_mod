@@ -1,0 +1,46 @@
+
+
+help_player_dont_defend_player_borders_ai_strategy = {
+    enable = {
+		has_global_flag = HELP_PLAYER_dont_defend_player_borders
+		country_exists = PLAYER
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+		type = dont_defend_ally_borders
+		id = PLAYER
+		value = 9999
+	}
+}
+
+help_player_dont_call_player_allies_ai_strategy = {
+    enable = {
+		has_global_flag = HELP_PLAYER_dont_call_player_allies
+        is_faction_leader = no
+        is_major = no
+		country_exists = PLAYER
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+	    type = diplo_action_acceptance
+	    id = PLAYER
+	    value = -9999
+	    target = call_allies
+	}
+}
+
+help_player_dont_join_player_allies_ai_strategy = {
+    enable = {
+		has_global_flag = HELP_PLAYER_dont_join_player_allies
+        is_faction_leader = no
+        is_major = no
+		country_exists = PLAYER
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+	    type = diplo_action_acceptance
+	    id = PLAYER
+	    value = -9999
+	    target = join_allies
+	}
+}

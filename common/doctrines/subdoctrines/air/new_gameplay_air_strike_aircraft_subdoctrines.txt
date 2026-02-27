@@ -1,0 +1,111 @@
+air_subdoctrine_suicide_craft = {
+    track = strike_aircraft
+    name = SUBDOCTRINE_SUICIDE_CRAFT
+    description = SUBDOCTRINE_SUICIDE_CRAFT_DESC
+    icon = GFX_ideas_icon_the_divine_wind
+
+    xp_cost = 100
+	xp_type = air
+
+    available = {
+        is_special_project_completed = sp:sp_rocket_interceptor
+        OR = {
+            if = {
+				limit = {
+					NOT = { has_dlc = "By Blood Alone" }
+				}
+				has_tech = suicide_craft
+			}
+			else = {
+				has_tech = suicide_charge
+			}
+            has_rule = can_use_kamikaze_pilots
+        }
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+	}
+
+    ai_will_do = {
+        base = 0
+    }
+    effect = {
+        custom_effect_tooltip = unlock_suicide_craft_or_kamikaze_pilots_tooltip_tt
+        if = {
+            limit = {
+                NOT = { has_dlc = "By Blood Alone" }
+            }
+            set_technology = { suicide_craft = 1 }
+        }
+        else = {
+            set_technology = { suicide_charge = 1 popup = no }
+        }
+        if = {
+            limit = {
+                NOT = { has_rule = can_use_kamikaze_pilots }
+            }
+            set_rule = { can_use_kamikaze_pilots = yes }
+        }
+        add_breakthrough_progress = {
+            specialization = specialization_air
+            value = 0.5
+        }
+        hidden_effect = {
+            play_song = "the_last_whisper_of_sakura"
+        }
+    }
+    air_manpower_requirement_factor = 0.25
+    suicide_craft = {
+        maximum_speed = 0.2
+    }
+    cv_suicide_craft = {
+        maximum_speed = 0.2
+    }
+
+    rewards = {
+        mass_production = {
+            equipment_bonus = {
+				small_plane_suicide_airframe = {
+					build_cost_ic = -0.3
+					instant = yes
+				}
+                cv_small_plane_suicide_airframe = {
+					build_cost_ic = -0.3
+					instant = yes
+				}
+			}
+        }
+        one_way_vehicle = {
+            air_ace_generation_chance_factor = -0.5
+            suicide_craft = {
+                air_range = 0.5
+            }
+            cv_suicide_craft = {
+                air_range = 0.5
+            }
+        }
+        honorable_death_tactics = {
+            air_nav_efficiency = 0.2
+            naval_strike_targetting_factor = 0.15
+        }
+        precision_ship_striking = {
+            port_strike = 0.2
+            suicide_craft = {
+                naval_strike_targetting = 0.15
+            }
+            cv_suicide_craft = {
+                naval_strike_targetting = 0.15
+            }
+        }
+        special_attack_unit_establishment = {
+            air_untrained_pilots_penalty_factor = -0.2
+            suicide_craft = {
+                naval_strike_attack = 0.15
+            }
+            cv_suicide_craft = {
+                naval_strike_attack = 0.15
+            }
+        }
+    }
+}

@@ -1,0 +1,336 @@
+#################
+### Diplomacy ###
+#################
+WCA_hates_reichspakt = {
+	reversed = yes
+
+	enable = {
+		is_in_faction_with = GER
+		GER = {
+			is_faction_leader = yes
+			has_socialist_government = no
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = antagonize
+		id = WCA
+		value = 1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		target = market_access_rights
+		id = WCA
+		value = -1000
+	}
+}
+WCA_hates_entente = {
+	reversed = yes
+
+	enable = {
+		is_in_faction_with = ENT
+		ENT = {
+			is_faction_leader = yes
+			has_socialist_government = no
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = antagonize
+		id = WCA
+		value = 1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		target = market_access_rights
+		id = WCA
+		value = -1000
+	}
+}
+WCA_hates_japan = {
+	reversed = yes
+
+	enable = {
+		is_in_faction_with = JAP
+		JAP = {
+			is_faction_leader = yes
+			has_socialist_government = no
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = antagonize
+		id = WCA
+		value = 1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		target = market_access_rights
+		id = WCA
+		value = -1000
+	}
+}
+
+################
+### Military ###
+################
+WCA_attack_carefully_phase_one = {
+	allowed = {
+		original_tag = WCA
+	}
+	enable = {
+		country_exists = APG
+		NOT = {
+			has_idea = ACW_fired_up
+		}
+		NOT = { has_completed_focus = WCA_the_long_haul }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = USA
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = APG
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ACC
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+	}
+	#ai_strategy = {
+	#	type = force_concentration_factor
+	#	value = -50
+	#}
+}
+
+WCA_attack_carefully_phase_two = {
+	allowed = {
+		original_tag = WCA
+	}
+	enable = {
+		NOT = { has_idea = ACW_fired_up }
+		has_completed_focus = WCA_the_long_haul
+		NOT = { has_completed_focus = WCA_reactivate_the_officer_corps }
+		#OR = {
+		#	check_variable = { modifier@army_attack_factor < 0 }
+		#	check_variable = { modifier@army_org_factor < 0 }
+		#	check_variable = { modifier@max_planning < 0 }
+		#	check_variable = { modifier@experience_loss_factor < 0 }
+		#}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = USA
+		priority = 100
+		ordertype = front
+		execution_type = careful
+	}
+	ai_strategy = {
+		type = front_control
+		tag = APG
+		priority = 100
+		ordertype = front
+		execution_type = careful
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ACC
+		priority = 100
+		ordertype = front
+		execution_type = careful
+	}
+	#ai_strategy = {
+	#	type = force_concentration_factor
+	#	value = -30
+	#}
+}
+
+WCA_defend_against_CAN = {
+	allowed = {
+		original_tag = WCA
+	}
+
+	enable = {
+		has_global_flag = USA_civil_war_begun_flag
+		OR = {
+			has_war_with = CAN
+			check_variable = { WCA.ai_strategy_prepare_for_war@CAN > 0 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		id = CAN
+		value = 50
+	}
+}
+
+WCA_defend_against_NEE = {
+	allowed = {
+		original_tag = WCA
+	}
+
+	enable = {
+		has_global_flag = USA_civil_war_begun_flag
+		OR = {
+			has_war_with = NEE
+			check_variable = { WCA.ai_strategy_prepare_for_war@NEE > 0 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		id = NEE
+		value = 50
+	}
+}
+
+WCA_civil_war_prepare_for_war = {
+	allowed = {
+		original_tag = WCA
+	}
+
+	enable = {
+		NOT = { has_global_flag = USA_civil_war_begun_flag }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = prepare_for_war
+		id = USA
+		value = 200
+	}
+}
+
+WCA_civil_war_invade_usa = {
+	allowed = { tag = WCA }
+
+	enable = {
+		has_war_with = USA
+		num_divisions > 72 #two full armies
+		USA = { has_capitulated = no }
+		surrender_progress < 0.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invade
+		id = "USA"
+		value = 10 #just enough to overcome the AI's reluctance to invade when directly bordering an enemy
+	}
+}
+
+WCA_civil_war_invade_apg = {
+	allowed = { tag = WCA }
+
+	enable = {
+		has_war_with = APG
+		num_divisions > 48 #two full armies
+		APG = { has_capitulated = no }
+		OR = {
+			NOT = { has_war_with = USA }
+			USA = { has_capitulated = yes }
+		}
+		surrender_progress < 0.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invade
+		id = "APG"
+		value = 10 #just enough to overcome the AI's reluctance to invade when directly bordering an enemy
+	}
+}
+
+WCA_protect_nyc = {
+	allowed = {
+		original_tag = WCA
+	}
+
+	enable = {
+		NOT = { has_global_flag = USA_civil_war_over_flag }
+		358 = { is_in_home_area = no } #NYC
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 358 }
+		ratio = 0.05
+		area = north_america
+	}
+}
+ACW_WCA_rush_USA = {
+	allowed = {
+ 		tag = WCA 
+	}
+	enable = {
+		OR = {
+			has_idea = ACW_fired_up
+			AND = {
+				NOT = { country_exists = APG }
+				focus_progress = {
+					focus = WCA_second_continental_army
+					progress > 0
+				}
+				NOT = { has_completed_focus = WCA_second_continental_army }
+			}
+		}
+		#surrender_progress < 0.15
+		USA = {
+			exists = yes
+			#NOT = { has_country_flag = USA_ACW_borah_complete_success }
+		}
+		CAN = { NOT = { has_completed_focus = CAN_crossing_the_border } }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+
+		tag = USA
+
+		ratio = 1.0
+
+		priority = 150
+		ordertype = front
+		execution_type = rush_weak
+		execute_order = yes
+	}
+	ai_strategy = { type = equipment_production_min_factories_archetype id = infantry_equipment value = 50 }		#we need more infantry equipment
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 50
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 100
+	}
+	ai_strategy = {
+		type = invade
+		id = "USA"
+		value = -100
+	}
+}

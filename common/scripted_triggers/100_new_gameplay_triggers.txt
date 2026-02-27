@@ -1,0 +1,208 @@
+
+custom_faction_use_faction_manifest_player_dominate_world = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_dominate_world_tooltip_tt
+        OR = {
+            has_faction_goal = faction_manifest_player_dominate_world_stage_zero
+            has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_one
+            has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_two
+            has_faction_goal = faction_manifest_player_dominate_world_directly_stage_one
+            has_faction_goal = faction_manifest_player_dominate_world_directly_stage_two
+        }
+    }
+}
+
+custom_faction_use_faction_manifest_player_dominate_world_not = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_dominate_world_not_tooltip_tt
+        NOT = {
+            OR = {
+                has_faction_goal = faction_manifest_player_dominate_world_stage_zero
+                has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_one
+                has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_two
+                has_faction_goal = faction_manifest_player_dominate_world_directly_stage_one
+                has_faction_goal = faction_manifest_player_dominate_world_directly_stage_two
+            }
+        }
+    }
+}
+
+custom_faction_use_faction_manifest_player_choose_trigger = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_choose_trigger_tooltip_tt
+        OR = {
+            has_country_flag = faction_manifest_player_choose_by_puppet
+            has_country_flag = faction_manifest_player_choose_directly
+        }
+    }
+}
+
+custom_faction_use_faction_manifest_player_dominate_world_stage_zero = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_dominate_world_stage_zero_tooltip_tt
+        has_faction_goal = faction_manifest_player_dominate_world_stage_zero
+    }
+}
+
+custom_faction_use_faction_manifest_player_dominate_world_stage_one = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_dominate_world_stage_one_tooltip_tt
+        OR = {
+            has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_one
+            has_faction_goal = faction_manifest_player_dominate_world_directly_stage_one
+        }
+    }
+}
+
+custom_faction_use_faction_manifest_player_dominate_world_stage_two = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_dominate_world_stage_two_tooltip_tt
+        OR = {
+            has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_two
+            has_faction_goal = faction_manifest_player_dominate_world_directly_stage_two
+        }
+    }
+}
+
+custom_faction_use_faction_manifest_player_dominate_world_by_puppet = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_dominate_world_by_puppet_tooltip_tt
+        OR = {
+            has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_one
+            has_faction_goal = faction_manifest_player_dominate_world_by_puppet_stage_two
+        }
+    }
+}
+
+custom_faction_use_faction_manifest_player_dominate_world_directly = {
+    custom_trigger_tooltip = {
+        tooltip = custom_faction_use_faction_manifest_player_dominate_world_directly_tooltip_tt
+        OR = {
+            has_faction_goal = faction_manifest_player_dominate_world_directly_stage_one
+            has_faction_goal = faction_manifest_player_dominate_world_directly_stage_two
+        }
+    }
+}
+
+faction_goal_new_gameplay_focus_on_infrastructure_1_exclusive_trigger = {
+    custom_trigger_tooltip = {
+        tooltip = faction_goal_new_gameplay_focus_on_infrastructure_contradicts_another_goal_of_the_same_name_tt
+        NOT = { has_faction_goal = faction_goal_new_gameplay_focus_on_infrastructure_2 }
+		NOT = { has_completed_faction_goal = faction_goal_new_gameplay_focus_on_infrastructure_2 }
+    }
+}
+
+faction_goal_new_gameplay_focus_on_infrastructure_2_exclusive_trigger = {
+    custom_trigger_tooltip = {
+        tooltip = faction_goal_new_gameplay_focus_on_infrastructure_contradicts_another_goal_of_the_same_name_tt
+        NOT = { has_faction_goal = faction_goal_new_gameplay_focus_on_infrastructure_1 }
+		NOT = { has_completed_faction_goal = faction_goal_new_gameplay_focus_on_infrastructure_1 }
+    }
+}
+
+custom_faction_challenge_mode_get_faction_initiative_trigger = {
+    has_faction_goal = faction_manifest_challenge_mode_get_faction_initiative
+}
+
+custom_faction_challenge_mode_get_faction_initiative_NOT_trigger = {
+    NOT = { has_faction_goal = faction_manifest_challenge_mode_get_faction_initiative }
+}
+
+custom_faction_country_has_no_or_less_tank_tech  = {
+    if = {
+        limit = {
+            NOT = { has_dlc = "No Step Back" }
+        }
+        #NOT = { has_tech = gwtank }
+        NOT = { has_tech = basic_light_tank }
+        NOT = { has_tech = basic_medium_tank }
+        NOT = { has_tech = basic_heavy_tank }
+    }
+    else = {
+        #NOT = { has_tech = gwtank_chassis }
+        NOT = { has_tech = basic_light_tank_chassis }
+        NOT = { has_tech = basic_medium_tank_chassis }
+        NOT = { has_tech = basic_heavy_tank_chassis }
+        NOT = { has_tech = armor_tech_1 }
+        NOT = { has_tech = engine_tech_1 }
+    }
+}
+
+custom_faction_country_has_no_or_less_navy_tech = {
+    NOT = { has_tech = basic_ship_hull_light }
+    NOT = { has_tech = smoke_generator }
+    NOT = { has_tech = basic_depth_charges }
+    NOT = { has_tech = sonar }
+    NOT = { has_tech = basic_ship_hull_cruiser }
+    NOT = { has_tech = basic_cruiser_armor_scheme }
+    NOT = { has_tech = early_ship_hull_heavy }
+    NOT = { has_tech = basic_heavy_armor_scheme }
+    NOT = { has_tech = early_ship_hull_carrier }
+    NOT = { has_tech = early_ship_hull_submarine }
+    NOT = { has_tech = basic_light_battery }
+    NOT = { has_tech = basic_heavy_battery }
+    NOT = { has_tech = improved_ship_torpedo_launcher }
+    NOT = { has_tech = damage_control_1 }
+    NOT = { has_tech = fire_control_methods_1 }
+}
+
+custom_faction_country_has_no_or_less_navy_tech = {
+    NOT = { has_tech = basic_ship_hull_light }
+    NOT = { has_tech = smoke_generator }
+    NOT = { has_tech = basic_depth_charges }
+    NOT = { has_tech = sonar }
+    NOT = { has_tech = basic_ship_hull_cruiser }
+    NOT = { has_tech = basic_cruiser_armor_scheme }
+    NOT = { has_tech = early_ship_hull_heavy }
+    NOT = { has_tech = basic_heavy_armor_scheme }
+    NOT = { has_tech = early_ship_hull_carrier }
+    NOT = { has_tech = early_ship_hull_submarine }
+    NOT = { has_tech = basic_light_battery }
+    NOT = { has_tech = basic_heavy_battery }
+    NOT = { has_tech = improved_ship_torpedo_launcher }
+    NOT = { has_tech = damage_control_1 }
+    NOT = { has_tech = fire_control_methods_1 }
+}
+
+custom_faction_country_has_no_or_less_air_tech = {
+    NOT = { has_tech = bba_early_transport_plane }
+    NOT = { has_tech = basic_small_airframe }
+    NOT = { has_tech = basic_medium_airframe }
+    NOT = { has_tech = iw_large_airframe }
+    NOT = { has_tech = heavy_bombs }
+    NOT = { has_tech = armor_piercing_bombs }
+    NOT = { has_tech = photo_reconnaisance }
+    NOT = { has_tech = air_torpedoe_1 }
+    NOT = { has_tech = survivability_studies }
+    NOT = { has_tech = aa_hmg }
+    NOT = { has_tech = aa_cannon_1 }
+    NOT = { has_tech = engines_2 }
+    NOT = { has_tech = range_improvements }
+    NOT = { has_tech = aircraft_construction }
+}
+
+is_in_technology_sharing_group_KR = {
+    custom_trigger_tooltip = {
+        tooltip = is_in_technology_sharing_group_KR_tooltip_tt
+        OR = {
+            is_in_tech_sharing_group = phalanstere_research
+            is_in_tech_sharing_group = entente_research
+            is_in_tech_sharing_group = joint_north_american_naval_programme
+            is_in_tech_sharing_group = russian_research
+            is_in_tech_sharing_group = german_research
+            is_in_tech_sharing_group = us_research
+            is_in_tech_sharing_group = nee_research
+            is_in_tech_sharing_group = japan_research
+            is_in_tech_sharing_group = austrian_research
+            is_in_tech_sharing_group = scandinavian_research
+            is_in_tech_sharing_group = belgian_research
+            is_in_tech_sharing_group = argentina_research
+            is_in_tech_sharing_group = FOP_AND_research_group
+            is_in_tech_sharing_group = FOP_SASS_research_group
+            is_in_tech_sharing_group = paraguay_research
+            is_in_tech_sharing_group = colombia_research
+            is_in_tech_sharing_group = continuous_tech_share
+            is_in_tech_sharing_group = balkan_research
+        }
+    }
+}

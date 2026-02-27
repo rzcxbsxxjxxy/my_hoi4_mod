@@ -1,0 +1,69 @@
+######################
+#	paratrooper ROLE
+######################
+
+paratrooper_generic = {
+	role = paratrooper
+
+	upgrade_prio = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = { has_tech = paratroopers }
+		}
+		#modifier = {
+		#	factor = 0
+		#	has_army_experience < 300
+		#}
+		modifier = {
+			factor = 0
+			date < 1938.1.1
+		}
+	}
+
+	paratrooper_template = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 1
+		}
+
+		target_template = {
+			regiments = {
+				paratrooper = 10
+			}
+
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+		}
+	}
+	paratrooper_template_2 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 1
+			modifier = {
+				add = 1
+				has_tech = paras_airborne_light_armor
+			}
+		}
+
+		target_template = {
+			regiments = {
+				paratrooper = 10
+			}
+
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_tank = 1
+				anti_air = 1
+				airborne_light_armor = 1
+			}
+		}
+	}
+}

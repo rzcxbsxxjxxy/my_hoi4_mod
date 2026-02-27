@@ -1,0 +1,757 @@
+#list supply hub in europe.(from france to russia)(province ID-state ID-name)
+#france(12)
+#11483-980-lille    #11548-17-calais    #11516-785-nancy    #11506-16-paris
+#454-24-amiens      #6623-20-lyon       #9909-762-nice      #3768-763-grenoble
+#11834-21-marseille     #743-779-bayonne    #9853-817-perpignan     #6766-31-toulouse
+#beligum(1)
+#516-925-brussels
+#netherland(2)
+#391-7-amsterdam        #9335-36-leeuwarden
+#germany(17)
+#6583-8-luxemburg       #9503-28-strassburg         #678-28-mulhausen
+#9681-53-stuttgart          #692-52-munich          #6488-55-krankfurt
+#587-781-cologne        #495-57-dortmund        #11544-54-nuremberg
+#9347-58-hamburg        #3522-147-magdeburg     #6559-65-dresden
+#6521-64-berlin        #9570-66-breslau        #6558-86-posen
+#362-776-danzig         #6332-5-konigsberg
+#austria(4)
+#11618-153-lnnsbruck     #11666-4-vienna     #13575-775-graz     #6626-488-trieste
+#poland
+#3544-10-warsaw         #9508-10-lodz
+#lithuania
+#3320-96-vilnius
+#latvia
+#9340-842-riga
+#estonia
+#3512-13-reval
+#belarus
+#11370-206-minsk
+#ukraine(6)
+#418-221-kharkiv        #525-202-kyiv       #11437-226-katerinoslav
+#11670-192-odessa           #3686-137-sebastopol        #488-203-cherkasy
+#russia(12)
+#9417-218-rostov        #3580-220-kursk         #306-242-smolensk
+#3529-217-tsaritsyn         #6262-223-tula          #6174-195-petregrad
+#6380-219-moscow        #11241-755-vitebsk      #3734-234-ekaterinodar
+#9355-222-orel          #11202-209-pskov        #3335-224-bryansk
+
+ai_strategy_improve_decision_category = {
+    ai_strategy_improve_build_bunker_in_important_provinces_decision = {
+        icon = GFX_decision_generic_protection
+		allowed = {
+			OR = {
+                original_tag = FRA
+                original_tag = BEL
+                original_tag = HOL
+                original_tag = GER
+                original_tag = AUS
+                original_tag = POL
+                original_tag = LIT
+                original_tag = EST
+                original_tag = BAT
+                original_tag = BLR
+                original_tag = UKR
+                original_tag = RUS
+                original_tag = WCA
+            }
+		}
+        available = {
+            is_ai = yes
+            if = {
+                limit = { NOT = { tag = WCA} }
+                date > 1939.6.1
+            }
+        }
+        visible = {
+            is_ai = yes
+            if = {
+                limit = { NOT = { tag = WCA} }
+                date > 1939.6.1
+            }
+            date < 1941.3.1
+            NOT = { has_country_flag = country_build_bunker_in_important_provinces }
+            NOT = { has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_CLOSE } }
+        }
+        cost = 0
+        ai_will_do = {
+            base = 1000
+            modifier = {
+                factor = 0
+                original_tag = RUS
+                NOT = { has_global_flag = second_weltkrieg_has_started }        #later build bunker
+            }
+        }
+        complete_effect = {
+            set_country_flag = country_build_bunker_in_important_provinces
+            if = {
+                limit = { has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN } }
+                if = { 
+                    limit = { original_tag = FRA }
+                    980 = { add_building_construction = { type = bunker province = 11483 level = 5 instant_build = no } }
+                    17 = { add_building_construction = { type = bunker province = 11548 level = 5 instant_build = no } }
+                    785 = { add_building_construction = { type = bunker province = 11516 level = 5 instant_build = no } }
+                    16 = { add_building_construction = { type = bunker province = 11506 level = 5 instant_build = no } }
+                    24 = { add_building_construction = { type = bunker province = 454 level = 5 instant_build = no } }
+                    20 = { add_building_construction = { type = bunker province = 6623 level = 5 instant_build = no } }
+                    762 = { add_building_construction = { type = bunker province = 9909 level = 5 instant_build = no } }
+                    763 = { add_building_construction = { type = bunker province = 3768 level = 5 instant_build = no } }
+                    21 = { add_building_construction = { type = bunker province = 11834 level = 5 instant_build = no } }
+                    779 = { add_building_construction = { type = bunker province = 743 level = 5 instant_build = no } }
+                    817 = { add_building_construction = { type = bunker province = 9853 level = 5 instant_build = no } }
+                    31 = { add_building_construction = { type = bunker province = 6766 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = BEL }
+                    925 = { add_building_construction = { type = bunker province = 516 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = HOL }
+                    7 = { add_building_construction = { type = bunker province = 391 level = 5 instant_build = no } }
+                    36 = { add_building_construction = { type = bunker province = 9335 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = GER }
+                    8 = { add_building_construction = { type = bunker province = 6583 level = 5 instant_build = no } }
+                    28 = { add_building_construction = { type = bunker province = 9503 level = 5 instant_build = no } }
+                    28 = { add_building_construction = { type = bunker province = 678 level = 5 instant_build = no } }
+                    53 = { add_building_construction = { type = bunker province = 9631 level = 5 instant_build = no } }
+                    52 = { add_building_construction = { type = bunker province = 692 level = 5 instant_build = no } }
+                    55 = { add_building_construction = { type = bunker province = 6488 level = 5 instant_build = no } }
+                    781 = { add_building_construction = { type = bunker province = 587 level = 5 instant_build = no } }
+                    57 = { add_building_construction = { type = bunker province = 495 level = 5 instant_build = no } }
+                    54 = { add_building_construction = { type = bunker province = 11544 level = 5 instant_build = no } }
+                    58 = { add_building_construction = { type = bunker province = 9347 level = 5 instant_build = no } }
+                    147 = { add_building_construction = { type = bunker province = 3522 level = 5 instant_build = no } }
+                    65 = { add_building_construction = { type = bunker province = 6559 level = 5 instant_build = no } }
+                    64 = { add_building_construction = { type = bunker province = 6521 level = 5 instant_build = no } }
+                    66 = { add_building_construction = { type = bunker province = 9570 level = 5 instant_build = no } }
+                    86 = { add_building_construction = { type = bunker province = 6558 level = 5 instant_build = no } }
+                    776 = { add_building_construction = { type = bunker province = 362 level = 5 instant_build = no } }
+                    5 = { add_building_construction = { type = bunker province = 6332 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = AUS }
+                    153 = { add_building_construction = { type = bunker province = 11618 level = 5 instant_build = no } }
+                    4 = { add_building_construction = { type = bunker province = 11666 level = 5 instant_build = no } }
+                    775 = { add_building_construction = { type = bunker province = 13575 level = 5 instant_build = no } }
+                    488 = { add_building_construction = { type = bunker province = 6626 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = POL }
+                    10 = { add_building_construction = { type = bunker province = 3544 level = 5 instant_build = no } }
+                    10 = { add_building_construction = { type = bunker province = 9508 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = LIT }
+                    96 = { add_building_construction = { type = bunker province = 3320 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = BAT }
+                    842 = { add_building_construction = { type = bunker province = 9340 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = EST }
+                    13 = { add_building_construction = { type = bunker province = 3512 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = BLR }
+                    206 = { add_building_construction = { type = bunker province = 11370 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = UKR }
+                    221 = { add_building_construction = { type = bunker province = 418 level = 5 instant_build = no } }
+                    202 = { add_building_construction = { type = bunker province = 525 level = 5 instant_build = no } }
+                    226 = { add_building_construction = { type = bunker province = 11437 level = 5 instant_build = no } }
+                    192 = { add_building_construction = { type = bunker province = 11670 level = 5 instant_build = no } }
+                    137 = { add_building_construction = { type = bunker province = 3686 level = 5 instant_build = no } }
+                    203 = { add_building_construction = { type = bunker province = 488 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = RUS }
+                    218 = { add_building_construction = { type = bunker province = 9417 level = 5 instant_build = no } }
+                    220 = { add_building_construction = { type = bunker province = 3580 level = 5 instant_build = no } }
+                    242 = { add_building_construction = { type = bunker province = 306 level = 5 instant_build = no } }
+                    217 = { add_building_construction = { type = bunker province = 3529 level = 5 instant_build = no } }
+                    223 = { add_building_construction = { type = bunker province = 6262 level = 5 instant_build = no } }
+                    195 = { add_building_construction = { type = bunker province = 6174 level = 5 instant_build = no } }
+                    219 = { add_building_construction = { type = bunker province = 6380 level = 5 instant_build = no } }
+                    755 = { add_building_construction = { type = bunker province = 11241 level = 5 instant_build = no } }
+                    234 = { add_building_construction = { type = bunker province = 3734 level = 5 instant_build = no } }
+                    222 = { add_building_construction = { type = bunker province = 9355 level = 5 instant_build = no } }
+                    209 = { add_building_construction = { type = bunker province = 11202 level = 5 instant_build = no } }
+                    224 = { add_building_construction = { type = bunker province = 3335 level = 5 instant_build = no } }
+                }
+                else_if = {
+                    limit = { original_tag = WCA }
+                    393 = { add_building_construction = { type = bunker province = 6710 level = 5 instant_build = no } }
+                }
+            }
+            else_if = {
+                limit = { has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_OPEN_BOOST } }
+                if = { 
+                    limit = { original_tag = FRA }
+                    980 = { add_building_construction = { type = bunker province = 11483 level = 5 instant_build = yes } }
+                    17 = { add_building_construction = { type = bunker province = 11548 level = 5 instant_build = yes } }
+                    785 = { add_building_construction = { type = bunker province = 11516 level = 5 instant_build = yes } }
+                    16 = { add_building_construction = { type = bunker province = 11506 level = 5 instant_build = yes } }
+                    24 = { add_building_construction = { type = bunker province = 454 level = 5 instant_build = yes } }
+                    20 = { add_building_construction = { type = bunker province = 6623 level = 5 instant_build = yes } }
+                    762 = { add_building_construction = { type = bunker province = 9909 level = 5 instant_build = yes } }
+                    763 = { add_building_construction = { type = bunker province = 3768 level = 5 instant_build = yes } }
+                    21 = { add_building_construction = { type = bunker province = 11834 level = 5 instant_build = yes } }
+                    779 = { add_building_construction = { type = bunker province = 743 level = 5 instant_build = yes } }
+                    817 = { add_building_construction = { type = bunker province = 9853 level = 5 instant_build = yes } }
+                    31 = { add_building_construction = { type = bunker province = 6766 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = BEL }
+                    925 = { add_building_construction = { type = bunker province = 516 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = HOL }
+                    7 = { add_building_construction = { type = bunker province = 391 level = 5 instant_build = yes } }
+                    36 = { add_building_construction = { type = bunker province = 9335 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = GER }
+                    8 = { add_building_construction = { type = bunker province = 6583 level = 5 instant_build = yes } }
+                    28 = { add_building_construction = { type = bunker province = 9503 level = 5 instant_build = yes } }
+                    28 = { add_building_construction = { type = bunker province = 678 level = 5 instant_build = yes } }
+                    53 = { add_building_construction = { type = bunker province = 9631 level = 5 instant_build = yes } }
+                    52 = { add_building_construction = { type = bunker province = 692 level = 5 instant_build = yes } }
+                    55 = { add_building_construction = { type = bunker province = 6488 level = 5 instant_build = yes } }
+                    781 = { add_building_construction = { type = bunker province = 587 level = 5 instant_build = yes } }
+                    57 = { add_building_construction = { type = bunker province = 495 level = 5 instant_build = yes } }
+                    54 = { add_building_construction = { type = bunker province = 11544 level = 5 instant_build = yes } }
+                    58 = { add_building_construction = { type = bunker province = 9347 level = 5 instant_build = yes } }
+                    147 = { add_building_construction = { type = bunker province = 3522 level = 5 instant_build = yes } }
+                    65 = { add_building_construction = { type = bunker province = 6559 level = 5 instant_build = yes } }
+                    64 = { add_building_construction = { type = bunker province = 6521 level = 5 instant_build = yes } }
+                    66 = { add_building_construction = { type = bunker province = 9570 level = 5 instant_build = yes } }
+                    86 = { add_building_construction = { type = bunker province = 6558 level = 5 instant_build = yes } }
+                    776 = { add_building_construction = { type = bunker province = 362 level = 5 instant_build = yes } }
+                    5 = { add_building_construction = { type = bunker province = 6332 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = AUS }
+                    153 = { add_building_construction = { type = bunker province = 11618 level = 5 instant_build = yes } }
+                    4 = { add_building_construction = { type = bunker province = 11666 level = 5 instant_build = yes } }
+                    775 = { add_building_construction = { type = bunker province = 13575 level = 5 instant_build = yes } }
+                    488 = { add_building_construction = { type = bunker province = 6626 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = POL }
+                    10 = { add_building_construction = { type = bunker province = 3544 level = 5 instant_build = yes } }
+                    10 = { add_building_construction = { type = bunker province = 9508 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = LIT }
+                    96 = { add_building_construction = { type = bunker province = 3320 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = BAT }
+                    842 = { add_building_construction = { type = bunker province = 9340 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = EST }
+                    13 = { add_building_construction = { type = bunker province = 3512 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = BLR }
+                    206 = { add_building_construction = { type = bunker province = 11370 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = UKR }
+                    221 = { add_building_construction = { type = bunker province = 418 level = 5 instant_build = yes } }
+                    202 = { add_building_construction = { type = bunker province = 525 level = 5 instant_build = yes } }
+                    226 = { add_building_construction = { type = bunker province = 11437 level = 5 instant_build = yes } }
+                    192 = { add_building_construction = { type = bunker province = 11670 level = 5 instant_build = yes } }
+                    137 = { add_building_construction = { type = bunker province = 3686 level = 5 instant_build = yes } }
+                    203 = { add_building_construction = { type = bunker province = 488 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = RUS }
+                    218 = { add_building_construction = { type = bunker province = 9417 level = 5 instant_build = yes } }
+                    220 = { add_building_construction = { type = bunker province = 3580 level = 5 instant_build = yes } }
+                    242 = { add_building_construction = { type = bunker province = 306 level = 5 instant_build = yes } }
+                    217 = { add_building_construction = { type = bunker province = 3529 level = 5 instant_build = yes } }
+                    223 = { add_building_construction = { type = bunker province = 6262 level = 5 instant_build = yes } }
+                    195 = { add_building_construction = { type = bunker province = 6174 level = 5 instant_build = yes } }
+                    219 = { add_building_construction = { type = bunker province = 6380 level = 5 instant_build = yes } }
+                    755 = { add_building_construction = { type = bunker province = 11241 level = 5 instant_build = yes } }
+                    234 = { add_building_construction = { type = bunker province = 3734 level = 5 instant_build = yes } }
+                    222 = { add_building_construction = { type = bunker province = 9355 level = 5 instant_build = yes } }
+                    209 = { add_building_construction = { type = bunker province = 11202 level = 5 instant_build = yes } }
+                    224 = { add_building_construction = { type = bunker province = 3335 level = 5 instant_build = yes } }
+                }
+                else_if = {
+                    limit = { original_tag = WCA }
+                    393 = { add_building_construction = { type = bunker province = 6710 level = 5 instant_build = yes } }
+                }
+            }
+            if = {
+                limit = {
+                    original_tag = FRA
+                    has_country_flag = country_already_challenge_mode
+                }
+                if = {
+                    limit = {
+                        has_dlc = "Gotterdammerung"
+                        NOT = { is_special_project_completed = sp:sp_land_stronghold_network }
+                    }
+                    complete_special_project = sp:sp_land_stronghold_network
+                    980 = {
+                        add_building_construction = { type = stronghold_network level = 1 instant_build = yes }
+                    }
+                    17 = {
+                        add_building_construction = { type = stronghold_network level = 1 instant_build = yes }
+                    }
+                    24 = {
+                        add_building_construction = { type = stronghold_network level = 1 instant_build = yes }
+                    }
+                    785 = {
+                        add_building_construction = { type = stronghold_network level = 1 instant_build = yes }
+                    }
+                    27 = {
+                        add_building_construction = { type = stronghold_network level = 1 instant_build = yes }
+                    }
+                    18 = {
+                        add_building_construction = { type = stronghold_network level = 1 instant_build = yes }
+                    }
+                    16 = {
+                        add_building_construction = { type = stronghold_network level = 1 instant_build = yes }
+                    }
+                }
+                980 = {
+                    add_building_construction = { type = bunker level = 1 province = { all_provinces = yes } instant_build = yes }
+                }
+                17 = {
+                    add_building_construction = { type = bunker level = 1 province = { all_provinces = yes } instant_build = yes }
+                }
+                24 = {
+                    add_building_construction = { type = bunker level = 1 province = { all_provinces = yes } instant_build = yes }
+                }
+                785 = {
+                    add_building_construction = { type = bunker level = 1 province = { all_provinces = yes } instant_build = yes }
+                }
+                27 = {
+                    add_building_construction = { type = bunker level = 1 province = { all_provinces = yes } instant_build = yes }
+                }
+                18 = {
+                    add_building_construction = { type = bunker level = 1 province = { all_provinces = yes } instant_build = yes }
+                }
+                16 = {
+                    add_building_construction = { type = bunker level = 1 province = { all_provinces = yes } instant_build = yes }
+                }
+            }
+        }
+    }
+    ai_strategy_improve_build_energy_infrastructure = {
+        icon = GFX_decision_generic_protection
+        available = {
+            #has_war_with_major = yes
+            #OR = {
+            #    has_idea = partial_economic_mobilisation
+            #    if = {
+            #        limit = {
+            #            has_game_rule = { rule = new_gameplay_allow_war_economy_before_war_options option = NEW_GAMEPLAY_ALLOW_WAR_ECONOMY_BEFORE_WAR_OPTIONS_OPEN }
+            #            has_idea = war_economy_before_war
+            #        }
+            #        has_idea = war_economy_before_war
+            #    }
+            #    else = {
+            #        has_idea = war_economy
+            #    }
+            #    has_idea = tot_economic_mobilisation
+            #}
+        }
+        visible = {
+            #is_ai = yes
+            date > 1939.1.1
+            OR = {
+                has_idea = partial_economic_mobilisation
+                has_idea = war_economy_before_war
+                has_idea = war_economy
+                has_idea = tot_economic_mobilisation
+                has_idea = FRA_autonomous_communes_default
+                has_idea = FRA_autonomous_communes_upgraded
+                has_idea = all_for_victory_economy_law
+                has_idea = all_for_victory_economy_law_improved
+                has_idea = all_for_victory_economy_law_improved_max
+            }
+            has_game_rule = { rule = general_ai_strategy_build_electrical_grid_options option = GENERAL_AI_STRATEGY_BUILD_ELECTRICAL_GRID_OPTIONS_OPEN }
+        }
+        cost = 0
+        days_re_enable = 180
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            every_controlled_state = {
+                display_individual_scopes = yes
+                limit = {
+                    #first, state has no energy_infrastructure
+                    energy_infrastructure < 1
+
+                    #second, state has at least 18 building
+                    set_temp_variable = { state_has_need_energy_building_num = building_level@arms_factory }
+                    add_to_temp_variable = { state_has_need_energy_building_num = building_level@industrial_complex }
+                    add_to_temp_variable = { state_has_need_energy_building_num = building_level@dockyard }
+                    check_variable = { state_has_need_energy_building_num > 17 }
+
+                    #second, state has less coal
+                    coal < 50
+                }
+                if = {
+                    limit = {
+                        industrial_infrastructure > 0
+                    }
+                    remove_building = {
+                        type = industrial_infrastructure
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+                }
+                else_if = {
+                    limit = {
+                        industrial_complex > 0
+                    }
+                    remove_building = {
+                        type = industrial_complex
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+                }
+                else_if = {
+                    limit = {
+                        dockyard > 0
+                    }
+                    remove_building = {
+                        type = dockyard
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+                }
+                else_if = {
+                    limit = {
+                        arms_factory > 0
+                    }
+                    remove_building = {
+                        type = arms_factory
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+                }
+                else = {
+                    add_extra_state_shared_building_slots = 1
+                    add_building_construction = { type = energy_infrastructure level = 1 instant_build = no }
+                }
+                add_building_construction = { type = infrastructure level = 5 instant_build = no }
+            }
+        }
+    }
+    ai_strategy_improve_build_industrial_infrastructure = {
+        icon = GFX_decision_generic_protection
+        available = {
+            #has_war_with_major = yes
+            #OR = {
+            #    if = {
+            #        limit = {
+            #            has_game_rule = { rule = new_gameplay_allow_war_economy_before_war_options option = NEW_GAMEPLAY_ALLOW_WAR_ECONOMY_BEFORE_WAR_OPTIONS_OPEN }
+            #            has_idea = war_economy_before_war
+            #        }
+            #        has_idea = war_economy_before_war
+            #    }
+            #    else = {
+            #        has_idea = war_economy
+            #    }
+            #    has_idea = tot_economic_mobilisation
+            #}
+        }
+        visible = {
+            #is_ai = yes
+            date > 1939.1.1
+            has_game_rule = { rule = general_ai_strategy_build_electrical_grid_options option = GENERAL_AI_STRATEGY_BUILD_ELECTRICAL_GRID_OPTIONS_OPEN }
+            OR = {
+                has_idea = partial_economic_mobilisation
+                has_idea = war_economy_before_war
+                has_idea = war_economy
+                has_idea = tot_economic_mobilisation
+                has_idea = FRA_autonomous_communes_default
+                has_idea = FRA_autonomous_communes_upgraded
+                has_idea = all_for_victory_economy_law
+                has_idea = all_for_victory_economy_law_improved
+                has_idea = all_for_victory_economy_law_improved_max
+            }
+        }
+        cost = 0
+        days_re_enable = 365
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            every_controlled_state = {
+                display_individual_scopes = yes
+                limit = {
+                    #first, state has no industrial_infrastructure
+                    industrial_infrastructure < 1
+
+                    #second, state has 4~5 infrastructure
+                    infrastructure > 3
+
+                    #last, state has resources
+                    set_temp_variable = { state_has_resources_num = resource@oil }
+                    add_to_temp_variable = { state_has_resources_num = resource@aluminium }
+                    add_to_temp_variable = { state_has_resources_num = resource@rubber }
+                    add_to_temp_variable = { state_has_resources_num = resource@tungsten }
+                    add_to_temp_variable = { state_has_resources_num = resource@steel }
+                    add_to_temp_variable = { state_has_resources_num = resource@chromium }
+                    add_to_temp_variable = { state_has_resources_num = resource@coal }
+                    OR = {
+                        check_variable = { state_has_resources_num > 300 }
+                        coal > 80
+                    }
+                }
+                if = {
+                    limit = {
+                        energy_infrastructure > 0
+                    }
+                    remove_building = {
+                        type = energy_infrastructure
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+                }
+                else_if = {
+                    limit = {
+                        industrial_complex > 0
+                    }
+                    remove_building = {
+                        type = industrial_complex
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+                }
+                else_if = {
+                    limit = {
+                        dockyard > 0
+                    }
+                    remove_building = {
+                        type = dockyard
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+                }
+                else_if = {
+                    limit = {
+                        arms_factory > 0
+                    }
+                    remove_building = {
+                        type = arms_factory
+                        level = 1 # how many levels to remove
+                    }
+                    add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+                }
+                else = {
+                    add_extra_state_shared_building_slots = 1
+                    add_building_construction = { type = industrial_infrastructure level = 1 instant_build = no }
+                }
+                add_building_construction = { type = infrastructure level = 2 instant_build = no }
+            }
+        }
+    }
+    ai_strategy_change_economy_law_from_total_mob_to_war_eco = {
+        icon = GFX_decision_generic_protection
+        available = {
+            ai_strategy_energy_question_war_economy_trigger = yes
+        }
+        visible = {
+            has_idea = tot_economic_mobilisation
+        }
+        cost = 0
+        days_re_enable = 90
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            swap_ideas = {
+                remove_idea = tot_economic_mobilisation
+                add_idea = war_economy
+            } 
+        }
+    }
+    ai_strategy_GER_declare_war_france_decision = {
+        icon = GFX_decision_generic_protection
+        allowed = {
+            original_tag = GER
+        }
+        available = {
+            second_weltkrieg_can_start = yes
+		    can_declare_war_on = FRA
+            FRA = { is_ai = yes }
+        }
+        visible = {
+            is_ai = yes
+            RUS = {
+                OR = {
+                    focus_progress = {
+                        focus = RUS_preemptive_war
+                        progress > 0
+                    }
+                    has_completed_focus = RUS_preemptive_war
+                    focus_progress = {
+                        focus = RUS_anti_capitalist_warfare
+                        progress > 0
+                    }
+                    has_completed_focus = RUS_anti_capitalist_warfare
+                }
+            }
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            load_oob = GER_declare_war_focus
+            reduce_focus_completion_cost = {    focus = GER_invade_france    cost = 7 }
+        }
+    }
+    ai_strategy_choose_army_doctrine_decision = {
+        icon = GFX_decision_generic_protection
+        visible = {
+            date > 1936.1.11
+            is_ai = yes
+            has_game_rule = { rule = general_ai_strategy_get_free_division_template_options option = GAME_RULE_OPEN }
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    game_rule_is_in_challenge_mode = yes
+                    is_general_challenge_mode_trigger = yes
+                }
+                challenge_mode_ai_get_free_division_template_effect = yes
+            }
+            else_if = {
+                limit = {
+                    game_rule_is_in_challenge_mode = yes
+                }
+                if = {
+                    limit = { country_is_in_challenge_mode = yes }
+                    challenge_mode_ai_get_free_division_template_effect = yes
+                }
+                else = {
+                    normal_mode_ai_get_free_division_template_effect = yes
+                }
+            }
+            else = {
+                normal_mode_ai_get_free_division_template_effect = yes
+            }
+        }
+    }
+    #ai_strategy_choose_army_doctrine_decision = {
+    #    icon = GFX_decision_generic_protection
+    #    available = {
+    #        has_army_experience > 99               #100
+    #    }
+    #    visible = {
+    #        is_ai = yes
+    #        has_game_rule = { rule = general_ai_strategy_choose_doctrine_options option = GAME_RULE_OPEN }
+    #        NOT = {
+    #            OR = {
+    #                has_doctrine = new_mobile_warfare
+    #                has_doctrine = superior_firepower 
+    #                has_doctrine = grand_battleplan 
+    #                has_doctrine = mass_assault
+    #            }
+    #            has_subdoctrine_in_track = infantry
+    #            has_subdoctrine_in_track = combat_support
+    #            has_subdoctrine_in_track = armor
+    #            has_subdoctrine_in_track = operations
+    #        }
+    #    }
+    #    cost = 0
+    #    #fire_only_once = yes
+    #    ai_will_do = {
+    #        base = 1000
+    #    }
+    #    complete_effect = {
+    #        army_experience = -100
+    #        if = {
+    #            limit = {
+    #                NOT = {
+    #                    OR = {
+    #                        has_doctrine = new_mobile_warfare
+    #                        has_doctrine = superior_firepower 
+    #                        has_doctrine = grand_battleplan 
+    #                        has_doctrine = mass_assault
+    #                    }
+    #                }
+    #            }
+    #        }
+    #    }
+    #}
+    #test_show_use_coal_inf_decision = {
+    #    icon = GFX_coal
+    #    available = {
+    #        #has_war_with_major = yes
+    #        NOT = { has_idea = test_show_use_coal_inf_idea }
+    #    }
+    #    visible = {
+    #        #is_ai = yes
+    #        
+    #        #NOT = { has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_CLOSE } }
+    #    }
+    #    cost = 0
+        
+    #    ai_will_do = {
+    #        base = 1000
+    #    }
+    #    complete_effect = {
+    #        add_ideas = test_show_use_coal_inf_idea
+    #    }
+    #}
+    ai_strategy_use_bigger_width_division_decision = {
+        icon = GFX_decision_generic_protection
+        visible = {
+            is_ai = yes
+            manpower_per_military_factory > 75000
+            has_manpower > 1500000
+            has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_OPEN }
+            NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+        }
+        cost = 0
+        #fire_only_once = yes
+        ai_will_do = {
+            base = 1
+        }
+        complete_effect = {
+            set_country_flag = ai_strategy_use_bigger_width_division_flag
+        }
+    }
+    ai_strategy_disuse_bigger_width_division_decision = {
+        icon = GFX_decision_generic_protection
+        visible = {
+            is_ai = yes
+            OR = {
+                manpower_per_military_factory < 1500
+                has_manpower < 300000
+            }
+            has_army_experience > 99
+            has_country_flag = ai_strategy_use_bigger_width_division_flag
+        }
+        cost = 0
+        #fire_only_once = yes
+        ai_will_do = {
+            base = 1
+        }
+        complete_effect = {
+            clr_country_flag = ai_strategy_use_bigger_width_division_flag
+        }
+    }
+}

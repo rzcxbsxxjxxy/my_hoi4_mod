@@ -1,0 +1,299 @@
+challenge_mode_medium_amphibious_tank_high_armor = {
+	category = land
+
+	roles = {
+		land_amphibious_tank
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 1002
+			has_country_flag = country_already_challenge_mode
+			has_country_flag = challenge_mode_tank_type_amphibious_medium_tank
+			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = amphibious_drive }
+		}
+	}
+	interwar_amphibious_armour_default = { #1922 chassis
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = medium_tank_amphibious_chassis_0
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_hmg
+				special_type_slot_3 = secondary_turret_hmg
+				special_type_slot_4 = sloped_armor
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+	basic_amphibious_armour_default = { #1936 chassis
+		#enable = {
+		#	has_tech = improved_medium_tank_chassis
+		#	NOT = { has_tech = advanced_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+
+		target_variant = {					#100 armor value
+			match_value = 3000
+			type = medium_tank_amphibious_chassis_1
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_hmg
+				special_type_slot_4 = sloped_armor
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+	improved_amphibious_armour_default = { #1940 chassis
+		#enable = {
+		#	has_tech = improved_medium_tank_chassis
+		#	NOT = { has_tech = advanced_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+
+		target_variant = {			#130 armor value
+			match_value = 3000
+			type = medium_tank_amphibious_chassis_2
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = sloped_armor
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 8
+			}
+		}
+	}
+
+	advanced_amphibious_armour_default = { #1943 chassis
+		enable = {
+			has_tech = advanced_medium_tank_chassis
+		}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {			#155 armor value
+			match_value = 4000
+			type = medium_tank_amphibious_chassis_3
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = sloped_armor
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 4
+				tank_nsb_armor_upgrade = 12
+			}
+		}
+	}
+}
+
+challenge_mode_medium_amphibious_tank_low_armor = {
+	category = land
+
+	roles = {
+		land_amphibious_tank
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 1002
+			has_country_flag = country_already_challenge_mode
+			has_country_flag = challenge_mode_tank_type_amphibious_medium_tank
+			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = amphibious_drive }
+		}
+	}
+	interwar_amphibious_armour_default = { #1922 chassis
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = medium_tank_amphibious_chassis_0
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_hmg
+				special_type_slot_3 = secondary_turret_hmg
+				special_type_slot_4 = empty
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+	basic_amphibious_armour_default = { #1936 chassis
+		#enable = {
+		#	has_tech = improved_medium_tank_chassis
+		#	NOT = { has_tech = advanced_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+
+		target_variant = {				#65 armor value
+			match_value = 3000
+			type = medium_tank_amphibious_chassis_1
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_hmg
+				special_type_slot_4 = easy_maintenance
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+	improved_amphibious_armour_default = { #1940 chassis
+		#enable = {
+		#	has_tech = improved_medium_tank_chassis
+		#	NOT = { has_tech = advanced_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+
+		target_variant = {			#65 armor value
+			match_value = 3000
+			type = medium_tank_amphibious_chassis_2
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 4
+				tank_nsb_armor_upgrade = 10
+			}
+		}
+	}
+
+	advanced_amphibious_armour_default = { #1943 chassis
+		enable = {
+			has_tech = advanced_medium_tank_chassis
+		}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {			#95 armor value
+			match_value = 4000
+			type = medium_tank_amphibious_chassis_3
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = amphibious_drive
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 6
+				tank_nsb_armor_upgrade = 14
+			}
+		}
+	}
+}

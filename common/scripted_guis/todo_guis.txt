@@ -1,0 +1,15 @@
+scripted_gui = {
+	new_gameplay_welcome_button = {
+		parent_window_token = top_bar
+		context_type = player_context
+		window_name = "new_gameplay_welcome_button_window"
+		visible = {
+			is_ai = no
+		}
+		ai_enabled = { always = no }
+	}
+    new_gameplay_welcome_gui = {
+		context_type = player_context
+		window_name = "new_gameplay_welcome_gui_window"
+	}
+}

@@ -1,0 +1,16 @@
+﻿l_simp_chinese:
+
+ default_economic_path_shortcut: "经济"
+ default_foreign_path_shortcut: "外交"
+ default_army_path_shortcut: "陆军"
+ default_air_path_shortcut: "空军"
+ default_navy_path_shortcut: "海军"
+ default_military_path_shortcut: "军事" 
+ GER_schleicher_path_shortcut: "政治: 施莱歇尔"
+ GER_democracy_union_path_shortcut: "政治: 民主联盟"
+ GER_black_white_red_path_shortcut: "政治: 黑白红"
+ GER_post_war_path_shortcut: "战后"
+ RUS_savinkov_path_shortcut: "政治: 萨文科夫"
+ RUS_democracy_path_shortcut: "政治: 民主"
+ RUS_socialist_path_shortcut: "政治: 社会主义"
+ FOCUS_SHORTCUT_TOOLTIP: "§G左键点击§!移动至$PATH|H$路线。"

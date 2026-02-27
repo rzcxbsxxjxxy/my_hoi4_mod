@@ -1,0 +1,157 @@
+light_tank_destroyer = {		# land tank destroyer, use for challenge mode garrison
+    category = land
+
+	roles = {
+		land_light_tank_destroyer
+	}
+    priority = {
+		base = 0
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+		modifier = {
+			add = 1000
+			has_country_flag = country_already_challenge_mode
+		}
+	}
+	light_tank_destroyer_0 = {
+		priority = {
+			base = 50
+		}
+		enable = {
+			has_tech = interwar_antitank
+		}
+		target_variant = {
+			match_value = 1000
+			type = light_tank_destroyer_chassis_1
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_2 tank_medium_cannon_2 tank_medium_cannon tank_high_velocity_cannon } }
+				turret_type_slot = tank_light_fixed_superstructure_turret
+				suspension_type_slot = tank_wheeled_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { easy_maintenance additional_machine_guns } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = squeezebore_adaptor
+				special_type_slot_4 = { any_of = { dozer_blade additional_machine_guns } }
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+}
+
+tank_destroyer = {
+    category = land
+
+	roles = {
+		land_tank_destroyer
+	}
+    priority = {
+		factor = 2000
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+        modifier = {
+			factor = 0
+			NOT = { has_tech = improved_medium_tank_chassis }
+		}
+		modifier = {
+			factor = 0
+			OR = {
+				has_country_flag = country_already_challenge_mode
+				has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
+			}
+		}
+	}
+    improved_medium_tank_destroyer = {
+        priority = {
+			factor = 100
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+        target_variant = {
+			type = medium_tank_destroyer_chassis_2
+			match_value = 1
+
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_3 tank_high_velocity_cannon_2 tank_high_velocity_cannon } }
+				turret_type_slot = tank_medium_fixed_superstructure_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = squeezebore_adaptor
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = easy_maintenance
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 10
+			}
+        }
+    }
+    advanced_medium_tank_destroyer = {
+        priority = {
+			factor = 100
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = main_battle_tank_chassis
+			}
+		}
+        target_variant = {
+			type = medium_tank_destroyer_chassis_3
+			match_value = 2
+
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_3 tank_high_velocity_cannon_2 tank_high_velocity_cannon } }
+				turret_type_slot = tank_medium_fixed_superstructure_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = squeezebore_adaptor
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = easy_maintenance
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 14
+				tank_nsb_armor_upgrade = 14
+			}
+        }
+    }
+    modern_tank_destroyer = {
+        priority = {
+			factor = 100
+		}
+        target_variant = {
+			type = modern_tank_destroyer_chassis_1
+			match_value = 3
+
+			modules = {
+				main_armament_slot = { any_of = { tank_high_velocity_cannon_3 tank_high_velocity_cannon_2 tank_high_velocity_cannon } }
+				turret_type_slot = tank_heavy_fixed_superstructure_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = squeezebore_adaptor
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = easy_maintenance
+			}
+
+			upgrades = {
+				tank_nsb_engine_upgrade = 18
+				tank_nsb_armor_upgrade = 18
+			}
+        }
+    }
+}

@@ -1,0 +1,1750 @@
+#category = short_term medium_term or long_term
+# ROOT is faction leader, FROM is faction member who opens UI and views goals, completed/cancel/complete_effect do not have FROM scopes
+@faction_goal_new_gameplay_resource_control_ratio = 0.3
+
+faction_goal_upgrade_max_wunderwaffen_mio = {
+	name = upgrade_max_wunderwaffen_mio_goal_name
+	description = upgrade_max_wunderwaffen_mio_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = {
+		OR = {
+			has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		is_ai = no
+	}
+	available = {
+		has_dynamic_modifier = { modifier = new_gameplay_custom_mio_wunderwaffen_modifier }
+	}
+	completed = {
+		mio:new_gameplay_custom_mio_wunderwaffen_organizations = {
+			has_mio_number_of_completed_traits > 59			#maybe 60
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = generic_skip_one_line_tt
+		every_faction_member = { 
+			tooltip = MEMBER_PLAYER_HAVE_WUNDERWAFFEN_MIO
+			visible_when_empty = yes
+			add_faction_initiative = 1
+			limit = {
+				has_dynamic_modifier = { modifier = new_gameplay_custom_mio_wunderwaffen_modifier }
+			}
+			custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+			add_to_variable = { 
+				new_gameplay_custom_mio_wunderwaffen_nuclear_production_factor = 0.5
+				tooltip = nuclear_production_factor_tt
+			}
+			add_to_variable = { 
+				new_gameplay_custom_mio_wunderwaffen_thermonuclear_production_factor = 0.5
+				tooltip = thermonuclear_production_factor_tt
+			}
+			add_to_variable = {
+				new_gameplay_custom_mio_wunderwaffen_special_project_speed_factor = 0.2
+				tooltip = special_project_speed_factor_tt
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_upgrade_max_autarky_mio = {
+	name = upgrade_max_autarky_mio_goal_name
+	description = upgrade_max_autarky_mio_goal_desc
+	category = long_term
+	group = resources_to_market_icon
+	visible = {
+		OR = {
+			has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		is_ai = no
+	}
+	available = {
+		has_dynamic_modifier = { modifier = new_gameplay_custom_mio_wunderwaffen_modifier }
+	}
+	completed = {
+		mio:new_gameplay_custom_mio_autarky_organizations = {
+			has_mio_number_of_completed_traits > 20
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = generic_skip_one_line_tt
+		every_faction_member = { 
+			tooltip = MEMBER_PLAYER_HAVE_AUTARKY_MIO
+			visible_when_empty = yes
+			add_faction_initiative = 1
+			limit = {
+				has_dynamic_modifier = { modifier = new_gameplay_custom_mio_autarky_modifier }
+			}
+			custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+			add_to_variable = { 
+				new_gameplay_custom_mio_autarky_production_lack_of_resource_penalty_factor = -0.5
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+			add_to_variable = { 
+				new_gameplay_custom_mio_autarky_out_of_power_impact_factor = 0.25
+				tooltip = out_of_power_impact_factor_tt
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_challenge_mode_win_the_world_war = {
+	name = challenge_mode_win_the_world_war_goal_name
+	description = challenge_mode_win_the_world_war_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_ANNEXATION
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+		has_global_flag = second_weltkrieg_has_started
+		has_war_with_major = yes
+	}
+	completed = {
+		has_global_flag = second_weltkrieg_has_ended
+		has_war = no
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {	
+					is_ai = no	
+				}
+				add_faction_initiative = 1
+				army_experience = 100
+				navy_experience = 100
+				air_experience = 100
+				custom_effect_tooltip = faction_goal_challenge_mode_win_the_world_war_more_bonus_tt
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_attack_skills }
+					ability_upgrade_cheap_75_upgrade_force_attack_effect = yes
+				}
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_defense_skills }
+					ability_upgrade_cheap_75_upgrade_last_stand_effect = yes
+				}
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_planning_skills }
+					ability_upgrade_cheap_75_upgrade_staff_office_plan_effect = yes
+				}
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_logistics_skills }
+					ability_upgrade_cheap_75_upgrade_extra_suplies_effect = yes
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				army_experience = 100
+				navy_experience = 100
+				air_experience = 100
+				custom_effect_tooltip = faction_goal_challenge_mode_win_the_world_war_more_bonus_tt
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_attack_skills }
+					ability_upgrade_cheap_75_upgrade_force_attack_effect = yes
+				}
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_defense_skills }
+					ability_upgrade_cheap_75_upgrade_last_stand_effect = yes
+				}
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_planning_skills }
+					ability_upgrade_cheap_75_upgrade_staff_office_plan_effect = yes
+				}
+				if = {
+					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_logistics_skills }
+					ability_upgrade_cheap_75_upgrade_extra_suplies_effect = yes
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_develop_nuclear_energy = {
+	name = new_gameplay_develop_nuclear_energy_goal_name
+	description = new_gameplay_develop_nuclear_energy_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_INDUSTRY
+	allowed = {
+		
+	}
+	visible = {
+		has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+	}
+	available = {
+		has_dlc = "Gotterdammerung"
+		is_special_project_completed = sp:sp_commercial_nuclear_reactor
+	}
+	completed = {
+		hidden_trigger = {
+			set_temp_variable = { total_commercial_nuclear_reactor_num_in_faction = 0 }
+			#set_temp_variable = { total_number_num_in_faction = 0 }
+			all_collection_elements = {
+				collection = {
+					input = game:all_states
+					operators =  {
+						limit = {
+							controller = {
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				add_to_temp_variable = { total_commercial_nuclear_reactor_num_in_faction = building_level@commercial_nuclear_reactor }
+			}
+			#all_collection_elements = {
+			#	collection = {
+			#		input = game:scope
+			#		operators =  {
+			#			faction_members
+			#		}
+			#	}
+			#	add_to_temp_variable = { total_number_num_in_faction = 1 }
+			#}
+			set_temp_variable = { total_commercial_nuclear_reactor_average_in_faction = total_commercial_nuclear_reactor_num_in_faction }
+			if = {
+				#limit = { check_variable = { total_number_num_in_faction > 0 } }
+				limit = { check_variable = { num_faction_members > 0 } }
+				#divide_temp_variable = { total_commercial_nuclear_reactor_average_in_faction = total_number_num_in_faction }
+				divide_temp_variable = { total_commercial_nuclear_reactor_average_in_faction = num_faction_members }
+			}
+			else = {
+				set_temp_variable = { total_commercial_nuclear_reactor_average_in_faction = 0 }
+			}
+		}
+		check_variable = {
+			var = total_commercial_nuclear_reactor_average_in_faction
+			value = 1
+			compare = greater_than
+			tooltip = "faction_goal_new_gameplay_develop_nuclear_energy_tt"
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = MEMBER_HAVE_COMMERCIAL_NUCLEAR_REACTOR
+		every_faction_member = {
+			visible_when_empty = yes
+			limit = {
+				is_special_project_completed = sp:sp_commercial_nuclear_reactor
+			}
+			add_faction_initiative = 1
+			add_ideas = new_gameplay_develop_nuclear_energy_idea
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = MEMBER_NOT_HAVE_COMMERCIAL_NUCLEAR_REACTOR
+		every_faction_member = {
+			visible_when_empty = yes
+			limit = {
+				NOT = { is_special_project_completed = sp:sp_commercial_nuclear_reactor }
+			}
+			sp:sp_commercial_nuclear_reactor = { add_project_progress_ratio = 0.3 }
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_focus_on_infrastructure_1 = {
+	name = new_gameplay_focus_on_infrastructure_goal_name
+	description = new_gameplay_focus_on_infrastructure_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_INDUSTRY
+	allowed = {
+		
+	}
+	visible = {
+		has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		faction_goal_new_gameplay_focus_on_infrastructure_1_exclusive_trigger = yes
+	}
+	available = {
+		faction_goal_new_gameplay_focus_on_infrastructure_1_exclusive_trigger = yes
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = 0 }
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 0 }
+					all_collection_elements = {
+						collection = {
+							input = game:all_states
+							operators =  {
+								limit = {
+									controller = {
+										is_in_faction_with = ROOT
+										is_ai = no
+									}
+								}
+							}
+						}
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = infrastructure_level }
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 1 }
+					}
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_infra_level_temp_var }
+					if = {
+						limit = { check_variable = { new_gameplay_focus_on_infrastructure_states_temp_var > 0 } }
+						divide_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_states_temp_var }
+					}
+					else = {
+						set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = 0 }
+					}
+				}
+				check_variable = {
+					var = new_gameplay_focus_on_infrastructure_average_infra_level_temp_var
+					value = 4.5
+					compare = greater_than
+					tooltip = "PLAYER_faction_goal_new_gameplay_focus_on_infrastructure_tt"
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = 0 }
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 0 }
+					all_collection_elements = {
+						collection = {
+							input = game:all_states
+							operators =  {
+								limit = {
+									controller = {
+										is_in_faction_with = ROOT
+									}
+								}
+							}
+						}
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = infrastructure_level }
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 1 }
+					}
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_infra_level_temp_var }
+					if = {
+						limit = { check_variable = { new_gameplay_focus_on_infrastructure_states_temp_var > 0 } }
+						divide_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_states_temp_var }
+					}
+					else = {
+						set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = 0 }
+					}
+				}
+				check_variable = {
+					var = new_gameplay_focus_on_infrastructure_average_infra_level_temp_var
+					value = 4.5
+					compare = greater_than
+					tooltip = "faction_goal_new_gameplay_focus_on_infrastructure_tt"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 500
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					is_ai = no
+				}
+				add_faction_initiative = 1
+				add_ideas = new_gameplay_half_build_cost_power_grid_idea
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				add_ideas = new_gameplay_half_build_cost_power_grid_idea
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_focus_on_infrastructure_2 = {
+	name = new_gameplay_focus_on_infrastructure_goal_name
+	description = new_gameplay_focus_on_infrastructure_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_INDUSTRY
+	allowed = {
+		
+	}
+	visible = {
+		has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		faction_goal_new_gameplay_focus_on_infrastructure_2_exclusive_trigger = yes
+	}
+	available = {
+		faction_goal_new_gameplay_focus_on_infrastructure_2_exclusive_trigger = yes
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = 0 }
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 0 }
+					all_collection_elements = {
+						collection = {
+							input = game:all_states
+							operators =  {
+								limit = {
+									controller = {
+										is_in_faction_with = ROOT
+										is_ai = no
+									}
+								}
+							}
+						}
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = infrastructure_level }
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 1 }
+					}
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_infra_level_temp_var }
+					if = {
+						limit = { check_variable = { new_gameplay_focus_on_infrastructure_states_temp_var > 0 } }
+						divide_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_states_temp_var }
+					}
+					else = {
+						set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = 0 }
+					}
+				}
+				check_variable = {
+					var = new_gameplay_focus_on_infrastructure_average_infra_level_temp_var
+					value = 4.5
+					compare = greater_than
+					tooltip = "PLAYER_faction_goal_new_gameplay_focus_on_infrastructure_tt"
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = 0 }
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 0 }
+					all_collection_elements = {
+						collection = {
+							input = game:all_states
+							operators =  {
+								limit = {
+									controller = {
+										is_in_faction_with = ROOT
+									}
+								}
+							}
+						}
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_infra_level_temp_var = infrastructure_level }
+						add_to_temp_variable = { new_gameplay_focus_on_infrastructure_states_temp_var = 1 }
+					}
+					set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_infra_level_temp_var }
+					if = {
+						limit = { check_variable = { new_gameplay_focus_on_infrastructure_states_temp_var > 0 } }
+						divide_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = new_gameplay_focus_on_infrastructure_states_temp_var }
+					}
+					else = {
+						set_temp_variable = { new_gameplay_focus_on_infrastructure_average_infra_level_temp_var = 0 }
+					}
+				}
+				check_variable = {
+					var = new_gameplay_focus_on_infrastructure_average_infra_level_temp_var
+					value = 4.5
+					compare = greater_than
+					tooltip = "faction_goal_new_gameplay_focus_on_infrastructure_tt"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 500
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					is_ai = no
+				}
+				add_faction_initiative = 1
+				add_ideas = new_gameplay_reduce_build_cost_rail_way_naval_and_air_base_idea
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				add_ideas = new_gameplay_reduce_build_cost_rail_way_naval_and_air_base_idea
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_unity_the_earth = {
+	name = new_gameplay_unity_the_earth_goal_name
+	description = new_gameplay_unity_the_earth_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	allowed = {
+		
+	}
+	visible = {
+		has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		FROM = {
+			is_major = yes
+			is_ai = no
+		}
+	}
+	available = {
+		custom_faction_use_faction_manifest_player_dominate_world_stage_two = yes
+	}
+	completed = {
+		faction_manifest_fulfillment > 0.75
+	}
+	complete_effect = {
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = faction_goal_new_gameplay_unity_the_earth_change_faction_name_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world_by_puppet = yes
+			}
+			set_faction_name = custom_faction_commonwealth_of_earth_name
+		}
+		else_if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world_directly = yes
+			}
+			set_faction_name = custom_faction_united_government_of_earth_name
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+#faction_goal_new_gameplay_rule_the_land = {
+#	name = new_gameplay_rule_the_land_goal_name
+#	description = new_gameplay_rule_the_land_goal_desc
+#	category = long_term
+#	group = FOCUS_FILTER_ARMY_XP
+#	visible = {
+#		FROM = {
+#			is_major = yes
+#		}
+#	}
+#	available = {
+#	}
+#	completed = {
+#		hidden_trigger = {
+#			tooltip_evaluation = eval
+#			set_temp_variable = { faction_deploy_armor_num_temp_var = 0 }
+#			set_temp_variable = { global_deploy_armor_num_temp_var = 0 }
+#			set_temp_variable = { emery_deploy_armor_num_temp_var = 0 }
+#			all_collection_elements = {
+#				collection = {
+#					input = game:scope
+#					operators =  {
+#						faction_members
+#					}
+#				}
+#				if = {
+#					limit = {
+#						has_dlc = "No Step Back"
+#					}
+#					add_to_temp_variable = { faction_deploy_armor_num_temp_var = num_equipment_in_armies_k@light_tank_chassis }
+#					add_to_temp_variable = { faction_deploy_armor_num_temp_var = num_equipment_in_armies_k@medium_tank_chassis }
+#					add_to_temp_variable = { faction_deploy_armor_num_temp_var = num_equipment_in_armies_k@heavy_tank_chassis }
+#					add_to_temp_variable = { faction_deploy_armor_num_temp_var = num_equipment_in_armies_k@modern_tank_chassis }
+#					add_to_temp_variable = { faction_deploy_armor_num_temp_var = num_equipment_in_armies_k@super_heavy_tank_chassis }
+#					add_to_temp_variable = { faction_deploy_armor_num_temp_var = num_equipment_in_armies_k@amphibious_tank_chassis }
+#					add_to_temp_variable = { faction_deploy_armor_num_temp_var = num_equipment_in_armies_k@land_cruiser_chassis }
+#				}
+#				else = {
+#
+#				}
+#			}
+#		}
+#		count_in_collection = {
+#			collection = {
+#			    input = game:scope
+#			    operators = { faction_members }
+#			    name = FACTION
+#			}
+#			unit = armor
+#			equipment_ratio = 0.9
+#			size > 599						#100 panzer division
+#		}
+#	}
+#	complete_effect = {
+#		add_faction_power_projection = 1000
+#	}
+#}
+
+#faction_goal_new_gameplay_control_manpower = {
+#	name = new_gameplay_control_manpower_goal_name
+#	description = new_gameplay_control_manpower_goal_desc
+#	category = long_term
+#	group = FOCUS_FILTER_CONSOLIDATION
+#	visible = {
+#	}
+#	available = {
+#	}
+#	completed = {
+#		scope:faction = {
+#			hidden_trigger = {
+#				tooltip_evaluation = eval
+#				set_temp_variable = { faction_has_manpower = 0 }
+#			}
+#		}
+#	}
+#	complete_effect = {
+#		add_faction_power_projection = 1000
+#	}
+#}
+
+faction_goal_new_gameplay_resource_control = {
+	name = new_gameplay_resource_control_goal_name
+	description = new_gameplay_resource_control_goal_desc
+	category = long_term
+	group = resources_to_market_icon
+	visible = {
+	}
+	available = {
+	}
+	completed = {
+		hidden_trigger = {
+			tooltip_evaluation = eval
+			set_temp_variable = { faction_goal_resource_control_ratio_oil = faction_resource_extracted@oil }
+			set_temp_variable = { faction_goal_resource_control_ratio_aluminium = faction_resource_extracted@aluminium }
+			set_temp_variable = { faction_goal_resource_control_ratio_rubber = faction_resource_extracted@rubber }
+			set_temp_variable = { faction_goal_resource_control_ratio_tungsten = faction_resource_extracted@tungsten }
+			set_temp_variable = { faction_goal_resource_control_ratio_steel = faction_resource_extracted@steel }
+			set_temp_variable = { faction_goal_resource_control_ratio_chromium = faction_resource_extracted@chromium }
+			set_temp_variable = { faction_goal_resource_control_ratio_coal = faction_resource_extracted@coal }
+			if = {
+				limit = { check_variable = { global.global_resource_extracted@oil > 0 } }
+				divide_temp_variable = { faction_goal_resource_control_ratio_oil = global.global_resource_extracted@oil }
+			}
+			else = {
+				set_temp_variable = { faction_goal_resource_control_ratio_oil = 0 }
+			}
+			if = {
+				limit = { check_variable = { global.global_resource_extracted@aluminium > 0 } }
+				divide_temp_variable = { faction_goal_resource_control_ratio_aluminium = global.global_resource_extracted@aluminium }
+			}
+			else = {
+				set_temp_variable = { faction_goal_resource_control_ratio_aluminium = 0 }
+			}
+			if = {
+				limit = { check_variable = { global.global_resource_extracted@rubber > 0 } }
+				divide_temp_variable = { faction_goal_resource_control_ratio_rubber = global.global_resource_extracted@rubber }
+			}
+			else = {
+				set_temp_variable = { faction_goal_resource_control_ratio_rubber = 0 }
+			}
+			if = {
+				limit = { check_variable = { global.global_resource_extracted@tungsten > 0 } }
+				divide_temp_variable = { faction_goal_resource_control_ratio_tungsten = global.global_resource_extracted@tungsten }
+			}
+			else = {
+				set_temp_variable = { faction_goal_resource_control_ratio_tungsten = 0 }
+			}
+			if = {
+				limit = { check_variable = { global.global_resource_extracted@steel > 0 } }
+				divide_temp_variable = { faction_goal_resource_control_ratio_steel = global.global_resource_extracted@steel }
+			}
+			else = {
+				set_temp_variable = { faction_goal_resource_control_ratio_steel = 0 }
+			}
+			if = {
+				limit = { check_variable = { global.global_resource_extracted@chromium > 0 } }
+				divide_temp_variable = { faction_goal_resource_control_ratio_chromium = global.global_resource_extracted@chromium }
+			}
+			else = {
+				set_temp_variable = { faction_goal_resource_control_ratio_chromium = 0 }
+			}
+			if = {
+				limit = { check_variable = { global.global_resource_extracted@coal > 0 } }
+				divide_temp_variable = { faction_goal_resource_control_ratio_coal = global.global_resource_extracted@coal }
+			}
+			else = {
+				set_temp_variable = { faction_goal_resource_control_ratio_coal = 0 }
+			}
+		}
+		check_variable = {
+			var = faction_goal_resource_control_ratio_oil
+			value = @faction_goal_new_gameplay_resource_control_ratio
+			compare = greater_than
+			tooltip = "faction_goal_resource_control_ratio_oil_check_tt"
+		}
+		check_variable = {
+			var = faction_goal_resource_control_ratio_aluminium
+			value = @faction_goal_new_gameplay_resource_control_ratio
+			compare = greater_than
+			tooltip = "faction_goal_resource_control_ratio_aluminium_check_tt"
+		}
+		check_variable = {
+			var = faction_goal_resource_control_ratio_rubber
+			value = @faction_goal_new_gameplay_resource_control_ratio
+			compare = greater_than
+			tooltip = "faction_goal_resource_control_ratio_rubber_check_tt"
+		}
+		check_variable = {
+			var = faction_goal_resource_control_ratio_tungsten
+			value = @faction_goal_new_gameplay_resource_control_ratio
+			compare = greater_than
+			tooltip = "faction_goal_resource_control_ratio_tungsten_check_tt"
+		}
+		check_variable = {
+			var = faction_goal_resource_control_ratio_steel
+			value = @faction_goal_new_gameplay_resource_control_ratio
+			compare = greater_than
+			tooltip = "faction_goal_resource_control_ratio_steel_check_tt"
+		}
+		check_variable = {
+			var = faction_goal_resource_control_ratio_chromium
+			value = @faction_goal_new_gameplay_resource_control_ratio
+			compare = greater_than
+			tooltip = "faction_goal_resource_control_ratio_chromium_check_tt"
+		}
+		check_variable = {
+			var = faction_goal_resource_control_ratio_coal
+			value = @faction_goal_new_gameplay_resource_control_ratio
+			compare = greater_than
+			tooltip = "faction_goal_resource_control_ratio_coal_check_tt"
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+		every_faction_member = {
+			limit = {	
+				OR = {
+					is_major = yes
+					is_ai = no
+				}		
+			}
+			add_faction_initiative = 1
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		every_collection_element = {
+			input = {
+				input = game:scope
+				operators =  { 
+					faction_members 
+				}
+				#name = ALL_FACTION_MEMBERS
+			}
+			custom_effect_tooltip = ALL_FACTION_MEMBERS
+			add_tech_bonus = {
+				name = new_gameplay_resource_control_goal_name
+				bonus = 1
+				uses = 2
+				category = excavation_tech
+			}
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = faction_goal_new_gameplay_resource_control_state_has_resources_tt
+		every_state = {
+			limit = {
+				controller = {
+					is_in_faction_with = ROOT
+				}
+				damaged_building_level@infrastructure < 4
+				infrastructure > 1
+				OR = {
+					oil > 29
+					aluminium > 29
+					rubber > 29
+					tungsten > 19
+					steel > 39
+					chromium > 19
+					coal > 19
+				}
+			}
+			if = {
+				limit = {
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_dynamic_modifier = {
+				modifier = new_gameplay_resource_control_modifier
+			}
+		}
+		custom_effect_tooltip = faction_goal_new_gameplay_resource_control_state_has_resources_remove_tt
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_develop_tank = {
+	name = new_gameplay_develop_tank_goal_name
+	description = new_gameplay_develop_tank_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = {
+		has_dlc = "No Step Back"
+		FROM = {
+			custom_faction_country_has_no_or_less_tank_tech = yes
+		}
+	}
+	available = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			all_collection_elements = {
+				collection = {
+					input = game:scope
+					operators = {
+						faction_members
+						limit = {
+							is_ai = no
+						}
+					}
+					name = ALL_BOTH_FACTION_MEMBER_AND_PLAYER
+				}
+				custom_faction_country_has_no_or_less_tank_tech = yes
+			}
+		}
+		else = {
+			all_allied_country = {
+				custom_faction_country_has_no_or_less_tank_tech = yes
+			}
+		}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators = {
+							faction_members
+							limit = {
+								is_ai = no
+							}
+						}
+						name = ALL_BOTH_FACTION_MEMBER_AND_PLAYER
+					}
+					custom_override_tooltip = {
+						tooltip = FACTION_MEMBERS_WITH_AT_LEAST_TWO_1940_OR_1941_ARMOR_TECH
+						count_triggers = {
+							amount = 4
+							has_tech = amphibious_drive
+							has_tech = advanced_light_tank_chassis
+							has_tech = improved_medium_tank_chassis
+							has_tech = improved_heavy_tank_chassis
+							has_tech = super_heavy_tank_chassis
+							has_tech = armor_tech_3
+							has_tech = engine_tech_3
+							has_tech = sp_armored_advanced_flamethrower_tech
+						}
+					}
+				}
+			}
+		}
+		else = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = num_faction_members }
+				multiply_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = 0.25 }
+				if = {
+					limit = { check_variable = { faction_goal_new_gameplay_require_25_percent_faction_member < 1 } }
+					set_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = 1 }
+				}
+				else = {
+					round_temp_variable = faction_goal_new_gameplay_require_25_percent_faction_member #highest int is chosen 
+				}
+			}
+			collection_size = {
+				input = {
+					input = game:scope
+					operators = {
+						faction_members
+						limit = {
+							count_triggers = {
+								amount = 4
+								has_tech = amphibious_drive
+								has_tech = advanced_light_tank_chassis
+								has_tech = improved_medium_tank_chassis
+								has_tech = improved_heavy_tank_chassis
+								has_tech = super_heavy_tank_chassis
+								has_tech = armor_tech_3
+								has_tech = engine_tech_3
+								has_tech = sp_armored_advanced_flamethrower_tech
+							}
+						}
+					}
+					name = FACTION_MEMBERS_WITH_AT_LEAST_TWO_1940_OR_1941_ARMOR_TECH
+				}
+				value > faction_goal_new_gameplay_require_25_percent_faction_member
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 500
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_ACHIEVE_REQUIRED_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					is_ai = no
+					count_triggers = {
+						amount = 4
+						has_tech = amphibious_drive
+						has_tech = advanced_light_tank_chassis
+						has_tech = improved_medium_tank_chassis
+						has_tech = improved_heavy_tank_chassis
+						has_tech = super_heavy_tank_chassis
+						has_tech = armor_tech_3
+						has_tech = engine_tech_3
+						has_tech = sp_armored_advanced_flamethrower_tech
+					}
+				}
+				add_faction_initiative = 1
+				add_ideas = faction_goal_new_gameplay_develop_tank_idea
+				add_tech_bonus = {
+					name = new_gameplay_develop_tank_goal_name
+					bonus = 1
+					uses = 2
+					category = mio_cat_tech_all_armor_and_modules
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_ACHIEVE_REQUIRED
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					count_triggers = {
+						amount = 4
+						has_tech = amphibious_drive
+						has_tech = advanced_light_tank_chassis
+						has_tech = improved_medium_tank_chassis
+						has_tech = improved_heavy_tank_chassis
+						has_tech = super_heavy_tank_chassis
+						has_tech = armor_tech_3
+						has_tech = engine_tech_3
+						has_tech = sp_armored_advanced_flamethrower_tech
+					}
+				}
+				add_faction_initiative = 1
+				add_ideas = faction_goal_new_gameplay_develop_tank_idea
+				add_tech_bonus = {
+					name = new_gameplay_develop_tank_goal_name
+					bonus = 1
+					uses = 2
+					category = mio_cat_tech_all_armor_and_modules
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_develop_navy = {
+	name = new_gameplay_develop_navy_goal_name
+	description = new_gameplay_develop_navy_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = {
+		FROM = {
+			custom_faction_country_has_no_or_less_navy_tech = yes
+		}
+	}
+	available = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			all_collection_elements = {
+				collection = {
+					input = game:scope
+					operators = {
+						faction_members
+						limit = {
+							is_ai = no
+						}
+					}
+					name = ALL_BOTH_FACTION_MEMBER_AND_PLAYER
+				}
+				custom_faction_country_has_no_or_less_navy_tech = yes
+			}
+		}
+		else = {
+			all_allied_country = {
+				custom_faction_country_has_no_or_less_navy_tech = yes
+			}
+		}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators = {
+							faction_members
+							limit = {
+								is_ai = no
+							}
+						}
+						name = ALL_BOTH_FACTION_MEMBER_AND_PLAYER
+					}
+					custom_override_tooltip = {
+						tooltip = FACTION_MEMBERS_WITH_ALL_1939_SHIP_HULL_TECH
+						has_tech = improved_ship_hull_light
+						has_tech = improved_ship_hull_cruiser
+						has_tech = improved_ship_hull_heavy
+						has_tech = improved_ship_hull_carrier
+						has_tech = improved_ship_hull_submarine
+						has_tech = improved_light_battery
+						has_tech = improved_heavy_battery
+						has_tech = basic_dp_light_battery
+						has_tech = advanced_depth_charges
+						has_tech = advanced_sonar
+						has_tech = basic_submarine_snorkel
+					}
+				}
+			}
+		}
+		else = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = num_faction_members }
+				multiply_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = 0.25 }
+				if = {
+					limit = { check_variable = { faction_goal_new_gameplay_require_25_percent_faction_member < 1 } }
+					set_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = 1 }
+				}
+				else = {
+					round_temp_variable = faction_goal_new_gameplay_require_25_percent_faction_member #highest int is chosen 
+				}
+			}
+			collection_size = {
+				input = {
+					input = game:scope
+					operators = {
+						faction_members
+						limit = {
+							has_tech = improved_ship_hull_light
+							has_tech = improved_ship_hull_cruiser
+							has_tech = improved_ship_hull_heavy
+							has_tech = improved_ship_hull_carrier
+							has_tech = improved_ship_hull_submarine
+							has_tech = improved_light_battery
+							has_tech = improved_heavy_battery
+							has_tech = basic_dp_light_battery
+							has_tech = advanced_depth_charges
+							has_tech = advanced_sonar
+							has_tech = basic_submarine_snorkel
+						}
+					}
+					name = FACTION_MEMBERS_WITH_ALL_1939_SHIP_HULL_TECH
+				}
+				value > faction_goal_new_gameplay_require_25_percent_faction_member
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 500
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_ACHIEVE_REQUIRED_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					is_ai = no
+					has_tech = improved_ship_hull_light
+					has_tech = improved_ship_hull_cruiser
+					has_tech = improved_ship_hull_heavy
+					has_tech = improved_ship_hull_carrier
+					has_tech = improved_ship_hull_submarine
+					has_tech = improved_light_battery
+					has_tech = improved_heavy_battery
+					has_tech = basic_dp_light_battery
+					has_tech = advanced_depth_charges
+					has_tech = advanced_sonar
+					has_tech = basic_submarine_snorkel
+				}
+				add_faction_initiative = 1
+				add_ideas = faction_goal_new_gameplay_develop_navy_idea
+				add_tech_bonus = {
+					name = new_gameplay_develop_navy_goal_name
+					bonus = 0.5
+					uses = 5
+					category = naval_equipment
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_ACHIEVE_REQUIRED
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_tech = improved_ship_hull_light
+					has_tech = improved_ship_hull_cruiser
+					has_tech = improved_ship_hull_heavy
+					has_tech = improved_ship_hull_carrier
+					has_tech = improved_ship_hull_submarine
+					has_tech = improved_light_battery
+					has_tech = improved_heavy_battery
+					has_tech = basic_dp_light_battery
+					has_tech = advanced_depth_charges
+					has_tech = advanced_sonar
+					has_tech = basic_submarine_snorkel
+				}
+				add_faction_initiative = 1
+				add_ideas = faction_goal_new_gameplay_develop_navy_idea
+				add_tech_bonus = {
+					name = new_gameplay_develop_navy_goal_name
+					bonus = 0.5
+					uses = 5
+					category = naval_equipment
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_develop_air = {
+	name = new_gameplay_develop_air_goal_name
+	description = new_gameplay_develop_air_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = {
+		FROM = {
+			custom_faction_country_has_no_or_less_air_tech = yes
+		}
+	}
+	available = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			all_collection_elements = {
+				collection = {
+					input = game:scope
+					operators = {
+						faction_members
+						limit = {
+							is_ai = no
+						}
+					}
+					name = ALL_BOTH_FACTION_MEMBER_AND_PLAYER
+				}
+				custom_faction_country_has_no_or_less_air_tech = yes
+			}
+		}
+		else = {
+			all_allied_country = {
+				custom_faction_country_has_no_or_less_air_tech = yes
+			}
+		}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators = {
+							faction_members
+							limit = {
+								is_ai = no
+							}
+						}
+						name = ALL_BOTH_FACTION_MEMBER_AND_PLAYER
+					}
+					custom_override_tooltip = {
+						tooltip = FACTION_MEMBERS_WITH_ALL_1940_AIR_AND_MODUEL_TECH
+						has_tech = bba_improved_transport_plane
+						has_tech = improved_small_airframe
+						has_tech = improved_medium_airframe
+						has_tech = improved_large_airframe
+						has_tech = heavy_bombs
+						has_tech = air_torpedoe_2
+						has_tech = engines_3
+					}
+				}
+			}
+		}
+		else = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = num_faction_members }
+				multiply_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = 0.25 }
+				if = {
+					limit = { check_variable = { faction_goal_new_gameplay_require_25_percent_faction_member < 1 } }
+					set_temp_variable = { faction_goal_new_gameplay_require_25_percent_faction_member = 1 }
+				}
+				else = {
+					round_temp_variable = faction_goal_new_gameplay_require_25_percent_faction_member #highest int is chosen 
+				}
+			}
+			collection_size = {
+				input = {
+					input = game:scope
+					operators = {
+						faction_members
+						limit = {
+							has_tech = bba_improved_transport_plane
+							has_tech = improved_small_airframe
+							has_tech = improved_medium_airframe
+							has_tech = improved_large_airframe
+							has_tech = heavy_bombs
+							has_tech = air_torpedoe_2
+							has_tech = engines_3
+						}
+					}
+					name = FACTION_MEMBERS_WITH_ALL_1940_AIR_AND_MODUEL_TECH
+				}
+				value > faction_goal_new_gameplay_require_25_percent_faction_member
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 500
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_ACHIEVE_REQUIRED_PLAYER
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					is_ai = no
+					has_tech = bba_improved_transport_plane
+					has_tech = improved_small_airframe
+					has_tech = improved_medium_airframe
+					has_tech = improved_large_airframe
+					has_tech = heavy_bombs
+					has_tech = air_torpedoe_2
+					has_tech = engines_3
+				}
+				add_faction_initiative = 1
+				add_ideas = faction_goal_new_gameplay_develop_air_idea
+				add_tech_bonus = {
+					name = new_gameplay_develop_navy_goal_name
+					bonus = 0.5
+					uses = 5
+					category = air_equipment
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_ACHIEVE_REQUIRED
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_tech = bba_improved_transport_plane
+					has_tech = improved_small_airframe
+					has_tech = improved_medium_airframe
+					has_tech = improved_large_airframe
+					has_tech = heavy_bombs
+					has_tech = air_torpedoe_2
+					has_tech = engines_3
+				}
+				add_faction_initiative = 1
+				add_ideas = faction_goal_new_gameplay_develop_air_idea
+				add_tech_bonus = {
+					name = new_gameplay_develop_navy_goal_name
+					bonus = 0.5
+					uses = 5
+					category = air_equipment
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_new_gameplay_nuclear_strike_doctrine = {
+	name = new_gameplay_nuclear_strike_doctrine_goal_name
+	description = new_gameplay_nuclear_strike_doctrine_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_WAR_SUPPORT
+	visible = {
+		FROM = {
+			is_special_project_completed = sp:sp_nuclear_bomb
+		}
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+	}
+	available = {
+		OR = {
+			has_doctrine = air_subdoctrine_strategic_nuclear_strike
+			has_doctrine = land_subdoctrine_tactical_nuclear_strike
+			any_allied_country = {
+				OR = {
+					has_doctrine = air_subdoctrine_strategic_nuclear_strike
+					has_doctrine = land_subdoctrine_tactical_nuclear_strike
+				}
+			}
+		}
+	}
+	completed = {
+		hidden_trigger = {
+			set_temp_variable = { total_nukes_num_in_faction = 0 }
+			all_collection_elements = {
+				collection = {
+					input = game:scope
+					operators = {
+						faction_members
+					}
+				}
+				add_to_temp_variable = { total_nukes_num_in_faction = num_of_nukes }
+			}
+			set_temp_variable = { total_nukes_average_in_faction = total_nukes_num_in_faction }
+			if = {
+				limit = { check_variable = { num_faction_members > 0 } }
+				divide_temp_variable = { total_nukes_average_in_faction = num_faction_members }
+			}
+			else = {
+				set_temp_variable = { total_nukes_average_in_faction = 0 }
+			}
+		}
+		check_variable = {
+			var = total_nukes_average_in_faction
+			value = 2
+			compare = greater_than
+			tooltip = "faction_goal_new_gameplay_nuclear_strike_doctrine_tt"
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = faction_member_has_air_subdoctrine_strategic_nuclear_strike
+		every_faction_member = {
+			visible_when_empty = yes
+			limit = {
+				has_doctrine = air_subdoctrine_strategic_nuclear_strike
+			}
+			add_faction_initiative = 1
+			add_daily_mastery = {
+				amount = 0.5
+				days = 1000
+				name = new_gameplay_nuclear_strike_doctrine_goal_name
+				sub_doctrine = air_subdoctrine_strategic_nuclear_strike		
+			}
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = faction_member_has_land_subdoctrine_tactical_nuclear_strike
+		every_faction_member = {
+			visible_when_empty = yes
+			limit = {
+				has_doctrine = land_subdoctrine_tactical_nuclear_strike
+			}
+			add_faction_initiative = 1
+			add_daily_mastery = {
+				amount = 0.5
+				days = 1000
+				name = new_gameplay_nuclear_strike_doctrine_goal_name
+				sub_doctrine = land_subdoctrine_tactical_nuclear_strike
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_ENG_ai_strategical_bombing_germany_goal = {			#AI goal ENG
+	name = ENG_ai_strategical_bombing_germany_goal_name
+	description = ENG_ai_strategical_bombing_germany_goal_desc
+	category = long_term
+	group = FOCUS_FILTER_AIR_XP
+	visible = {
+		FROM = {
+			original_tag = ENG
+			is_ai = yes
+		}
+		has_game_rule = { rule = ENG_ai_strategy_strategic_bombing_options option = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS_OPEN }
+		#has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+	}
+	available = {
+		country_exists = GER
+		has_global_flag = second_weltkrieg_has_started
+	}
+	completed = {
+		if = {
+			limit = {
+				ENG = { game_rule_is_in_challenge_mode = yes }
+			}
+			scope:faction = {			#20% Germany mic
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory = 0 }
+					set_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_have_arm_factory = 0 }			
+					all_collection_elements = {
+						collection = {
+							input = game:all_states
+							operators =  {
+								limit = {
+									is_core_of = GER
+									is_controlled_by = GER
+								}
+							}
+						}
+						add_to_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory = damaged_building_level@arms_factory }
+						add_to_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_have_arm_factory = arms_factory_level }
+					}
+					set_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory_compare_temp_target = faction_goal_ENG_ai_strategical_bombing_german_have_arm_factory }
+					multiply_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory_compare_temp_target = 0.20 }
+				}
+				check_variable = {
+					var = faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory
+					value = faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory_compare_temp_target
+					compare = greater_than
+					tooltip = "faction_goal_ENG_ai_strategical_bombing_trigger_tt"
+				}
+			}
+		}
+		else = {
+			collection_size = {		#It's very easy to complete for AI.
+				input = {
+					input = game:all_states
+					operators = {
+						limit = {
+							GER = {
+								has_war_with = ENG
+							}
+							is_core_of = GER
+							days_since_last_strategic_bombing < 60
+						}
+					}
+					name = GER_60_ENEMY_FACTION_STATES_BOMBED
+				}
+				value > 11
+			}
+		}
+	}
+	complete_effect = {
+		GER = {
+			add_faction_power_projection = -300
+			add_war_support = -0.1
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		every_faction_member = {
+			limit = {	
+				original_tag = ENG	
+			}
+			add_faction_power_projection = 300
+			add_faction_initiative = 1
+			add_war_support = 0.1
+			add_mastery = {
+				amount = 100
+				track = heavy_aircraft
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+					has_dlc = "By Blood Alone"
+				}
+				create_equipment_variant = {
+                    name = "Large Plane Airframe 1944"
+                    type = large_plane_airframe_3
+                    #allow_without_tech = yes
+                    modules = {
+                        fixed_main_weapon_slot = earthshaker_bomb_release
+                        fixed_auxiliary_weapon_slot_1 = earthshaker_bomb_release
+                        fixed_auxiliary_weapon_slot_2 = earthshaker_bomb_release
+                        fixed_auxiliary_weapon_slot_3 = earthshaker_bomb_release
+						fixed_auxiliary_weapon_slot_4 = earthshaker_bomb_release
+                        engine_type_slot = engine_4_6x
+                        special_type_slot_1 = air_ground_radar_2
+                        special_type_slot_2 = non_strategic_materials_large
+						special_type_slot_3 = fuel_tanks_large
+						special_type_slot_4 = cannon_defense_turret_2x
+						special_type_slot_5 = cannon_defense_turret_2x
+						special_type_slot_6 = cannon_defense_turret
+                    }
+                }
+			}
+			add_tech_bonus = {
+				name = ENG_ai_strategical_bombing_germany_goal_name
+				ahead_reduction = 3
+				uses = 1
+				category = heavy_air
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+				}
+				custom_effect_tooltip = challenge_mode_ENG_air_force_buff_modfy_tt
+				add_to_variable = { 
+					challenge_mode_ENG_air_force_buff_air_strategic_bomber_bombing_factor = 0.1
+					tooltip = air_strategic_bomber_bombing_factor_tt
+				}
+				add_to_variable = { 
+					challenge_mode_ENG_air_force_buff_air_power_projection_factor = 0.1
+					tooltip = air_power_projection_factor_tt
+				}
+				add_to_variable = { 
+					challenge_mode_ENG_air_force_buff_air_range_factor = 0.1
+					tooltip = air_range_factor_tt
+				}
+				add_to_variable = { 
+					challenge_mode_ENG_air_force_buff_air_night_penalty = -0.15
+					tooltip = air_night_penalty_tt
+				}
+				add_to_variable = {
+					challenge_mode_ENG_air_force_buff_strategic_bomb_visibility = -0.1
+					tooltip = strategic_bomb_visibility_tooltip
+				}
+			}
+			if = {
+				limit = {
+					ENG = { has_country_flag = faction_goal_ENG_ai_strategical_bombing_germany_goal_add_temp_slot }
+				}
+				hidden_effect = {
+					ENG = { clr_country_flag = faction_goal_ENG_ai_strategical_bombing_germany_goal_add_temp_slot }
+				}
+				add_faction_goal_slot = {
+					category = long_term        # options: short_term, medium_term, long_term
+					value = -1
+				}
+			}
+		}
+	}
+	cancel = {
+		OR = {
+			NOT = { country_exists = GER }
+			GER = { has_capitulated = yes }
+			NOT = { country_exists = FRA }
+			FRA = { has_capitulated = yes }
+		}
+	}
+	cancel_effect = {
+		if = {
+			limit = {
+				country_exists = GER
+				GER = { has_capitulated = no }
+			}
+			GER = {
+				add_war_support = 0.1
+				add_daily_mastery = {
+					amount = 0.2
+					days = 365
+					name = ENG_ai_strategical_bombing_germany_goal_name_GER_show_decision
+					track = fighter_aircraft			
+				}
+			}
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		every_faction_member = {
+			limit = {	
+				original_tag = ENG	
+			}
+			if = {
+				limit = {
+					ENG = { has_country_flag = faction_goal_ENG_ai_strategical_bombing_germany_goal_add_temp_slot }
+				}
+				hidden_effect = {
+					ENG = { clr_country_flag = faction_goal_ENG_ai_strategical_bombing_germany_goal_add_temp_slot }
+				}
+				add_faction_goal_slot = {
+					category = long_term        # options: short_term, medium_term, long_term
+					value = -1
+				}
+				if = {
+					limit = {
+						GER = { is_ai = no }
+					}
+					add_mastery = {
+						amount = 200
+						track = heavy_aircraft
+					}
+				}
+			}
+		}
+	}
+	remove_effect = {
+		every_faction_member = {
+			limit = {	
+				original_tag = ENG	
+			}
+			if = {
+				limit = {
+					ENG = { has_country_flag = faction_goal_ENG_ai_strategical_bombing_germany_goal_add_temp_slot }
+				}
+				hidden_effect = {
+					ENG = { clr_country_flag = faction_goal_ENG_ai_strategical_bombing_germany_goal_add_temp_slot }
+				}
+				add_faction_goal_slot = {
+					category = long_term        # options: short_term, medium_term, long_term
+					value = -1
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1000
+	}
+}

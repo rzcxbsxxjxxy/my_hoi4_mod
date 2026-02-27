@@ -1,0 +1,87 @@
+######################
+#	MOUNTAINEER ROLE
+######################
+
+mountaineer_generic = {
+	role = mountaineer
+
+	upgrade_prio = {
+		factor = 2
+		modifier = {
+			factor = 0
+			NOT = { has_tech = tech_mountaineers }
+		}
+		modifier = {
+			factor = 0
+			has_country_flag = country_already_challenge_mode
+		}
+		modifier = {
+			factor = 0
+			date < 1938.1.1
+		}
+	}
+
+	mountainer_template = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 1
+		}
+
+		target_template = {
+			regiments = {
+				mountaineers = 9
+				artillery_brigade = 2
+				anti_tank_brigade = 1
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+	mountainer_template_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 1
+			modifier = {
+				add = 1
+				OR = {
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 119
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				mountaineers = 14
+				artillery_brigade = 3
+				anti_tank_brigade = 1
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+}

@@ -1,0 +1,396 @@
+
+
+challenge_mode_medium_tank_destroyer_generic = {
+	role = armor_role
+	front_role_override = offence
+
+	upgrade_prio = {
+		base = 10
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_country_flag = country_already_challenge_mode }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_country_flag = challenge_mode_tank_type_medium_tank_destroyer }
+		}
+	}
+
+	challenge_mode_tank_destroyer_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				medium_tank_destroyer_brigade = 8
+				infantry = 8
+				anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_2
+	}
+	challenge_mode_tank_destroyer_template_1_helicopter = {
+		reinforce_prio = 2
+		enable = {
+			is_special_project_completed = sp:sp_air_helicopter
+		}
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				factor = 0
+				always = yes
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				medium_tank_destroyer_brigade = 8
+				infantry = 8
+				anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_2_helicopter
+	}
+	challenge_mode_tank_destroyer_template_2 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				medium_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_3
+	}
+	challenge_mode_tank_destroyer_template_2_helicopter = {
+		reinforce_prio = 2
+		enable = {
+			is_special_project_completed = sp:sp_air_helicopter
+		}
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				factor = 0
+				always = yes
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				medium_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_3_helicopter
+	}
+	challenge_mode_tank_destroyer_template_3 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 3
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				modern_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+	challenge_mode_tank_destroyer_template_3_helicopter = {
+		reinforce_prio = 2
+		enable = {
+			is_special_project_completed = sp:sp_air_helicopter
+		}
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				factor = 0
+				always = yes
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				modern_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+}
+
+challenge_mode_heavy_tank_destroyer_generic = {
+	role = armor_role
+
+	upgrade_prio = {
+		base = 10
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_country_flag = country_already_challenge_mode }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer }
+		}
+	}
+
+	challenge_mode_tank_destroyer_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				heavy_tank_destroyer_brigade = 8
+				infantry = 8
+				anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_2
+	}
+	challenge_mode_tank_destroyer_template_1_helicopter = {
+		reinforce_prio = 2
+		enable = {
+			is_special_project_completed = sp:sp_air_helicopter
+		}
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				factor = 0
+				always = yes
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				heavy_tank_destroyer_brigade = 8
+				infantry = 8
+				anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_2_helicopter
+	}
+	challenge_mode_tank_destroyer_template_2 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				heavy_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_3
+	}
+	challenge_mode_tank_destroyer_template_2_helicopter = {
+		reinforce_prio = 2
+		enable = {
+			is_special_project_completed = sp:sp_air_helicopter
+		}
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				factor = 0
+				always = yes
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				heavy_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+		replace_at_match = 1.0
+		replace_with = challenge_mode_tank_destroyer_template_3_helicopter
+	}
+	challenge_mode_tank_destroyer_template_3 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 3
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				modern_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+	challenge_mode_tank_destroyer_template_3_helicopter = {
+		reinforce_prio = 2
+		enable = {
+			is_special_project_completed = sp:sp_air_helicopter
+		}
+		upgrade_prio = {
+			base = 0			#block
+			modifier = {
+				factor = 0
+				always = yes
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+		can_upgrade_in_field = { always = yes }
+		target_template = {
+			regiments = {
+				modern_tank_destroyer_brigade = 8
+				mechanized = 8
+				mot_anti_air_brigade = 3
+			}
+			support = {
+				logistics_company = 1
+				light_tank_recon = 1
+				armored_signal = 1
+				assault_engineer = 1
+				medium_flame_tank = 1
+			}
+		}
+	}
+}

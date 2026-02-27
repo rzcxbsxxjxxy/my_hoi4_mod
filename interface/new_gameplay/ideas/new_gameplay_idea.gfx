@@ -1,0 +1,27 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_challenge_mode_player_super_operation_idea"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/challenge_mode_player_super_operation_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_challenge_mode_ai_buff_2_idea"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/challenge_mode_ai_buff_2_idea.png"
+	}
+	spriteType = {
+		name = "GFX_ideas_icon_anti_air"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_anti_air.png"
+	}
+	spriteType = {
+		name = "GFX_ideas_icon_war_elephant"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_war_elephant.png"
+	}
+	spriteType = {
+		name = "GFX_ideas_icon_war_for_the_oceans"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_war_for_the_oceans.png"
+	}
+	spriteType = {
+		name = "GFX_ideas_icon_the_divine_wind"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_the_divine_wind.png"
+	}
+}
+

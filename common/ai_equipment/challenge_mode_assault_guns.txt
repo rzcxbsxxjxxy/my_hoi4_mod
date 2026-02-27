@@ -1,0 +1,743 @@
+### Modules
+
+# tank_gasoline_engine
+# tank_diesel_engine
+# tank_petrol_electric_engine
+# tank_gas_turbine_engine
+
+# tank_welded_armor
+# tank_cast_armor
+# tank_welded_armor
+
+# tank_torsion_bar_suspension
+# tank_christie_suspension
+# tank_torsion_bar_suspension
+# tank_interleaved_suspension
+# tank_wheeled_suspension
+# tank_half_track_suspension
+
+# tank_light_one_man_tank_turret
+# tank_light_two_man_tank_turret
+# tank_light_three_man_tank_turret
+# tank_light_fixed_superstructure_turret
+
+# tank_medium_one_man_tank_turret
+# tank_medium_two_man_tank_turret
+# tank_medium_three_man_tank_turret
+# tank_medium_fixed_superstructure_turret
+
+# tank_heavy_two_man_tank_turret
+# tank_heavy_three_man_tank_turret
+# tank_heavy_fixed_superstructure_turret
+
+# tank_super_heavy_three_man_tank_turret
+# tank_super_heavy_four_man_tank_turret
+
+# tank_modern_tank_turret
+
+# tank_heavy_machine_gun
+
+# flamethrower
+
+# tank_auto_cannon
+# tank_auto_cannon_2
+
+# tank_anti_air_cannon
+# tank_anti_air_cannon_2
+# tank_anti_air_cannon_3
+
+# tank_small_cannon
+# tank_small_cannon_2
+
+# tank_close_support_gun
+
+# tank_medium_cannon
+# tank_medium_cannon_2
+
+# tank_medium_howitzer
+# tank_medium_howitzer_2
+
+# tank_rocket_launcher
+# tank_rocket_launcher_2
+
+# tank_high_velocity_cannon
+# tank_high_velocity_cannon_2
+# tank_high_velocity_cannon_3
+
+# tank_heavy_cannon
+# tank_heavy_cannon_2
+# tank_heavy_cannon_3
+
+# tank_heavy_howitzer
+
+# tank_super_heavy_cannon
+
+# tank_radio_1
+# tank_radio_2
+# tank_radio_3
+
+# amphibious_drive
+
+# secondary_turret_hmg
+# secondary_turret_small_cannon
+
+# sloped_armor
+
+# stabilizer
+
+# smoke_launchers
+
+# extra_ammo_storage
+
+# wet_ammo_storage
+
+# squeezebore_adaptor
+
+# armor_skirts
+
+# dozer_blade
+
+# auto_loader
+
+# sloped_armor
+
+# additional_machine_guns
+
+challenge_mode_armour_assault_guns_high_armor = {
+	category = land
+
+	roles = {
+		land_armour
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 1002
+			has_country_flag = country_already_challenge_mode
+			OR = {
+				has_country_flag = challenge_mode_tank_type_assault_guns
+				has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+			}
+			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
+		}
+	}
+
+	interwar_armour_default = { #1918 chassis
+		#enable = {
+		#	NOT = { has_tech = basic_medium_tank_chassis }
+		#}
+
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = medium_tank_artillery_chassis_0
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_two_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = secondary_turret_hmg
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = sloped_armor
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+
+	basic_armour_default = { #1938 chassis
+		#enable = {
+		#	has_tech = basic_medium_tank_chassis
+		#	NOT = { has_tech = improved_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = improved_medium_tank_chassis
+			}
+		}
+
+		target_variant = {		#7.2km/h, 24 sp, 15 hp, 40 bt
+			match_value = 2000
+			type = medium_tank_artillery_chassis_1
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = sloped_armor
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 4
+			}
+		}
+	}
+
+	improved_armour_default = { #1940 chassis
+		#enable = {
+		#	has_tech = improved_medium_tank_chassis
+		#	NOT = { has_tech = advanced_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = medium_tank_artillery_chassis_2
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = sloped_armor
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 2
+				tank_nsb_armor_upgrade = 12
+			}
+		}
+	}
+
+	advanced_armour_default = { #1943 chassis
+		#enable = {
+		#	has_tech = advanced_medium_tank_chassis
+		#}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = medium_tank_artillery_chassis_3
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = sloped_armor
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 20
+			}
+		}
+	}
+
+	advanced_armour_default = { #1943 chassis
+		#enable = {
+		#	has_tech = advanced_medium_tank_chassis
+		#}
+		priority = {
+			factor = 0			#block
+		}
+
+		target_variant = {			#99 sp
+			match_value = 4500
+			type = medium_tank_artillery_chassis_3
+			modules = {
+				main_armament_slot = tank_heavy_howitzer
+				turret_type_slot = tank_medium_fixed_superstructure_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = sloped_armor
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 20
+			}
+		}
+	}
+
+	modern_armour_default = { #1945 chassis
+		#enable = {
+		#	has_tech = main_battle_tank_chassis
+		#}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 5000
+			type = modern_tank_artillery_chassis_1
+			modules = {
+				main_armament_slot = tank_heavy_howitzer
+				turret_type_slot = tank_modern_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = wet_ammo_storage
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = sloped_armor
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 16
+				tank_nsb_armor_upgrade = 16
+			}
+		}
+	}
+}
+
+challenge_mode_armour_assault_guns_low_armor = {
+	category = land
+
+	roles = {
+		land_armour
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 1002
+			has_country_flag = country_already_challenge_mode
+			OR = {
+				has_country_flag = challenge_mode_tank_type_assault_guns
+				has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+			}
+			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
+		}
+		modifier = {
+			add = 1500
+			NOT = { has_country_flag = country_already_challenge_mode }
+			has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
+		}
+	}
+
+	interwar_armour_default = { #1918 chassis
+		#enable = {
+		#	NOT = { has_tech = basic_medium_tank_chassis }
+		#}
+
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = medium_tank_artillery_chassis_0
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_two_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = secondary_turret_hmg
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+
+	basic_armour_default = { #1938 chassis
+		#enable = {
+		#	has_tech = basic_medium_tank_chassis
+		#	NOT = { has_tech = improved_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = improved_medium_tank_chassis
+			}
+		}
+
+		target_variant = {		#7.2km/h, 24 sp, 15 hp, 40 bt
+			match_value = 2000
+			type = medium_tank_artillery_chassis_1
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 4
+			}
+		}
+	}
+
+	improved_armour_default = { #1940 chassis
+		#enable = {
+		#	has_tech = improved_medium_tank_chassis
+		#	NOT = { has_tech = advanced_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = medium_tank_artillery_chassis_2
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 2
+				tank_nsb_armor_upgrade = 12
+			}
+		}
+	}
+
+	advanced_armour_default = { #1943 chassis
+		#enable = {
+		#	has_tech = advanced_medium_tank_chassis
+		#}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = medium_tank_artillery_chassis_3
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 20
+			}
+		}
+	}
+
+	advanced_armour_default = { #1943 chassis
+		#enable = {
+		#	has_tech = advanced_medium_tank_chassis
+		#}
+		priority = {
+			factor = 0			#block
+		}
+
+		target_variant = {			#99 sp
+			match_value = 4500
+			type = medium_tank_artillery_chassis_3
+			modules = {
+				main_armament_slot = tank_heavy_howitzer
+				turret_type_slot = tank_medium_fixed_superstructure_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 20
+			}
+		}
+	}
+
+	modern_armour_default = { #1945 chassis
+		#enable = {
+		#	has_tech = main_battle_tank_chassis
+		#}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 5000
+			type = modern_tank_artillery_chassis_1
+			modules = {
+				main_armament_slot = tank_heavy_howitzer
+				turret_type_slot = tank_modern_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = wet_ammo_storage
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 16
+				tank_nsb_armor_upgrade = 16
+			}
+		}
+	}
+}
+
+normal_mode_armour_assault_guns_low_armor = {
+	category = land
+
+	roles = {
+		land_tank_artillery
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 1500
+			NOT = { has_country_flag = country_already_challenge_mode }
+			has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
+		}
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+        modifier = {
+			factor = 0
+			NOT = { has_tech = improved_medium_tank_chassis }
+		}
+	}
+
+	interwar_armour_default = { #1918 chassis
+		#enable = {
+		#	NOT = { has_tech = basic_medium_tank_chassis }
+		#}
+
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = medium_tank_artillery_chassis_0
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_two_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = secondary_turret_hmg
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+	}
+
+	basic_armour_default = { #1938 chassis
+		#enable = {
+		#	has_tech = basic_medium_tank_chassis
+		#	NOT = { has_tech = improved_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = improved_medium_tank_chassis
+			}
+		}
+
+		target_variant = {		#7.2km/h, 24 sp, 15 hp, 40 bt
+			match_value = 2000
+			type = medium_tank_artillery_chassis_1
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 0
+				tank_nsb_armor_upgrade = 4
+			}
+		}
+	}
+
+	improved_armour_default = { #1940 chassis
+		#enable = {
+		#	has_tech = improved_medium_tank_chassis
+		#	NOT = { has_tech = advanced_medium_tank_chassis }
+		#}
+		priority = {
+			factor = 500
+			modifier = {
+				factor = 0 #let's not waste XP here
+				has_tech = advanced_medium_tank_chassis
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = medium_tank_artillery_chassis_2
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 2
+				tank_nsb_armor_upgrade = 12
+			}
+		}
+	}
+
+	advanced_armour_default = { #1943 chassis
+		#enable = {
+		#	has_tech = advanced_medium_tank_chassis
+		#}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = medium_tank_artillery_chassis_3
+			modules = {
+				main_armament_slot = { any_of = { tank_medium_howitzer_2 tank_medium_howitzer tank_close_support_gun } }
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = { any_of = { tank_radio_3 tank_radio_2 tank_radio_1 } }
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 20
+			}
+		}
+	}
+
+	advanced_armour_default = { #1943 chassis
+		#enable = {
+		#	has_tech = advanced_medium_tank_chassis
+		#}
+		priority = {
+			factor = 0			#block
+		}
+
+		target_variant = {			#99 sp
+			match_value = 4500
+			type = medium_tank_artillery_chassis_3
+			modules = {
+				main_armament_slot = tank_heavy_howitzer
+				turret_type_slot = tank_medium_fixed_superstructure_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = secondary_turret_small_cannon
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 20
+			}
+		}
+	}
+
+	modern_armour_default = { #1945 chassis
+		#enable = {
+		#	has_tech = main_battle_tank_chassis
+		#}
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 5000
+			type = modern_tank_artillery_chassis_1
+			modules = {
+				main_armament_slot = tank_heavy_howitzer
+				turret_type_slot = tank_modern_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = additional_machine_guns
+				special_type_slot_2 = wet_ammo_storage
+				special_type_slot_3 = armor_skirts
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 16
+				tank_nsb_armor_upgrade = 16
+			}
+		}
+	}
+}

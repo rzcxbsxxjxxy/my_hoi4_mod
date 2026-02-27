@@ -1,0 +1,18 @@
+new_gameplay_play_naval_battle_ai_strategy_plan_research = {
+    name = "ai play naval battle research"
+    enable = {
+		has_country_flag = new_gameplay_play_naval_battle_mode
+	}
+    research = {
+		naval_air = 80
+		infantry_weapons = 50
+		# cat_mechanized_equipment = 100
+		naval_equipment = 100
+		industry = 100
+		electronics = 50
+		air_doctrine = 100
+		naval_doctrine = 100
+		marine_tech = 30
+		air_equipment = 50
+	}
+}

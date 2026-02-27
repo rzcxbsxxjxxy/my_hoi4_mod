@@ -1,0 +1,25 @@
+guiTypes = {
+
+	containerWindowType = {
+		name ="test_start_gui_container"
+		position = { x = 0 y = 0 }	
+		size = { x= 608 y = 458 }
+		moveable = yes
+		orientation = center
+		origo = center
+		clipping = no
+
+		background = { quadTextureSprite = "GFX_tiled_window_pol_goal" }
+
+		containerWindowType = {
+			name = "test_start_gui_border"
+			position = { x = 0 y = 4 }
+			size = { width = 600 height = 450 }
+			orientation = CENTER_UP
+			origo = center_up
+			clipping = no
+
+			background = { quadTextureSprite = "GFX_tiled_generic_bg_1" }
+		}
+	}
+}

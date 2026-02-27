@@ -1,0 +1,2097 @@
+@rally_the_industrialists_require_add_size_value = 2
+@improve_army_leader_skill_average_values = 0.75
+@experence_convert_to_tech_value = 400					#should higher than subtract
+@experence_convert_to_tech_value_negative = -300
+
+##################################
+############    War    ###########
+##################################
+faction_goal_challenge_mode_cut_enemy_convoys = {
+	name = challenge_mode_cut_enemy_convoys_goal_name
+	description = challenge_mode_cut_enemy_convoys_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_NAVY_XP
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	completed = {
+		any_enemy_country = {
+            is_major = yes
+            has_war_with = FROM
+            convoy_threat > 0.85
+        }
+	}
+	complete_effect = {
+		add_faction_power_projection = 100
+		custom_effect_tooltip = generic_skip_one_line_tt
+        custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+		every_faction_member = {
+			limit = {	
+				OR = {
+					is_major = yes
+					is_ai = no
+				}		
+			}
+			add_faction_initiative = 1
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_challenge_mode_cut_enemy_convoys_one_assigned_navy_leader_get_commerce_raiding_genius_tt
+			random_character = {
+				limit = {
+					is_assigned = yes
+                    is_navy_leader = yes 
+					NOT = { has_trait = KR_navy_chief_commerce_raiding_1 }
+					NOT = { has_trait = KR_navy_chief_commerce_raiding_2 }
+					NOT = { has_trait = KR_navy_chief_commerce_raiding_3 }
+				}
+				add_trait = {
+					slot = navy_chief 
+					trait = KR_navy_chief_commerce_raiding_3
+				}
+			}
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_challenge_mode_cut_enemy_convoys_one_assigned_navy_leader_get_submarine_genius_tt
+            random_character = {
+				limit = {
+					is_assigned = yes
+                    is_navy_leader = yes 
+					NOT = { has_trait = KR_MHC_submarine_1 }
+					NOT = { has_trait = KR_MHC_submarine_2 }
+					NOT = { has_trait = KR_MHC_submarine_3 }
+				}
+				add_trait = {
+					slot = high_command 
+					trait = KR_MHC_submarine_3
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+#################################
+############   MIO   ############
+#################################
+faction_goal_challenge_mode_rally_the_industrialists = {
+	name = challenge_mode_rally_the_industrialists_goal_name
+	description = challenge_mode_rally_the_industrialists_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_INDUSTRY
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		has_dlc = "Arms Against Tyranny"
+	}
+	select_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			set_temp_variable = { total_mio_size_in_faction = 0 }
+			set_temp_variable = { total_mio_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+						limit = {
+							is_ai = no
+						}
+					}
+				}
+				every_military_industrial_organization = {
+					limit = {
+						is_mio_available = yes
+					}
+					add_to_temp_variable = { total_mio_size_in_faction = size }
+					add_to_temp_variable = { total_mio_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_mio_size_average_in_faction = total_mio_size_in_faction }
+			if = {
+				limit = { check_variable = { total_mio_num_in_faction > 0 } }
+				divide_temp_variable = { total_mio_size_average_in_faction = total_mio_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_mio_size_average_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_mio_size_average_in_faction = @rally_the_industrialists_require_add_size_value }
+			scope:faction = {
+				set_variable = { total_mio_size_average_unlock_target = total_mio_size_average_in_faction }
+			}
+		}
+		else = {
+			set_temp_variable = { total_mio_size_in_faction = 0 }
+			set_temp_variable = { total_mio_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+					}
+				}
+				every_military_industrial_organization = {
+					limit = {
+						is_mio_available = yes
+					}
+					add_to_temp_variable = { total_mio_size_in_faction = size }
+					add_to_temp_variable = { total_mio_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_mio_size_average_in_faction = total_mio_size_in_faction }
+			if = {
+				limit = { check_variable = { total_mio_num_in_faction > 0 } }
+				divide_temp_variable = { total_mio_size_average_in_faction = total_mio_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_mio_size_average_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_mio_size_average_in_faction = @rally_the_industrialists_require_add_size_value }
+			scope:faction = {
+				set_variable = { total_mio_size_average_unlock_target = total_mio_size_average_in_faction }
+			}
+		}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_mio_size_unlock_compare = 0 }
+					set_temp_variable = { total_mio_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators = {
+								faction_members
+								limit = {
+									is_ai = no
+								}
+							}
+						}
+						all_military_industrial_organization = {
+							limit = {
+								is_mio_available = yes
+							}
+							add_to_temp_variable = { total_mio_size_unlock_compare = size }
+							add_to_temp_variable = { total_mio_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_mio_size_average_unlock_compare = total_mio_size_unlock_compare }
+					if = {
+						limit = { check_variable = { total_mio_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_mio_size_average_unlock_compare = total_mio_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_mio_size_average_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_mio_size_average_compare_temp_target = total_mio_size_average_unlock_compare }
+					add_to_temp_variable = { total_mio_size_average_compare_temp_target = @rally_the_industrialists_require_add_size_value }
+				}
+				if = {
+					limit = {
+						has_variable = total_mio_size_average_unlock_target
+					}
+					check_variable = {
+						var = total_mio_size_average_unlock_compare
+						value = total_mio_size_average_unlock_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_rally_the_industrialists_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_mio_size_average_unlock_compare
+						value = total_mio_size_average_compare_temp_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_rally_the_industrialists_trigger_tt"
+					}
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_mio_size_unlock_compare = 0 }
+					set_temp_variable = { total_mio_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators = { faction_members }
+						}
+						all_military_industrial_organization = {
+							limit = {
+								is_mio_available = yes
+							}
+							add_to_temp_variable = { total_mio_size_unlock_compare = size }
+							add_to_temp_variable = { total_mio_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_mio_size_average_unlock_compare = total_mio_size_unlock_compare }
+					if = {
+						limit = { check_variable = { total_mio_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_mio_size_average_unlock_compare = total_mio_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_mio_size_average_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_mio_size_average_compare_temp_target = total_mio_size_average_unlock_compare }
+					add_to_temp_variable = { total_mio_size_average_compare_temp_target = @rally_the_industrialists_require_add_size_value }
+				}
+				if = {
+					limit = {
+						has_variable = total_mio_size_average_unlock_target
+					}
+					check_variable = {
+						var = total_mio_size_average_unlock_compare
+						value = total_mio_size_average_unlock_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_rally_the_industrialists_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_mio_size_average_unlock_compare
+						value = total_mio_size_average_compare_temp_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_rally_the_industrialists_trigger_tt"
+					}
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 300
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				limit = {	
+					is_ai = no	
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_military_industrial_organization = {
+					tooltip = ALL_MIOS
+					visible_when_empty = yes
+					#limit = {
+					#	is_mio_assigned_to_task = yes
+					#}
+					add_mio_funds = 1000
+					add_mio_funds_gain_factor = 0.15
+					add_mio_research_bonus = 0.1
+					unlock_new_gameplay_mio_general_policy_reduce_production_cost_factor_effect = yes
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				every_military_industrial_organization = {
+					tooltip = ALL_MIOS
+					visible_when_empty = yes
+					#limit = {
+					#	is_mio_assigned_to_task = yes
+					#}
+					add_mio_funds = 1000
+					add_mio_funds_gain_factor = 0.15
+					add_mio_research_bonus = 0.1
+					unlock_new_gameplay_mio_general_policy_reduce_production_cost_factor_effect = yes
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+#################################
+########   Army Leader   ########
+#################################
+faction_goal_challenge_mode_improve_army_leader_attack_skills = {
+	name = challenge_mode_improve_army_leader_attack_skills_goal_name
+	description = challenge_mode_improve_army_leader_attack_skills_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_ARMY_XP
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+	}
+	select_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			set_temp_variable = { total_army_leader_attack_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+						limit = {
+							is_ai = no
+						}
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_attack_skill_in_faction = attack_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_attack_skill_in_faction = total_army_leader_attack_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_attack_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_attack_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_attack_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_attack_skill_unlock_target = total_army_leader_average_attack_skill_in_faction }
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_AI
+			every_faction_member = {
+				limit = {
+					is_ai = yes	
+				}
+				add_ideas = bold_attack_spirit
+			}
+			set_temp_variable = { total_army_leader_attack_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_attack_skill_in_faction = attack_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_attack_skill_in_faction = total_army_leader_attack_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_attack_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_attack_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_attack_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_attack_skill_unlock_target = total_army_leader_average_attack_skill_in_faction }
+			}
+		}
+		
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_attack_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators = {
+								faction_members
+								limit = {
+									is_ai = no
+								}
+							}
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_attack_skill_unlock_compare = attack_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_attack_skill_unlock_compare = total_army_leader_attack_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_attack_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_attack_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_attack_skill_compare_temp_target = total_army_leader_average_attack_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_attack_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_attack_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_attack_skill_unlock_compare
+						value = total_army_leader_average_attack_skill_unlock_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_attack_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_attack_skill_unlock_compare
+						value = total_army_leader_average_attack_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_attack_skills_trigger_tt"
+					}
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_attack_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  { faction_members }
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_attack_skill_unlock_compare = attack_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_attack_skill_unlock_compare = total_army_leader_attack_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_attack_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_attack_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_attack_skill_compare_temp_target = total_army_leader_average_attack_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_attack_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_attack_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_attack_skill_unlock_compare
+						value = total_army_leader_average_attack_skill_unlock_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_attack_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_attack_skill_unlock_compare
+						value = total_army_leader_average_attack_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_attack_skills_trigger_tt"
+					}
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_attack_skills_about_ai
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 300
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				limit = {
+					is_ai = no	
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_attack_skills_army_chief_get_offensive_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_army_chief = yes
+					}
+					#hidden_effect = { remove_advisor_role = { slot = army_chief } }
+					remove_advisor_role = { slot = army_chief }
+					if = {
+						limit = {
+							FROM = { original_tag = RUS }
+						}
+						add_advisor_role = {
+							activate = yes
+							advisor = {
+								slot = army_chief
+								traits = { KR_army_leadership_kornilov }
+								cost = 200
+								can_be_fired = yes
+							}
+						}
+					}
+					else = {
+						add_advisor_role = {
+							activate = yes
+							advisor = {
+								slot = army_chief
+								traits = { KR_army_chief_offensive_3 }
+								cost = 200
+								can_be_fired = yes
+							}
+						}
+					}
+				}
+				ability_can_use_upgrade_force_attack_effect = yes
+				ability_upgrade_cheap_50_upgrade_force_attack_effect = yes
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_attack_skills_army_chief_get_offensive_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_army_chief = yes
+					}
+					#hidden_effect = { remove_advisor_role = { slot = army_chief } }
+					remove_advisor_role = { slot = army_chief }
+					if = {
+						limit = {
+							FROM = { original_tag = RUS }
+						}
+						add_advisor_role = {
+							activate = yes
+							advisor = {
+								slot = army_chief
+								traits = { KR_army_leadership_kornilov }
+								cost = 200
+								can_be_fired = yes
+							}
+						}
+					}
+					else = {
+						add_advisor_role = {
+							activate = yes
+							advisor = {
+								slot = army_chief
+								traits = { KR_army_chief_offensive_3 }
+								cost = 200
+								can_be_fired = yes
+							}
+						}
+					}
+				}
+				ability_can_use_upgrade_force_attack_effect = yes
+				ability_upgrade_cheap_50_upgrade_force_attack_effect = yes
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_challenge_mode_improve_army_leader_defense_skills = {
+	name = challenge_mode_improve_army_leader_defense_skills_goal_name
+	description = challenge_mode_improve_army_leader_defense_skills_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_ARMY_XP
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+	}
+	select_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			set_temp_variable = { total_army_leader_defense_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+						limit = { is_ai = no }
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_defense_skill_in_faction = defense_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_defense_skill_in_faction = total_army_leader_defense_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_defense_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_defense_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_defense_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_defense_skill_unlock_target = total_army_leader_average_defense_skill_in_faction }
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_AI
+			every_faction_member = {
+				limit = {
+					is_ai = yes	
+				}
+				add_ideas = tenacious_defense_spirit
+			}
+			set_temp_variable = { total_army_leader_defense_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_defense_skill_in_faction = defense_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_defense_skill_in_faction = total_army_leader_defense_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_defense_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_defense_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_defense_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_defense_skill_unlock_target = total_army_leader_average_defense_skill_in_faction }
+			}
+		}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_defense_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  {
+								faction_members
+								limit = { is_ai = no }
+							}
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_defense_skill_unlock_compare = defense_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_defense_skill_unlock_compare = total_army_leader_defense_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_defense_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_defense_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_defense_skill_compare_temp_target = total_army_leader_average_defense_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_defense_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_defense_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_defense_skill_unlock_compare
+						value = total_army_leader_average_defense_skill_unlock_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_defense_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_defense_skill_unlock_compare
+						value = total_army_leader_average_defense_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_defense_skills_trigger_tt"
+					}
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_defense_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  { faction_members }
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_defense_skill_unlock_compare = defense_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_defense_skill_unlock_compare = total_army_leader_defense_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_defense_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_defense_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_defense_skill_compare_temp_target = total_army_leader_average_defense_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_defense_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_defense_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_defense_skill_unlock_compare
+						value = total_army_leader_average_defense_skill_unlock_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_defense_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_defense_skill_unlock_compare
+						value = total_army_leader_average_defense_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_defense_skills_trigger_tt"
+					}
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_defense_skills_about_ai
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 300
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				limit = {
+					is_ai = no
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_defense_skills_army_chief_get_defensive_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_army_chief = yes
+					}
+					#hidden_effect = { remove_advisor_role = { slot = army_chief } }
+					remove_advisor_role = { slot = army_chief }
+					add_advisor_role = {
+						activate = yes
+						advisor = {
+							slot = army_chief
+							traits = { KR_army_chief_defensive_3 }
+							cost = 200
+							can_be_fired = yes
+						}
+					}
+				}
+				ability_can_use_upgrade_last_stand_effect = yes
+				ability_upgrade_cheap_50_upgrade_last_stand_effect = yes
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_defense_skills_army_chief_get_defensive_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_army_chief = yes
+					}
+					#hidden_effect = { remove_advisor_role = { slot = army_chief } }
+					remove_advisor_role = { slot = army_chief }
+					add_advisor_role = {
+						activate = yes
+						advisor = {
+							slot = army_chief
+							traits = { KR_army_chief_defensive_3 }
+							cost = 200
+							can_be_fired = yes
+						}
+					}
+				}
+				ability_can_use_upgrade_last_stand_effect = yes
+				ability_upgrade_cheap_50_upgrade_last_stand_effect = yes
+			}
+		}
+        
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_challenge_mode_improve_army_leader_planning_skills = {
+	name = challenge_mode_improve_army_leader_planning_skills_goal_name
+	description = challenge_mode_improve_army_leader_planning_skills_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_ARMY_XP
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+	}
+	select_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			set_temp_variable = { total_army_leader_planning_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+						limit = { is_ai = no }
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_planning_skill_in_faction = planning_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_planning_skill_in_faction = total_army_leader_planning_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_planning_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_planning_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_planning_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_planning_skill_unlock_target = total_army_leader_average_planning_skill_in_faction }
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_AI
+			every_faction_member = {
+				limit = {
+					is_ai = yes	
+				}
+				add_ideas = meticulous_preparation_spirit
+			}
+			set_temp_variable = { total_army_leader_planning_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_planning_skill_in_faction = planning_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_planning_skill_in_faction = total_army_leader_planning_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_planning_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_planning_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_planning_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_planning_skill_unlock_target = total_army_leader_average_planning_skill_in_faction }
+			}
+		}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_planning_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  {
+								faction_members
+								limit = { is_ai = no }
+							}
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_planning_skill_unlock_compare = planning_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_planning_skill_unlock_compare = total_army_leader_planning_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_planning_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_planning_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_planning_skill_compare_temp_target = total_army_leader_average_planning_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_planning_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_planning_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_planning_skill_unlock_compare
+						value = total_army_leader_average_planning_skill_unlock_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_planning_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_planning_skill_unlock_compare
+						value = total_army_leader_average_planning_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_planning_skills_trigger_tt"
+					}
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_planning_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  { faction_members }
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_planning_skill_unlock_compare = planning_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_planning_skill_unlock_compare = total_army_leader_planning_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_planning_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_planning_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_planning_skill_compare_temp_target = total_army_leader_average_planning_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_planning_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_planning_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_planning_skill_unlock_compare
+						value = total_army_leader_average_planning_skill_unlock_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_planning_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_planning_skill_unlock_compare
+						value = total_army_leader_average_planning_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_planning_skills_trigger_tt"
+					}
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_planning_and_logistics_skills_about_ai
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 300
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				limit = {
+					is_ai = no	
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_planning_skills_army_chief_get_planning_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_army_chief = yes
+					}
+					#hidden_effect = { remove_advisor_role = { slot = army_chief } }
+					remove_advisor_role = { slot = army_chief }
+					add_advisor_role = {
+						activate = yes
+						advisor = {
+							slot = army_chief
+							traits = { KR_army_chief_planning_3 }
+							cost = 200
+							can_be_fired = yes
+						}
+					}
+				}
+				ability_can_use_upgrade_staff_office_plan_effect = yes
+				ability_upgrade_cheap_50_upgrade_staff_office_plan_effect = yes
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_planning_skills_army_chief_get_planning_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_army_chief = yes
+					}
+					#hidden_effect = { remove_advisor_role = { slot = army_chief } }
+					remove_advisor_role = { slot = army_chief }
+					add_advisor_role = {
+						activate = yes
+						advisor = {
+							slot = army_chief
+							traits = { KR_army_chief_planning_3 }
+							cost = 200
+							can_be_fired = yes
+						}
+					}
+				}
+				ability_can_use_upgrade_staff_office_plan_effect = yes
+				ability_upgrade_cheap_50_upgrade_staff_office_plan_effect = yes
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_challenge_mode_improve_army_leader_logistics_skills = {
+	name = challenge_mode_improve_army_leader_logistics_skills_goal_name
+	description = challenge_mode_improve_army_leader_logistics_skills_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_ARMY_XP
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+	}
+	select_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			set_temp_variable = { total_army_leader_logistics_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+						limit = {	
+							is_ai = no
+						}
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_logistics_skill_in_faction = logistics_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_logistics_skill_in_faction = total_army_leader_logistics_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_logistics_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_logistics_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_logistics_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_logistics_skill_unlock_target = total_army_leader_average_logistics_skill_in_faction }
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_AI
+			every_faction_member = {
+				limit = {
+					is_ai = yes	
+				}
+				add_ideas = meticulous_preparation_spirit
+			}
+			set_temp_variable = { total_army_leader_logistics_skill_in_faction = 0 }
+			set_temp_variable = { total_army_leader_num_in_faction = 0 }
+			every_collection_element = {
+				input = {
+					input = game:scope
+					operators =  {
+						faction_members
+					}
+				}
+				every_army_leader = {
+					add_to_temp_variable = { total_army_leader_logistics_skill_in_faction = logistics_skill_level }
+					add_to_temp_variable = { total_army_leader_num_in_faction = 1 }
+				}
+			}
+			set_temp_variable = { total_army_leader_average_logistics_skill_in_faction = total_army_leader_logistics_skill_in_faction }
+			if = {
+				limit = { check_variable = { total_army_leader_num_in_faction > 0 } }
+				divide_temp_variable = { total_army_leader_average_logistics_skill_in_faction = total_army_leader_num_in_faction }
+			}
+			else = {
+				set_temp_variable = { total_army_leader_average_logistics_skill_in_faction = 0 }
+			}
+			add_to_temp_variable = { total_army_leader_average_logistics_skill_in_faction = @improve_army_leader_skill_average_values }
+			scope:faction = {
+				set_variable = { total_army_leader_average_logistics_skill_unlock_target = total_army_leader_average_logistics_skill_in_faction }
+			}
+		}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_logistics_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  {
+								faction_members
+								limit = {	
+									is_ai = no
+								}
+							}
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_logistics_skill_unlock_compare = logistics_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_logistics_skill_unlock_compare = total_army_leader_logistics_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_logistics_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_logistics_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_logistics_skill_compare_temp_target = total_army_leader_average_logistics_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_logistics_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_logistics_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_logistics_skill_unlock_compare
+						value = total_army_leader_average_logistics_skill_unlock_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_logistics_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_logistics_skill_unlock_compare
+						value = total_army_leader_average_logistics_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "PLAYER_faction_goal_challenge_mode_improve_army_leader_logistics_skills_trigger_tt"
+					}
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_army_leader_logistics_skill_unlock_compare = 0 }
+					set_temp_variable = { total_army_leader_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  { faction_members }
+						}
+						all_army_leader = {
+							add_to_temp_variable = { total_army_leader_logistics_skill_unlock_compare = logistics_skill_level }
+							add_to_temp_variable = { total_army_leader_num_unlock_compare = 1 }
+						}
+					}
+					set_temp_variable = { total_army_leader_average_logistics_skill_unlock_compare = total_army_leader_logistics_skill_unlock_compare }
+					if = {
+						limit = { check_variable = { total_army_leader_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_army_leader_average_logistics_skill_unlock_compare = total_army_leader_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_army_leader_average_logistics_skill_unlock_compare = 0 }
+					}
+					set_temp_variable = { total_army_leader_average_logistics_skill_compare_temp_target = total_army_leader_average_logistics_skill_unlock_compare }
+					add_to_temp_variable = { total_army_leader_average_logistics_skill_compare_temp_target = @improve_army_leader_skill_average_values }
+				}
+				if = {
+					limit = {
+						has_variable = total_army_leader_average_logistics_skill_unlock_target
+					}
+					check_variable = {
+						var = total_army_leader_average_logistics_skill_unlock_compare
+						value = total_army_leader_average_logistics_skill_unlock_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_logistics_skills_trigger_tt"
+					}
+				}
+				else = {
+					check_variable = {
+						var = total_army_leader_average_logistics_skill_unlock_compare
+						value = total_army_leader_average_logistics_skill_compare_temp_target
+						compare = greater_than
+						tooltip = "faction_goal_challenge_mode_improve_army_leader_logistics_skills_trigger_tt"
+					}
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = no
+			}
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_planning_and_logistics_skills_about_ai
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		add_faction_power_projection = 300
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = MEMBER_IS_PLAYER
+			every_faction_member = {
+				limit = {
+					is_ai = no
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_planning_skills_army_high_command_get_logistics_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_high_command = yes
+						is_army_leader = yes
+					}
+					hidden_effect = { remove_advisor_role = { slot = high_command } }
+					remove_advisor_role = { slot = high_command }
+					add_advisor_role = {
+						activate = yes
+						advisor = {
+							slot = high_command
+							traits = { KR_MHC_army_logistics_3 }
+							cost = 200
+							can_be_fired = yes
+						}
+					}
+				}
+				ability_can_use_upgrade_extra_suplies_effect = yes
+				ability_upgrade_cheap_50_upgrade_extra_suplies_effect = yes
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_IS_MAJOR_OR_PLAYER
+			every_faction_member = {
+				limit = {	
+					OR = {
+						is_major = yes
+						is_ai = no
+					}		
+				}
+				add_faction_initiative = 1
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = faction_goal_challenge_mode_improve_army_leader_planning_skills_army_high_command_get_logistics_genius_tt
+				random_character = {
+					limit = {
+						is_hired_as_advisor = yes
+						is_high_command = yes
+						is_army_leader = yes
+					}
+					#hidden_effect = { remove_advisor_role = { slot = high_command } }
+					remove_advisor_role = { slot = high_command }
+					add_advisor_role = {
+						activate = yes
+						advisor = {
+							slot = high_command
+							traits = { KR_MHC_army_logistics_3 }
+							cost = 200
+							can_be_fired = yes
+						}
+					}
+				}
+				ability_can_use_upgrade_extra_suplies_effect = yes
+				ability_upgrade_cheap_50_upgrade_extra_suplies_effect = yes
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+################################
+########   Technology   ########
+################################
+faction_goal_challenge_mode_army_experence_convert_to_tech_bonus = {
+	name = challenge_mode_army_experence_convert_to_tech_bonus_goal_name
+	description = challenge_mode_army_experence_convert_to_tech_bonus_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = {
+        OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		#FROM = {
+        #    is_ai = no
+		#}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_number_army_experience_unlock_compare = 0 }
+					set_temp_variable = { total_number_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  {
+								faction_members
+								limit = {
+									is_ai = no
+								}
+							}
+						}
+						add_to_temp_variable = { total_number_army_experience_unlock_compare = army_experience }
+						add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+					}
+					set_temp_variable = { total_number_army_experience_unlock_compare = total_number_army_experience_unlock_compare }
+					if = {
+						limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_number_army_experience_unlock_compare = total_number_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_number_army_experience_unlock_compare = 0 }
+					}
+				}
+				check_variable = {
+					var = total_number_army_experience_unlock_compare
+					value = @experence_convert_to_tech_value
+					compare = greater_than
+					tooltip = "PLAYER_faction_goal_member_have_average_army_experence_tt"
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_number_army_experience_unlock_compare = 0 }
+					set_temp_variable = { total_number_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  { faction_members }
+						}
+						add_to_temp_variable = { total_number_army_experience_unlock_compare = army_experience }
+						add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+					}
+					set_temp_variable = { total_number_army_experience_unlock_compare = total_number_army_experience_unlock_compare }
+					if = {
+						limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_number_army_experience_unlock_compare = total_number_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_number_army_experience_unlock_compare = 0 }
+					}
+				}
+				check_variable = {
+					var = total_number_army_experience_unlock_compare
+					value = @experence_convert_to_tech_value
+					compare = greater_than
+					tooltip = "faction_goal_member_have_average_army_experence_tt"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+        add_faction_power_projection = 200
+        custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = PLAYER_MEMBER_HAVE_MORE_THAN_300_ARMY_EXPERIENCE
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_army_experience > @experence_convert_to_tech_value
+					is_ai = no
+				}
+				add_faction_initiative = 1
+				army_experience = @experence_convert_to_tech_value_negative
+				add_tech_bonus = {
+					name = faction_goal_challenge_mode_army_experence_convert_to_tech_bonus
+					bonus = 0.5
+					uses = 5
+					category = infantry_weapons
+					category = mio_cat_tech_all_motorized_mechanized
+					category = armor
+					category = support_tech
+					category = artillery
+					category = train_tech
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_land
+					value = 1
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_HAVE_MORE_THAN_300_ARMY_EXPERIENCE
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_army_experience > @experence_convert_to_tech_value
+				}
+				add_faction_initiative = 1
+				army_experience = @experence_convert_to_tech_value_negative
+				add_tech_bonus = {
+					name = faction_goal_challenge_mode_army_experence_convert_to_tech_bonus
+					bonus = 0.5
+					uses = 5
+					category = infantry_weapons
+					category = mio_cat_tech_all_motorized_mechanized
+					category = armor
+					category = support_tech
+					category = artillery
+					category = train_tech
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_land
+					value = 1
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_challenge_mode_navy_experence_convert_to_tech_bonus = {
+	name = challenge_mode_navy_experence_convert_to_tech_bonus_goal_name
+	description = challenge_mode_navy_experence_convert_to_tech_bonus_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = {
+        OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		#FROM = {
+        #    is_ai = no
+		#}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_number_navy_experience_unlock_compare = 0 }
+					set_temp_variable = { total_number_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  {
+								faction_members
+								limit = {
+									is_ai = no
+								}
+							}
+						}
+						add_to_temp_variable = { total_number_navy_experience_unlock_compare = navy_experience }
+						add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+					}
+					set_temp_variable = { total_number_navy_experience_unlock_compare = total_number_navy_experience_unlock_compare }
+					if = {
+						limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_number_navy_experience_unlock_compare = total_number_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_number_navy_experience_unlock_compare = 0 }
+					}
+				}
+				check_variable = {
+					var = total_number_navy_experience_unlock_compare
+					value = @experence_convert_to_tech_value
+					compare = greater_than
+					tooltip = "PLAYER_faction_goal_member_have_average_navy_experence_tt"
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_number_navy_experience_unlock_compare = 0 }
+					set_temp_variable = { total_number_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  { faction_members }
+						}
+						add_to_temp_variable = { total_number_navy_experience_unlock_compare = navy_experience }
+						add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+					}
+					set_temp_variable = { total_number_navy_experience_unlock_compare = total_number_navy_experience_unlock_compare }
+					if = {
+						limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_number_navy_experience_unlock_compare = total_number_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_number_navy_experience_unlock_compare = 0 }
+					}
+				}
+				check_variable = {
+					var = total_number_navy_experience_unlock_compare
+					value = @experence_convert_to_tech_value
+					compare = greater_than
+					tooltip = "faction_goal_member_have_average_navy_experence_tt"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+        add_faction_power_projection = 200
+        custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = PLAYER_MEMBER_HAVE_MORE_THAN_300_NAVY_EXPERIENCE
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_navy_experience > @experence_convert_to_tech_value
+					is_ai = no
+				}
+				add_faction_initiative = 1
+				navy_experience = @experence_convert_to_tech_value_negative
+				add_tech_bonus = {
+					name = faction_goal_challenge_mode_navy_experence_convert_to_tech_bonus
+					bonus = 0.5
+					uses = 3
+					category = naval_equipment
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 2
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_HAVE_MORE_THAN_300_NAVY_EXPERIENCE
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_navy_experience > @experence_convert_to_tech_value
+				}
+				add_faction_initiative = 1
+				navy_experience = @experence_convert_to_tech_value_negative
+				add_tech_bonus = {
+					name = faction_goal_challenge_mode_navy_experence_convert_to_tech_bonus
+					bonus = 0.5
+					uses = 3
+					category = naval_equipment
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_naval
+					value = 2
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+faction_goal_challenge_mode_air_experence_convert_to_tech_bonus = {
+	name = challenge_mode_air_experence_convert_to_tech_bonus_goal_name
+	description = challenge_mode_air_experence_convert_to_tech_bonus_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = {
+        OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		#FROM = {
+        #    is_ai = no
+		#}
+	}
+	completed = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_number_air_experience_unlock_compare = 0 }
+					set_temp_variable = { total_number_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  {
+								faction_members
+								limit = {
+									is_ai = no
+								}
+							}
+						}
+						add_to_temp_variable = { total_number_air_experience_unlock_compare = air_experience }
+						add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+					}
+					set_temp_variable = { total_number_air_experience_unlock_compare = total_number_air_experience_unlock_compare }
+					if = {
+						limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_number_air_experience_unlock_compare = total_number_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_number_air_experience_unlock_compare = 0 }
+					}
+				}
+				check_variable = {
+					var = total_number_air_experience_unlock_compare
+					value = @experence_convert_to_tech_value
+					compare = greater_than
+					tooltip = "PLAYER_faction_goal_member_have_average_air_experence_tt"
+				}
+			}
+		}
+		else = {
+			scope:faction = {
+				hidden_trigger = {
+					tooltip_evaluation = eval
+					set_temp_variable = { total_number_air_experience_unlock_compare = 0 }
+					set_temp_variable = { total_number_num_unlock_compare = 0 }		
+					all_collection_elements = {
+						collection = {
+							input = game:scope
+							operators =  { faction_members }
+						}
+						add_to_temp_variable = { total_number_air_experience_unlock_compare = air_experience }
+						add_to_temp_variable = { total_number_num_unlock_compare = 1 }
+					}
+					set_temp_variable = { total_number_air_experience_unlock_compare = total_number_air_experience_unlock_compare }
+					if = {
+						limit = { check_variable = { total_number_num_unlock_compare > 0 } }
+						divide_temp_variable = { total_number_air_experience_unlock_compare = total_number_num_unlock_compare }
+					}
+					else = {
+						set_temp_variable = { total_number_air_experience_unlock_compare = 0 }
+					}
+				}
+				check_variable = {
+					var = total_number_air_experience_unlock_compare
+					value = @experence_convert_to_tech_value
+					compare = greater_than
+					tooltip = "faction_goal_member_have_average_air_experence_tt"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = the_faction_goal_influenced_by_player_dominate_world_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		else = {
+			custom_effect_tooltip = the_faction_goal_can_be_influenced_by_manifests_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+        add_faction_power_projection = 200
+        custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				custom_faction_use_faction_manifest_player_dominate_world = yes
+			}
+			custom_effect_tooltip = PLAYER_MEMBER_HAVE_MORE_THAN_300_AIR_EXPERIENCE
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_air_experience > @experence_convert_to_tech_value
+					is_ai = no
+				}
+				add_faction_initiative = 1
+				air_experience = @experence_convert_to_tech_value_negative
+				add_tech_bonus = {
+					name = faction_goal_challenge_mode_air_experence_convert_to_tech_bonus
+					bonus = 0.5
+					uses = 4
+					category = air_equipment
+					category = rocketry
+					category = electronics
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_air
+					value = 1.5
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = MEMBER_HAVE_MORE_THAN_300_AIR_EXPERIENCE
+			every_faction_member = {
+				visible_when_empty = yes
+				limit = {
+					has_air_experience > @experence_convert_to_tech_value
+				}
+				add_faction_initiative = 1
+				air_experience = @experence_convert_to_tech_value_negative
+				add_tech_bonus = {
+					name = faction_goal_challenge_mode_air_experence_convert_to_tech_bonus
+					bonus = 0.5
+					uses = 4
+					category = air_equipment
+					category = rocketry
+					category = electronics
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_air
+					value = 1.5
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+##############################
+########   Industry   ########
+##############################
+faction_goal_new_gameplay_toward_to_war_economic = {
+	name = new_gameplay_toward_to_war_economic_goal_name
+	description = new_gameplay_toward_to_war_economic_goal_desc
+	category = medium_term
+	group = FOCUS_FILTER_INDUSTRY
+	allowed = {
+		
+	}
+	visible = {
+		OR = {
+			game_rule_is_in_challenge_mode = yes
+			has_game_rule = { rule = new_gameplay_custom_faction_goal_options     option = NEW_GAMEPLAY_CUSTOM_FACTION_GOAL_OPTIONS_OPEN }
+		}
+		FROM = {
+			is_major = yes
+			#is_ai = no
+		}
+	}
+	available = {
+		has_war_with_major = no
+	}
+	#cancel = {
+	#	has_war_with_major = yes
+	#	any_enemy_country = {
+	#		ic_ratio = {
+	#			tag = ROOT
+	#			ratio > 0.25
+	#		}
+	#	}
+	#}
+	completed = {
+		scope:faction = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = { total_arm_factory_in_faction = 0 }
+				set_temp_variable = { total_factory_num_in_faction = 0 }
+				all_collection_elements = {
+					collection = {
+						input = game:scope
+						operators =  { faction_members }
+					}
+					add_to_temp_variable = { total_arm_factory_in_faction = num_of_military_factories }
+					add_to_temp_variable = { total_factory_num_in_faction = num_of_factories }
+				}
+				set_temp_variable = { total_arm_factory_ratio_in_faction = total_arm_factory_in_faction }
+				if = {
+					limit = { check_variable = { total_factory_num_in_faction > 0 } }
+					divide_temp_variable = { total_arm_factory_ratio_in_faction = total_factory_num_in_faction }
+				}
+				else = {
+					set_temp_variable = { total_arm_factory_ratio_in_faction = 0 }
+				}
+			}
+			check_variable = {
+				var = total_arm_factory_ratio_in_faction
+				value = 0.5
+				compare = greater_than
+				tooltip = "faction_goal_new_gameplay_toward_to_war_economic_trigger_tt"
+			}
+		}
+	}
+	complete_effect = {
+        add_faction_power_projection = 200
+        custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = MEMBER_HAVE_MORE_THAN_HALF_ARM_FACTORY_RATIO
+		every_faction_member = {
+			visible_when_empty = yes
+			limit = {
+				set_temp_variable = { arm_factory_ratio_temp = num_of_military_factories }
+				if = {
+					limit = { num_of_factories > 0 }
+					divide_temp_variable = { arm_factory_ratio_temp = num_of_factories }
+				}
+				else = {
+					set_temp_variable = { num_of_factories = 0 }
+				}
+				check_variable = { arm_factory_ratio_temp > 0.5 }
+			}
+			add_faction_initiative = 1
+			add_tech_bonus = {
+				name = faction_goal_new_gameplay_toward_to_war_economic
+				bonus = 1
+				ahead_reduction = 1
+				uses = 2
+				category = industry
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+

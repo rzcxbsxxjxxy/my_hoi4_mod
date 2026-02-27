@@ -1,0 +1,61 @@
+landcruiser_generic = {
+
+	role = landcruiser_role
+	
+	upgrade_prio = {
+		base = 0
+
+		modifier = {
+        	add = 10
+			count_triggers = {
+			amount = 4
+				has_tech = sp_helicopter_med_evac_tech
+				has_tech = sp_helicopter_transport_pods_tech
+				has_tech = sp_armored_maintenance_tech
+				is_special_project_completed = sp:sp_land_self_propelled_super_heavy_howitzer
+				is_special_project_completed = sp:sp_land_land_cruiser
+			}
+        }
+		modifier = {
+        	factor = 0
+            is_eligible_for_landcruiser_production = no
+        }
+		modifier = {
+        	add = 1000
+            has_country_flag = country_already_challenge_mode
+			has_country_flag = challenge_mode_tank_type_land_cruiser
+			OR = {
+				is_actual_major = yes
+				is_eligible_for_armor_production = yes
+			}
+        }
+	}
+	 
+	landcruiser_default = {
+		reinforce_prio = 2
+		custom_icon = 47        #PDX icon
+		upgrade_prio = {
+			base = 1
+
+			modifier = {
+				factor = 1
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				helicopter_transport = 1
+				helicopter_field_hospital = 1
+				armored_maintenance = 1
+				land_cruiser = 1
+                self_propelled_super_heavy_artillery = 1
+			}
+			
+			regiments = {
+				marine = 6
+				mountaineers = 6
+			}
+		}
+	}
+}

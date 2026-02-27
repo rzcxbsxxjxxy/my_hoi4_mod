@@ -1,0 +1,279 @@
+unique_id = challenge_mode_achievements
+
+challenge_mode_easy_GER_name_of_the_game_achievement = {
+    possible = {
+		tag = GER
+	}
+
+	happened = {
+		if = {
+			limit = { NOT = { has_global_flag = disallow_achievements_flag } }
+			tag = GER #Disable for RSA or any tag switch
+			second_weltkrieg_is_over_in_europe = yes
+            custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_enable_tt
+                game_rule_is_in_challenge_mode = yes
+			}
+			has_global_flag = challenge_mode_GER_enable_flag
+		}
+		else = { custom_override_tooltip = { tooltip = achievements_disabled	always = no } }
+	}
+}
+
+challenge_mode_hard_GER_name_of_the_game_achievement = {
+    possible = {
+		tag = GER
+	}
+
+	happened = {
+		if = {
+			limit = { NOT = { has_global_flag = disallow_achievements_flag } }
+			tag = GER #Disable for RSA or any tag switch
+			second_weltkrieg_is_over_in_europe = yes
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_enable_tt
+                game_rule_is_in_challenge_mode = yes
+			}
+			has_global_flag = challenge_mode_GER_enable_flag
+            custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_country_buff_level_two_or_three_tt
+				OR = {
+					has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO }
+					has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE }
+				}
+			}
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_ai_desperate_defense_enable_tt
+				has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN }
+			}
+			#custom_override_tooltip = {
+			#	tooltip = achievements_enable_challenge_mode_tank_type_restrict_enable_tt
+			#	OR = {
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_INFANTRY_TANK }
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_MEDIUM_TANK }
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_HEAVY_TANK }
+			#	}
+			#}
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_clear_inital_division_yes_boost_tt
+				has_game_rule = { rule = challenge_mode_clear_inital_division option = CHALLENGE_MODE_CLEAR_INITAL_DIVISION_YES_BOOST }
+			}
+            custom_override_tooltip = {
+				tooltip = achievements_enable_ENG_ai_strategy_strategic_bombing_options_enable_tt
+				has_game_rule = { rule = ENG_ai_strategy_strategic_bombing_options option = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS_OPEN }
+			}
+		}
+		else = { custom_override_tooltip = { tooltip = achievements_disabled	always = no } }
+	}
+}
+
+challenge_mode_easy_RUS_see_nick_that_wasnt_so_hard_achievement = {
+    possible = {
+		tag = RUS
+	}
+
+	happened = {
+		if = {
+			limit = { NOT = { has_global_flag = disallow_achievements_flag } }
+			tag = RUS #Disable for FER / RSA
+			has_global_flag = second_weltkrieg_has_ended  #GER was defeated
+            custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_enable_tt
+                game_rule_is_in_challenge_mode = yes
+			}
+			has_global_flag = challenge_mode_RUS_enable_flag
+			custom_override_tooltip = {
+				tooltip = see_nick_achievement_tooltip
+			    # all starting Oststaaten territory (excluding FIN) are owned by Russia or an ally
+				UKR = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				BLR = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				LAT = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				EST = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				LIT = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+			    # POL starting territory
+				10 = { is_owned_by_ROOT_or_ally = yes } # Warsaw
+				87 = { is_owned_by_ROOT_or_ally = yes } # Kalisz
+				90 = { is_owned_by_ROOT_or_ally = yes } # Kielce
+				98 = { is_owned_by_ROOT_or_ally = yes } # Plock
+				1088 = { is_owned_by_ROOT_or_ally = yes } # Chelm
+			    # GEO starting territory
+				231 = { is_owned_by_ROOT_or_ally = yes } # Georgia
+				1080 = { is_owned_by_ROOT_or_ally = yes } # Abkhazia
+			    # AZR starting territory
+				229 = { is_owned_by_ROOT_or_ally = yes } # Azerbaijan
+				998 = { is_owned_by_ROOT_or_ally = yes } # Karabagh
+			}
+		}
+		else = { custom_override_tooltip = { tooltip = achievements_disabled	always = no } }
+	}
+}
+
+challenge_mode_hard_RUS_see_nick_that_wasnt_so_hard_achievement = {
+    possible = {
+		tag = RUS
+	}
+
+	happened = {
+		if = {
+			limit = { NOT = { has_global_flag = disallow_achievements_flag } }
+			tag = RUS #Disable for FER / RSA
+			has_global_flag = second_weltkrieg_has_ended  #GER was defeated
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_enable_tt
+                game_rule_is_in_challenge_mode = yes
+			}
+			has_global_flag = challenge_mode_RUS_enable_flag
+            custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_country_buff_level_two_or_three_tt
+				OR = {
+					has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO }
+					has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE }
+				}
+			}
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_ai_desperate_defense_enable_tt
+				has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN }
+			}
+			#custom_override_tooltip = {
+			#	tooltip = achievements_enable_challenge_mode_tank_type_restrict_enable_tt
+			#	OR = {
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_INFANTRY_TANK }
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_MEDIUM_TANK }
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_HEAVY_TANK }
+			#	}
+			#}
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_clear_inital_division_yes_boost_tt
+				has_game_rule = { rule = challenge_mode_clear_inital_division option = CHALLENGE_MODE_CLEAR_INITAL_DIVISION_YES_BOOST }
+			}
+			custom_override_tooltip = {
+				tooltip = see_nick_achievement_tooltip
+			    # all starting Oststaaten territory (excluding FIN) are owned by Russia or an ally
+				UKR = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				BLR = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				LAT = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				EST = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+				LIT = { all_core_state = { is_owned_by_ROOT_or_ally = yes } }
+			    # POL starting territory
+				10 = { is_owned_by_ROOT_or_ally = yes } # Warsaw
+				87 = { is_owned_by_ROOT_or_ally = yes } # Kalisz
+				90 = { is_owned_by_ROOT_or_ally = yes } # Kielce
+				98 = { is_owned_by_ROOT_or_ally = yes } # Plock
+				1088 = { is_owned_by_ROOT_or_ally = yes } # Chelm
+			    # GEO starting territory
+				231 = { is_owned_by_ROOT_or_ally = yes } # Georgia
+				1080 = { is_owned_by_ROOT_or_ally = yes } # Abkhazia
+			    # AZR starting territory
+				229 = { is_owned_by_ROOT_or_ally = yes } # Azerbaijan
+				998 = { is_owned_by_ROOT_or_ally = yes } # Karabagh
+			}
+		}
+		else = { custom_override_tooltip = { tooltip = achievements_disabled	always = no } }
+	}
+}
+
+challenge_mode_easy_00_home_by_christmas_achievement = {
+	possible = {
+		OR = {
+			tag = GER
+			tag = RUS
+		}
+	}
+
+	happened = {
+		if = {
+			limit = { NOT = { has_global_flag = disallow_achievements_flag } }
+			# 2WK has come and gone, player is not at war (i.e. they lived)
+			custom_override_tooltip = {
+				tooltip = achievement_home_by_christmas_tooltip
+				has_global_flag = { flag = weltkrieg_home_by_christmas_achievement_timer value > 0 }
+			}
+			OR = { # Reichspakt, Moscow Accord, or Internationale
+				is_in_faction_with = GER
+				is_in_faction_with = RUS
+				is_in_faction_with = INT
+			}
+			has_global_flag = second_weltkrieg_has_ended
+			has_war_with_major = no
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_enable_tt
+                game_rule_is_in_challenge_mode = yes
+			}
+			if = {
+				limit = { tag = GER }
+				has_global_flag = challenge_mode_GER_enable_flag
+			}
+			else_if = {
+				limit = { tag = RUS }
+				has_global_flag = challenge_mode_RUS_enable_flag
+			}
+			else = {}
+		}
+		else = { custom_override_tooltip = { tooltip = achievements_disabled	always = no } }
+	}
+}
+
+challenge_mode_hard_00_home_by_christmas_achievement = {
+	possible = {
+		OR = {
+			tag = GER
+			tag = RUS
+		}
+	}
+
+	happened = {
+		if = {
+			limit = { NOT = { has_global_flag = disallow_achievements_flag } }
+			# 2WK has come and gone, player is not at war (i.e. they lived)
+			custom_override_tooltip = {
+				tooltip = achievement_home_by_christmas_tooltip
+				has_global_flag = { flag = weltkrieg_home_by_christmas_achievement_timer value > 0 }
+			}
+			OR = { # Reichspakt, Moscow Accord, or Internationale
+				is_in_faction_with = GER
+				is_in_faction_with = RUS
+				is_in_faction_with = INT
+			}
+			has_global_flag = second_weltkrieg_has_ended
+			has_war_with_major = no
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_enable_tt
+                game_rule_is_in_challenge_mode = yes
+			}
+			if = {
+				limit = { tag = GER }
+				has_global_flag = challenge_mode_GER_enable_flag
+			}
+			else_if = {
+				limit = { tag = RUS }
+				has_global_flag = challenge_mode_RUS_enable_flag
+			}
+			else = {}
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_country_buff_level_two_or_three_tt
+				OR = {
+					has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO }
+					has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE }
+				}
+			}
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_ai_desperate_defense_enable_tt
+				has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN }
+			}
+			#custom_override_tooltip = {
+			#	tooltip = achievements_enable_challenge_mode_tank_type_restrict_enable_tt
+			#	OR = {
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_INFANTRY_TANK }
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_MEDIUM_TANK }
+			#		has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_HEAVY_TANK }
+			#	}
+			#}
+			custom_override_tooltip = {
+				tooltip = achievements_enable_challenge_mode_clear_inital_division_yes_boost_tt
+				has_game_rule = { rule = challenge_mode_clear_inital_division option = CHALLENGE_MODE_CLEAR_INITAL_DIVISION_YES_BOOST }
+			}
+		}
+		else = { custom_override_tooltip = { tooltip = achievements_disabled	always = no } }
+	}
+}
+

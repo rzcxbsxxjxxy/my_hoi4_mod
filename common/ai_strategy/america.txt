@@ -1,0 +1,200 @@
+america_shared_civil_war_strategies = {
+	allowed = {
+		is_american_tag = yes
+	}
+
+	enable = {
+		has_global_flag = USA_leadup_to_the_war
+	}
+	abort = {
+		has_global_flag = USA_civil_war_over_flag
+	}
+
+	ai_strategy = {
+		type = dockyard_to_military_factory_ratio
+		value = -200
+	}
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = 50
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 150
+	}
+	ai_strategy = {
+		type = area_priority
+		id = oceania
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = pacific
+		value = -200
+	}
+	ai_strategy = {
+		type = garrison
+		value = -60
+	}
+}
+
+america_naval_invasion_focus = {
+	allowed = {
+		is_american_tag = yes
+	}
+	enable = {
+		has_global_flag = USA_civil_war_over_flag
+		surrender_progress < 0.05
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 55
+	}
+}
+
+ACW_focus_on_USA = {
+	allowed = {
+		OR = {
+ 			#tag = USA
+ 			tag = WCA
+			tag = APG
+ 			tag = ACC
+			tag = NEE
+ 		} 
+	}
+
+	enable = {
+		has_war_with = USA
+		USA = { has_capitulated = no }
+		has_idea = ACW_federal_front_idea
+		surrender_progress < 0.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		value = 50
+		tag = USA
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = USA
+		value = 50
+	}
+}
+
+ACW_focus_on_WCA = {
+	allowed = { 
+		OR = {
+ 			tag = USA
+ 			#tag = WCA
+			tag = APG
+ 			tag = ACC
+			tag = NEE
+ 		} 
+	}
+
+	enable = {
+		has_war_with = WCA
+		WCA = { has_capitulated = no }
+		has_idea = ACW_syndicalist_front_idea
+		surrender_progress < 0.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		value = 50
+		tag = WCA
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = WCA
+		value = 50
+	}
+}
+ACW_focus_on_APG = {
+	allowed = { 
+		OR = {
+ 			tag = USA
+ 			tag = WCA
+			#tag = APG
+ 			tag = ACC
+			tag = NEE
+ 		} 
+	}
+
+	enable = {
+		has_war_with = APG
+		APG = { has_capitulated = no }
+		has_idea = ACW_longist_front_idea
+		surrender_progress < 0.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		value = 50
+		tag = APG
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = APG
+		value = 50
+	}
+}
+ACW_focus_on_ACC = {
+	allowed = { 
+		OR = {
+ 			tag = USA
+ 			tag = WCA
+			tag = APG
+ 			#tag = ACC
+			tag = NEE
+ 		} 
+	}
+
+	enable = {
+		has_war_with = ACC
+		ACC = { has_capitulated = no }
+		has_idea = ACW_pacific_front_idea
+		surrender_progress < 0.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		value = 50
+		tag = ACC
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = ACC
+		value = 50
+	}
+}
+ACW_dont_invade_if_convoy_threat = {
+	allowed = { 
+		OR = {
+ 			tag = USA
+ 			tag = WCA
+			tag = APG
+ 			tag = ACC
+ 		} 
+	}
+
+	enable = {
+		NOT = { has_global_flag = USA_civil_war_over_flag }
+		convoy_threat > 0.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invasion_unit_request
+		area = globally
+		value = -500
+	}
+}

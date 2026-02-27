@@ -1,0 +1,1476 @@
+on_actions = {
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    any_country = {
+						custom_faction_use_faction_manifest_player_dominate_world_stage_zero = yes
+						is_ai = no
+                    }
+                }
+                set_temp_variable = { stage_zero_current_threat_value_temp = global.threat }
+                multiply_temp_variable = { stage_zero_current_threat_value_temp = 100 }
+                set_variable = {
+                    var = global.faction_manifest_player_dominate_world_stage_zero_current_threat_value
+                    value = stage_zero_current_threat_value_temp
+                    tooltip = faction_manifest_player_dominate_world_stage_zero_current_threat_value_desc
+                }
+            }
+        }
+    }
+    on_weekly = {
+        effect = {
+            if = {
+                limit = {
+                    has_game_rule = { rule = new_gameplay_allow_war_economy_before_war_options option = NEW_GAMEPLAY_ALLOW_WAR_ECONOMY_BEFORE_WAR_OPTIONS_OPEN }
+                }
+				if = {
+					limit = {
+						has_idea = war_economy_before_war
+						OR = {
+							has_global_flag = second_weltkrieg_has_started
+							war_economy_available = yes
+						}
+					}
+					swap_ideas = {
+						remove_idea = war_economy_before_war
+						add_idea = war_economy
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = war_economy
+						NOT = { has_global_flag = second_weltkrieg_has_started }
+						war_economy_available = no
+					}
+					swap_ideas = {
+						remove_idea = war_economy
+						add_idea = war_economy_before_war
+					}
+				}
+            }
+        }
+    }
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_dlc_aat = yes
+					has_country_flag = new_gameplay_enable_RUS_av_organisation_acquired_flag
+				}
+				RUS_Update_Decaying_Funds_Bonus_acquired = yes
+			}
+		}
+	}
+    on_monthly = {
+        effect = {
+			if = {
+				limit = {
+					is_ai = no
+					has_country_flag = new_gameplay_custom_mio_autarky_get_resources_flag
+				}
+				new_gameplay_custom_mio_autarky_modifier_update = yes
+			}
+        }
+    }
+    on_monthly_ENG = {
+        effect = {
+            if = {
+                limit = {
+                    has_dynamic_modifier = { modifier = new_gameplay_INT_exchange_resource_idea }
+                }
+                new_gameplay_INT_ENG_exchange_resource_effect = yes
+            }
+        }
+    }
+    on_monthly_FRA = {
+        effect = {
+            if = {
+                limit = {
+                    has_dynamic_modifier = { modifier = new_gameplay_INT_exchange_resource_idea }
+                }
+                new_gameplay_INT_FRA_exchange_resource_effect = yes
+            }
+        }
+    }
+
+    #ROOT = attacking side
+	#FROM = defending side
+	#fired when two countries end up at war with each other (on_war is fired when a country goes to war against anyone and is not fired again when it enters war against another country unless it went to peace first)
+    on_war_relation_added = {
+        effect = {
+            if = {
+				limit = {
+					ROOT = {
+                        has_doctrine = first_strike_principle_subdoctrine
+                        OR = { #If has one of these Ideas, there's no need to check for any other criteria
+							NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_1 }
+							NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_2 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_3 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_4 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_5 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_6 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_7 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_8 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_9 }
+                            NOT = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_10 }
+						}
+                        OR = {
+                            FROM = {
+                                is_major = yes
+                            }
+							any_controlled_state = {
+								any_neighbor_state = {
+									controller = {
+										original_tag = FROM
+									}
+								}
+							}
+							any_subject_country = {
+								any_controlled_state = {
+									any_neighbor_state = {
+										controller = {
+											original_tag = FROM
+										}
+									}
+								}
+							}
+						}
+                    } 
+                }
+                if = {
+					limit = {
+						NOT = { has_dynamic_modifier = { modifier = new_gameplay_first_strike_principle_subdoctrine_modifier }}
+					}
+					add_dynamic_modifier = { modifier = new_gameplay_first_strike_principle_subdoctrine_modifier }
+				}
+                if = {
+					limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_1
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_1 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_1
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_1
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_2
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_2 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_2
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_2
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_3
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_3 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_3
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_3
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_4
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_4 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_4
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_4
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_5
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_5 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_5
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_5
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_6
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_6 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_6
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_6
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_7
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_7 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_7
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_7
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_8
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_8 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_8
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_8
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_9
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_9 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_9
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_9
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+                else_if = {
+                    limit = {
+						NOT = {
+							has_idea = new_gameplay_first_strike_principle_subdoctrine_country_10
+						}
+					}
+					set_variable = { ROOT.new_gameplay_first_strike_principle_subdoctrine_target_10 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					set_country_flag = { 
+						flag = new_gameplay_first_strike_principle_remaining_days_10
+						days = 179
+					}
+					ROOT = {
+						add_timed_idea = {
+						 	idea = new_gameplay_first_strike_principle_subdoctrine_country_10
+						 	days = 180
+						}
+						add_relation_modifier = {
+							target = FROM
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+                }
+            }
+			if = {
+				limit = {
+					ROOT = {
+						has_doctrine = sea_subdoctrine_kantai_kessen_carrier
+						has_doctrine = sea_subdoctrine_kantai_kessen_capital_ships
+						OR = { #If has one of these Ideas, there's no need to check for any other criteria
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_1 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_2 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_3 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_4 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_5 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_6 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_7 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_8 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_9 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_10 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9 }
+							NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10 }
+						}
+					}
+					FROM = { #The enemy gotta have ships to even start thinking about taking them seriously, but any capital ships need to be sunk!
+						has_navy_size = {
+						    size > 1
+						    type = capital_ship
+						    archetype = ship_hull_heavy
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_dynamic_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_modifier_1 } }
+					}
+					add_dynamic_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_modifier_1 }
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_dynamic_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_modifier_2 }
+						}
+						OR = {
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_1
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1
+						}
+						OR = {
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_2
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2
+						}
+						OR = {
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_3
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3
+						}
+						OR = {
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_4
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4
+						}
+						OR = {
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_5
+							has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5
+						}
+					}
+					add_dynamic_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_modifier_2 }
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_1 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_1 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_1
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_1
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_1
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_2 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_2 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_2
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_2
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_2
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_3 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_3 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_3
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_3
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_3
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_4 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_4 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_4
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_4
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_4
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_5 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_5 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_5
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_5
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_5
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_6 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_6 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_6
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_6
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_6
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_7 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_7 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_7
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_7
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_7
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_8 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_8 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_8
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_8
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_8
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_9 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_9 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_9
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_9
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_9
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9
+								days = 180
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_10 }
+						NOT = { has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10 }
+					}
+					set_variable = { ROOT.new_gameplay_kantai_kessen_subdoctrine_target_10 = FROM }
+					#The variable is cleared when the idea is removed within the idea
+					if = {
+						limit = {
+							ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+						}
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_10
+							days = 269
+						}
+					}
+					else = {
+						set_country_flag = { 
+							flag = new_gameplay_kantai_kessen_remaining_days_10
+							days = 179
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								ROOT = { has_doctrine = sea_subdoctrine_kantai_kessen_screens }
+							}
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_10
+								days = 270
+							}
+						}
+						else = {
+							add_relation_modifier = {
+								target = FROM
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+							add_timed_idea = {
+								idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10
+								days = 180
+							}
+						}
+					}
+				}
+			}
+        }
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						has_doctrine = manevuer_warfare_subdoctrine
+					}
+				}
+				FROM = {
+					add_to_array = { 
+						array = ROOT.manevuer_warfare_subdoctrine_war_targets_array
+						value = THIS
+					}
+				}
+			}
+			if = {
+				limit = {
+					FROM = { has_doctrine = manevuer_warfare_subdoctrine }
+				}
+				ROOT = {
+					add_to_array = { 
+						array = FROM.manevuer_warfare_subdoctrine_war_targets_array
+						value = THIS
+					}
+				}
+			}
+		}
+    }
+	on_capitulation = { # ROOT is capitulated country, FROM is winner
+		effect = {
+			if = {
+				limit = {
+					FROM = {
+						#has_doctrine = first_strike_principle_subdoctrine		
+						has_dynamic_modifier = { modifier = new_gameplay_first_strike_principle_subdoctrine_modifier }
+					}
+				}
+				if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_1 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_1 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_1
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_1
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_2 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_2 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_2
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_2
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_3 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_3 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_3
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_3
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_4 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_4 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_4
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_4
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_5 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_5 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_5
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_5
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_6 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_6 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_6
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_6
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_7 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_7 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_7
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_7
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_8 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_8 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_8
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_8
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_9 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_9 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_9
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_9
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { has_idea = new_gameplay_first_strike_principle_subdoctrine_country_10 }
+						check_variable = { FROM.new_gameplay_first_strike_principle_subdoctrine_target_10 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_first_strike_principle_subdoctrine_target_10
+						remove_ideas = new_gameplay_first_strike_principle_subdoctrine_country_10
+						remove_relation_modifier = {
+							target = ROOT
+							modifier = new_gameplay_first_strike_principle_subdoctrine_relation
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						#has_doctrine = sea_subdoctrine_kantai_kessen_carrier
+						#has_doctrine = sea_subdoctrine_kantai_kessen_capital_ships
+						OR = {
+							has_dynamic_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_modifier_1 }
+							has_dynamic_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_modifier_2 }
+						}
+					}
+				}
+				if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_1
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_1 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_1
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_1
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_1
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_2
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_2 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_2
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_2
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_2
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_3
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_3 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_3
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_3
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_3
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_4
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_4 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_4
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_4
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_4
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_5
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_5 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_5
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_5
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_5
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_6
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_6 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_6
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_6
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_6
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_7
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_7 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_7
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_7
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_7
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_8
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_8 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_8
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_8
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_8
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_9
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_9 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_9
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_9
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_9
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_10
+								has_idea = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10
+							}
+						}
+						check_variable = { FROM.new_gameplay_kantai_kessen_subdoctrine_target_10 = ROOT }
+					}
+					FROM = {
+						clear_variable = new_gameplay_kantai_kessen_subdoctrine_target_10
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_10
+						remove_ideas = new_gameplay_kantai_kessen_subdoctrine_country_no_screen_10
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_relation
+							}
+						}
+						if = {
+							limit = { has_relation_modifier = { modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation target = ROOT } }
+							remove_relation_modifier = {
+								target = ROOT
+								modifier = new_gameplay_kantai_kessen_subdoctrine_no_screen_relation
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					FROM = {
+						#has_doctrine = manevuer_warfare_subdoctrine
+						has_country_flag = new_gameplay_manevuer_warfare_has_already_operational_planning_flag
+					}
+					check_variable = { FROM.new_gameplay_manevuer_warfare_operational_planning_target = ROOT }
+				}
+				FROM = {
+					clear_variable = new_gameplay_manevuer_warfare_operational_planning_target
+					clr_country_flag = new_gameplay_manevuer_warfare_has_already_operational_planning_flag
+				}
+			}
+		}
+	}
+	on_mio_size_increased = {
+        effect = {
+            if = {
+                limit = {
+					has_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_1
+					FROM = { NOT = { has_idea = CHN_trait_integrate_upstream_and_downstream_flag_mio_30_days_cd } }
+				}
+				FROM = {
+					every_military_industrial_organization = {
+						limit = { has_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_2 }
+						add_mio_size = 1
+					}
+					hidden_effect = {
+						add_timed_idea = {
+							idea = CHN_trait_integrate_upstream_and_downstream_flag_mio_30_days_cd
+							days = 15
+						}
+					}
+				}
+            }
+            else_if = {
+                limit = {
+					has_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_2
+					FROM = { NOT = { has_idea = CHN_trait_integrate_upstream_and_downstream_flag_mio_30_days_cd } }
+				}
+                FROM = {
+					every_military_industrial_organization = {
+						limit = { has_mio_flag = CHN_trait_integrate_upstream_and_downstream_flag_mio_1 }
+						add_mio_size = 1
+					}
+					hidden_effect = {
+						add_timed_idea = {
+							idea = CHN_trait_integrate_upstream_and_downstream_flag_mio_30_days_cd
+							days = 15
+						}
+					}
+				}
+            }
+        }
+    }
+}

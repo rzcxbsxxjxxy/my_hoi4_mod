@@ -1,0 +1,42 @@
+WCA_ai_acw_focus_plan = {
+	name = "WCA_ai_acw_focus_plan"
+	desc = "Remove army debuff first, then max production."
+
+	allowed = {
+		original_tag = WCA
+	}
+	enable = {
+		has_global_flag = USA_leadup_to_the_war
+	}
+	abort = {
+		OR = {
+			has_global_flag = USA_civil_war_over_flag
+			has_completed_focus = WCA_every_man_a_truck
+		}
+	}
+
+	ai_national_focuses = {
+		WCA_second_continental_army
+		WCA_a_gun_in_hand			#first infantry equipment
+		WCA_a_boot_under_foot
+		WCA_creating_cohesion
+		WCA_appoint_butler
+		WCA_the_long_haul
+		WCA_upgrade_the_m1			
+		WCA_disciplinary_standards
+		WCA_the_second_draft
+		WCA_standardize_unit_sizes
+		WCA_field_canon
+		WCA_reactivate_the_officer_corps
+		WCA_motorisation
+		WCA_baptism_by_fire
+		WCA_every_man_a_truck
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+	}
+}
+

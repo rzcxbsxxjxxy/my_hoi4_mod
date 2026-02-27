@@ -1,0 +1,192 @@
+ideas = {
+	country= {
+		challenge_mode_player_fuel_reduce_1 = {
+			name = challenge_mode_player_fuel_reduce
+            picture = generic_stockpile_fuel
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				army_fuel_consumption_factor = -0.15
+				air_fuel_consumption_factor = -0.15
+ 				navy_fuel_consumption_factor = -0.15
+			}
+        }
+		challenge_mode_player_fuel_reduce_2 = {
+			name = challenge_mode_player_fuel_reduce
+            picture = generic_stockpile_fuel
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				army_fuel_consumption_factor = -0.3
+				air_fuel_consumption_factor = -0.3
+ 				navy_fuel_consumption_factor = -0.3
+			}
+        }
+		challenge_mode_player_fuel_reduce_3 = {
+			name = challenge_mode_player_fuel_reduce
+            picture = generic_stockpile_fuel
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				army_fuel_consumption_factor = -0.45
+				air_fuel_consumption_factor = -0.45
+ 				navy_fuel_consumption_factor = -0.45
+			}
+        }
+		challenge_mode_player_fuel_reduce_4 = {
+			name = challenge_mode_player_fuel_reduce
+            picture = generic_stockpile_fuel
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				army_fuel_consumption_factor = -0.6
+				air_fuel_consumption_factor = -0.6
+ 				navy_fuel_consumption_factor = -0.6
+			}
+        }
+		challenge_mode_player_fuel_reduce_5 = {
+			name = challenge_mode_player_fuel_reduce
+            picture = generic_stockpile_fuel
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				army_fuel_consumption_factor = -0.75
+				air_fuel_consumption_factor = -0.75
+ 				navy_fuel_consumption_factor = -0.75
+			}
+        }
+
+		challenge_mode_player_increase_rubber = {
+            picture = GER_autarky
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				production_speed_synthetic_refinery_factor = 0.33
+				production_cost_synthetic_refinery_factor = -0.20
+			}
+        }
+
+		challenge_mode_player_diplomatic_mission_idea = {
+            picture = RAJ_special_economic_zones
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				improve_relations_maintain_cost_factor = -1
+				opinion_gain_monthly_factor = 1
+				trade_opinion_factor = 1
+			}
+        }
+
+		challenge_mode_player_super_operation_idea = {
+            picture = PER_fund_state_intelligence_idea
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				#consumer_goods_factor = 0.05
+				#political_power_factor = -0.05
+				operative_slot = 1
+				intel_network_gain_factor = 0.5
+				operative_death_on_capture_chance = 1
+				intelligence_operation_speed = 0.3
+				justify_war_goal_time = -1
+			}
+        }
+		challenge_mode_player_super_operation_idea_2 = {
+            picture = PER_fund_state_intelligence_idea
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = no
+			}
+
+			modifier = {
+				operative_slot = 3
+				intel_network_gain_factor = 1
+				operative_death_on_capture_chance = 1
+				intelligence_operation_speed = 0.98
+				operation_steal_tech_outcome = 1
+				operation_steal_tech_risk = -0.5
+				own_operative_detection_chance = -1
+				own_operative_capture_chance_factor = -1
+				justify_war_goal_time = -1
+			}
+        }
+	}
+}

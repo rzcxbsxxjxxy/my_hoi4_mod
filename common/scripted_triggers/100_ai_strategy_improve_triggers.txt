@@ -1,0 +1,63 @@
+ai_strategy_energy_question_war_economy_trigger = {         #let ai from 'total mob' to 'war eco'
+    has_idea = tot_economic_mobilisation
+
+    #5:6		90% ratio(total); 75% ratio(war)
+    set_temp_variable = { max_limit_use_coal_temp_1 = resource_produced@coal }
+    if = {
+        limit = { has_idea = free_trade }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.18 }
+    }
+    else_if = {
+        limit = { has_idea = export_focus }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.45 }
+    }
+    else_if = {
+        limit = { has_idea = limited_exports }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.675 }
+    }
+    else_if = {
+        limit = { has_idea = closed_economy }
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.9 }
+    }
+    else = {				#default
+        multiply_temp_variable = { max_limit_use_coal_temp_1 = 0.45 }
+    }
+    check_variable = {
+        var = max_limit_use_coal_temp_1
+        value = resource_consumed@coal
+        compare = less_than
+        tooltip = "ai_strategy_energy_question_trigger_trigger_tt"
+    }
+}
+
+ai_strategy_energy_question_tot_economic_mobilisation_trigger = {           #prevent ai choose 'total mob'
+    has_idea = war_economy
+
+    #5:6		90% ratio(total mob); 75% ratio(war eco)
+    set_temp_variable = { max_limit_use_coal_temp_2 = resource_produced@coal }
+    if = {
+        limit = { has_idea = free_trade }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.15 }
+    }
+    else_if = {
+        limit = { has_idea = export_focus }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.375 }
+    }
+    else_if = {
+        limit = { has_idea = limited_exports }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.5625 }
+    }
+    else_if = {
+        limit = { has_idea = closed_economy }
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.75 }
+    }
+    else = {				#default
+        multiply_temp_variable = { max_limit_use_coal_temp_2 = 0.375 }
+    }
+    check_variable = {
+        var = max_limit_use_coal_temp_2
+        value = resource_consumed@coal
+        compare = less_than
+        tooltip = "ai_strategy_energy_question_trigger_trigger_tt"
+    }
+}

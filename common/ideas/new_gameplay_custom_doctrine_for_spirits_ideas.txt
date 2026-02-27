@@ -1,0 +1,1483 @@
+ideas = {
+	academy_spirit = {
+        mobile_warfare_academy_spirit_1 = {
+            name = mobile_warfare_academy_spirit
+			picture = mobile_warfare_academy_spirit
+			ledger = army
+            visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			modifier = {
+				custom_modifier_tooltip = mobile_warfare_academy_spirit_tt
+				trait_panzer_leader_xp_gain_factor = 0.25
+			}
+			ai_will_do = { factor = 2 }
+		}
+        superior_firepower_academy_spirit_1 = {
+			name = superior_firepower_academy_spirit
+			picture = superior_firepower_academy_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			modifier = {
+				custom_modifier_tooltip = superior_firepower_academy_spirit_tt
+				trait_engineer_xp_gain_factor = 0.25
+				initiative_factor = 0.05
+			}
+			ai_will_do = { factor = 2 }
+		}
+        theatre_training_spirit_1 = {
+			name = theatre_training_spirit
+			picture = theatre_training_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			available = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			modifier = {
+				custom_modifier_tooltip = theatre_training_academy_spirit_tt
+				terrain_trait_xp_gain_factor = 0.25
+			}
+			ai_will_do = { factor = 2 }
+		}
+        mass_assault_academy_spirit_1 = {
+			name = mass_assault_academy_spirit
+			picture = mass_assault_academy_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_mass_assault
+            }
+			available = {
+                has_doctrine = masterful_mass_assault
+            }
+			modifier = {
+				custom_modifier_tooltip = mass_assault_academy_spirit_tt
+				trait_infantry_leader_xp_gain_factor = 0.25
+			}
+			ai_will_do = { factor = 2 }
+		}
+        cult_of_heroism_army_spirit_1 = {
+			name = cult_of_heroism_army_spirit
+			picture = cult_of_heroism_army_spirit
+			ledger = army
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			available = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			modifier = {
+				automatic_grant_medal_chance = 0.50
+				unit_medal_effectiveness = -0.25
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = commandos
+				}
+			}
+		}
+    }
+    army_spirit = {
+        mobile_warfare_army_spirit_1 = {
+			name = mobile_warfare_army_spirit
+			picture = mobile_warfare_army_spirit
+			visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			ledger = army
+			modifier = {
+				experience_gain_motorized_combat_factor = 0.1
+				experience_gain_mechanized_combat_factor = 0.1
+				unit_light_armor_design_cost_factor = -1
+				#light_tank_destroyer_brigade
+				unit_medium_armor_design_cost_factor = -1
+				#medium_tank_destroyer_brigade
+				unit_modern_armor_design_cost_factor = -1
+				unit_heavy_armor_design_cost_factor = -1
+				#heavy_tank_destroyer_brigade
+				unit_super_heavy_armor_design_cost_factor = -1
+				unit_motorized_design_cost_factor = -1
+				unit_mechanized_design_cost_factor = -1
+			}
+			ai_will_do = { factor = 0.25 }
+		}
+        superior_firepower_army_spirit_1 = {
+			name = superior_firepower_army_spirit
+			picture = superior_firepower_army_spirit
+			visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			ledger = army
+			modifier = {
+				experience_gain_artillery_combat_factor = 0.1
+				unit_infantry_design_cost_factor = -1
+				unit_artillery_brigade_design_cost_factor = -1
+				unit_artillery_design_cost_factor = -1
+				unit_mot_artillery_brigade_design_cost_factor = -1
+				unit_light_sp_artillery_brigade_design_cost_factor = -1
+				unit_medium_sp_artillery_brigade_design_cost_factor = -1
+				unit_heavy_sp_artillery_brigade_design_cost_factor = -1
+				unit_super_heavy_sp_artillery_brigade_design_cost_factor = -1
+				unit_bicycle_battalion_design_cost_factor = -1
+			}
+			ai_will_do = { factor = 0.25 }
+		}
+        grand_battleplan_army_spirit_1 = {
+			name = grand_battleplan_army_spirit
+			picture = grand_battleplan_army_spirit
+			visible = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			available = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			ledger = army
+			modifier = {
+				unit_marine_design_cost_factor = -0.6
+				unit_mountaineers_design_cost_factor = -0.6
+				unit_paratrooper_design_cost_factor = -0.6
+				unit_ranger_battalion_design_cost_factor = -0.6
+				special_forces_cap_flat = 24
+				extra_paratrooper_supply_grace = 24
+				extra_marine_supply_grace = 24
+			}
+			ai_will_do = { factor = 0.25 }
+		}
+        mass_assault_army_spirit_1 = {
+			name = mass_assault_army_spirit
+			picture = mass_assault_army_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_mass_assault
+            }
+			available = {
+                has_doctrine = masterful_mass_assault
+            }
+			modifier = {
+				experience_gain_infantry_combat_factor = 0.1
+				unit_infantry_design_cost_factor = -1
+				unit_militia_design_cost_factor = -1
+				unit_irregular_infantry_design_cost_factor = -1
+				unit_motorized_design_cost_factor = -1
+				unit_mechanized_design_cost_factor = -1
+				unit_bicycle_battalion_design_cost_factor = -1
+			}
+			ai_will_do = { factor = 0.25 }
+		}
+        living_off_the_land_army_spirit_1 = {
+			name = living_off_the_land_army_spirit
+			picture = living_off_the_land_army_spirit
+			ledger = army
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_mass_assault
+            }
+			available = {
+                has_doctrine = masterful_mass_assault
+            }
+			modifier = {
+				out_of_supply_factor = -0.10
+				attrition = -0.10
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = mounted_infantry
+				}
+			}
+		}
+        subsidized_contracts_army_spirit_1 = {
+			name = subsidized_contracts_army_spirit
+			picture = subsidized_contracts_army_spirit
+			ledger = army
+			allowed = {
+				has_dlc_ncns = yes
+				has_dlc_lar = yes
+			}
+            visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+				has_doctrine = masterful_new_mobile_warfare
+			}
+
+			equipment_bonus = {
+				armored_car_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				light_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				armored_support_vehicle = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = armored_cavalry
+				}
+			}
+		}
+        subsidized_contracts_no_lar_army_spirit_1 = {
+			name = subsidized_contracts_no_lar_army_spirit
+			picture = subsidized_contracts_no_lar_army_spirit
+			ledger = army
+			allowed = {
+				has_dlc_ncns = yes
+				has_dlc_lar = no
+			}
+			visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+				has_doctrine = masterful_new_mobile_warfare
+			}
+			equipment_bonus = {
+				light_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				armored_support_vehicle = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = armored_cavalry_no_lar
+				}
+			}
+		}
+        spirit_of_defiance_army_spirit_1 = {
+			name = spirit_of_defiance_army_spirit
+			picture = spirit_of_defiance_army_spirit
+			ledger = army
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_mass_assault
+            }
+			available = {
+                has_doctrine = masterful_mass_assault
+            }
+			modifier = {
+				resistance_target_on_our_occupied_states = 0.25
+				resistance_growth_on_our_occupied_states = 0.5
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = guerilla_war
+						has_doctrine = peoples_war
+					}
+				}
+			}
+		}
+        proxy_wars_army_spirit_1 = {
+			name = proxy_wars_army_spirit
+			picture = proxy_wars_army_spirit
+			ledger = army
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			modifier = {
+				army_experience_from_volunteers = 0.5
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = expeditionary_warfare
+				}
+			}
+		}
+		relief_of_command_spirit_challenge_mode = {
+			name = relief_of_command_spirit
+            picture = relief_of_command_spirit
+			ledger = army
+			visible = {
+                has_doctrine = challenge_mode_army_grand_doctrine
+            }
+			available = {
+                has_doctrine = challenge_mode_army_grand_doctrine
+            }
+			modifier = {
+				weekly_manpower = 500
+				army_advisor_cost_factor = -0.5
+				mobilization_laws_cost_factor = -0.25
+			}
+			ai_will_do = {
+				factor = 1000
+			}
+		}
+    }
+    division_command_spirit = {
+        static_warfare_spirit_1 = {
+			name = static_warfare_spirit
+			picture = static_warfare_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			available = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			modifier = {
+				tactic_elastic_defense_preferred_weight_factor = 1
+				max_dig_in_factor = 0.1
+				dig_in_speed_factor = 0.1
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = great_war_infantry
+						has_doctrine = anti_tank_frontline
+						has_doctrine = last_stand
+					}
+				}
+			}
+		}
+        flexible_organization_spirit_1 = {
+			name = flexible_organization_spirit
+			picture = flexible_organization_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			modifier = {
+				org_loss_when_moving = -0.15
+				army_speed_factor = 0.05
+				choose_preferred_tactics_cost = -15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = mobile_infantry
+						has_doctrine = infiltration_tactics
+						has_doctrine = armored_spearhead
+					}
+				}
+			}
+		}
+        aggressive_reconnaisance_spirit_1 = {
+			name = aggressive_reconnaisance_spirit
+			picture = aggressive_reconnaisance_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			modifier = {
+				tactic_infantry_charge_preferred_weight_factor = 1
+				intel_from_combat_factor = 0.15
+				recon_factor = 0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = mobile_recon_and_assault
+						has_doctrine = armored_cavalry
+						has_doctrine = assault_infantry
+					}
+				}
+			}
+		}
+        reserve_officers_spirit_1 = {
+			name = reserve_officers_spirit
+			picture = reserve_officers_spirit
+			ledger = army
+            visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			modifier = {
+				training_time_army_factor = -0.15
+			}
+			ai_will_do = {
+				factor = 0.5
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = defensive_postures
+						has_doctrine = field_engineering
+						has_doctrine = mobile_defense
+					}
+				}
+			}
+		}
+        victory_or_death_spirit_1 = {
+			name = victory_or_death_spirit
+			picture = victory_or_death_spirit
+			ledger = army
+            visible = {
+                has_doctrine = masterful_mass_assault
+            }
+			available = {
+                has_doctrine = masterful_mass_assault
+            }
+			modifier = {
+				tactic_human_wave_tactics_preferred_weight_factor = 1
+				org_loss_at_low_org_factor = -0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = large_unit_tactics
+						has_doctrine = grand_assault
+						has_doctrine = last_stand
+						has_doctrine = infiltration_tactics
+					}
+				}
+			}
+		}
+        maneuver_warfare_spirit_1 = {
+			name = maneuver_warfare_spirit
+			picture = maneuver_warfare_spirit
+            visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			modifier = {
+				tactic_unexpected_thrust_preferred_weight_factor = 1
+				army_speed_factor = 0.05
+				coordination_bonus = 0.05
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = mobile_infantry
+						has_doctrine = air_cavalry
+						has_doctrine = mission_type_tactics
+						has_doctrine = self_propelled_support
+					}
+				}
+			}
+		}
+        smoke_and_fire_spirit_1 = {
+			name = smoke_and_fire_spirit
+			picture = smoke_and_fire_spirit
+			ledger = army
+            visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			modifier = {
+				tactic_barrage_preferred_weight_factor = 1
+				breakthrough_factor = 0.06
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = assault_infantry
+						has_doctrine = flying_batteries
+						has_doctrine = mobile_recon_and_assault
+						has_doctrine = rapid_domination
+					}
+				}
+			}
+		}
+        logistical_focus_spirit_1 = {
+			name = logistical_focus_spirit
+			picture = logistical_focus_spirit
+			ledger = army
+            visible = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			available = {
+                has_doctrine = masterful_grand_battleplan
+            }
+			modifier = {
+				tactic_planned_attack_preferred_weight_factor = 1
+				supply_consumption_factor = -0.10
+				air_fuel_consumption_factor = -0.10
+				navy_fuel_consumption_factor = -0.10
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = defensive_postures
+						has_doctrine = fire_concentration
+						has_doctrine = siege_artillery
+						has_doctrine = armored_infantry_support
+					}
+				}
+			}
+		}
+        operational_reserve_spirit_1 = {
+			name = operational_reserve_spirit
+			picture = operational_reserve_spirit
+			ledger = army
+            visible = {
+                has_doctrine = masterful_mass_assault
+            }
+			available = {
+                has_doctrine = masterful_mass_assault
+            }
+			modifier = {
+				tactic_relentless_assault_preferred_weight_factor = 1
+				army_strength_factor = 0.1
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = large_unit_tactics
+						has_doctrine = streamlined_deployment
+						has_doctrine = deep_battle
+						has_doctrine = grand_assault
+					}
+				}
+			}
+		}
+        all_arms_at_defense_army_spirit_1 = {
+			name = all_arms_at_defense_army_spirit
+			picture = all_arms_at_defense_army_spirit
+			ledger = army
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			modifier = {
+				tactic_tactical_withdrawal_preferred_weight_factor = 1
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					instant = yes
+					hard_attack = 0.25
+				}
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = tank_destroyer_force
+				}
+			}
+		}
+        direct_fire_support_army_spirit_1 = {
+			name = direct_fire_support_army_spirit
+            picture = direct_fire_support_army_spirit
+			ledger = army
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			modifier = {
+				tactic_overwhelming_fire_preferred_weight_factor = 1
+			}
+			equipment_bonus = {
+				mio_cat_eq_all_artillery_tanks = {
+					instant = yes
+					hard_attack = 0.50
+					ap_attack = 1
+				}
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = self_propelled_support
+				}
+			}
+		}
+        rapid_emplacement_army_spirit_1 = {
+			name = rapid_emplacement_army_spirit
+            picture = rapid_emplacement_army_spirit
+			ledger = army
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_superior_firepower
+            }
+			available = {
+                has_doctrine = masterful_superior_firepower
+            }
+			modifier = {
+				tactic_breakthrough_preferred_weight_factor = 1
+			}
+			equipment_bonus = {
+				mio_cat_eq_all_artillery_and_rocket_artillery = {
+					instant = yes
+					breakthrough = 0.10
+					defense = 0.10
+				}
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = flying_batteries
+				}
+			}
+		}
+        quick_improvisation_spirit_1 = {
+			name = quick_improvisation_spirit
+            picture = quick_improvisation_spirit
+			ledger = army
+			visible = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			available = {
+                has_doctrine = masterful_new_mobile_warfare
+            }
+			modifier = {
+				command_abilities_cost_factor = -0.20
+				command_power_gain = 0.2
+				planning_speed = 0.2
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2.0
+					OR = {
+						has_doctrine = mission_type_tactics
+						has_doctrine = rapid_domination
+						has_doctrine = mobile_defense
+					}
+				}
+			}
+		}
+		quick_improvisation_spirit_challenge_mode = {
+			name = quick_improvisation_spirit
+            picture = quick_improvisation_spirit
+			ledger = army
+			visible = {
+                has_doctrine = challenge_mode_army_grand_doctrine
+            }
+			available = {
+                has_doctrine = challenge_mode_army_grand_doctrine
+            }
+			modifier = {
+				command_abilities_cost_factor = -0.50
+				command_power_gain = 0.5
+				planning_speed = 0.75
+			}
+			ai_will_do = {
+				factor = 1000
+			}
+		}
+    }
+    naval_academy_spirit = {
+        fleet_in_being_academy_spirit_1 = {
+			name = fleet_in_being_academy_spirit
+            picture = fleet_in_being_academy_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			modifier = {
+				custom_modifier_tooltip = fleet_in_being_academy_spirit_tt
+				trait_ironside_xp_gain_factor = 0.25
+				trait_superior_tactician_xp_gain_factor = 0.25
+			}
+			ai_will_do = { factor = 1.5 }
+		}
+        trade_interdiction_academy_spirit_1 = {
+			name = trade_interdiction_academy_spirit
+			picture = trade_interdiction_academy_spirit
+            ledger = navy
+            visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			modifier = {
+				custom_modifier_tooltip = trade_interdiction_academy_spirit_tt
+				trait_seawolf_xp_gain_factor = 0.25
+				trait_blockade_runner_xp_gain_factor = 0.25
+			}
+			ai_will_do = { factor = 1.5 }
+		}
+        base_strike_academy_spirit_1 = {
+			name = base_strike_academy_spirit
+            picture = base_strike_academy_spirit
+			ledger = navy
+            visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			modifier = {
+				custom_modifier_tooltip = base_strike_academy_spirit_tt
+				trait_air_controller_xp_gain_factor = 0.25
+				trait_fleet_protector_xp_gain_factor = 0.25
+			}
+			ai_will_do = { factor = 1.5 }
+		}
+        ship_to_shore_navy_spirit_1 = {
+			name = ship_to_shore_navy_spirit
+            picture = ship_to_shore_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			modifier = {
+				trait_ironside_xp_gain_factor = 0.35
+				shore_bombardment_collateral_damage_factor = 0.50
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = naval_gunfire_support
+				}
+			}
+		}
+        stay_at_your_posts_navy_spirit_1 = {
+			name = stay_at_your_posts_navy_spirit
+            picture = stay_at_your_posts_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			modifier = {
+				trait_blockade_runner_xp_gain_factor = 0.35
+				naval_accidents_chance = -0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = screen_support_focus
+				}
+			}
+		}
+    }
+    navy_spirit = {
+        jeune_ecole_spirit_1 = {
+			name = jeune_ecole_spirit
+            picture = jeune_ecole_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			research_bonus = {
+				dd_tech = 0.20
+			}
+			modifier = {
+				ship_hull_light_design_cost_factor = -0.75
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = jeune_ecole
+						has_doctrine = patrol_boats
+					}
+				}
+			}
+		}
+        integrated_designers_spirit_1 = {
+			name = integrated_designers_spirit
+            picture = integrated_designers_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			research_bonus = {
+				ship_modules_tech = 0.20
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = anti_aircraft_cruisers
+						has_doctrine = battlecruiser_supremacy
+						has_doctrine = escort_carrier_support
+					}
+				}
+			}
+		}
+        naval_reform_spirit_1 = {
+			name = naval_reform_spirit
+            picture = naval_reform_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			modifier = {
+				experience_gain_navy_factor = 0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = submarine_fleet_operations
+						has_doctrine = massed_carrier_fleet
+						has_doctrine = hunter_killers
+					}
+				}
+			}
+		}
+        naval_refit_yards_spirit_1 = {
+			name = naval_refit_yards_spirit
+            picture = naval_refit_yards_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			modifier = {
+				refit_speed = 0.25
+				repair_speed_factor = 0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = naval_gunfire_support
+						has_doctrine = broad_naval_support
+						has_doctrine = screen_support_focus
+					}
+				}
+			}
+		}
+        fleet_in_being_navy_spirit_1 = {
+			name = fleet_in_being_navy_spirit
+            picture = fleet_in_being_navy_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			research_bonus = {
+				bb_tech = 0.20
+				ca_tech = 0.20
+			}
+			modifier = {
+				ship_hull_heavy_design_cost_factor = -0.75
+			}
+			ai_will_do = { factor = 1.5 }
+		}
+        trade_interdiction_navy_spirit_1 = {
+			name = trade_interdiction_navy_spirit
+            picture = trade_interdiction_navy_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			research_bonus = {
+				ss_tech = 0.20
+			}
+			modifier = {
+				ship_hull_submarine_design_cost_factor = -0.75
+			}
+			ai_will_do = { factor = 1.5 }
+		}
+        base_strike_navy_spirit_1 = {
+			name = base_strike_navy_spirit
+            picture = base_strike_navy_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			research_bonus = {
+				cv_tech = 0.20
+			}
+			modifier = {
+				ship_hull_carrier_design_cost_factor = -0.75
+			}
+			ai_will_do = { factor = 1.5 }
+		}
+        sea_lane_denial_navy_spirit_1 = {
+			name = sea_lane_denial_navy_spirit
+            picture = sea_lane_denial_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+
+			research_bonus = {
+				naval_minelaying = 0.30
+			}
+			modifier = {
+				mines_planting_by_fleets_factor = 0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = coastal_minelaying
+				}
+			}
+		}
+		naval_reform_spirit_challenge_mode = {
+			name = naval_reform_spirit
+            picture = naval_reform_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = challenge_mode_navy_grand_doctrine
+            }
+			available = {
+                has_doctrine = challenge_mode_navy_grand_doctrine
+            }
+			research_bonus = {
+				naval_equipment = 0.20
+			}
+			modifier = {
+				naval_morale_factor = 0.20
+			}
+			ai_will_do = {
+				factor = 1000
+			}
+		}
+    }
+    naval_command_spirit = {
+        close_combat_navy_spirit_1 = {
+			name = close_combat_navy_spirit
+            picture = close_combat_navy_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			modifier = {
+				navy_screen_attack_factor = 0.05
+				naval_torpedo_screen_penetration_factor = 0.05
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = patrol_boats
+						has_doctrine = support_integrated_operations
+						has_doctrine = convoy_escort
+					}
+				}
+			}
+		}
+        night_fighting_spirit_1 = {
+			name = night_fighting_spirit
+            picture = night_fighting_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			modifier = {
+				night_spotting_chance = 0.1
+				naval_night_attack = 0.1
+				navy_visibility = -0.05
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = wolfpacks
+						has_doctrine = torpedo_primacy
+						has_doctrine = floating_airfields
+					}
+				}
+			}
+		}
+        surprise_attacks_spirit_1 = {
+			name = surprise_attacks_spirit
+            picture = surprise_attacks_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			modifier = {
+				naval_retreat_speed_after_initial_combat = 0.1
+				naval_retreat_chance_after_initial_combat = 0.1
+			}
+			ai_will_do = {
+				factor = 1.5
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = wolfpacks
+						has_doctrine = battlecruiser_supremacy
+						has_doctrine = massed_carrier_fleet
+					}
+				}
+			}
+		}
+        efficient_communications_spirit_1 = {
+			name = efficient_communications_spirit
+            picture = efficient_communications_spirit
+			ledger = navy
+            visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			modifier = {
+				positioning = 0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = line_of_battle
+						has_doctrine = carrier_battlegroups
+						has_doctrine = submarine_fleet_operations
+					}
+				}
+			}
+		}
+        surface_raiders_spirit_1 = {
+			name = surface_raiders_spirit
+            picture = surface_raiders_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			modifier = {
+				screening_without_screens = 0.2
+				naval_retreat_speed = 0.1
+				naval_retreat_chance = 0.1
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = armored_raiders
+						has_doctrine = light_task_forces
+						has_doctrine = jeune_ecole
+					}
+				}
+			}
+		}
+        decisive_battle_spirit_1 = {
+			name = decisive_battle_spirit
+            picture = decisive_battle_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			modifier = {
+				naval_retreat_chance = -0.1
+				naval_retreat_speed = -0.1
+				naval_torpedo_hit_chance_factor = 0.1
+				naval_hit_chance = 0.1
+			}
+			ai_will_do = { factor = 1.5 }
+		}
+        inclimate_weather_experience_spirit_1 = {
+			name = inclimate_weather_experience_spirit
+            picture = inclimate_weather_experience_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			modifier = {
+				navy_weather_penalty = -0.4
+			}
+			ai_will_do = {
+				factor = 1.5
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = submarine_coastal_defense
+						has_doctrine = coastal_minelaying
+						has_doctrine = support_integrated_operations
+					}
+				}
+			}
+		}
+        brave_commanders_spirit_1 = {
+			name = brave_commanders_spirit
+            picture = brave_commanders_spirit
+			ledger = navy
+			visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			modifier = {
+				naval_critical_score_chance_factor = 0.15
+				naval_retreat_chance = -0.05
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = line_of_battle
+						has_doctrine = capital_hunters
+						has_doctrine = convoy_escort
+					}
+				}
+			}
+		}
+        naval_tripwire_navy_spirit_1 = {
+			name = naval_tripwire_navy_spirit
+            picture = naval_tripwire_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			modifier = {
+				naval_enemy_fleet_size_ratio_penalty_factor = 0.20
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = coastal_defence_fleet
+				}
+			}
+		}
+        scouting_force_navy_spirit_1 = {
+			name = scouting_force_navy_spirit
+            picture = scouting_force_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			modifier = {
+				spotting_chance = 0.10
+				naval_detection = 0.10
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = escort_carrier_support
+				}
+			}
+		}
+        fleet_defense_navy_spirit_1 = {
+			name = fleet_defense_navy_spirit
+            picture = fleet_defense_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			modifier = {
+				screening_efficiency = 0.10
+				fighter_sortie_efficiency = 0.10
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = light_task_forces
+					has_doctrine = anti_aircraft_cruisers
+				}
+			}
+		}
+        rapid_concentration_navy_spirit_1 = {
+			name = rapid_concentration_navy_spirit
+            picture = rapid_concentration_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_base_strike
+            }
+			available = {
+                has_doctrine = masterful_new_base_strike
+            }
+			modifier = {
+				naval_coordination = 0.15
+			}
+			ai_will_do = { factor = 1 }
+		}
+        aa_curtain_navy_spirit_1 = {
+			name = aa_curtain_navy_spirit
+            picture = aa_curtain_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			available = {
+                has_doctrine = masterful_new_fleet_in_being
+            }
+			modifier = {
+				navy_anti_air_attack_factor = 0.15
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					OR = {
+						has_doctrine = anti_aircraft_cruisers
+						has_doctrine = battleship_antiair_screen
+					}
+				}
+			}
+		}
+        selective_engagement_navy_spirit_1 = {
+			name = selective_engagement_navy_spirit
+            picture = selective_engagement_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			available = {
+                has_doctrine = masterful_new_convoy_raiding
+            }
+			modifier = {
+				navy_visibility = -0.10
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 2
+					has_doctrine = patrol_boats
+				}
+			}
+		}
+		selective_engagement_navy_spirit_challenge_mode = {
+			name = selective_engagement_navy_spirit
+            picture = selective_engagement_navy_spirit
+			ledger = navy
+			allowed = { has_dlc_ncns = yes }
+			visible = {
+                has_doctrine = challenge_mode_navy_grand_doctrine
+            }
+			available = {
+                has_doctrine = challenge_mode_navy_grand_doctrine
+            }
+			modifier = {
+				navy_visibility = -0.15
+			}
+			ai_will_do = {
+				factor = 1000
+			}
+		}
+    }
+    air_force_spirit = {
+        industrial_destruction_spirit_1 = {
+			name = industrial_destruction_spirit
+            picture = industrial_destruction_spirit
+			ledger = air
+			visible = {
+                has_doctrine = masterful_new_strategic_destruction
+            }
+			available = {
+                has_doctrine = masterful_new_strategic_destruction
+            }
+			research_bonus = {
+				heavy_air = 0.05
+			}
+			modifier = {
+				large_plane_airframe_design_cost_factor = -0.9
+			}
+			ai_will_do = { factor = 1 }
+		}
+        dive_bombing_spirit_1 = {
+			name = dive_bombing_spirit
+            picture = dive_bombing_spirit
+			ledger = air
+            visible = {
+                has_doctrine = masterful_new_battlefield_support
+            }
+			available = {
+                has_doctrine = masterful_new_battlefield_support
+            }
+			research_bonus = {
+				cas_bomber = 0.05
+			}
+			modifier = {
+				small_plane_cas_airframe_design_cost_factor = -0.9
+				cv_small_plane_cas_airframe_design_cost_factor = -0.9
+			}
+			ai_will_do = { factor = 1 }
+		}
+        material_destruction_spirit_1 = {
+			name = material_destruction_spirit
+            picture = material_destruction_spirit
+			ledger = air
+            visible = {
+                has_doctrine = masterful_new_operational_integrity
+            }
+			available = {
+                has_doctrine = masterful_new_operational_integrity
+            }
+			research_bonus = {
+				tactical_bomber = 0.05
+			}
+			modifier = {
+				medium_plane_airframe_design_cost_factor = -0.9
+			}
+			ai_will_do = { factor = 1 }
+		}
+    }
+    air_force_command_spirit = {
+        massed_strike_spirit_1 = {
+			name = massed_strike_spirit
+            picture = massed_strike_spirit
+			ledger = air
+			visible = {
+                has_doctrine = masterful_new_operational_integrity
+            }
+			available = {
+                has_doctrine = masterful_new_operational_integrity
+            }
+			modifier = {
+				army_bonus_air_superiority_factor = 0.05
+			}
+			ai_will_do = { factor = 1 }
+		}
+        continuous_strike_spirit_1 = {
+			name = continuous_strike_spirit
+            picture = continuous_strike_spirit
+			ledger = air
+			visible = {
+                has_doctrine = masterful_new_battlefield_support
+            }
+			available = {
+                has_doctrine = masterful_new_battlefield_support
+            }
+			modifier = {
+				air_cas_efficiency = 0.25
+			}
+			ai_will_do = { factor = 1 }
+		}
+        strategic_strike_spirit_1 = {
+			name = strategic_strike_spirit
+            picture = strategic_strike_spirit
+			ledger = air
+            visible = {
+                has_doctrine = masterful_new_strategic_destruction
+            }
+			available = {
+                has_doctrine = masterful_new_strategic_destruction
+            }
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.1
+			}
+			ai_will_do = { factor = 1 }
+		}
+    }
+}

@@ -1,0 +1,6 @@
+﻿l_simp_chinese:
+ 
+ player_bug_fix_decision_category: "Bug修复"
+ player_bug_fix_fuel_reduce_decision: "修复玩家燃料减少超过100%的问题"
+ player_bug_fix_fuel_reduce_decision_tt: "由于§Y$challenge_mode_player_fuel_reduce_decision$§!、相关科技和民族精神，燃料减少超过100%，该决议可修复玩家燃料减少超过100%的问题。"
+

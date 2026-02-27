@@ -1,0 +1,189 @@
+challenge_mode_ai_research_strategy = {
+	name = "challenge mode ai research strategy"
+	desc = ""
+
+	enable = {
+		has_country_flag = country_already_challenge_mode
+	}
+
+	research = {
+		train_tech = 100
+		armor = 100
+		artillery = 1000
+		infantry_weapons = 100
+		motorized_equipment = 100
+		naval_equipment = 100
+		rocketry = 100
+		nuclear = 100
+		industry = 200
+		electronics = 200
+		marine_tech = 100
+		air_equipment = 100
+		night_vision = 100
+		mot_rockets = 100
+		support_tech = 100
+		para_tech = 100
+		mountaineers_tech = 100
+	}
+}
+
+
+
+GER_challenge_mode_choose_economy = {
+	name = "GER choose tarnow baade plan"
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_country_flag = country_already_challenge_mode
+	}
+	abort = {
+		has_completed_focus = GER_tarnow_baade_plan
+	}
+	weight = {
+		factor = 2.0
+	}
+	focus_factors = {
+		GER_renew_rathenauplan = 0
+		GER_tarnow_baade_plan = 10
+	}
+}
+
+GER_challenge_mode_for_RUS_knock_western_front = {
+	name = "GER knock western front"
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+        has_country_flag = country_already_challenge_mode
+        second_weltkrieg_can_start = yes
+		can_declare_war_on = FRA
+		is_faction_leader = yes
+        FRA = { NOT = { has_country_flag = country_already_challenge_mode } }       #FRA no buff
+	}
+	abort = {
+        OR = {
+            has_completed_focus = GER_france_invaded
+            has_completed_focus = GER_invade_france
+        }
+	}
+	ai_national_focuses = {
+		GER_invade_france
+	}
+
+	weight = {
+		factor = 5.0
+	}
+}
+
+#GER_challenge_mode_for_RUS_wait_eastern_front = {
+#	allowed = {
+#		original_tag = GER
+#	}
+#	enable = {
+#		has_game_rule = { rule = RUS_challenge_mode_options option = RUS_CHALLENGE_MODE_OPEN }
+#        has_country_flag = country_already_challenge_mode
+#        date < 1941.1.1
+#	}
+#	abort = {
+#        date > 1941.1.1
+#	}
+#    
+#	focus_factors = {
+#		GER_cross_the_ostwall = 0
+#	}
+#
+#	weight = {
+#		factor = 5.0
+#	}
+#}
+
+GER_challenge_mode_for_RUS_knock_eastern_front = {
+	name = "GER knock eastern front"
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_global_flag = challenge_mode_RUS_enable_flag
+        has_country_flag = country_already_challenge_mode
+		can_declare_war_on = RUS
+		date > 1941.1.1
+        FRA = {
+			OR = {
+				has_capitulated = yes
+				exists = no
+			}
+		}
+	}
+	abort = {
+
+	}
+    
+	ai_national_focuses = {
+		GER_cross_the_ostwall
+	}
+
+	weight = {
+		factor = 5.0
+	}
+}
+
+#FRA_challenge_mode_wait_declare_war = {
+#	name = "FRA_wait_declare_war"
+#	allowed = {
+#		original_tag = FRA
+#	}
+#	enable = {
+#		has_country_flag = country_already_challenge_mode
+#		date > 1939.1.1
+#		NOT = { has_completed_focus = FRA_take_down_germany }
+#	}
+#	abort = {
+#		OR = {
+#			GER = { war_length_with = { tag = RUS months > 1 } }
+#			UKR = {
+#				is_in_faction_with = GER
+#				surrender_progress > 0.40
+#			}
+#			BLR = {
+#				is_in_faction_with = GER
+#				surrender_progress > 0.40
+#			}
+#			BAT = {
+#				is_in_faction_with = GER
+#				surrender_progress > 0.40
+#			}
+#			LIT = {
+#				is_in_faction_with = GER
+#				surrender_progress > 0.40
+#			}
+#			POL = {
+#				is_in_faction_with = GER
+#				surrender_progress > 0.40
+#			}
+#		}
+#	}
+#	weight = {
+#		factor = 10.0
+#	}
+#	focus_factors = {
+#		FRA_take_down_germany = 0
+#	}
+#}
+
+funny_challenge_mode_use_elephant_strategy_plan = {
+	name = "funny challenge mode use elephant"
+	enable = {
+		has_country_flag = country_already_funny_challenge_mode
+		has_country_flag = funny_challenge_mode_use_elephant
+	}
+
+	weight = {
+		factor = 10.0
+	}
+	research = {
+		armor = -1000			# no armor, no tank
+	}
+
+}
+

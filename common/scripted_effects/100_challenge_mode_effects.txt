@@ -1,0 +1,3987 @@
+########################################################################################################
+# Challenge Mode Effects
+########################################################################################################
+# If want to add more tank type
+# 1. add template in common\ai_templates\XXX ,include main tank and tank destoryer in general, can also use exist.
+# 2. add equipment design in common\ai_equipment\XXX ,include main tank and tank destoryer in general, can also use exist.
+# 3. add new effect in common\scripted_effects\00_challenge_mode_effects.txt, add new challenge_mode_XXX_template_and_equipment(some thing in it), add new item in challenge_mode_add_buff_and_effects, challenge_mode_get_inital_template, challenge_mode_get_upgrade_template
+# 4. change game_rules.txt, add new challenge_mode_XXX_option(some thing in it)
+# 5. change common\scripted_localisation\challenge_mode scripted_loc.txt----challenge_mode_ai_buff_modifier_tank_type_tt
+# 6. localisation in english and simp_chinese
+########################################################################################################
+
+challenge_mode_add_buff_and_effects = {
+    #set_country_flag = challenge_mode_balance
+    if = {
+        limit = {
+            OR = {
+                has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+                has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_CLOSE }
+            }
+        }
+        set_country_flag = country_already_challenge_mode
+    }
+    else = {
+        set_country_flag = country_already_funny_challenge_mode
+    }
+    if = {
+        limit = {
+            OR = {
+                has_game_rule = { rule = challenge_mode_clear_inital_division option = CHALLENGE_MODE_CLEAR_INITAL_DIVISION_YES }
+                has_game_rule = { rule = challenge_mode_clear_inital_division option = CHALLENGE_MODE_CLEAR_INITAL_DIVISION_YES_BOOST }
+                has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+            }
+        }
+        set_temp_variable = { inital_divisions_num_temp = num_divisions }       #first record
+        delete_unit = {
+            disband = yes                   #if yes, will refund equipment/manpower. default is no
+        }
+    }
+    challenge_mode_make_choice_type_effects = yes
+    if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_clear_inital_division option = CHALLENGE_MODE_CLEAR_INITAL_DIVISION_YES }
+        }
+        if = {
+            limit = {
+                OR = {
+			        is_major = yes
+			        is_eligible_for_armor_production = yes
+		        }
+                NOT = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE } }
+                has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_CLOSE }
+            }
+            capital_scope = {
+                create_unit = {
+                    division = "division_template = \"Challenge Mode Template 0\" start_experience_factor = 0.25 start_equipment_factor = 0.01"     #start_equipment_factor cant set 0 
+                    owner = PREV 
+                    count = inital_divisions_num_temp 
+                }
+            }
+        }
+        else = {
+            capital_scope = {
+                create_unit = {
+                    division = "division_template = \"Challenge Mode Mass Infantry Template 0\" start_experience_factor = 0.25 start_equipment_factor = 0.01"     #start_equipment_factor cant set 0
+                    owner = PREV 
+                    count = inital_divisions_num_temp 
+                }
+            }
+        }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                has_game_rule = { rule = challenge_mode_clear_inital_division option = CHALLENGE_MODE_CLEAR_INITAL_DIVISION_YES_BOOST }
+                has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+			        is_major = yes
+			        is_eligible_for_armor_production = yes
+		        }
+                NOT = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE } }
+                has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_CLOSE }
+            }
+            capital_scope = {
+                create_unit = {
+                    division = "division_template = \"Challenge Mode Template 0\" start_experience_factor = 0.25 start_equipment_factor = 1"
+                    owner = PREV 
+                    count = inital_divisions_num_temp 
+                }
+            }
+        }
+        else = {
+            capital_scope = {
+                create_unit = {
+                    division = "division_template = \"Challenge Mode Mass Infantry Template 0\" start_experience_factor = 0.25 start_equipment_factor = 1"
+                    owner = PREV 
+                    count = inital_divisions_num_temp 
+                }
+            }
+        }
+    }
+}
+
+challenge_mode_add_ai_buff_effects = {
+    add_ideas = challenge_mode_basic_buff
+    if = {
+        limit = {
+            NOT = { has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_CLOSE } }
+        }
+        add_ideas = challenge_mode_mass_equipment_production
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+        }
+        add_ideas = challenge_mode_mass_tank_production_level_four
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
+        }
+        add_ideas = challenge_mode_mass_tank_production_high_armor
+        add_tech_bonus = {
+            ahead_reduction = 0.5
+            uses = 1
+            category = cat_medium_armor
+        }
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
+        }
+        add_ideas = challenge_mode_mass_tank_production_low_armor
+        add_tech_bonus = {
+            ahead_reduction = 0.5
+            uses = 1
+            category = cat_medium_armor
+        }
+    }
+    if = {
+        limit = {
+            tag = ENG
+        }
+        challenge_mode_add_secret_military_intelligence_effect = yes
+    }
+}
+
+challenge_mode_add_secret_military_intelligence_effect = {
+    if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE }
+        }
+        add_ideas = challenge_mode_secret_military_intelligence_level_zero
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_ONE }
+        }
+        add_ideas = challenge_mode_secret_military_intelligence_level_one
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO }
+        }
+        add_ideas = challenge_mode_secret_military_intelligence_level_two
+    }
+    else_if = {
+        limit = {
+            OR = {
+                has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE }
+                has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+            }
+        }
+        add_ideas = challenge_mode_secret_military_intelligence_level_three
+    }
+}
+
+challenge_mode_make_choice_type_effects = {
+    challenge_mode_garrison_template_and_equipment = yes
+    if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+        }
+        challenge_mode_heavy_tank_sp_artillary_destroyer_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            NOT = { has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_CLOSE } }
+        }
+        if = {
+            limit = {
+                has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_ELEPHANTS }
+            }
+            funny_challenge_mode_use_elephants_effect = yes         #TODO
+        }
+        else_if = {
+            limit = {
+                has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_ARMORED_CAR }
+            }
+            funny_challenge_mode_use_armored_car_effect = yes         #TODO
+        }
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+        }
+        #random_list = {
+        #    seed = random
+        #    100 = { challenge_mode_infantry_tank_template_and_equipment = yes }
+        #    100 = { challenge_mode_fast_tank_template_and_equipment = yes }
+        #    100 = { challenge_mode_howitzer_tank_template_and_equipment = yes }
+        #    100 = { challenge_mode_assault_guns_template_and_equipment = yes }
+        #    100 = { challenge_mode_heavy_tank_template_and_equipment = yes }
+        #    100 = { challenge_mode_amphibious_medium_tank_template_and_equipment = yes }
+        #    100 = { challenge_mode_medium_tank_destroyer_template_and_equipment = yes }
+        #    100 = { challenge_mode_heavy_tank_destroyer_template_and_equipment = yes }
+        #    100 = { challenge_mode_medium_tank_sp_artillary_destroyer_template_and_equipment = yes }
+        #}
+        country_event = challenge_mode_event.1
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_INFANTRY_TANK }
+        }
+        challenge_mode_infantry_tank_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_FAST_TANK }
+        }
+        challenge_mode_fast_tank_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_HOWITZER_TANK }
+        }
+        challenge_mode_howitzer_tank_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_ASSAULT_GUNS }
+        }
+        challenge_mode_assault_guns_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK }
+        }
+        challenge_mode_heavy_tank_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_MEDIUM_TANK }
+        }
+        challenge_mode_amphibious_medium_tank_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_HEAVY_TANK }
+        }
+        challenge_mode_amphibious_heavy_tank_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_DESTROYER }
+        }
+        challenge_mode_medium_tank_destroyer_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK_DESTROYER }
+        }
+        challenge_mode_heavy_tank_destroyer_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_SP_ARTILLARY_DESTROYER }
+        }
+        challenge_mode_medium_tank_sp_artillary_destroyer_template_and_equipment = yes
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_LAND_CRUISER }
+        }
+        challenge_mode_effect_twilight_of_the_gods = yes
+    }
+    if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_funny_challenge option = CHALLENGE_MODE_FUNNY_CHALLENGE_CLOSE }
+        }
+        challenge_mode_get_mass_infantry_template = yes
+    }
+}
+
+
+challenge_mode_add_buff_and_effects_about_strategic_bomber = {
+    #add_ideas = challenge_mode_GER_ENG_strategic_bomber_command
+    add_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+    set_variable = { challenge_mode_ENG_air_force_buff_air_power_projection_factor = 0.1 }
+    set_variable = { challenge_mode_ENG_air_force_buff_air_range_factor = 0.1 }
+    set_variable = { challenge_mode_ENG_air_force_buff_command_power_gain_mult = 0.5 }
+    set_variable = { challenge_mode_ENG_air_force_buff_max_command_power = 50 }
+    set_variable = { challenge_mode_ENG_air_force_buff_air_bombing_targetting = 0.1 }
+    set_variable = { challenge_mode_ENG_air_force_buff_air_strategic_bomber_bombing_factor = 0.1 }
+    set_variable = { challenge_mode_ENG_air_force_buff_air_night_penalty = -0.05 }
+    set_variable = { challenge_mode_ENG_air_force_buff_air_wing_xp_loss_when_killed_factor = -0.33 }
+    set_variable = { challenge_mode_ENG_air_force_buff_strategic_bomb_visibility = -0.05 }
+    set_variable = { challenge_mode_ENG_air_force_buff_air_intel_to_others = 0 }
+    add_ideas = challenge_mode_mass_strategic_bomber_production
+    add_tech_bonus = {
+        ahead_reduction = 1
+        uses = 1
+        category = light_fighter
+    }
+    add_tech_bonus = {
+        ahead_reduction = 1
+        uses = 1
+        category = heavy_air
+    }
+    add_tech_bonus = {
+        ahead_reduction = 1
+        uses = 1
+        category = medium_air
+    }
+    add_tech_bonus = {
+        ahead_reduction = 1
+        uses = 1
+        category = cat_air_engine
+    }
+    add_tech_bonus = {
+        ahead_reduction = 1
+        uses = 3
+        category = plane_modules_tech
+    }
+    add_breakthrough_progress = {
+        specialization = specialization_air
+        value = 3
+    }
+    random_owned_controlled_state = {
+        prioritize = { 125 }
+        limit = {
+            is_core_of = ROOT
+            can_construct_building = air_facility
+        }
+        construct_building_in_random_province = { air_facility = 1 }
+    }
+    every_military_industrial_organization = {
+        limit = {
+            has_mio_trait =  ENG_mio_trait_reduce_resource_costs
+        }
+        complete_mio_trait = ENG_mio_trait_reduce_resource_costs
+        add_mio_funds_gain_factor = 0.1
+        add_mio_research_bonus = 0.1
+    }
+    #if = {
+    #    limit = {
+    #        has_dlc = "No Compromise, No Surrender"
+    #    }
+    #    add_faction_goal_slot = {
+    #        category = long_term        # options: short_term, medium_term, long_term
+    #        value = 1
+    #    }
+    #    add_faction_goal = faction_goal_ENG_ai_strategical_bombing_germany_goal
+    #}
+    #random_owned_controlled_state = {
+    #    prioritize = { 131 }
+    #    limit = {
+    #        is_core_of = ROOT
+    #        can_construct_building = air_facility
+    #    }
+    #    construct_building_in_random_province = { air_facility = 1 }
+    #}
+    #if = {
+    #    limit = {
+    #        tag = ENG
+    #        is_in_faction_with = FRA
+    #    }
+    #    if = {
+    #        limit = { FRA = { is_ai = yes } }
+    #        FRA = { give_resource_rights = { state = 21 receiver = ENG } }
+    #    }
+    #    else = { FRA = { country_event = help_player_events.1 } }
+    #}
+}
+
+challenge_mode_get_mass_infantry_template = {
+    division_template = {
+        name = "Challenge Mode Mass Infantry Template 0"
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            infantry = { x = 2 y = 0 }
+            infantry = { x = 2 y = 1 }
+        }
+        support = {
+            artillery = { x = 0 y = 0 }
+            anti_air = { x = 0 y = 1 }
+            engineer = { x = 0 y = 2 }
+            logistics_company = { x = 0 y = 3 }
+            field_hospital = { x = 0 y = 4 }
+        }
+    }
+}
+
+funny_challenge_mode_use_elephants_effect = {
+    set_country_flag = funny_challenge_mode_use_elephant
+    set_technology = { elephantry = 1 popup = no }
+    set_technology = { tech_assault_battalion = 1 popup = no }
+    set_technology = { sturmtruppe_battalion_tech = 1 popup = no }
+    set_technology = { special_forces_mountaineers = 1 popup = no }
+    division_template = {
+        name = "Challenge Mode Mass Infantry Template 0"
+        role = infantry
+        regiments = {
+            elephantry = { x = 0 y = 0 }
+            elephantry = { x = 0 y = 1 }
+            elephantry = { x = 0 y = 2 }
+            elephantry = { x = 0 y = 3 }
+            elephantry = { x = 1 y = 0 }
+            elephantry = { x = 1 y = 1 }
+            elephantry = { x = 1 y = 2 }
+            elephantry = { x = 1 y = 3 }
+            elephantry = { x = 2 y = 0 }
+            elephantry = { x = 2 y = 1 }
+            mot_anti_air_brigade = { x = 3 y = 0 }
+            mot_anti_air_brigade = { x = 3 y = 1 }
+            elephantry = { x = 4 y = 0 }
+        }
+        support = {
+            assault_battalion = { x = 0 y = 0 }
+            sturmtruppe_battalion = { x = 0 y = 1 }
+            rangers_support = { x = 0 y = 2 }
+            logistics_company = { x = 0 y = 3 }
+            field_hospital = { x = 0 y = 4 }
+        }
+    }
+}
+
+funny_challenge_mode_use_armored_car_effect = {
+    set_country_flag = funny_challenge_mode_use_armored_car
+    if = {
+        limit = {
+            NOT = { has_tech = armored_car1 }
+        }
+        set_technology = { armored_car1 = 1 popup = no }
+    }
+    else = {
+        add_tech_bonus = {
+            bonus = 1
+            uses = 1
+            category = cat_armored_cars
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Mass Infantry Template 0"
+        role = infantry
+        regiments = {
+            armored_car = { x = 0 y = 0 }
+            armored_car = { x = 0 y = 1 }
+            armored_car = { x = 0 y = 2 }
+            armored_car = { x = 0 y = 3 }
+            armored_car = { x = 1 y = 0 }
+            armored_car = { x = 1 y = 1 }
+            armored_car = { x = 1 y = 2 }
+            armored_car = { x = 1 y = 3 }
+            armored_car = { x = 2 y = 0 }
+            armored_car = { x = 2 y = 1 }
+            mot_anti_air_brigade = { x = 3 y = 0 }
+            mot_anti_air_brigade = { x = 3 y = 1 }
+            armored_car = { x = 4 y = 0 }
+        }
+        support = {
+            armored_car_recon = { x = 0 y = 0 }
+            logistics_company = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+        }
+    }
+}
+
+funny_challenge_mode_use_elephants_upgrade_template_effect = {
+    division_template = {
+        name = "Challenge Mode Mass Infantry Template 1"
+        role = infantry
+        regiments = {
+            elephantry = { x = 0 y = 0 }
+            elephantry = { x = 0 y = 1 }
+            elephantry = { x = 0 y = 2 }
+            elephantry = { x = 0 y = 3 }
+            elephantry = { x = 1 y = 0 }
+            elephantry = { x = 1 y = 1 }
+            elephantry = { x = 1 y = 2 }
+            elephantry = { x = 1 y = 3 }
+            elephantry = { x = 2 y = 0 }
+            elephantry = { x = 2 y = 1 }
+            elephantry = { x = 2 y = 2 }
+            elephantry = { x = 2 y = 3 }
+            mot_anti_air_brigade = { x = 3 y = 0 }
+            mot_anti_air_brigade = { x = 3 y = 1 }
+            mot_anti_air_brigade = { x = 3 y = 2 }
+            elephantry = { x = 4 y = 0 }
+            elephantry = { x = 4 y = 1 }
+            elephantry = { x = 4 y = 2 }
+            elephantry = { x = 4 y = 3 }
+        }
+        support = {
+            assault_battalion = { x = 0 y = 0 }
+            sturmtruppe_battalion = { x = 0 y = 1 }
+            rangers_support = { x = 0 y = 2 }
+            logistics_company = { x = 0 y = 3 }
+            field_hospital = { x = 0 y = 4 }
+        }
+    }
+}
+
+funny_challenge_mode_use_armored_car_upgrade_template_effect = {
+    division_template = {
+        name = "Challenge Mode Mass Infantry Template 1"
+        role = infantry
+        regiments = {
+            armored_car = { x = 0 y = 0 }
+            armored_car = { x = 0 y = 1 }
+            armored_car = { x = 0 y = 2 }
+            armored_car = { x = 0 y = 3 }
+            armored_car = { x = 1 y = 0 }
+            armored_car = { x = 1 y = 1 }
+            armored_car = { x = 1 y = 2 }
+            armored_car = { x = 1 y = 3 }
+            armored_car = { x = 2 y = 0 }
+            armored_car = { x = 2 y = 1 }
+            armored_car = { x = 2 y = 2 }
+            armored_car = { x = 2 y = 3 }
+            mot_anti_air_brigade = { x = 3 y = 0 }
+            mot_anti_air_brigade = { x = 3 y = 1 }
+            mot_anti_air_brigade = { x = 3 y = 2 }
+            armored_car = { x = 4 y = 0 }
+            armored_car = { x = 4 y = 1 }
+            armored_car = { x = 4 y = 2 }
+            armored_car = { x = 4 y = 3 }
+        }
+        support = {
+            armored_engineer = { x = 0 y = 0 }
+            medium_flame_tank = { x = 0 y = 1 }
+            armored_car_recon = { x = 0 y = 2 }
+            logistics_company = { x = 0 y = 3 }
+            field_hospital = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_infantry_tank_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_infantry_tank
+    set_country_flag = challenge_mode_ai_will_research_heavy_tank
+    challenge_mode_get_infantry_tank_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_infantry_tank_equipment_1933 = yes
+    }
+}
+
+challenge_mode_fast_tank_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_fast_tank
+    challenge_mode_get_fast_tank_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_fast_tank_equipment_1933 = yes
+    }
+}
+
+challenge_mode_howitzer_tank_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_howitzer_tank
+    challenge_mode_get_howitzer_tank_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_howitzer_tank_equipment_1933 = yes
+    }
+}
+
+challenge_mode_assault_guns_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_assault_guns
+    challenge_mode_get_assault_guns_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_assault_guns_equipment_1933 = yes
+    }
+}
+
+challenge_mode_heavy_tank_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_heavy_tank
+    set_country_flag = challenge_mode_ai_will_research_heavy_tank
+    challenge_mode_get_heavy_tank_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_heavy_tank_equipment_1933 = yes
+    }
+}
+
+challenge_mode_amphibious_medium_tank_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_amphibious_medium_tank
+    set_technology = { amphibious_drive = 1 }
+    add_ideas = challenge_mode_hide_for_land_cruiser_templates_idea
+    challenge_mode_get_amphibious_medium_tank_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_amphibious_medium_tank_equipment_1933 = yes
+    }
+}
+
+challenge_mode_amphibious_heavy_tank_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_amphibious_heavy_tank
+    set_country_flag = challenge_mode_ai_will_research_heavy_tank
+    set_technology = { amphibious_drive = 1 }
+    add_ideas = challenge_mode_hide_for_land_cruiser_templates_idea
+    challenge_mode_get_amphibious_heavy_tank_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_amphibious_heavy_tank_equipment_1933 = yes
+    }
+}
+
+challenge_mode_medium_tank_destroyer_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_medium_tank_destroyer
+    set_country_flag = challenge_mode_ai_will_research_signal_company
+    challenge_mode_get_medium_tank_destroyer_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_medium_tank_destroyer_equipment_1933 = yes
+    }
+}
+
+challenge_mode_heavy_tank_destroyer_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+    set_country_flag = challenge_mode_ai_will_research_heavy_tank
+    set_country_flag = challenge_mode_ai_will_research_signal_company
+    challenge_mode_get_heavy_tank_destroyer_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_heavy_tank_destroyer_equipment_1933 = yes
+    }
+}
+
+challenge_mode_medium_tank_sp_artillary_destroyer_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+    set_country_flag = challenge_mode_ai_will_research_signal_company
+    challenge_mode_get_medium_tank_sp_artillary_destroyer_template_base = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+            has_tech = gwtank_chassis
+        }
+        challenge_mode_get_medium_tank_sp_artillary_destroyer_equipment_1933 = yes
+    }
+}
+
+challenge_mode_garrison_template_and_equipment = {
+    challenge_mode_get_garrison_template = yes
+    if = {
+        limit = {
+            has_dlc = "No Step Back"
+        }
+        challenge_mode_get_garrison_equipment_1933_or_1934 = yes
+    }
+}
+
+challenge_mode_get_infantry_tank_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            heavy_armor = { x = 2 y = 0 }
+            medium_armor = { x = 2 y = 1 }
+            medium_armor = { x = 2 y = 2 }
+            medium_armor = { x = 2 y = 3 }
+            medium_armor = { x = 3 y = 0 }
+            medium_armor = { x = 3 y = 1 }
+            medium_armor = { x = 3 y = 2 }
+            medium_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_infantry_tank_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            heavy_armor = { x = 2 y = 0 }
+            medium_armor = { x = 2 y = 1 }
+            medium_armor = { x = 2 y = 2 }
+            medium_armor = { x = 2 y = 3 }
+            medium_armor = { x = 3 y = 0 }
+            medium_armor = { x = 3 y = 1 }
+            medium_armor = { x = 3 y = 2 }
+            medium_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_infantry_tank_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Medium Tank 1933"
+        type = medium_tank_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_medium_three_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = empty
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_hmg
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_fast_tank_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            motorized = { x = 0 y = 0 }
+            motorized = { x = 0 y = 1 }
+            motorized = { x = 0 y = 2 }
+            motorized = { x = 0 y = 3 }
+            motorized = { x = 1 y = 0 }
+            motorized = { x = 1 y = 1 }
+            motorized = { x = 1 y = 2 }
+            motorized = { x = 1 y = 3 }
+            medium_armor = { x = 2 y = 0 }
+            medium_armor = { x = 2 y = 1 }
+            medium_armor = { x = 2 y = 2 }
+            medium_armor = { x = 2 y = 3 }
+            medium_armor = { x = 3 y = 0 }
+            medium_armor = { x = 3 y = 1 }
+            medium_armor = { x = 3 y = 2 }
+            medium_armor = { x = 3 y = 3 }
+            mot_anti_air_brigade = { x = 4 y = 0 }
+            mot_anti_air_brigade = { x = 4 y = 1 }
+            mot_anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 0"
+        priority = 2
+        regiments = {
+            motorized = { x = 0 y = 0 }
+            motorized = { x = 0 y = 1 }
+            motorized = { x = 0 y = 2 }
+            motorized = { x = 0 y = 3 }
+            motorized = { x = 1 y = 0 }
+            motorized = { x = 1 y = 1 }
+            motorized = { x = 1 y = 2 }
+            motorized = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            mot_anti_air_brigade = { x = 4 y = 0 }
+            mot_anti_air_brigade = { x = 4 y = 1 }
+            mot_anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_fast_tank_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            motorized = { x = 0 y = 0 }
+            motorized = { x = 0 y = 1 }
+            motorized = { x = 0 y = 2 }
+            motorized = { x = 0 y = 3 }
+            motorized = { x = 1 y = 0 }
+            motorized = { x = 1 y = 1 }
+            motorized = { x = 1 y = 2 }
+            motorized = { x = 1 y = 3 }
+            medium_armor = { x = 2 y = 0 }
+            medium_armor = { x = 2 y = 1 }
+            medium_armor = { x = 2 y = 2 }
+            medium_armor = { x = 2 y = 3 }
+            medium_armor = { x = 3 y = 0 }
+            medium_armor = { x = 3 y = 1 }
+            medium_armor = { x = 3 y = 2 }
+            medium_armor = { x = 3 y = 3 }
+            mot_anti_air_brigade = { x = 4 y = 0 }
+            mot_anti_air_brigade = { x = 4 y = 1 }
+            mot_anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 1"
+        priority = 2
+        regiments = {
+            motorized = { x = 0 y = 0 }
+            motorized = { x = 0 y = 1 }
+            motorized = { x = 0 y = 2 }
+            motorized = { x = 0 y = 3 }
+            motorized = { x = 1 y = 0 }
+            motorized = { x = 1 y = 1 }
+            motorized = { x = 1 y = 2 }
+            motorized = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            mot_anti_air_brigade = { x = 4 y = 0 }
+            mot_anti_air_brigade = { x = 4 y = 1 }
+            mot_anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_fast_tank_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Medium Tank 1933"
+        type = medium_tank_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_medium_three_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = empty
+            special_type_slot_2 = wet_ammo_storage
+			special_type_slot_3 = armor_skirts
+			special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 4
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_howitzer_tank_template_base = {
+    challenge_mode_get_fast_tank_template_base = yes        #same as fast tank
+}
+
+challenge_mode_get_howitzer_tank_template_upgrade = {
+    challenge_mode_get_fast_tank_template_upgrade = yes        #same as fast tank
+}
+
+challenge_mode_get_howitzer_tank_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Medium Tank 1933"
+        type = medium_tank_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_medium_two_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = additional_machine_guns
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_assault_guns_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_sp_artillery_brigade = { x = 2 y = 0 }
+            medium_sp_artillery_brigade = { x = 2 y = 1 }
+            medium_sp_artillery_brigade = { x = 2 y = 2 }
+            medium_sp_artillery_brigade = { x = 2 y = 3 }
+            medium_sp_artillery_brigade = { x = 3 y = 0 }
+            medium_sp_artillery_brigade = { x = 3 y = 1 }
+            medium_sp_artillery_brigade = { x = 3 y = 2 }
+            medium_sp_artillery_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_assault_guns_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_sp_artillery_brigade = { x = 2 y = 0 }
+            medium_sp_artillery_brigade = { x = 2 y = 1 }
+            medium_sp_artillery_brigade = { x = 2 y = 2 }
+            medium_sp_artillery_brigade = { x = 2 y = 3 }
+            medium_sp_artillery_brigade = { x = 3 y = 0 }
+            medium_sp_artillery_brigade = { x = 3 y = 1 }
+            medium_sp_artillery_brigade = { x = 3 y = 2 }
+            medium_sp_artillery_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 1"
+        priority = 2
+        regiments = {
+            motorized = { x = 0 y = 0 }
+            motorized = { x = 0 y = 1 }
+            motorized = { x = 0 y = 2 }
+            motorized = { x = 0 y = 3 }
+            motorized = { x = 1 y = 0 }
+            motorized = { x = 1 y = 1 }
+            motorized = { x = 1 y = 2 }
+            motorized = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_assault_guns_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Medium SP Artillery 1933"
+        type = medium_tank_artillery_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_medium_two_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = additional_machine_guns
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            heavy_armor = { x = 2 y = 0 }
+            heavy_armor = { x = 2 y = 1 }
+            heavy_armor = { x = 2 y = 2 }
+            heavy_armor = { x = 2 y = 3 }
+            heavy_armor = { x = 3 y = 0 }
+            heavy_armor = { x = 3 y = 1 }
+            heavy_armor = { x = 3 y = 2 }
+            heavy_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            heavy_armor = { x = 2 y = 0 }
+            heavy_armor = { x = 2 y = 1 }
+            heavy_armor = { x = 2 y = 2 }
+            heavy_armor = { x = 2 y = 3 }
+            heavy_armor = { x = 3 y = 0 }
+            heavy_armor = { x = 3 y = 1 }
+            heavy_armor = { x = 3 y = 2 }
+            heavy_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 1"
+        priority = 2
+        regiments = {
+            motorized = { x = 0 y = 0 }
+            motorized = { x = 0 y = 1 }
+            motorized = { x = 0 y = 2 }
+            motorized = { x = 0 y = 3 }
+            motorized = { x = 1 y = 0 }
+            motorized = { x = 1 y = 1 }
+            motorized = { x = 1 y = 2 }
+            motorized = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Heavy Tank 1933"
+        type = heavy_tank_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_heavy_two_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = empty
+            special_type_slot_2 = empty
+            special_type_slot_3 = empty
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_amphibious_medium_tank_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            amphibious_medium_armor = { x = 2 y = 0 }
+            amphibious_medium_armor = { x = 2 y = 1 }
+            amphibious_medium_armor = { x = 2 y = 2 }
+            amphibious_medium_armor = { x = 2 y = 3 }
+            amphibious_medium_armor = { x = 3 y = 0 }
+            amphibious_medium_armor = { x = 3 y = 1 }
+            amphibious_medium_armor = { x = 3 y = 2 }
+            amphibious_medium_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_amphibious_medium_tank_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            amphibious_medium_armor = { x = 2 y = 0 }
+            amphibious_medium_armor = { x = 2 y = 1 }
+            amphibious_medium_armor = { x = 2 y = 2 }
+            amphibious_medium_armor = { x = 2 y = 3 }
+            amphibious_medium_armor = { x = 3 y = 0 }
+            amphibious_medium_armor = { x = 3 y = 1 }
+            amphibious_medium_armor = { x = 3 y = 2 }
+            amphibious_medium_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_amphibious_medium_tank_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Medium Tank Amphibious 1933"
+        type = medium_tank_amphibious_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_medium_three_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_riveted_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = amphibious_drive
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_hmg
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+challenge_mode_get_amphibious_heavy_tank_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            amphibious_heavy_armor = { x = 2 y = 0 }
+            amphibious_heavy_armor = { x = 2 y = 1 }
+            amphibious_heavy_armor = { x = 2 y = 2 }
+            amphibious_heavy_armor = { x = 2 y = 3 }
+            amphibious_heavy_armor = { x = 3 y = 0 }
+            amphibious_heavy_armor = { x = 3 y = 1 }
+            amphibious_heavy_armor = { x = 3 y = 2 }
+            amphibious_heavy_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_amphibious_heavy_tank_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            amphibious_heavy_armor = { x = 2 y = 0 }
+            amphibious_heavy_armor = { x = 2 y = 1 }
+            amphibious_heavy_armor = { x = 2 y = 2 }
+            amphibious_heavy_armor = { x = 2 y = 3 }
+            amphibious_heavy_armor = { x = 3 y = 0 }
+            amphibious_heavy_armor = { x = 3 y = 1 }
+            amphibious_heavy_armor = { x = 3 y = 2 }
+            amphibious_heavy_armor = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+    division_template = {
+        name = "Challenge Mode Tank Destroyer Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_amphibious_heavy_tank_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Heavy Tank Amphibious 1933"
+        type = heavy_tank_amphibious_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_heavy_two_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_riveted_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_hmg
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = wet_ammo_storage
+            special_type_slot_4 = amphibious_drive
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_medium_tank_destroyer_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_medium_tank_destroyer_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_tank_destroyer_brigade = { x = 2 y = 0 }
+            medium_tank_destroyer_brigade = { x = 2 y = 1 }
+            medium_tank_destroyer_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            armored_signal = { x = 0 y = 2 }
+            assault_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_medium_tank_destroyer_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Medium Tank Destroyer 1933"
+        type = medium_tank_destroyer_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_high_velocity_cannon
+            turret_type_slot = tank_medium_three_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_riveted_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = empty
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_hmg
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_destroyer_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 0 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 3 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 0 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_destroyer_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 0 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 3 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 0 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            armored_signal = { x = 0 y = 2 }
+            assault_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_destroyer_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Heavy Tank Destroyer 1933"
+        type = heavy_tank_destroyer_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_high_velocity_cannon
+            turret_type_slot = tank_heavy_two_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_riveted_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = secondary_turret_hmg
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_hmg
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 4
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_get_medium_tank_sp_artillary_destroyer_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_sp_artillery_brigade = { x = 2 y = 0 }
+            medium_sp_artillery_brigade = { x = 2 y = 1 }
+            medium_sp_artillery_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+    }
+}
+
+challenge_mode_get_medium_tank_sp_artillary_destroyer_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            medium_sp_artillery_brigade = { x = 2 y = 0 }
+            medium_sp_artillery_brigade = { x = 2 y = 1 }
+            medium_sp_artillery_brigade = { x = 2 y = 2 }
+            medium_tank_destroyer_brigade = { x = 2 y = 3 }
+            medium_tank_destroyer_brigade = { x = 3 y = 0 }
+            medium_tank_destroyer_brigade = { x = 3 y = 1 }
+            medium_tank_destroyer_brigade = { x = 3 y = 2 }
+            medium_tank_destroyer_brigade = { x = 3 y = 3 }
+            anti_air_brigade = { x = 4 y = 0 }
+            anti_air_brigade = { x = 4 y = 1 }
+            anti_air_brigade = { x = 4 y = 2 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            armored_signal = { x = 0 y = 2 }
+            assault_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_medium_tank_sp_artillary_destroyer_equipment_1933 = {
+    create_equipment_variant = {
+        name = "Medium SP Artillery 1933"
+        type = medium_tank_artillery_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_close_support_gun
+            turret_type_slot = tank_medium_two_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = additional_machine_guns
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+    create_equipment_variant = {
+        name = "Medium Tank Destroyer 1933"
+        type = medium_tank_destroyer_chassis_0
+        parent_version = 0
+        modules = {
+            main_armament_slot = tank_high_velocity_cannon
+            turret_type_slot = tank_medium_three_man_tank_turret
+            suspension_type_slot = tank_christie_suspension
+            armor_type_slot = tank_riveted_armor
+            engine_type_slot = tank_diesel_engine
+            special_type_slot_1 = empty
+            special_type_slot_2 = secondary_turret_hmg
+            special_type_slot_3 = secondary_turret_hmg
+            special_type_slot_4 = empty
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 0
+            tank_nsb_armor_upgrade = 0
+        }
+    }
+}
+
+challenge_mode_heavy_tank_sp_artillary_destroyer_template_and_equipment = {
+    set_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+    set_country_flag = challenge_mode_ai_will_research_heavy_tank
+    challenge_mode_get_heavy_tank_sp_artillary_destroyer_template_base = yes
+    challenge_mode_get_heavy_tank_sp_artillary_destroyer_equipment_1936 = yes
+    add_ideas = challenge_mode_hide_for_land_cruiser_templates_idea
+}
+
+challenge_mode_get_heavy_tank_sp_artillary_destroyer_template_base = {
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        regiments = {
+            mountaineers = { x = 0 y = 0 }
+            mountaineers = { x = 0 y = 1 }
+            mountaineers = { x = 0 y = 2 }
+            mountaineers = { x = 0 y = 3 }
+            mountaineers = { x = 1 y = 0 }
+            mountaineers = { x = 1 y = 1 }
+            mountaineers = { x = 1 y = 2 }
+            mountaineers = { x = 1 y = 3 }
+            heavy_sp_artillery_brigade = { x = 2 y = 0 }
+            heavy_sp_artillery_brigade = { x = 2 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 3 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 0 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 3 }
+            heavy_sp_anti_air_brigade = { x = 4 y = 0 }
+            heavy_sp_anti_air_brigade = { x = 4 y = 1 }
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_sp_artillary_destroyer_template_upgrade = {
+    division_template = {
+        name = "Challenge Mode Template 1"
+        priority = 2
+        regiments = {
+            mountaineers = { x = 0 y = 0 }
+            mountaineers = { x = 0 y = 1 }
+            mountaineers = { x = 0 y = 2 }
+            mountaineers = { x = 0 y = 3 }
+            mountaineers = { x = 1 y = 0 }
+            mountaineers = { x = 1 y = 1 }
+            mountaineers = { x = 1 y = 2 }
+            mountaineers = { x = 1 y = 3 }
+            heavy_sp_artillery_brigade = { x = 2 y = 0 }
+            heavy_sp_artillery_brigade = { x = 2 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 2 y = 3 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 0 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 1 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 2 }
+            heavy_tank_destroyer_brigade = { x = 3 y = 3 }
+            heavy_sp_anti_air_brigade = { x = 4 y = 0 }
+            heavy_sp_anti_air_brigade = { x = 4 y = 1 }
+        }
+        support = {
+            logistics_company = { x = 0 y = 0 }
+            light_tank_recon = { x = 0 y = 1 }
+            field_hospital = { x = 0 y = 2 }
+            armored_engineer = { x = 0 y = 3 }
+            medium_flame_tank = { x = 0 y = 4 }
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_sp_artillary_destroyer_equipment_1936 = {
+    create_equipment_variant = {
+        name = "Heavy SP Artillery 1936"
+        type = heavy_tank_artillery_chassis_1
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_medium_howitzer
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_1
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 10
+            tank_nsb_armor_upgrade = 10
+        }
+    }
+    create_equipment_variant = {
+        name = "Heavy Tank Destroyer 1936"
+        type = heavy_tank_destroyer_chassis_1
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_heavy_cannon
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_1
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 10
+            tank_nsb_armor_upgrade = 10
+        }
+    }
+    create_equipment_variant = {
+        name = "Heavy Tank Anti Air 1936"
+        type = heavy_tank_aa_chassis_1
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_anti_air_cannon
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_1
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 10
+            tank_nsb_armor_upgrade = 10
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_sp_artillary_destroyer_equipment_1940 = {
+    create_equipment_variant = {
+        name = "Heavy SP Artillery 1940"
+        type = heavy_tank_artillery_chassis_2
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_medium_howitzer_2
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_2
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 15
+            tank_nsb_armor_upgrade = 15
+        }
+    }
+    create_equipment_variant = {
+        name = "Heavy Tank Destroyer 1940"
+        type = heavy_tank_destroyer_chassis_2
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_heavy_cannon_2
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_2
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 15
+            tank_nsb_armor_upgrade = 15
+        }
+    }
+    create_equipment_variant = {
+        name = "Heavy Tank Anti Air 1940"
+        type = heavy_tank_aa_chassis_2
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_anti_air_cannon_2
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_2
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 15
+            tank_nsb_armor_upgrade = 15
+        }
+    }
+}
+
+challenge_mode_get_heavy_tank_sp_artillary_destroyer_equipment_1943 = {
+    create_equipment_variant = {
+        name = "Heavy SP Artillery 1943"
+        type = heavy_tank_artillery_chassis_3
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_heavy_howitzer
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_3
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 20
+            tank_nsb_armor_upgrade = 20
+        }
+    }
+    create_equipment_variant = {
+        name = "Heavy Tank Destroyer 1943"
+        type = heavy_tank_destroyer_chassis_3
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_heavy_cannon_3
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_3
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 20
+            tank_nsb_armor_upgrade = 20
+        }
+    }
+    create_equipment_variant = {
+        name = "Heavy Tank Anti Air 1943"
+        type = heavy_tank_aa_chassis_3
+        allow_without_tech = yes
+        modules = {
+            main_armament_slot = tank_anti_air_cannon_3
+            turret_type_slot = tank_heavy_three_man_tank_turret
+            suspension_type_slot = tank_torsion_bar_suspension
+            armor_type_slot = tank_welded_armor
+            engine_type_slot = tank_gasoline_engine
+            special_type_slot_1 = secondary_turret_small_cannon
+            special_type_slot_2 = secondary_turret_small_cannon
+            special_type_slot_3 = secondary_turret_small_cannon
+            special_type_slot_4 = tank_radio_3
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 20
+            tank_nsb_armor_upgrade = 20
+        }
+    }
+}
+
+challenge_mode_get_tech_bonus = {
+    if = {
+        limit = { NOT = { is_special_project_being_researched = sp:sp_land_flamethrower_tank } }
+        sp:sp_land_flamethrower_tank = { add_project_progress_ratio = 1 }			
+    }
+    if = {
+        limit = { NOT = { is_special_project_being_researched = sp:sp_land_military_engineering_vehicles } }
+        sp:sp_land_military_engineering_vehicles = { add_project_progress_ratio = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = sp_armored_engineer_tech } }
+        set_technology = { sp_armored_engineer_tech = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = tech_logistics_company } }
+        set_technology = { tech_logistics_company = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = tech_field_hospital } }
+        set_technology = { tech_field_hospital = 1 }
+    }
+}
+
+challenge_mode_effect_twilight_of_the_gods = {
+    set_country_flag = challenge_mode_tank_type_land_cruiser
+    add_ideas = challenge_mode_hide_for_land_cruiser_templates_idea
+    division_template = {
+        name = "Challenge Mode Template 0"
+        priority = 2
+        template_counter = 47
+        regiments = {
+            marine = { x = 0 y = 0 }
+            marine = { x = 0 y = 1 }
+            marine = { x = 0 y = 2 }
+            marine = { x = 1 y = 0 }
+            marine = { x = 1 y = 1 }
+            marine = { x = 1 y = 2 }
+            mountaineers = { x = 2 y = 0 }
+            mountaineers = { x = 2 y = 1 }
+            mountaineers = { x = 2 y = 2 }
+            mountaineers = { x = 3 y = 0 }
+            mountaineers = { x = 3 y = 1 }
+            mountaineers = { x = 3 y = 2 }
+        }
+    }
+}
+
+challenge_mode_effect_twilight_of_the_gods_later = {
+    if = {
+        limit = { NOT = { has_global_flag = challenge_mode_ai_enable_land_cruiser } }
+        set_global_flag = challenge_mode_ai_enable_land_cruiser
+    }
+    set_country_flag = challenge_mode_tank_type_land_cruiser_later
+    add_ideas = challenge_mode_equipment_bonus_for_land_cruiser_idea
+    #swap_ideas = {
+	#	remove_idea = challenge_mode_twilight_of_the_gods_idea_1
+	#	add_idea = challenge_mode_twilight_of_the_gods_idea_2
+	#}
+    if = {
+        limit = { has_dlc = "Arms Against Tyranny" }
+        set_country_flag = challenge_mode_ai_can_use_land_cruiser_mio
+    }
+    else = {
+        if = {
+            limit = { has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier } }
+            set_variable = { global.challenge_mode_ai_buff_local_resources_factor = 1.5 }
+            set_variable = { global.challenge_mode_ai_buff_resource_trade_cost_bonus_per_factory = 12 }
+        }
+        else = {
+            swap_ideas = {
+                remove_idea = challenge_mode_twilight_of_the_gods_idea_1
+                add_idea = challenge_mode_twilight_of_the_gods_idea_2
+            }
+        }
+    }
+    ################
+    ## technology ##
+    ################
+    if = {
+        limit = { NOT = { is_special_project_completed = sp:sp_land_military_engineering_vehicles } }
+        complete_special_project = sp:sp_land_military_engineering_vehicles
+    }
+    if = {
+        limit = { NOT = { is_special_project_completed = sp:sp_air_helicopter } }
+        complete_special_project = sp:sp_air_helicopter
+    }
+    if = {
+        limit = { NOT = { is_special_project_completed = sp:sp_air_radar } }
+        complete_special_project = sp:sp_air_radar
+    }
+    if = {
+        limit = { NOT = { is_special_project_completed = sp:sp_land_land_cruiser } }
+        complete_special_project = sp:sp_land_land_cruiser
+    }
+    if = {
+        limit = { NOT = { is_special_project_completed = sp:sp_land_self_propelled_super_heavy_howitzer } }
+        complete_special_project = sp:sp_land_self_propelled_super_heavy_howitzer
+    }
+    if = {
+        limit = { NOT = { has_tech = interwar_antiair } }
+        set_technology = { interwar_antiair = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = sp_helicopter_med_evac_tech } }
+        set_technology = { sp_helicopter_med_evac_tech = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = sp_helicopter_transport_pods_tech } }
+        set_technology = { sp_helicopter_transport_pods_tech = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = sp_armored_maintenance_tech } }
+        set_technology = { sp_armored_maintenance_tech = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = sp_armored_maintenance_tech } }
+        set_technology = { sp_armored_maintenance_tech = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = tech_mountaineers } }
+        set_technology = { tech_mountaineers = 1 }
+    }
+    if = {
+        limit = { NOT = { has_tech = marines } }
+        set_technology = { marines = 1 }
+    }
+    ###############
+    ## equipment ##
+    ###############
+    create_equipment_variant = {
+        name = "Land Cruiser"
+        type = land_cruiser_chassis_1
+        parent_version = 0
+        modules = {
+            lc_main_armament_slot = lc_heavy_naval_guns
+            lc_secondary_armament_slot = lc_super_heavy_howitzer
+            lc_special_features_slot_1 = lc_wet_ammunition_storage
+			lc_special_features_slot_2 = lc_helipad
+			lc_special_features_slot_3 = lc_radar
+			lc_additional_armament_slot_1 = lc_high_velocity_cannon_turret
+			lc_additional_armament_slot_2 = lc_light_anti_air_battery
+			lc_additional_armament_slot_3 = lc_light_anti_air_battery
+			lc_additional_armament_slot_4 = lc_light_anti_air_battery
+        }
+        upgrades = {
+            tank_nsb_engine_upgrade = 4
+            tank_nsb_armor_upgrade = 4
+        }
+    }
+    ##############
+    ## template ##
+    ##############
+    division_template = {
+        name = "Challenge Mode Template 1"
+        template_counter = 47
+        priority = 2
+        regiments = {
+            marine = { x = 0 y = 0 }
+            marine = { x = 0 y = 1 }
+            marine = { x = 0 y = 2 }
+            marine = { x = 1 y = 0 }
+            marine = { x = 1 y = 1 }
+            marine = { x = 1 y = 2 }
+            mountaineers = { x = 2 y = 0 }
+            mountaineers = { x = 2 y = 1 }
+            mountaineers = { x = 2 y = 2 }
+            mountaineers = { x = 3 y = 0 }
+            mountaineers = { x = 3 y = 1 }
+            mountaineers = { x = 3 y = 2 }
+        }
+        support = {
+            helicopter_transport = { x = 0 y = 0 }
+            helicopter_field_hospital = { x = 0 y = 1 }
+            armored_maintenance = { x = 0 y = 2 }
+            land_cruiser = { x = 0 y = 3 }
+            self_propelled_super_heavy_artillery = { x = 0 y = 4 }
+        }
+    }
+    add_units_to_division_template = {
+        template_name = "Challenge Mode Template 0"
+        support = {
+            helicopter_transport = 0
+            helicopter_field_hospital = 0
+            armored_maintenance = 0
+            land_cruiser = 0
+            self_propelled_super_heavy_artillery = 0
+        }
+    }
+}
+
+challenge_mode_get_garrison_template = {
+    division_template = {
+        name = "Challenge Mode Garrison Template"
+        template_counter = 7
+        priority = 1
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            light_tank_destroyer_brigade = { x = 2 y = 0 }
+            light_tank_destroyer_brigade = { x = 2 y = 1 }
+            light_tank_destroyer_brigade = { x = 2 y = 2 }
+            light_tank_destroyer_brigade = { x = 2 y = 3 }
+            light_tank_destroyer_brigade = { x = 3 y = 0 }
+            light_tank_destroyer_brigade = { x = 3 y = 1 }
+            light_tank_destroyer_brigade = { x = 3 y = 2 }
+            light_tank_destroyer_brigade = { x = 3 y = 3 }
+        }
+    }
+}
+
+challenge_mode_get_garrison_equipment_1933_or_1934 = {
+    if = {
+        limit = { has_tech = basic_light_tank_chassis }
+        create_equipment_variant = {
+            name = "Light Tank Destroyer Chassis 1934"
+            type = light_tank_destroyer_chassis_1
+            parent_version = 0
+            modules = {
+                main_armament_slot = tank_high_velocity_cannon
+                turret_type_slot = tank_light_fixed_superstructure_turret
+                suspension_type_slot = tank_wheeled_suspension
+                armor_type_slot = tank_riveted_armor
+                engine_type_slot = tank_diesel_engine
+                special_type_slot_1 = additional_machine_guns
+                special_type_slot_2 = secondary_turret_small_cannon
+                special_type_slot_3 = squeezebore_adaptor
+                special_type_slot_4 = additional_machine_guns
+            }
+            upgrades = {
+                tank_nsb_engine_upgrade = 0
+                tank_nsb_armor_upgrade = 0
+            }
+        }
+    }
+    else_if = {
+        limit = { has_tech = gwtank_chassis }
+        create_equipment_variant = {
+            name = "Light Tank Destroyer Chassis 1933"
+            type = light_tank_destroyer_chassis_0
+            parent_version = 0
+            modules = {
+                main_armament_slot = tank_high_velocity_cannon
+                turret_type_slot = tank_light_fixed_superstructure_turret
+                suspension_type_slot = tank_wheeled_suspension
+                armor_type_slot = tank_riveted_armor
+                engine_type_slot = tank_diesel_engine
+                special_type_slot_1 = additional_machine_guns
+                special_type_slot_2 = secondary_turret_small_cannon
+                special_type_slot_3 = squeezebore_adaptor
+                special_type_slot_4 = additional_machine_guns
+            }
+            upgrades = {
+                tank_nsb_engine_upgrade = 0
+                tank_nsb_armor_upgrade = 0
+            }
+        }
+    }
+}
+
+challenge_mode_calculate_player_get_resources_by_bug_fix = {
+    if = {
+        limit = { has_country_flag = challenge_mode_player_get_aluminium_resources_bug_fix_flag }
+        set_temp_variable = {
+            var = country_has_num_of_civilian_factories
+            value = num_of_civilian_factories
+        }
+        multiply_temp_variable = { country_has_num_of_civilian_factories = 2 }
+        set_variable = {
+            challenge_mode_player_get_resources_aluminium = country_has_num_of_civilian_factories
+        }
+    }
+    if = {
+        limit = { has_country_flag = challenge_mode_player_get_tungsten_resources_bug_fix_flag }
+        set_temp_variable = {
+            var = country_has_num_of_civilian_factories
+            value = num_of_civilian_factories
+        }
+        multiply_temp_variable = { country_has_num_of_civilian_factories = 1 }
+        set_variable = {
+            challenge_mode_player_get_resources_tungsten = country_has_num_of_civilian_factories
+        }
+    }
+    if = {
+        limit = { has_country_flag = challenge_mode_player_get_chromium_resources_bug_fix_flag }
+        set_temp_variable = {
+            var = country_has_num_of_civilian_factories
+            value = num_of_civilian_factories
+        }
+        multiply_temp_variable = { country_has_num_of_civilian_factories = 1 }
+        set_variable = {
+            challenge_mode_player_get_resources_chromium = country_has_num_of_civilian_factories
+        }
+    }
+    if = {
+        limit = { has_country_flag = challenge_mode_player_get_steel_resources_bug_fix_flag }
+        set_temp_variable = {
+            var = country_has_num_of_civilian_factories
+            value = num_of_civilian_factories
+        }
+        multiply_temp_variable = { country_has_num_of_civilian_factories = 3 }
+        set_variable = {
+            challenge_mode_player_get_resources_steel = country_has_num_of_civilian_factories
+        }
+    }
+    if = {
+        limit = { has_country_flag = challenge_mode_player_get_coal_resources_bug_fix_flag }
+        set_temp_variable = {
+            var = country_has_num_of_civilian_factories
+            value = num_of_civilian_factories
+        }
+        multiply_temp_variable = { country_has_num_of_civilian_factories = 1 }
+        set_variable = {
+            challenge_mode_player_get_resources_coal = country_has_num_of_civilian_factories
+        }
+    }
+}
+
+calculate_challenge_mode_ai_desperate_defense_buff = {
+    set_temp_variable = {
+        var = temp
+        value = surrender_progress
+    }
+    multiply_temp_variable = { temp = 0.2 }         #0.2
+    set_variable = {
+        challenge_mode_ai_desperate_defense_land_reinforce_rate = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_land_reinforce_rate min = 0.03 max = 0.15 }
+    multiply_temp_variable = { temp = 2.5 }         #0.5
+    set_variable = {
+        challenge_mode_ai_desperate_defense_army_core_attack_factor = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_army_core_attack_factor min = 0.1 max = 0.25 }
+    set_variable = {
+        challenge_mode_ai_desperate_defense_army_core_defence_factor = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_army_core_defence_factor min = 0.1 max = 0.25 }
+    set_variable = {
+        challenge_mode_ai_desperate_defense_supply_node_range = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_supply_node_range min = 0.1 max = 0.5 }
+    multiply_temp_variable = { temp = -2 }          #-1
+    set_variable = {
+        challenge_mode_ai_desperate_defense_supply_combat_penalties_on_core_factor = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_supply_combat_penalties_on_core_factor min = -1 max = -0.15 }
+    multiply_temp_variable = { temp = -1 }          #1
+    set_variable = {
+        challenge_mode_ai_desperate_defense_industrial_capacity_factory = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_industrial_capacity_factory min = 0.2 max = 1 }
+    set_variable = {
+        challenge_mode_ai_desperate_defense_equipment_capture_factor = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_equipment_capture_factor min = 0.2 max = 1 }
+    set_variable = {
+        challenge_mode_ai_desperate_defense_industrial_capacity_dockyard = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_industrial_capacity_dockyard min = 0.2 max = 1 }
+    set_variable = {
+        challenge_mode_ai_desperate_defense_out_of_power_impact = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_out_of_power_impact min = 0.2 max = 1 }
+    multiply_temp_variable = { temp = 1.5 }         #1.5
+    set_variable = {
+        challenge_mode_ai_desperate_defense_production_factory_efficiency_gain_factor = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_production_factory_efficiency_gain_factor min = 0.2 max = 1.5 }
+    multiply_temp_variable = { temp = 2 }           #3
+    set_variable = {
+        challenge_mode_ai_desperate_defense_mobilization_speed = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_mobilization_speed min = 0.5 max = 3 }
+    set_variable = {
+        challenge_mode_ai_desperate_defense_last_stand_mastery_gain_factor = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_last_stand_mastery_gain_factor min = 0.5 max = 3 }
+    multiply_temp_variable = { temp = -40 }           #-120
+    set_variable = {
+        challenge_mode_ai_desperate_defense_training_time_army = temp
+    }
+    clamp_variable = { var = challenge_mode_ai_desperate_defense_training_time_army min = -80 max = -30 }
+    set_variable = {
+        challenge_mode_ai_desperate_defense_military_factory_donations = num_of_military_factories
+    }
+    multiply_variable = { challenge_mode_ai_desperate_defense_military_factory_donations = surrender_progress }
+    multiply_variable = { challenge_mode_ai_desperate_defense_military_factory_donations = 0.5 }
+    round_variable = challenge_mode_ai_desperate_defense_military_factory_donations
+    #if = {
+    #    limit = { check_variable = { modifier@training_time_army_factor < -1 } }
+    #    set_variable = {
+    #        challenge_mode_ai_desperate_defense_training_time_army_factor = 0
+    #    }
+    #}
+}
+
+challenge_mode_desperate_defense_get_free_division_effects = {
+    set_temp_variable = {
+        var = temp
+        value = num_divisions
+    }
+    if = { 
+        limit = { surrender_progress > 0.75 }
+        multiply_temp_variable = { temp = 0.10 }
+    }
+    else_if = { 
+        limit = { surrender_progress > 0.5 }
+        multiply_temp_variable = { temp = 0.075 }
+    }
+    else = { 
+        multiply_temp_variable = { temp = 0.05 }
+    }
+    round_temp_variable = temp
+    if = {
+        limit = {
+            OR = {
+                is_actual_major = yes
+                is_eligible_for_armor_production = yes
+            }
+        }
+        capital_scope = {
+            create_unit = {
+                division = "division_template = \"Challenge Mode Template 0\" start_experience_factor = 0.01 start_equipment_factor = 0.9"
+                owner = PREV 
+                count = temp
+            }
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_division_num = temp }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_armor_division_num = temp }
+    }
+    else = {
+        capital_scope = {
+            create_unit = {
+                division = "division_template = \"Challenge Mode Mass Infantry Template 0\" start_experience_factor = 0.01 start_equipment_factor = 0.9"
+                owner = PREV 
+                count = temp
+            }
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_division_num = temp }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_infantry_division_num = temp }
+    }
+}
+
+challenge_mode_desperate_defense_get_free_infantry_equipment_effects = {
+    if = {
+        limit = { has_equipment = { infantry_equipment < 500 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@infantry_equipment
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = infantry_equipment
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_infantry_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { support_equipment < 50 }}
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@support_equipment
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = support_equipment
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_support_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { artillery_equipment < 50 }}
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@artillery_equipment
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = artillery_equipment
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_artillery_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { anti_air_equipment < 50 }}
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@anti_air_equipment
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = anti_air_equipment
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_anti_air_equipment_num = temp }
+    }
+}
+
+challenge_mode_desperate_defense_get_free_tank_equipment_effects = {
+    if = {
+        limit = { has_equipment = { medium_tank_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@medium_tank_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = medium_tank_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { medium_tank_destroyer_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@medium_tank_destroyer_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = medium_tank_destroyer_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { medium_tank_amphibious_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@medium_tank_amphibious_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = medium_tank_amphibious_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { heavy_tank_amphibious_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@heavy_tank_amphibious_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = heavy_tank_amphibious_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { medium_tank_artillery_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@medium_tank_artillery_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = medium_tank_artillery_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { heavy_tank_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@heavy_tank_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = heavy_tank_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { heavy_tank_destroyer_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@heavy_tank_destroyer_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = heavy_tank_destroyer_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { heavy_tank_artillery_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@heavy_tank_artillery_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = heavy_tank_artillery_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = { has_equipment = { heavy_tank_aa_chassis < 1 } }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@heavy_tank_aa_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = heavy_tank_aa_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = {
+            OR = {
+                has_tech = main_battle_tank
+                has_tech = main_battle_tank_chassis
+            }
+            has_equipment = { modern_tank_chassis < 1 }
+        }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@modern_tank_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = modern_tank_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = {
+            OR = {
+                has_tech = main_battle_tank
+                has_tech = main_battle_tank_chassis
+            }
+            has_equipment = { modern_tank_artillery_chassis < 1 }
+        }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@modern_tank_artillery_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.10 }
+        }
+        else_if = { 
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.075 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.05 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = modern_tank_artillery_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+    if = {
+        limit = {
+            is_special_project_completed = sp:sp_land_land_cruiser
+            has_equipment = { land_cruiser_chassis < 1 }
+        }
+        set_temp_variable = {
+            var = temp
+            value = num_target_equipment_in_armies_k@land_cruiser_chassis
+        }
+        if = { 
+            limit = { surrender_progress > 0.75 }
+            multiply_temp_variable = { temp = 0.3 }
+        }
+        else_if = {
+            limit = { surrender_progress > 0.5 }
+            multiply_temp_variable = { temp = 0.2 }
+        }
+        else = { 
+            multiply_temp_variable = { temp = 0.1 }
+        }
+        multiply_temp_variable = { temp = 1000 }
+        round_temp_variable = temp
+        add_equipment_to_stockpile = {
+            type = land_cruiser_chassis
+            amount = temp
+        }
+        add_to_variable = { global.challenge_mode_ai_desperate_defense_free_tank_equipment_num = temp }
+    }
+}
+
+challenge_mode_get_inital_template = {
+    if = {
+        limit = { has_country_flag = challenge_mode_tank_type_infantry_tank }
+        challenge_mode_get_infantry_tank_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_fast_tank }
+        challenge_mode_get_fast_tank_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_howitzer_tank }
+        challenge_mode_get_howitzer_tank_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_assault_guns }
+        challenge_mode_get_assault_guns_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_heavy_tank }
+        challenge_mode_get_heavy_tank_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_amphibious_medium_tank }
+        challenge_mode_get_amphibious_medium_tank_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_amphibious_heavy_tank }
+        challenge_mode_get_amphibious_heavy_tank_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_medium_tank_destroyer }
+        challenge_mode_get_medium_tank_destroyer_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer }
+        challenge_mode_get_heavy_tank_destroyer_template_base = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer }
+        challenge_mode_get_medium_tank_sp_artillary_destroyer_template_base = yes
+    }
+}
+
+challenge_mode_get_upgrade_template = {
+    if = {
+        limit = { has_country_flag = challenge_mode_tank_type_infantry_tank }
+        challenge_mode_get_infantry_tank_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_fast_tank }
+        challenge_mode_get_fast_tank_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_howitzer_tank }
+        challenge_mode_get_howitzer_tank_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_assault_guns }
+        challenge_mode_get_assault_guns_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_heavy_tank }
+        challenge_mode_get_heavy_tank_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_amphibious_medium_tank }
+        challenge_mode_get_amphibious_medium_tank_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_amphibious_heavy_tank }
+        challenge_mode_get_amphibious_heavy_tank_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_medium_tank_destroyer }
+        challenge_mode_get_medium_tank_destroyer_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer }
+        challenge_mode_get_heavy_tank_destroyer_template_upgrade = yes
+    }
+    else_if = {
+        limit = { has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer }
+        challenge_mode_get_medium_tank_sp_artillary_destroyer_template_upgrade = yes
+    }
+}
+
+challenge_mode_set_ai_buff_dynamic_modifiers = {
+    #### base ####
+    set_variable = { global.challenge_mode_ai_buff_stability_weekly = 0.005 }
+    set_variable = { global.challenge_mode_ai_buff_war_support_weekly = 0.005 }
+    set_variable = { global.challenge_mode_ai_buff_political_power_factor = 0.5 }
+    set_variable = { global.challenge_mode_ai_buff_experience_gain_army = 0.60 }
+    set_variable = { global.challenge_mode_ai_buff_experience_gain_navy = 0.60 }
+    set_variable = { global.challenge_mode_ai_buff_experience_gain_air = 0.60 }
+    set_variable = { global.challenge_mode_ai_buff_special_project_speed_factor = 0.3 }
+    #set_variable = { global.challenge_mode_ai_buff_production_speed_facility_factor = 0 }   #no useful
+    #set_variable = { global.challenge_mode_ai_buff_nuclear_production_factor = 0 }             #no useful
+    set_variable = { global.challenge_mode_ai_buff_scientist_breakthrough_bonus_factor = 0.3 }
+    set_variable = { global.challenge_mode_ai_buff_resource_trade_cost_bonus_per_factory = 0 }
+    set_variable = { global.challenge_mode_ai_buff_industry_free_repair_factor = 0.5 }
+    #set_variable = { global.challenge_mode_ai_buff_minimum_training_level = 0 }             #no useful
+    set_variable = { global.challenge_mode_ai_buff_training_time_factor = -0.45 }
+    if = {
+        limit = { has_global_flag = challenge_mode_ai_enable_land_cruiser }
+        set_variable = { global.challenge_mode_ai_buff_local_resources_factor = 1.5 }
+        set_variable = { global.challenge_mode_ai_buff_resource_trade_cost_bonus_per_factory = 12 }
+    }
+    #### change ####
+    if = {
+        limit = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE } }
+        #set_variable = { global.challenge_mode_ai_buff_conscription = 0 }
+        set_variable = { global.challenge_mode_ai_buff_conscription_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_mobilization_speed = 1 }
+        set_variable = { global.challenge_mode_ai_buff_compliance_gain = 0 }
+        set_variable = { global.challenge_mode_ai_buff_no_supply_grace = 0 }
+        set_variable = { global.challenge_mode_ai_buff_army_morale_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_land_reinforce_rate = 0 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_efficiency_gain_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_max_efficiency_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_production_speed_buildings_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_consumer_goods_expected_value = 0 }
+        set_variable = { global.challenge_mode_ai_buff_global_building_slots = 0 }
+        set_variable = { global.challenge_mode_ai_buff_local_resources_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_factory = 0 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_dockyard = 0 }
+        set_variable = { global.challenge_mode_ai_buff_research_speed_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_attack_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_defence_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_attrition = 0 }
+        set_variable = { global.challenge_mode_ai_buff_supply_consumption_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_equipment_capture = 0.08 }
+        set_variable = { global.challenge_mode_ai_buff_dig_in_speed_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_planning_speed = 0 }
+        set_variable = { global.challenge_mode_ai_buff_air_mission_xp_gain_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_army_unit_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_navy_unit_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_experience_loss_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_air_wing_xp_loss_when_killed_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_skill_bonus_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_army_fuel_consumption_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_air_fuel_consumption_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_navy_fuel_consumption_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_factory_energy_consumption = 0 }
+        set_variable = { global.challenge_mode_ai_buff_trade_opinion_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_agency_defense = 1 }
+        set_variable = { global.challenge_mode_ai_buff_operative_slot = 1 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_operation_speed = 0.84 }
+        set_variable = { global.challenge_mode_ai_buff_intel_network_gain_factor = 0.2 }
+        set_variable = { global.challenge_mode_ai_buff_combat_width_factor = 0 }
+    }
+    if = {
+        limit = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_ONE } }
+        #set_variable = { global.challenge_mode_ai_buff_conscription = 0.05 }
+        set_variable = { global.challenge_mode_ai_buff_conscription_factor = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_mobilization_speed = 2 }
+        set_variable = { global.challenge_mode_ai_buff_compliance_gain = 0.03 }
+        set_variable = { global.challenge_mode_ai_buff_no_supply_grace = 36 }
+        set_variable = { global.challenge_mode_ai_buff_army_morale_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_land_reinforce_rate = 0.02 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_efficiency_gain_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_max_efficiency_factor = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_production_speed_buildings_factor = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_consumer_goods_expected_value = -0.03 }
+        set_variable = { global.challenge_mode_ai_buff_global_building_slots = 1 }
+        set_variable = { global.challenge_mode_ai_buff_local_resources_factor = 0.08 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_factory = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_dockyard = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_research_speed_factor = 0.2 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_attack_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_defence_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_attrition = 0 }
+        set_variable = { global.challenge_mode_ai_buff_supply_consumption_factor = 0 }
+        set_variable = { global.challenge_mode_ai_buff_equipment_capture = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_dig_in_speed_factor = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_planning_speed = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_air_mission_xp_gain_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_army_unit_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_navy_unit_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_experience_loss_factor = -0.15 }
+        set_variable = { global.challenge_mode_ai_buff_air_wing_xp_loss_when_killed_factor = -0.15 }
+        set_variable = { global.challenge_mode_ai_buff_skill_bonus_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_factor = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_army_fuel_consumption_factor = -0.6 }
+        set_variable = { global.challenge_mode_ai_buff_air_fuel_consumption_factor = -0.6 }
+        set_variable = { global.challenge_mode_ai_buff_navy_fuel_consumption_factor = -0.6 }
+        set_variable = { global.challenge_mode_ai_buff_factory_energy_consumption = -0.15 }
+        set_variable = { global.challenge_mode_ai_buff_trade_opinion_factor = 1 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_agency_defense = 2 }
+        set_variable = { global.challenge_mode_ai_buff_operative_slot = 2 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_operation_speed = 0.88 }
+        set_variable = { global.challenge_mode_ai_buff_intel_network_gain_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_combat_width_factor = 0 }
+    }
+    else_if = {
+        limit = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO } }
+        set_global_flag = challenge_mode_ai_buff_level_two
+        #set_variable = { global.challenge_mode_ai_buff_conscription = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_conscription_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_mobilization_speed = 3 }
+        set_variable = { global.challenge_mode_ai_buff_compliance_gain = 0.05 }
+        set_variable = { global.challenge_mode_ai_buff_no_supply_grace = 72 }
+        set_variable = { global.challenge_mode_ai_buff_army_morale_factor = 0.2 }
+        set_variable = { global.challenge_mode_ai_buff_land_reinforce_rate = 0.04 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_efficiency_gain_factor = 1 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_max_efficiency_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_production_speed_buildings_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_consumer_goods_expected_value = -0.05 }
+        set_variable = { global.challenge_mode_ai_buff_global_building_slots = 2 }
+        set_variable = { global.challenge_mode_ai_buff_local_resources_factor = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_factory = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_dockyard = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_research_speed_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_attack_factor = 0.2 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_defence_factor = 0.2 }
+        set_variable = { global.challenge_mode_ai_buff_attrition = -0.2 }
+        set_variable = { global.challenge_mode_ai_buff_supply_consumption_factor = -0.2 }
+        set_variable = { global.challenge_mode_ai_buff_equipment_capture = 0.22 }
+        set_variable = { global.challenge_mode_ai_buff_dig_in_speed_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_planning_speed = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_air_mission_xp_gain_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_army_unit_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_navy_unit_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_experience_loss_factor = -0.3 }
+        set_variable = { global.challenge_mode_ai_buff_air_wing_xp_loss_when_killed_factor = -0.3 }
+        set_variable = { global.challenge_mode_ai_buff_skill_bonus_factor = 0.2 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_factor = 0.2 }
+        set_variable = { global.challenge_mode_ai_buff_army_fuel_consumption_factor = -0.7 }
+        set_variable = { global.challenge_mode_ai_buff_air_fuel_consumption_factor = -0.7 }
+        set_variable = { global.challenge_mode_ai_buff_navy_fuel_consumption_factor = -0.7 }
+        set_variable = { global.challenge_mode_ai_buff_factory_energy_consumption = -0.3 }
+        set_variable = { global.challenge_mode_ai_buff_trade_opinion_factor = 2 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_agency_defense = 3 }
+        set_variable = { global.challenge_mode_ai_buff_operative_slot = 3 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_operation_speed = 0.94 }
+        set_variable = { global.challenge_mode_ai_buff_intel_network_gain_factor = 0.8 }
+        set_variable = { global.challenge_mode_ai_buff_combat_width_factor = -0.15 }
+        
+    }
+    else_if = {
+        limit = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE } }
+        set_global_flag = challenge_mode_ai_buff_level_three
+        #set_variable = { global.challenge_mode_ai_buff_conscription = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_conscription_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_mobilization_speed = 5 }
+        set_variable = { global.challenge_mode_ai_buff_compliance_gain = 0.08 }
+        set_variable = { global.challenge_mode_ai_buff_no_supply_grace = 144 }
+        set_variable = { global.challenge_mode_ai_buff_army_morale_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_land_reinforce_rate = 0.06 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_efficiency_gain_factor = 1.5 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_max_efficiency_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_production_speed_buildings_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_consumer_goods_expected_value = -0.08 }
+        set_variable = { global.challenge_mode_ai_buff_global_building_slots = 3 }
+        set_variable = { global.challenge_mode_ai_buff_local_resources_factor = 0.25 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_factory = 0.8 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_dockyard = 0.8 }
+        set_variable = { global.challenge_mode_ai_buff_research_speed_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_attack_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_defence_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_attrition = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_supply_consumption_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_equipment_capture = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_dig_in_speed_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_planning_speed = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_air_mission_xp_gain_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_army_unit_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_navy_unit_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_experience_loss_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_air_wing_xp_loss_when_killed_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_skill_bonus_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_factor = 0.3 }
+        set_variable = { global.challenge_mode_ai_buff_army_fuel_consumption_factor = -0.8 }
+        set_variable = { global.challenge_mode_ai_buff_air_fuel_consumption_factor = -0.8 }
+        set_variable = { global.challenge_mode_ai_buff_navy_fuel_consumption_factor = -0.8 }
+        set_variable = { global.challenge_mode_ai_buff_factory_energy_consumption = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_trade_opinion_factor = 3 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_agency_defense = 4 }
+        set_variable = { global.challenge_mode_ai_buff_operative_slot = 4 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_operation_speed = 0.98 }
+        set_variable = { global.challenge_mode_ai_buff_intel_network_gain_factor = 1.2 }
+        set_variable = { global.challenge_mode_ai_buff_combat_width_factor = -0.3 }
+        
+    }
+    else_if = {
+        limit = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR } }
+        set_global_flag = challenge_mode_ai_buff_level_three            #TODO
+        #set_variable = { global.challenge_mode_ai_buff_conscription = 0.15 }
+        set_variable = { global.challenge_mode_ai_buff_conscription_factor = 0.8 }
+        set_variable = { global.challenge_mode_ai_buff_mobilization_speed = 8 }
+        set_variable = { global.challenge_mode_ai_buff_compliance_gain = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_no_supply_grace = 240 }
+        set_variable = { global.challenge_mode_ai_buff_army_morale_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_land_reinforce_rate = 0.1 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_efficiency_gain_factor = 2.5 }
+        set_variable = { global.challenge_mode_ai_buff_production_factory_max_efficiency_factor = 1 }
+        set_variable = { global.challenge_mode_ai_buff_production_speed_buildings_factor = 0.8 }
+        set_variable = { global.challenge_mode_ai_buff_consumer_goods_expected_value = -0.1 }
+        set_variable = { global.challenge_mode_ai_buff_global_building_slots = 6 }
+        set_variable = { global.challenge_mode_ai_buff_local_resources_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_factory = 1.5 }
+        set_variable = { global.challenge_mode_ai_buff_industrial_capacity_dockyard = 1.5 }
+        set_variable = { global.challenge_mode_ai_buff_research_speed_factor = 0.8 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_attack_factor = 0.45 }
+        set_variable = { global.challenge_mode_ai_buff_army_core_defence_factor = 0.45 }
+        set_variable = { global.challenge_mode_ai_buff_attrition = -0.6 }
+        set_variable = { global.challenge_mode_ai_buff_supply_consumption_factor = -0.6 }
+        set_variable = { global.challenge_mode_ai_buff_equipment_capture = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_dig_in_speed_factor = 1 }
+        set_variable = { global.challenge_mode_ai_buff_planning_speed = 1 }
+        set_variable = { global.challenge_mode_ai_buff_air_mission_xp_gain_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_army_unit_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_navy_unit_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_experience_loss_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_air_wing_xp_loss_when_killed_factor = -0.5 }
+        set_variable = { global.challenge_mode_ai_buff_skill_bonus_factor = 0.5 }
+        set_variable = { global.challenge_mode_ai_buff_experience_gain_factor = 0.45 }
+        set_variable = { global.challenge_mode_ai_buff_army_fuel_consumption_factor = -0.8 }
+        set_variable = { global.challenge_mode_ai_buff_air_fuel_consumption_factor = -0.8 }
+        set_variable = { global.challenge_mode_ai_buff_navy_fuel_consumption_factor = -0.8 }
+        set_variable = { global.challenge_mode_ai_buff_factory_energy_consumption = -1 }
+        set_variable = { global.challenge_mode_ai_buff_trade_opinion_factor = 5 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_agency_defense = 4 }
+        set_variable = { global.challenge_mode_ai_buff_operative_slot = 4 }
+        set_variable = { global.challenge_mode_ai_buff_intelligence_operation_speed = 0.98 }
+        set_variable = { global.challenge_mode_ai_buff_intel_network_gain_factor = 1.2 }
+        set_variable = { global.challenge_mode_ai_buff_combat_width_factor = -0.4 }
+        
+    }
+}
+
+challenge_mode_ai_get_new_army_doctrine_effect = {
+    if = {
+        limit = { 
+            has_country_flag = funny_challenge_mode_use_elephant
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = mounted_infantry
+        set_sub_doctrine = fire_concentration
+        #set_sub_doctrine = #
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else_if = {
+        limit = { 
+            has_country_flag = challenge_mode_tank_type_assault_guns
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = large_unit_tactics
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        set_sub_doctrine = self_propelled_support
+        set_sub_doctrine = streamlined_deployment
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else_if = {
+        limit = { 
+            has_country_flag = challenge_mode_tank_type_land_cruiser
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = large_unit_tactics
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        set_sub_doctrine = siege_artillery
+        set_sub_doctrine = streamlined_deployment
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                has_country_flag = challenge_mode_tank_type_medium_tank_destroyer
+                has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+            }
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = large_unit_tactics
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        #if = {
+        #    limit = {
+        #        has_dlc = "La Resistance"
+        #    }
+        #    set_sub_doctrine = mobile_recon_and_assault
+        #}
+        #else = {
+        #    set_sub_doctrine = mobile_recon_and_assault_no_lar
+        #}
+        set_sub_doctrine = self_propelled_support
+        set_sub_doctrine = tank_destroyer_force
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else_if = {
+        limit = {
+            has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = large_unit_tactics
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        set_sub_doctrine = self_propelled_support
+        set_sub_doctrine = tank_destroyer_force
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else_if = {
+        limit = { 
+            has_country_flag = funny_challenge_mode_use_armored_car
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = large_unit_tactics
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        if = {                                          #sub 2
+            limit = {
+                has_dlc = "La Resistance"
+            }
+            set_sub_doctrine = mobile_recon_and_assault
+        }
+        else = {
+            set_sub_doctrine = mobile_recon_and_assault_no_lar
+        }
+        if = {                                      #sub 3
+            limit = {
+                has_dlc = "La Resistance"
+            }
+            set_sub_doctrine = armored_cavalry
+        }
+        else = {
+            set_sub_doctrine = armored_cavalry_no_lar
+        }
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else_if = {
+        limit = { 
+            has_country_flag = challenge_mode_tank_type_heavy_tank
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = large_unit_tactics
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        if = {                                          #sub 2
+            limit = {
+                has_dlc = "La Resistance"
+            }
+            set_sub_doctrine = mobile_recon_and_assault
+        }
+        else = {
+            set_sub_doctrine = mobile_recon_and_assault_no_lar
+        }
+        set_sub_doctrine = armored_infantry_support
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else_if = {
+        limit = { 
+            OR = {
+                has_country_flag = challenge_mode_tank_type_fast_tank
+                has_country_flag = challenge_mode_tank_type_howitzer_tank
+            }
+        }
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = mobile_infantry
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        if = {                                          #sub 2
+            limit = {
+                has_dlc = "La Resistance"
+            }
+            set_sub_doctrine = mobile_recon_and_assault
+        }
+        else = {
+            set_sub_doctrine = mobile_recon_and_assault_no_lar
+        }
+        set_sub_doctrine = streamlined_deployment       #sub 3
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+    else = {
+        random_list = {
+            seed = random
+            100 = { set_grand_doctrine = superior_firepower }
+            100 = { set_grand_doctrine = grand_battleplan }
+        }
+        set_sub_doctrine = large_unit_tactics
+        #random_list = {
+        #    seed = random
+        #    100 = { set_sub_doctrine = large_unit_tactics }
+        #    100 = { set_sub_doctrine = mobile_infantry }
+        #}
+        if = {                                          #sub 2
+            limit = {
+                has_dlc = "La Resistance"
+            }
+            set_sub_doctrine = mobile_recon_and_assault
+        }
+        else = {
+            set_sub_doctrine = mobile_recon_and_assault_no_lar
+        }
+        set_sub_doctrine = streamlined_deployment       #sub 3
+        random_list = {                                 #sub 4
+            seed = random
+            100 = { set_sub_doctrine = grand_assault }
+            100 = { set_sub_doctrine = infiltration_tactics }
+        }
+    }
+}
+
+challenge_mode_ai_get_new_air_doctrine_effect = {
+    if = {
+        limit = { 
+            NOT = { original_tag = ENG }
+        }
+        set_grand_doctrine = new_battlefield_support
+        if = {          #fighter
+            limit = {
+                is_major = yes
+                NOT = { original_tag = JAP }
+            }
+            random_list = {
+                seed = random
+                100 = { set_sub_doctrine = air_subdoctrine_tactical_flexibility }
+                100 = { set_sub_doctrine = air_subdoctrine_dogfighting_mastery }
+            }
+        }
+        else_if = {
+            limit = {
+                original_tag = JAP
+            }
+            set_sub_doctrine = air_subdoctrine_fighter_central_field
+        }
+        else = {
+            set_sub_doctrine = air_subdoctrine_fighter_homeland_defense
+        }
+        if = {          #strike
+            limit = {
+                NOT = { original_tag = JAP }
+            }
+            random_list = {
+                seed = random
+                100 = { set_sub_doctrine = air_subdoctrine_flying_artillery }
+                100 = { set_sub_doctrine = air_subdoctrine_dive_bombers }
+            }
+        }
+        else_if = {
+            limit = {
+                original_tag = JAP
+            }
+            set_sub_doctrine = air_subdoctrine_naval_torpedo_tactics
+        }
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = air_subdoctrine_operational_air_support }
+            100 = { set_sub_doctrine = air_subdoctrine_tactical_battlefield_support }
+        }
+    }
+    else_if = {
+        limit = { 
+            original_tag = ENG
+        }
+        #ENG has self choice
+    }
+}
+
+challenge_mode_ai_get_new_navy_doctrine_effect = {
+    if = {          #grand
+        limit = {
+            is_major = no
+        }
+        set_grand_doctrine = new_convoy_raiding
+    }
+    else_if = {
+        if = {
+            limit = {
+                has_navy_size = {
+                    archetype = ship_hull_heavy
+                    size > 4
+                }
+                has_navy_size = {
+                    unit = carrier
+                    size > 2
+                }
+            }
+            random_list = {
+                seed = random
+                150 = { set_grand_doctrine = new_base_strike }
+                100 = { set_grand_doctrine = new_fleet_in_being }
+            }
+        }
+        else_if = {
+            limit = {
+                has_navy_size = {
+                    archetype = ship_hull_heavy
+                    size > 5
+                }
+            }
+            random_list = {
+                seed = random
+                50 = { set_grand_doctrine = new_base_strike }
+                100 = { set_grand_doctrine = new_fleet_in_being }
+            }
+        }
+        else = {
+            random_list = {
+                seed = random
+                100 = { set_grand_doctrine = new_convoy_raiding }
+                100 = { set_grand_doctrine = new_fleet_in_being }
+            }
+        }
+    }
+    random_list = {
+        seed = random
+        100 = { set_sub_doctrine = wolfpacks }
+        100 = { set_sub_doctrine = submarine_fleet_operations }
+        ###100 = { set_sub_doctrine = capital_hunters }
+    }
+    if = {
+        limit = { has_dlc = "No Compromise, No Surrender" }
+        set_sub_doctrine = torpedo_primacy
+    }
+    else = {
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = convoy_escort }
+            100 = { set_sub_doctrine = support_integrated_operations }
+            100 = { set_sub_doctrine = hunter_killers }
+        }
+    }
+    if = {
+        limit = {
+            has_navy_size = {
+                unit = carrier
+                size > 2
+            }
+        }
+        random_list = {
+            seed = random
+            ###100 = { set_sub_doctrine = carrier_battlegroups }
+            100 = { set_sub_doctrine = floating_airfields }
+            100 = { set_sub_doctrine = massed_carrier_fleet }
+        }
+    }
+    else = {
+        set_sub_doctrine = light_task_forces
+    }
+    if = {
+        limit = {
+            is_major = yes
+            has_navy_size = {
+                archetype = ship_hull_heavy
+                size > 4
+            }
+        }
+        set_sub_doctrine = line_of_battle
+    }
+    else = {
+        random_list = {
+            seed = random
+            100 = { set_sub_doctrine = line_of_battle }
+            100 = { set_sub_doctrine = battlecruiser_supremacy }
+            100 = { set_sub_doctrine = armored_raiders }
+        }
+    }
+}
+
+challenge_mode_prevent_AI_add_mastery_bonus_early_effect = {
+    if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE }
+        }
+        #add_mastery_bonus = {
+        #    name = challenge_mode_prevent_AI_add_mastery_bonus_early
+        #    bonus = -1
+        #    days = 360
+        #    folder = land
+        #}
+        add_timed_idea = {
+            idea = challenge_mode_prevent_AI_add_mastery_bonus_early_idea
+            days = 450
+        }
+        set_country_flag = { 
+            flag = challenge_mode_prevent_AI_add_mastery_bonus_early_flag
+            days = 449
+        }
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_ONE }
+        }
+        #add_mastery_bonus = {
+        #    name = challenge_mode_prevent_AI_add_mastery_bonus_early
+        #    bonus = -1
+        #    days = 240
+        #    folder = land
+        #}
+        add_timed_idea = {
+            idea = challenge_mode_prevent_AI_add_mastery_bonus_early_idea
+            days = 300
+        }
+        set_country_flag = { 
+            flag = challenge_mode_prevent_AI_add_mastery_bonus_early_flag
+            days = 299
+        }
+    }
+    else_if = {
+        limit = {
+            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO }
+        }
+        #add_mastery_bonus = {
+        #    name = challenge_mode_prevent_AI_add_mastery_bonus_early
+        #    bonus = -1
+        #    days = 120
+        #    folder = land
+        #}
+        add_timed_idea = {
+            idea = challenge_mode_prevent_AI_add_mastery_bonus_early_idea
+            days = 150
+        }
+        set_country_flag = { 
+            flag = challenge_mode_prevent_AI_add_mastery_bonus_early_flag
+            days = 149
+        }
+    }
+    else = {
+    }
+}
+
+challenge_mode_FRA_reduce_economic_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {        #economic part 1
+        focus = { FRA_office_des_chemins_de_fer FRA_voluntary_association FRA_socialist_education FRA_support_workers_initiatives FRA_consumer_cooperatives FRA_garden_city_movement FRA_close_bureaucratic_loopholes FRA_modernisation_and_cartelisation FRA_embrace_chain_production FRA_mass_application_of_pre_stressed_concrete }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_office_des_chemins_de_fer    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_voluntary_association    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_socialist_education    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_support_workers_initiatives    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_consumer_cooperatives    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_garden_city_movement    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_close_bureaucratic_loopholes    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_modernisation_and_cartelisation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_embrace_chain_production    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_mass_application_of_pre_stressed_concrete    cost = 21 }
+    reduce_focus_completion_cost = {        #economic part 2
+        focus = { FRA_develop_the_rhone_valley FRA_exploit_the_massif_central FRA_voice_of_the_people FRA_point_du_jour_studios FRA_build_the_autoroutes FRA_militarisation_of_the_proletariat FRA_second_wave_of_mechanisation FRA_large_scale_rural_projects FRA_communal_waterworks FRA_ploughshares_into_swords }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_develop_the_rhone_valley    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_exploit_the_massif_central    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_voice_of_the_people   cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_point_du_jour_studios    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_build_the_autoroutes    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_militarisation_of_the_proletariat    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_second_wave_of_mechanisation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_large_scale_rural_projects    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_communal_waterworks    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_ploughshares_into_swords    cost = 21 }
+    reduce_focus_completion_cost = {        #economic part 3
+        focus = { FRA_new_hydroelectric_dams FRA_syndical_consolidation FRA_embrace_planism FRA_expand_manufacture_darmes_de_tulle FRA_directorate_for_arms_production FRA_maximise_production_capacity FRA_the_working_mans_automobile FRA_new_tractor_factories FRA_viticulture_of_the_twentieth_century FRA_expand_the_textile_industry }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_new_hydroelectric_dams    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_syndical_consolidation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_embrace_planism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_expand_manufacture_darmes_de_tulle    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_directorate_for_arms_production    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_maximise_production_capacity    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_working_mans_automobile    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_new_tractor_factories    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_viticulture_of_the_twentieth_century    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_expand_the_textile_industry    cost = 21 }
+}
+
+challenge_mode_ENG_reduce_economic_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {    focus = ENG_tuc    cost = 35 }
+    reduce_focus_completion_cost = {        #polical part
+        focus = { ENG_home_rule ENG_dissolve_tuc ENG_new_capital ENG_devolution ENG_status_quo ENG_evolution ENG_political_commissars ENG_united_britain ENG_merge ENG_revolution }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_home_rule    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_dissolve_tuc    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_new_capital    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_devolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_status_quo    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_evolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_political_commissars    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_united_britain    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_merge    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_revolution    cost = 21 }
+    reduce_focus_completion_cost = {        #economy part 1
+        focus = { ENG_the_common_land ENG_local_talent ENG_local_help ENG_local_initiative ENG_central_industry_research ENG_militarized_industry ENG_mobilized_industry }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_the_common_land    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_local_talent    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_local_help    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_local_initiative    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_central_industry_research    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_militarized_industry    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_mobilized_industry    cost = 21 }
+    reduce_focus_completion_cost = {    focus = ENG_expand_dockyards    cost = 28 }
+    reduce_focus_completion_cost = {    focus = ENG_british_rail_reform    cost = 28 }
+    reduce_focus_completion_cost = {        #economy part 2
+        focus = { ENG_expand_industry_1 ENG_expand_industry_2 ENG_technical_expertise ENG_military_industry ENG_military_industry2 }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_expand_industry_1    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_expand_industry_2    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_technical_expertise    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_military_industry    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_military_industry2    cost = 21 }
+    reduce_focus_completion_cost = {        #army part
+        focus = { ENG_centralise_officers ENG_officer_autonomy ENG_new_generals ENG_improve_army ENG_women_soldiers ENG_revolutionary_command ENG_doctrinal_studies ENG_on_foreign_shores ENG_special_air_service ENG_motorised_research ENG_tank_research ENG_equipment_upgrades ENG_artillery_research }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_centralise_officers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_officer_autonomy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_new_generals    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_improve_army    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_women_soldiers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_revolutionary_command    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_doctrinal_studies    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_on_foreign_shores    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_special_air_service    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_motorised_research     cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_tank_research    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_equipment_upgrades    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_artillery_research    cost = 21 }
+    reduce_focus_completion_cost = {        #navy part
+        focus = { ENG_revolutionary_admiralty ENG_cayley_plan ENG_submarines ENG_destroyers ENG_anstice_plan ENG_carrier_efforts ENG_dickens_plan ENG_battlecruisers ENG_battleships ENG_merchant_marine ENG_new_admirals ENG_naval_aviation ENG_republican_marines ENG_brittania_rules_the_waves }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_revolutionary_admiralty    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_cayley_plan    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_submarines    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_destroyers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_anstice_plan    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_carrier_efforts    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_dickens_plan    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_battlecruisers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_battleships    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_merchant_marine    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_new_admirals    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_naval_aviation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_republican_marines    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_brittania_rules_the_waves    cost = 21 }
+    reduce_focus_completion_cost = {        #air part
+        focus = { ENG_republican_air_force ENG_bomber_research ENG_fighter_research ENG_new_pilot_training ENG_aviation_unions ENG_expand_air_unions ENG_aviation_fuel_administration ENG_air1 ENG_flying_women ENG_air_observer_corps ENG_radar }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_republican_air_force    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_bomber_research    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_fighter_research    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_new_pilot_training    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_aviation_unions    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_expand_air_unions    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_aviation_fuel_administration    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_air1    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_flying_women    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_air_observer_corps    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_radar    cost = 21 }
+    reduce_focus_completion_cost = {        #foreign part
+        focus = { ENG_international ENG_atlantic_fleet_manoeuvres ENG_support_comrades ENG_mission_to_norway ENG_anglo_norwegian_cooperation ENG_anglo_irish_friendship ENG_mexican_comrades ENG_indian_comrades ENG_mission_to_australasia ENG_australasian_comrades }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_international    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_atlantic_fleet_manoeuvres    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_support_comrades    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_mission_to_norway    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_anglo_norwegian_cooperation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_anglo_irish_friendship    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_mexican_comrades    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_indian_comrades    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_mission_to_australasia    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_australasian_comrades    cost = 21 }
+    reduce_focus_completion_cost = {        #war part
+        focus = { ENG_class_warfare ENG_blood ENG_home_front_victory ENG_total_mobilization ENG_fortress_britain ENG_bletchley_park ENG_damocles_project ENG_maud_committee ENG_statistical_warfare }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ENG_class_warfare    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_blood    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_home_front_victory    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_total_mobilization    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_fortress_britain    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_bletchley_park    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_damocles_project    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_maud_committee    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ENG_statistical_warfare    cost = 21 }
+}
+
+enable_challenge_mode_doctrine_effect = {
+    set_grand_doctrine = challenge_mode_army_grand_doctrine
+    set_grand_doctrine = challenge_mode_navy_grand_doctrine
+    set_grand_doctrine = challenge_mode_air_grand_doctrine
+    set_sub_doctrine = challenge_mode_infantry_subdoctrine
+    set_sub_doctrine = challenge_mode_artillery_subdoctrine
+    set_sub_doctrine = challenge_mode_armor_subdoctrine
+    set_sub_doctrine = challenge_mode_operations_subdoctrine
+    set_sub_doctrine = challenge_mode_submarine_subdoctrine
+    set_sub_doctrine = challenge_mode_screen_subdoctrine
+    set_sub_doctrine = challenge_mode_carrier_subdoctrine
+    set_sub_doctrine = challenge_mode_battleship_subdoctrine
+    set_sub_doctrine = challenge_mode_fighter_subdoctrine
+    set_sub_doctrine = challenge_mode_cas_subdoctrine
+    set_sub_doctrine = challenge_mode_medium_airplane_subdoctrine
+    set_sub_doctrine = challenge_mode_heavy_aircraft_subdoctrine
+}
+
+challange_mode_ai_buff_rebalance_effects = {
+    if = {
+        limit = { tag = FNG }
+        add_ideas = challenge_mode_rebalance_weekly_war_support_debuff
+    }
+    #
+}

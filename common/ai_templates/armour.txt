@@ -1,0 +1,304 @@
+######################
+#	ARMOUR ROLE
+######################
+
+armour_generic = {
+	role = armor_role #to distinguish from armor, a hardcoded keyword for all tank equipment types
+
+	upgrade_prio = {
+		base = 30
+		modifier = {
+			factor = 0
+			is_eligible_for_armor_production = no
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = motorised_infantry }
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_tech = basic_medium_tank }
+			NOT = { has_tech = basic_medium_tank_chassis }
+		}
+		modifier = {
+			factor = 20
+			NOT = { ai_has_role_template = armor_role }
+		}
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		modifier = {
+			factor = 0
+			country_is_in_challenge_mode = yes
+		}
+	}
+	motorised_armour_template_0 = {	# Tell the AI to convert from light tank units to medium tank units.
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 0
+		}
+		target_template = {
+			regiments = {
+				light_armor = 3
+				medium_armor = 3
+				motorized = 6
+				medium_sp_artillery_brigade = 1
+			}
+
+			support = {
+				light_tank_recon = 1
+				artillery = 1
+				anti_air = 1
+			}
+		}
+	}
+	motorised_armour_template = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+		}
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 1
+				medium_armor = 6
+				motorized = 6
+			}
+
+			support = {
+				light_tank_recon = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	motorised_armour_template_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+
+			modifier = {
+				factor = 0
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 100 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 2
+				medium_armor = 8
+				motorized = 8
+			}
+
+			support = {
+				light_tank_recon = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	mechanised_armour_template = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				num_of_military_factories < 100 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 1
+				medium_armor = 6
+				mechanized = 6
+			}
+
+			support = {
+				light_tank_recon = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	mechanised_armour_template_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 3
+			modifier = {
+				factor = 0
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 150 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+
+		target_template = {
+			regiments = {
+				medium_sp_artillery_brigade = 2
+				medium_armor = 8
+				mechanized = 8
+			}
+
+			support = {
+				light_tank_recon = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	modern_armour_template = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 4
+			modifier = {
+				factor = 0
+				num_of_military_factories < 150 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+		target_template = {
+			regiments = {
+				modern_sp_artillery_brigade = 1
+				modern_armor = 6
+				mechanized = 6
+			}
+
+			support = {
+				light_tank_recon = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+
+	modern_armour_template_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 5
+			modifier = {
+				factor = 0
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 200 #90% of previous threshold
+			}
+			modifier = {
+				factor = 0
+				has_reached_ninety_percent_of_maximum_divisions = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank }
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+		can_upgrade_in_field = {
+			AI_trigger_can_upgrade_in_field = yes
+		}
+		target_template = {
+			regiments = {
+				modern_sp_artillery_brigade = 2
+				modern_armor = 8
+				mechanized = 8
+			}
+
+			support = {
+				light_tank_recon = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				light_flame_tank = 1
+			}
+		}
+	}
+}

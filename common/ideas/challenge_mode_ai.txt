@@ -1,0 +1,718 @@
+ideas = {
+    country= {
+        challenge_mode_GER_ENG_we_will_never_surrender = {
+            picture = RAJ_kingmaker
+
+			removal_cost = -1
+
+			allowed = {
+				original_tag = ENG
+			}
+
+			available = {
+				is_ai = yes
+				has_war_with = GER
+                OR = {
+                    FRA = {
+                        exists = yes
+                        has_capitulated = no
+                    }
+                    RUS = { is_faction_leader = yes }
+                }
+			}
+
+			modifier = {
+				war_support_factor = 0.2
+				#surrender_limit = 0.2
+				army_core_defence_factor = 0.25
+				army_core_attack_factor = 0.25
+				stability_factor = 0.2
+				weekly_casualties_war_support = 0.002
+				weekly_convoys_war_support = 0.002
+				weekly_bombing_war_support = 0.002
+				custom_modifier_tooltip = challenge_mode_GER_ENG_we_will_never_surrender_tt
+			}
+        }
+
+		challenge_mode_GER_ENG_strategic_bomber_command = {
+            picture = SWE_marauder_bombers
+
+			removal_cost = -1
+
+			allowed = {
+				original_tag = ENG
+			}
+
+			available = {
+			}
+
+			modifier = {
+				custom_modifier_tooltip = challenge_mode_ENG_air_force_buff_tt
+				air_power_projection_factor = 0.1
+				air_range_factor = 0.2
+				command_power_gain_mult = 0.5
+				max_command_power = 50
+				air_bombing_targetting = 0.2
+				air_strategic_bomber_bombing_factor = 0.1
+				air_night_penalty = -0.1
+				#ai_focus_aviation_factor = 0.5			# air_factory_balance*ai_focus_aviation_factor, not "+", so little ai_focus_aviation_factor
+			}
+        }
+
+        challenge_mode_GER_FRA_defend = {
+            picture = FRA_fortification_focus
+
+			removal_cost = -1
+
+			allowed = {
+				original_tag = FRA
+			}
+
+			available = {
+				is_ai = yes
+			}
+
+			modifier = {
+				dont_lose_dig_in_on_attack = 1
+				max_dig_in = 10
+				dig_in_speed_factor = 0.5
+				army_core_defence_factor = 0.25
+			}
+        }
+
+		challenge_mode_GER_third_international_column = {
+            picture = SOV_soviet_hegemony
+
+			removal_cost = -1
+
+			available = {
+				is_actual_major = yes
+				has_socialist_government = yes
+				has_war = no
+				is_ai = yes
+				NOT = { has_global_flag = second_weltkrieg_has_started }
+			}
+
+			modifier = {
+				send_volunteer_size = 1
+				air_volunteer_cap = 2
+				pocket_penalty = -0.3
+				custom_modifier_tooltip = challenge_mode_GER_third_international_column_tt
+			}
+        }
+
+        challenge_mode_mass_mobilisation = {
+            picture = FRA_national_mobilization_focus
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = yes
+			}
+
+			modifier = {
+				conscription = 0.1
+				mobilization_speed = 1
+				minimum_training_level = -0.1
+				training_time_factor = -0.5
+				no_supply_grace = 72
+				army_fuel_consumption_factor = -0.8
+				air_fuel_consumption_factor = -0.8
+ 				navy_fuel_consumption_factor = -0.8
+				army_morale_factor = 0.2
+				land_reinforce_rate = 0.03
+				air_mission_xp_gain_factor = 0.25
+				experience_gain_army_unit_factor = 0.20
+				experience_gain_navy_unit_factor = 0.20
+			}
+        }
+
+		challenge_mode_mass_production = {
+            picture = GER_aufrustung
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = yes
+			}
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 1
+                production_factory_max_efficiency_factor = 0.3
+				production_speed_buildings_factor = 0.25
+				consumer_goods_expected_value = -0.05
+				global_building_slots = 2
+				industrial_capacity_factory = 0.5
+				industrial_capacity_dockyard = 0.5
+				industry_free_repair_factor = 0.5
+			}
+        }
+
+		challenge_mode_stable_politics = {
+            picture = generic_political_support
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = yes
+			}
+
+			modifier = {
+				stability_weekly = 0.005
+				war_support_weekly = 0.005
+				political_power_factor = 0.5
+				research_speed_factor = 0.30
+				operative_slot = 2
+				experience_gain_army = 0.60
+				experience_gain_navy = 0.60
+				experience_gain_air = 0.60
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
+				enemy_operative_detection_chance = 0.3
+				enemy_operative_capture_chance_factor = 0.3
+			}
+        }
+
+		challenge_mode_twilight_of_the_gods_idea_1 = {
+			name = challenge_mode_twilight_of_the_gods_idea
+            picture = GER_wunderwaffen
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = yes
+			}
+
+			modifier = {
+				special_project_speed_factor = 0.3
+				production_speed_facility_factor = 0.25
+				production_speed_rocket_site_factor = 0.25
+				nuclear_production_factor = 0.25
+				production_speed_nuclear_reactor_factor = 0.25
+				scientist_breakthrough_bonus_factor = 0.3
+			}
+        }
+
+		challenge_mode_twilight_of_the_gods_idea_2 = {
+			name = challenge_mode_twilight_of_the_gods_idea
+            picture = GER_wunderwaffen
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_ai = yes
+			}
+
+			modifier = {
+				special_project_speed_factor = 0.3
+				production_speed_facility_factor = 0.25
+				production_speed_rocket_site_factor = 0.25
+				nuclear_production_factor = 0.25
+				production_speed_nuclear_reactor_factor = 0.25
+				scientist_breakthrough_bonus_factor = 0.3
+				local_resources_factor = 1.5
+				resource_trade_cost_bonus_per_factory = 12
+			}
+        }
+    }
+
+    hidden_ideas = {
+		challenge_mode_license_purchase_cost_debuff = {
+			picture = generic_neutrality_drift_bonus
+            modifier = {
+				license_armor_purchase_cost = 9999
+			}
+        }
+		challenge_mode_basic_buff = {
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            modifier = {
+				production_lack_of_resource_penalty_factor = -1
+				#out_of_power_impact_factor = 0.75			#
+				attrition = -0.3
+				supply_consumption_factor = -0.3
+				improve_relations_maintain_cost_factor = -1
+				opinion_gain_monthly_factor = 3
+				ai_badass_factor = 0.5
+				ai_desired_divisions_factor = 1.5
+				ai_focus_war_production_factor = 1
+			}
+        }
+		challenge_mode_hidden_resource_and_factory = {
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            modifier = {
+				country_resource_oil = 50
+				country_resource_aluminium = 500
+				country_resource_rubber = 100
+				country_resource_tungsten = 100
+				country_resource_steel = 100
+				country_resource_chromium = 100
+				#military_factory_donations = 20
+				#dockyard_donations = 15
+				#industrial_factory_donations = 20
+			}
+        }
+		challenge_mode_hide_for_land_cruiser_templates_idea = {
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            modifier = {
+				mountaineers_special_forces_contribution_factor = -0.45
+				marines_special_forces_contribution_factor = -0.45
+				special_forces_cap = 1.5
+			}
+        }
+
+		challenge_mode_equipment_bonus_for_land_cruiser_idea = {
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+			equipment_bonus = {
+				land_cruiser_chassis = {
+					reliability = 0.28
+					maximum_speed = 0.11
+					breakthrough = 0.11
+					build_cost_ic = 0.23
+					instant = yes
+				}
+			}
+        }
+
+        challenge_mode_mass_strategic_bomber_production = {
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				#is_ai = yes
+			}
+            equipment_bonus = {
+				mio_cat_eq_all_aircraft = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				medium_plane_fighter_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				large_plane_airframe = {
+					build_cost_ic = -0.2 instant = yes
+				}
+			}
+        }
+		challenge_mode_mass_tank_production_high_armor = {
+			name = challenge_mode_mass_tank_production
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_tank_chassis = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				modern_tank_chassis = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				heavy_tank_chassis = {
+					build_cost_ic = -0.25 instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.25 instant = yes
+				}
+				mechanized_equipment = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				motorized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				light_tank_destroyer_chassis = {
+					build_cost_ic = -0.05	instant = yes
+				}
+				light_tank_chassis = {
+					build_cost_ic = -0.05	instant = yes
+				}
+			}
+		}
+		challenge_mode_mass_tank_production_level_four = {
+			name = challenge_mode_mass_tank_production
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_tank_chassis = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				heavy_tank_chassis = {
+					build_cost_ic = -0.25
+					reliability = 1
+					instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.25 instant = yes
+				}
+				mechanized_equipment = {
+					build_cost_ic = -0.2 instant = yes
+				}
+				motorized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				light_tank_destroyer_chassis = {
+					build_cost_ic = -0.05	instant = yes
+				}
+				light_tank_chassis = {
+					build_cost_ic = -0.05	instant = yes
+				}
+			}
+		}
+		challenge_mode_mass_tank_production_low_armor = {
+			name = challenge_mode_mass_tank_production
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				heavy_tank_chassis = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.25 instant = yes
+				}
+				mechanized_equipment = {
+					build_cost_ic = -0.2 	instant = yes
+				}
+				motorized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				light_tank_destroyer_chassis = {
+					build_cost_ic = -0.05	instant = yes
+				}
+				light_tank_chassis = {
+					build_cost_ic = -0.05	instant = yes
+				}
+			}
+		}
+		challenge_mode_mass_equipment_production = {
+			name = challenge_mode_mass_tank_production
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				infantry_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				motorized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				armored_car_equipment = {
+					build_cost_ic = -0.2 instant = yes
+				}
+			}
+		}
+		challenge_mode_secret_military_intelligence_level_zero = {
+			name = challenge_mode_secret_military_intelligence
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            modifier = {
+				army_intel_to_others = -15
+				navy_intel_to_others = -15
+				airforce_intel_to_others = -15
+				operative_death_on_capture_chance = 0.5
+				hidden_modifier = {
+					operation_steal_tech_outcome = 0.4
+					operation_steal_tech_risk = -0.2
+				}
+			}
+		}
+		challenge_mode_secret_military_intelligence_level_one = {
+			name = challenge_mode_secret_military_intelligence
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            modifier = {
+				army_intel_to_others = -30
+				navy_intel_to_others = -30
+				airforce_intel_to_others = -30
+				operative_death_on_capture_chance = 0.6
+				hidden_modifier = {
+					operation_steal_tech_outcome = 0.8
+					operation_steal_tech_risk = -0.4
+				}
+			}
+		}
+		challenge_mode_secret_military_intelligence_level_two = {
+			name = challenge_mode_secret_military_intelligence
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            modifier = {
+				army_intel_to_others = -50
+				navy_intel_to_others = -50
+				airforce_intel_to_others = -50
+				operative_death_on_capture_chance = 0.8
+				hidden_modifier = {
+					operation_steal_tech_outcome = 1.2
+					operation_steal_tech_risk = -0.6
+				}
+			}
+		}
+		challenge_mode_secret_military_intelligence_level_three = {
+			name = challenge_mode_secret_military_intelligence
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				is_ai = yes
+			}
+            modifier = {
+				army_intel_to_others = -80
+				navy_intel_to_others = -80
+				airforce_intel_to_others = -80
+				operative_death_on_capture_chance = 1
+				hidden_modifier = {
+					operation_steal_tech_outcome = 1.6
+					operation_steal_tech_risk = -0.8
+				}
+			}
+		}
+		challenge_mode_prevent_AI_add_mastery_bonus_early_idea = {
+			name = challenge_mode_prevent_AI_add_mastery_bonus_early
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+
+			allowed = {
+				always = no
+			}
+            modifier = {
+				land_mastery_gain_factor = -1
+				air_mastery_gain_factor = -1
+				naval_mastery_gain_factor = -1
+				#new_mobile_warfare_mastery_gain_factor = -1
+				#superior_firepower_mastery_gain_factor = -1
+				#grand_battleplan_mastery_gain_factor = -1
+				#mass_assault_mastery_gain_factor = -1
+			}
+		}
+		challenge_mode_AI_add_mastery_bonus_level_two_idea = {
+			name = challenge_mode_ai_buff_modifier			#same as main buff
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+			allowed = {
+				always = no
+			}
+			available = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			}
+            modifier = {
+				land_mastery_gain_factor = 0.15
+            	naval_mastery_gain_factor = 0.15
+				air_mastery_gain_factor = 0.15
+				#new_mobile_warfare_mastery_gain_factor = 0.15
+				#superior_firepower_mastery_gain_factor = 0.15
+				#grand_battleplan_mastery_gain_factor = 0.15
+				#mass_assault_mastery_gain_factor = 0.15
+				#new_fleet_in_being_mastery_gain_factor = 0.15
+				#new_convoy_raiding_mastery_gain_factor = 0.15
+				#new_base_strike_mastery_gain_factor = 0.15
+				#new_strategic_destruction_mastery_gain_factor = 0.15
+				#new_battlefield_support_mastery_gain_factor = 0.15
+				#new_operational_integrity_mastery_gain_factor = 0.15
+			}
+		}
+		challenge_mode_AI_add_mastery_bonus_level_three_idea = {
+			name = challenge_mode_ai_buff_modifier			#same as main buff
+			removal_cost = -1
+
+			picture = generic_neutrality_drift_bonus
+			allowed = {
+				always = no
+			}
+			available = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			}
+            modifier = {
+				land_mastery_gain_factor = 0.3
+            	naval_mastery_gain_factor = 0.3
+				air_mastery_gain_factor = 0.3
+				#new_mobile_warfare_mastery_gain_factor = 0.3
+				#superior_firepower_mastery_gain_factor = 0.3
+				#grand_battleplan_mastery_gain_factor = 0.3
+				#mass_assault_mastery_gain_factor = 0.3
+				#new_fleet_in_being_mastery_gain_factor = 0.3
+				#new_convoy_raiding_mastery_gain_factor = 0.3
+				#new_base_strike_mastery_gain_factor = 0.3
+				#new_strategic_destruction_mastery_gain_factor = 0.3
+				#new_battlefield_support_mastery_gain_factor = 0.3
+				#new_operational_integrity_mastery_gain_factor = 0.3
+			}
+		}
+		challenge_mode_ENG_air_force_mastery_empty_tip = {
+			name = challenge_mode_ENG_air_force_buff
+			allowed = {
+				always = no
+			}
+			available = {
+				has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+			}
+			modifier = {
+				#empty
+			}
+		}
+		challenge_mode_heavy_tank_chassis_reliability_buff = {
+			name = challenge_mode_ai_buff_modifier
+			allowed = {
+				always = no
+			}
+			available = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+			}
+			equipment_bonus = {
+				heavy_tank_chassis = {
+					reliability = 0.6 instant = yes
+				}
+			}
+		}
+		challenge_mode_rebalance_weekly_war_support_debuff = {
+			name = challenge_mode_ai_buff_modifier
+			allowed = {
+				always = no
+			}
+			available = {
+				has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+				has_war = no
+			}
+			modifier = {
+				war_support_weekly = -0.005
+			}
+		}
+    }
+}

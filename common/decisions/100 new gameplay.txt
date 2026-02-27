@@ -1,0 +1,1733 @@
+new_gameplay_naval_battle_decision_category = {
+	new_gameplay_naval_battle_ai_get_buff_decision = {
+        icon = generic_civil_support
+        visible = {
+            is_ai = yes
+            NOT = { has_country_flag = new_gameplay_play_naval_battle_mode }
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 1000 }
+        complete_effect = {
+            set_country_flag = new_gameplay_play_naval_battle_mode
+            add_ideas = new_gameplay_ai_build_navy_idea
+        }
+    }
+    new_gameplay_naval_battle_ai_get_first_naval_facility_decision = {
+        icon = generic_civil_support
+        visible = {
+            is_ai = yes
+            has_country_flag = new_gameplay_play_naval_battle_mode
+            naval_facility < 1 # one is enough
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 1000 }
+        complete_effect = {
+            random_owned_controlled_state = {
+                limit = {
+                    is_core_of = ROOT
+                    can_construct_building = naval_facility
+                }
+                construct_building_in_random_province = { naval_facility = 1 }
+            }
+        }
+    }
+    new_gameplay_naval_battle_ai_get_second_naval_facility_decision = {
+        icon = generic_civil_support
+        visible = {
+            is_ai = yes
+            has_country_flag = new_gameplay_play_naval_battle_mode
+            naval_facility > 0
+            date > 1938.1.1
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 1000 }
+        complete_effect = {
+            random_owned_controlled_state = {
+                limit = {
+                    is_core_of = ROOT
+                    can_construct_building = naval_facility
+                }
+                construct_building_in_random_province = { naval_facility = 1 }
+            }
+        }
+    }
+    new_gameplay_naval_battle_ai_build_dockyard_decision = {
+        icon = generic_civil_support
+        visible = {
+            is_ai = yes
+            has_country_flag = new_gameplay_play_naval_battle_mode
+            naval_facility > 0
+            date > 1938.1.1
+        }
+        #fire_only_once = yes
+        days_re_enable = 90
+        cost = 0
+        ai_will_do = { factor = 1000 }
+        complete_effect = {
+            if = {
+                limit = { num_of_available_civilian_factories > 150 }
+                
+            }
+        }
+    }
+}
+
+help_player_decision_category = {
+    ####################
+    ######standard_AI_inital_army_division
+    ####################
+    help_player_standard_AI_inital_army_division = {
+        icon = FIN_stop_motti_tactics
+        available = {
+            date < 1936.2.1
+        }
+        visible = {
+            is_ai = no
+            date < 1936.2.1
+            NOT = { has_global_flag = enable_challenge_mode }
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            hidden_effect = {
+                every_country = {
+                    if = {
+                        limit = {
+                            is_ai = yes
+                        }
+                        set_temp_variable = { inital_divisions_num_temp = num_divisions }       #first record
+                        set_temp_variable = { init_deployed_army_manpower = deployed_army_manpower_k }
+                        multiply_temp_variable = { var = init_deployed_army_manpower value = 1000 }
+                        division_template = {       #9 infantry 1 artillery
+                            name = "Standard Infantry Template 0"
+                            regiments = {
+                                infantry = { x = 0 y = 0 }
+                                infantry = { x = 0 y = 1 }
+                                infantry = { x = 0 y = 2 }
+                                infantry = { x = 1 y = 0 }
+                                infantry = { x = 1 y = 1 }
+                                infantry = { x = 1 y = 2 }
+                                infantry = { x = 2 y = 0 }
+                                infantry = { x = 2 y = 1 }
+                                infantry = { x = 2 y = 2 }
+                                artillery_brigade = { x = 3 y = 0 }
+                            }
+                            support = {
+                                artillery = { x = 0 y = 0 }
+                            }
+                        }
+                        set_temp_variable = { var = subtract_new_deployed_army_manpower_temp value = 0 }
+                        subtract_from_temp_variable = { var = subtract_new_deployed_army_manpower_temp value = inital_divisions_num_temp }
+                        multiply_temp_variable = { var = subtract_new_deployed_army_manpower_temp value = 9800 }        #each division have 9800 manpower
+                        set_temp_variable = { var = need_new_army_manpower_temp value = 0 }
+                        subtract_from_temp_variable = { var = need_new_army_manpower_temp value = init_deployed_army_manpower }
+                        subtract_from_temp_variable = { var = need_new_army_manpower_temp value = subtract_new_deployed_army_manpower_temp }
+                        if = {
+                            limit = {
+                                has_manpower > need_new_army_manpower_temp          #check if enough manpower
+                            }
+                            delete_unit = {
+                                disband = yes                   #if yes, will refund equipment/manpower. default is no
+                            }
+                            add_manpower = subtract_new_deployed_army_manpower_temp
+                            capital_scope = {
+                                create_unit = {
+                                    division = "division_template = \"Standard Infantry Template 0\" start_experience_factor = 0.21 start_equipment_factor = 0.01"     #start_equipment_factor cant set 0 
+                                    owner = PREV 
+                                    count = inital_divisions_num_temp 
+                                }
+                            }
+                        }
+                    }
+                }   
+            }
+        }
+    }
+    ####################
+    ######dont_defend_player_borders
+    ####################
+    help_player_dont_defend_player_borders_turn_on_decision = {
+        icon = CHL_carabineros
+        available = {
+            hidden_trigger = {
+                NOT = { has_global_flag = HELP_PLAYER_dont_defend_player_borders }
+            }
+        }
+        visible = {
+            is_ai = no
+        }
+        days_remove = -1
+        cost = 0
+        complete_effect = {
+            hidden_effect = {
+                set_global_flag = HELP_PLAYER_dont_defend_player_borders
+            }
+        }
+        remove_trigger = {
+            hidden_trigger = {
+                NOT = { has_global_flag = HELP_PLAYER_dont_defend_player_borders }
+            }
+        }
+    }
+    help_player_dont_defend_player_borders_turn_off_decision = {
+        icon = CHL_carabineros
+        available = {
+            hidden_trigger = {
+                has_global_flag = HELP_PLAYER_dont_defend_player_borders
+            }
+        }
+        visible = {
+            is_ai = no
+            hidden_trigger = {
+                has_global_flag = HELP_PLAYER_dont_defend_player_borders
+            }
+        }
+        complete_effect = {
+            hidden_effect = {
+                clr_global_flag = HELP_PLAYER_dont_defend_player_borders
+            }
+        }
+        days_remove = 0
+        cost = 0
+    }
+    ####################
+    ######dont_call_player_allies
+    ####################
+    help_player_dont_call_player_allies_turn_on_decision = {
+        icon = eng_propaganda_campaigns
+        available = {
+            hidden_trigger = {
+                NOT = { has_global_flag = HELP_PLAYER_dont_call_player_allies }
+            }
+        }
+        visible = {
+            is_ai = no
+        }
+        complete_effect = {
+            hidden_effect = {
+                set_global_flag = HELP_PLAYER_dont_call_player_allies
+            }
+        }
+        days_remove = -1
+        cost = 0
+        remove_trigger = {
+            hidden_trigger = {
+                NOT = { has_global_flag = HELP_PLAYER_dont_call_player_allies }
+            }
+        }
+    }
+    help_player_dont_call_player_allies_turn_off_decision = {
+        icon = eng_propaganda_campaigns
+        available = {
+            hidden_trigger = {
+                has_global_flag = HELP_PLAYER_dont_call_player_allies
+            }
+        }
+        visible = {
+            is_ai = no
+            hidden_trigger = {
+                has_global_flag = HELP_PLAYER_dont_call_player_allies
+            }
+        }
+        complete_effect = {
+            hidden_effect = {
+                clr_global_flag = HELP_PLAYER_dont_call_player_allies
+            }
+        }
+        days_remove = 0
+        cost = 0
+    }
+    ####################
+    ######dont_join_player_allies
+    ####################
+    help_player_dont_join_player_allies_turn_on_decision = {
+        icon = eng_blackshirt_march
+        available = {
+            hidden_trigger = {
+                NOT = { has_global_flag = HELP_PLAYER_dont_join_player_allies }
+            }
+        }
+        visible = {
+            is_ai = no
+        }
+        complete_effect = {
+            hidden_effect = {
+                set_global_flag = HELP_PLAYER_dont_join_player_allies
+            }
+        }
+        
+        days_remove = -1
+        cost = 0
+        remove_trigger = {
+            hidden_trigger = {
+                NOT = { has_global_flag = HELP_PLAYER_dont_join_player_allies }
+            }
+        }
+    }
+    help_player_dont_join_player_allies_turn_off_decision = {
+        icon = eng_blackshirt_march
+        available = {
+            hidden_trigger = {
+                has_global_flag = HELP_PLAYER_dont_join_player_allies
+            }
+        }
+        visible = {
+            is_ai = no
+            hidden_trigger = {
+                has_global_flag = HELP_PLAYER_dont_join_player_allies
+            }
+        }
+        complete_effect = {
+            hidden_effect = {
+                clr_global_flag = HELP_PLAYER_dont_join_player_allies
+            }
+        }
+        days_remove = 0
+        cost = 0
+    }
+}
+
+new_gameplay_unlock_hidden_tech_decision_category = {
+    new_gameplay_unlock_hidden_tech_militias_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { tech_militias = 1 popup = no }
+        }
+    }
+    new_gameplay_unlock_hidden_tech_irregular_infantry_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { tech_irregulars = 1 popup = no }
+        }
+    }
+	new_gameplay_unlock_hidden_tech_bicycle_battalion_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { tech_bicycle_battalion = 1 popup = no }
+        }
+    }
+    new_gameplay_unlock_hidden_tech_penal_battalion_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { tech_penal_battalion = 1 popup = no }
+        }
+    }
+    new_gameplay_unlock_hidden_tech_assault_battalion_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { tech_assault_battalion = 1 popup = no }
+        }
+    }
+    new_gameplay_unlock_hidden_tech_sturmtruppe_battalion_tech_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { sturmtruppe_battalion_tech = 1 popup = no }
+        }
+    }
+    new_gameplay_unlock_hidden_tech_divine_wind_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            if = {
+				limit = {
+					NOT = { has_dlc = "By Blood Alone" }
+				}
+				set_technology = { suicide_craft = 1 }
+			}
+			else = {
+				set_technology = { suicide_charge = 1 popup = no }
+			}
+        }
+    }
+    new_gameplay_unlock_hidden_tech_elephantry_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { elephantry = 1 popup = no }
+        }
+    }
+    new_gameplay_unlock_hidden_tech_coastal_defense_ships_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { coastal_defense_ships = 1 popup = no } 
+        }
+    }
+    new_gameplay_unlock_hidden_tech_bus_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { bus = 1 popup = no }
+            custom_effect_tooltip = new_gameplay_unlock_hidden_tech_bus_decision_tt
+        }
+    }
+    new_gameplay_unlock_hidden_tech_fake_intel_unit_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_technology = { fake_intel_unit = 1 popup = no }
+            custom_effect_tooltip = new_gameplay_unlock_hidden_tech_fake_intel_unit_decision_tt
+        }
+    }
+    new_gameplay_unlock_hidden_tech_kamikaze_pilots_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            if = {
+				limit = {
+					NOT = { has_rule = can_use_kamikaze_pilots }
+				}
+				set_rule = { can_use_kamikaze_pilots = yes }
+			} 
+        }
+    }
+    new_gameplay_unlock_hidden_tech_quinine_decision = {
+        icon = generic_civil_support
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            ability_75_cheaper_quinine_effect = yes
+        }
+    }
+    new_gameplay_unlock_hidden_tech_end_decision_category = {
+        icon = CHL_carabineros
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_country_flag = new_gameplay_unlock_hidden_tech_end_decision_category_flag
+        }
+    }
+}
+
+new_gameplay_custom_mio_autarky_decision_category = {
+    new_gameplay_custom_mio_autarky_reduce_fuel_consumption_mission = {
+        icon = GFX_decision_oil
+        available = { #GOAL
+            fuel_ratio > 0.95
+        }
+        activation = {
+            always = no
+        }
+        is_good = no #Tooltip purposes
+        selectable_mission = no
+        days_mission_timeout = 365
+        timeout_effect = { #MISSION FAILS
+            add_political_power = -50
+            custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_army_fuel_consumption_factor = 0.1
+                tooltip = army_fuel_consumption_factor_tt
+            }
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_navy_fuel_consumption_factor = 0.1
+                tooltip = navy_fuel_consumption_factor_tt
+            }
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_air_fuel_consumption_factor = 0.1
+                tooltip = air_fuel_consumption_factor_tt
+            }
+        }
+        complete_effect = { #MISSION SUCCEEDS
+            mio:new_gameplay_custom_mio_autarky_organizations = {
+                add_mio_funds_gain_factor = 0.33
+            }
+            custom_effect_tooltip = tooltip_white_line
+            custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_army_fuel_consumption_factor = -0.05
+                tooltip = army_fuel_consumption_factor_tt
+            }
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_navy_fuel_consumption_factor = -0.05
+                tooltip = navy_fuel_consumption_factor_tt
+            }
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_air_fuel_consumption_factor = -0.05
+                tooltip = air_fuel_consumption_factor_tt
+            }
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_army_fuel_capacity_factor = 0.15
+                tooltip = army_fuel_capacity_factor_tt
+            }
+        }
+    }
+	new_gameplay_custom_mio_autarky_resource_trade_mission = {
+        icon = GFX_decision_generic_fundraising
+        available = { #GOAL
+            OR = {
+                is_major = yes
+                any_country = {
+                    is_major = yes
+                    exists = yes
+                    has_capitulated = no
+                    NOT = { has_war_with = ROOT }
+                    has_opinion = { target = ROOT value > 74 }
+                }
+            }
+        }
+        activation = {
+            always = no
+        }
+        is_good = no #Tooltip purposes
+        selectable_mission = no
+        days_mission_timeout = 90
+        timeout_effect = { #MISSION FAILS
+            add_political_power = -50
+            custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_resource_trade_cost_bonus_per_factory = -2
+                tooltip = resource_trade_cost_bonus_per_factory_tt
+            }
+        }
+        complete_effect = { #MISSION SUCCEEDS
+            mio:new_gameplay_custom_mio_autarky_organizations = {
+                add_mio_funds_gain_factor = 0.33
+            }
+            custom_effect_tooltip = tooltip_white_line
+            custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_production_lack_of_resource_penalty_factor = -0.25
+                tooltip = production_lack_of_resource_penalty_factor_tt
+            }
+        }
+    }
+    new_gameplay_custom_mio_autarky_bonus_get_resources_mission = {
+        icon = GFX_decision_generic_industry
+        available = { #GOAL
+            OR = {
+                AND = {
+                    has_tech = excavation1
+                    has_tech = excavation2
+                    has_tech = excavation3
+                    has_tech = excavation4
+                    has_tech = excavation5
+                }
+                AND = {
+                    num_of_available_military_factories < 3
+                    num_of_available_naval_factories < 3
+                    custom_override_tooltip = {
+                        tooltip = new_gameplay_custom_mio_autarky_resource_imported_less_10_tt
+                        AND = {
+                            check_variable = { resource_imported@steel < 10 }
+                            check_variable = { resource_imported@oil < 10 }
+                            check_variable = { resource_imported@aluminium < 10 }
+                            check_variable = { resource_imported@rubber < 10 }
+                            check_variable = { resource_imported@tungsten < 10 }
+                            check_variable = { resource_imported@chromium < 10 }
+                            #check_variable = { resource_imported@steel < 10 }
+                        }
+                    }
+                }
+            }
+        }
+        activation = {
+            always = no
+        }
+        is_good = no #Tooltip purposes
+        selectable_mission = no
+        days_mission_timeout = 1095
+        timeout_effect = { #MISSION FAILS
+            add_political_power = -50
+            custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+            add_to_variable = {
+                new_gameplay_custom_mio_autarky_stability_weekly = -0.006
+                tooltip = stability_weekly_tt
+            }
+            add_to_variable = {
+                new_gameplay_custom_mio_autarky_war_support_weekly = -0.006
+                tooltip = war_support_weekly_tt
+            }
+        }
+        complete_effect = { #MISSION SUCCEEDS
+            mio:new_gameplay_custom_mio_autarky_organizations = {
+                add_mio_funds_gain_factor = 0.34
+            }
+            custom_effect_tooltip = tooltip_white_line
+            custom_effect_tooltip = new_gameplay_custom_mio_autarky_modifier_modfy_tt
+            add_to_variable = {
+                new_gameplay_custom_mio_autarky_stability_weekly = 0.002
+                tooltip = stability_weekly_tt
+            }
+            add_to_variable = {
+                new_gameplay_custom_mio_autarky_war_support_weekly = 0.002
+                tooltip = war_support_weekly_tt
+            }
+            add_to_variable = { 
+                new_gameplay_custom_mio_autarky_production_lack_of_resource_penalty_factor = -0.25
+                tooltip = production_lack_of_resource_penalty_factor_tt
+            }
+        }
+    }
+}
+
+war_measures = {
+	ENG_ai_strategical_bombing_germany_goal_name_GER_show_decision = {
+        icon = GFX_decision_generic_prepare_civil_war
+        allowed = {
+			always = no #overridden by activate_mission
+		}
+
+		visible = {
+			has_war_with = INT
+			is_major = yes
+		}
+        available = {
+            if = {
+                limit = { ENG = { game_rule_is_in_challenge_mode = yes } }
+                hidden_trigger = {
+                    tooltip_evaluation = eval
+                    set_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory = 0 }
+                    set_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_have_arm_factory = 0 }			
+                    all_collection_elements = {
+                        collection = {
+                            input = game:all_states
+                            operators =  {
+                                limit = {
+                                    is_core_of = GER
+                                    is_controlled_by = GER
+                                }
+                            }
+                        }
+                        add_to_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory = damaged_building_level@arms_factory }
+                        add_to_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_have_arm_factory = arms_factory_level }
+                    }
+                    set_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory_compare_temp_target = faction_goal_ENG_ai_strategical_bombing_german_have_arm_factory }
+                    multiply_temp_variable = { faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory_compare_temp_target = 0.20 }
+                }
+                check_variable = {
+                    var = faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory
+                    value = faction_goal_ENG_ai_strategical_bombing_german_damaged_arm_factory_compare_temp_target
+                    compare = greater_than
+                    tooltip = "faction_goal_ENG_ai_strategical_bombing_trigger_tt"
+                }
+            }
+            else = {
+                collection_size = {		#It's very easy to complete for AI.
+                    input = {
+                        input = game:all_states
+                        operators = {
+                            limit = {
+                                GER = {
+                                    has_war_with = ENG
+                                }
+                                is_core_of = GER
+                                days_since_last_strategic_bombing < 60
+                            }
+                        }
+                        name = GER_60_ENEMY_FACTION_STATES_BOMBED
+                    }
+                    value > 11
+                }
+            }
+		}
+        days_mission_timeout = 1825
+        complete_effect = {
+			effect_tooltip = {
+                add_faction_power_projection = -300
+                add_war_support = -0.1
+                custom_effect_tooltip = generic_skip_one_line_tt
+                ENG = {
+                    add_faction_power_projection = 300
+                    add_faction_initiative = 1
+                    add_war_support = 0.1
+                    add_mastery = {
+                        amount = 100
+                        track = heavy_aircraft
+                    }
+                    add_tech_bonus = {
+                        name = ENG_ai_strategical_bombing_germany_goal_name
+                        ahead_reduction = 3
+                        uses = 1
+                        category = heavy_air
+                    }
+                    if = {
+                        limit = {
+                            has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+                        }
+                        custom_effect_tooltip = challenge_mode_ENG_air_force_buff_modfy_tt
+                        add_to_variable = { 
+                            challenge_mode_ENG_air_force_buff_air_strategic_bomber_bombing_factor = 0.1
+                            tooltip = air_strategic_bomber_bombing_factor_tt
+                        }
+                        add_to_variable = { 
+                            challenge_mode_ENG_air_force_buff_air_power_projection_factor = 0.1
+                            tooltip = air_power_projection_factor_tt
+                        }
+                        add_to_variable = { 
+                            challenge_mode_ENG_air_force_buff_air_range_factor = 0.05
+                            tooltip = air_range_factor_tt
+                        }
+                        add_to_variable = { 
+                            challenge_mode_ENG_air_force_buff_air_night_penalty = -0.1
+                            tooltip = air_night_penalty_tt
+                        }
+                    }
+                    #add_faction_goal_slot = {
+                    #    category = long_term        # options: short_term, medium_term, long_term
+                    #    value = -1
+                    #}
+                }
+			}
+		}
+        is_good = no
+        cancel_trigger = {
+			OR = {
+                NOT = { country_exists = GER }
+                GER = { has_capitulated = yes }
+                NOT = { country_exists = FRA }
+                FRA = { has_capitulated = yes }
+            }
+		}
+        cancel_effect = {
+            effect_tooltip = {
+                if = {
+                    limit = {
+                        country_exists = GER
+                        GER = { has_capitulated = no }
+                    }
+                    add_war_support = 0.1
+                    add_daily_mastery = {
+                        amount = 0.2
+                        days = 365
+                        name = ENG_ai_strategical_bombing_germany_goal_name_GER_show_decision
+                        track = fighter_aircraft			
+                    }
+                }
+                custom_effect_tooltip = generic_skip_one_line_tt
+                ENG = {
+                    custom_effect_tooltip = ENG_ai_strategical_bombing_germany_goal_name_invalid_tt
+                    #add_faction_goal_slot = {
+                    #    category = long_term        # options: short_term, medium_term, long_term
+                    #    value = -1
+                    #}
+                }
+            }
+        }
+		timeout_effect = {
+			#effect_tooltip = {
+			#	ENG = {
+			#		add_faction_goal_slot = {
+            #            category = long_term        # options: short_term, medium_term, long_term
+            #            value = -1
+            #        }
+			#	}
+			#}
+        }
+    }
+    new_gameplay_country_can_use_military_raid_to_landmark_decision = {
+        icon = generic_ignite_civil_war
+        available = {
+            has_dlc = "Gotterdammerung"
+            has_global_flag = second_weltkrieg_has_started
+            is_major = yes
+            has_deployed_air_force_size = { size > 99 type = strategic_bomber }
+        }
+        visible = {
+            has_dlc = "Gotterdammerung"
+            is_major = yes
+            has_global_flag = second_weltkrieg_has_started
+            has_game_rule = { rule = new_gameplay_custom_military_raid_options option = NEW_GAMEPLAY_CUSTOM_MILITARY_RAID_OPTIONS_OPEN }
+            NOT = { has_country_flag = country_can_use_military_raid_to_landmark }
+        }
+        cost = 200
+        ai_will_do = {
+            base = 0
+            modifier = {
+                add = 100
+                has_political_power > 300
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = new_gameplay_country_can_use_military_raid_to_landmark_trigger_tt
+            hidden_effect = {
+                set_country_flag = country_can_use_military_raid_to_landmark
+            }
+        }
+    }
+}
+new_gameplay_china_boost_decision_category = {
+    new_gameplay_test_learn_from_western_decision = {
+        icon = generic_intelligence_operation
+        allowed = { is_chinese_or_potential_chinese_tag = yes }
+        available = {
+            date > 1937.7.6
+            date < 1937.7.9
+		}
+        visible = {
+            has_dlc_lar = yes
+			date > 1937.7.6
+            date < 1937.7.9
+            is_ai = no
+		}
+        cost = 0
+		fire_only_once = yes
+        ai_will_do = {
+			base = 0
+		}
+        complete_effect = {
+            if = {
+                limit = { has_intelligence_agency = no }
+                create_intelligence_agency = yes
+            }
+            add_ideas = challenge_mode_player_super_operation_idea_2
+            custom_effect_tooltip = tooltip_white_line
+            custom_effect_tooltip = new_gameplay_test_learn_from_western_decision_operation_token_tt
+            hidden_effect = {
+                add_operation_token = { tag = GER       token = token_civilian }
+                add_operation_token = { tag = GER       token = token_army }
+                add_operation_token = { tag = GER       token = token_navy }
+                add_operation_token = { tag = GER       token = token_airforce }
+                add_operation_token = { tag = ENG       token = token_civilian }
+                add_operation_token = { tag = ENG       token = token_army }
+                add_operation_token = { tag = ENG       token = token_navy }
+                add_operation_token = { tag = ENG       token = token_airforce }
+                add_operation_token = { tag = FRA       token = token_civilian }
+                add_operation_token = { tag = FRA       token = token_army }
+                add_operation_token = { tag = FRA       token = token_navy }
+                add_operation_token = { tag = FRA       token = token_airforce }
+                add_operation_token = { tag = RUS       token = token_civilian }
+                add_operation_token = { tag = RUS       token = token_army }
+                add_operation_token = { tag = RUS       token = token_navy }
+                add_operation_token = { tag = RUS       token = token_airforce }
+                add_operation_token = { tag = JAP       token = token_civilian }
+                add_operation_token = { tag = JAP       token = token_army }
+                add_operation_token = { tag = JAP       token = token_navy }
+                add_operation_token = { tag = JAP       token = token_airforce }
+            }
+		}
+		fixed_random_seed = no
+    }
+    new_gameplay_get_suppression_template_decision = {
+        icon = generic_civil_support
+        allowed = { is_chinese_or_potential_chinese_tag = yes }
+        available = {
+		}
+        visible = {
+            is_ai = no
+        }
+        cost = 0
+		fire_only_once = yes
+        ai_will_do = {
+			base = 0
+		}
+        complete_effect = {
+            division_template = {
+				name = "Fake Intel Suppression Division"
+				priority = 0
+				regiments = {
+					fake_intel_unit = { x = 0 y = 0 }
+				}
+			}
+        }
+    }
+    new_gameplay_air_subdoctrine_strategic_nuclear_strike_can_civilian_factory_and_dockyard_decision = {
+        icon = generic_ignite_civil_war
+        available = {
+		}
+        visible = {
+			has_doctrine = air_subdoctrine_strategic_nuclear_strike
+            has_completed_track = heavy_aircraft
+            NOT = { has_country_flag = country_nuclear_bomb_can_remove_civilian_factory_and_dockyard }
+		}
+        cost = 100
+		fire_only_once = yes
+        ai_will_do = {
+			base = 0
+		}
+        complete_effect = {
+            add_stability = -0.1
+            add_war_support = -0.1
+            hidden_effect = {
+                set_country_flag = country_nuclear_bomb_can_remove_civilian_factory_and_dockyard
+            }
+			custom_effect_tooltip = new_gameplay_air_subdoctrine_strategic_nuclear_strike_can_civilian_factory_and_dockyard_trigger_tt
+            custom_effect_tooltip = tooltip_white_line
+            every_other_country = {
+				limit = {
+					NOT = { is_puppet_of = ROOT }
+                    is_ai = yes
+				}
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = KR_hostile
+				}
+                embargo_ROOT = yes
+			}
+		}
+		fixed_random_seed = no
+    }
+    new_add_unity_CHN_get_new_mio_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = { is_chinese_or_potential_chinese_tag = yes }
+        available = {
+            has_dlc = "Arms Against Tyranny"
+            has_dlc = "No Compromise, No Surrender"         #new MIO is designer for NCNS DLC China
+            china_basic_mio_available_trigger = yes
+        }
+        visible = {
+            is_ai = no
+            has_dlc = "Arms Against Tyranny"
+            has_dlc = "No Compromise, No Surrender"         #new MIO is designer for NCNS DLC China
+        }
+        fire_only_once = yes
+        cost = 150
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_country_flag = CHN_enable_unity_china_mio_flag
+            custom_effect_tooltip = available_mio_tt
+			show_mio_tooltip = CHN_kiangnan_shipyard_group_organization
+            show_mio_tooltip = CHN_dagu_shipyard_organization
+            show_mio_tooltip = CHN_dalian_shipbuilding_company_organization
+            show_mio_tooltip = CHN_shenyang_aircraft_corporation_organization
+            show_mio_tooltip = CHN_harbin_aircraft_industry_group_organization
+            show_mio_tooltip = CHN_camco_organization
+            mio:CHN_kiangnan_shipyard_group_organization = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_dagu_shipyard_organization = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_dalian_shipbuilding_company_organization = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_shenyang_aircraft_corporation_organization = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_harbin_aircraft_industry_group_organization = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_camco_organization = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            unlock_decision_tooltip = {
+                decision = new_add_unity_CHN_get_new_more_tank_mio_decision
+                show_effect_tooltip = no
+                show_modifiers = no
+            }
+            unlock_decision_tooltip = {
+                decision = new_add_unity_CHN_get_new_more_navy_mio_decision
+                show_effect_tooltip = no
+                show_modifiers = no
+            }
+            unlock_decision_tooltip = {
+                decision = new_add_unity_CHN_get_new_more_air_mio_decision
+                show_effect_tooltip = no
+                show_modifiers = no
+            }
+        }
+    }
+    new_add_unity_CHN_get_new_more_tank_mio_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = { is_chinese_or_potential_chinese_tag = yes }
+        visible = {
+            is_ai = no
+            has_country_flag = CHN_enable_unity_china_mio_flag
+        }
+        fire_only_once = yes
+        cost = 150
+        days_remove = 90
+		modifier = {
+			consumer_goods_factor = 0.2
+		}
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            set_country_flag = CHN_enable_unity_china_more_tank_mio_flag
+            custom_effect_tooltip = available_mio_tt
+			show_mio_tooltip = CHN_armour_industry_infantry_tank_organisation
+            show_mio_tooltip = CHN_armour_industry_tank_refurbishment_plant_organisation
+            show_mio_tooltip = CHN_armour_industry_assault_guns_organisation
+            show_mio_tooltip = CHN_armour_industry_mass_tank_organisation
+            mio:CHN_armour_industry_infantry_tank_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_armour_industry_tank_refurbishment_plant_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_armour_industry_assault_guns_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_armour_industry_mass_tank_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+        }
+    }
+    new_add_unity_CHN_get_new_more_navy_mio_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = { is_chinese_or_potential_chinese_tag = yes }
+        visible = {
+            is_ai = no
+            has_country_flag = CHN_enable_unity_china_mio_flag
+        }
+        fire_only_once = yes
+        cost = 150
+        days_remove = 90
+		modifier = {
+			consumer_goods_factor = 0.2
+		}
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            set_country_flag = CHN_enable_unity_china_more_navy_mio_flag
+            custom_effect_tooltip = available_mio_tt
+			show_mio_tooltip = CHN_naval_industry_raider_ship_organisation
+            show_mio_tooltip = CHN_naval_industry_submarine_organisation
+            mio:CHN_naval_industry_raider_ship_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_naval_industry_submarine_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+        }
+    }
+    new_add_unity_CHN_get_new_more_air_mio_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = { is_chinese_or_potential_chinese_tag = yes }
+        visible = {
+            is_ai = no
+            has_country_flag = CHN_enable_unity_china_mio_flag
+        }
+        fire_only_once = yes
+        cost = 150
+        days_remove = 90
+		modifier = {
+			consumer_goods_factor = 0.2
+		}
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            set_country_flag = CHN_enable_unity_china_more_air_mio_flag
+            custom_effect_tooltip = available_mio_tt
+			show_mio_tooltip = CHN_aviation_industry_cas_aircraft_organisation
+            show_mio_tooltip = CHN_aviation_industry_heavy_aircraft_organisation
+            show_mio_tooltip = CHN_aviation_industry_long_range_aircraft_organisation
+            mio:CHN_aviation_industry_cas_aircraft_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_aviation_industry_heavy_aircraft_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+            mio:CHN_aviation_industry_long_range_aircraft_organisation = {
+                add_mio_size_up_requirement_factor = -0.2
+            }
+        }
+    }
+    new_gameplay_CHINA_reduce_economic_focus_cost_decision = {
+        icon = GFX_decision_generic_break_treaty
+        allowed = {
+            OR = {
+                tag = GXC
+                tag = YUN
+            }
+        }
+        available = {
+            date < 1936.2.1
+        }
+        visible = {
+            is_ai = no
+            date < 1936.2.1
+        }
+        fire_only_once = yes
+        cost = 0
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            custom_effect_tooltip = new_gameplay_CHINA_reduce_economic_focus_cost_decision_tt
+            hidden_effect = {
+                if = {
+                    limit = {
+                        tag = GXC
+                    }
+                    GXC_reduce_economic_focus_completion_cost_effect = yes
+                }
+                else_if = {
+                    limit = {
+                        tag = YUN
+                    }
+                    YUN_reduce_economic_focus_completion_cost_effect = yes
+                }
+            }
+        }
+    }
+    new_gameplay_CHINA_reduce_army_focus_cost_decision = {
+        icon = GFX_decision_generic_break_treaty
+        allowed = {
+            OR = {
+                tag = GXC
+                tag = YUN
+            }
+        }
+        available = {
+            date < 1936.2.1
+        }
+        visible = {
+            is_ai = no
+            date < 1936.2.1
+        }
+        fire_only_once = yes
+        cost = 0
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            custom_effect_tooltip = new_gameplay_CHINA_reduce_army_focus_cost_decision_tt
+            hidden_effect = {
+                if = {
+                    limit = {
+                        tag = GXC
+                    }
+                    GXC_reduce_army_focus_completion_cost_effect = yes
+                }
+                else_if = {
+                    limit = {
+                        tag = YUN
+                    }
+                    YUN_reduce_army_focus_completion_cost_effect = yes
+                }
+            }
+        }
+    }
+    new_gameplay_CHINA_reduce_air_and_navy_focus_cost_decision = {
+        icon = GFX_decision_generic_break_treaty
+        allowed = {
+            OR = {
+                tag = GXC
+                tag = YUN
+            }
+        }
+        available = {
+            date < 1936.2.1
+        }
+        visible = {
+            is_ai = no
+            date < 1936.2.1
+        }
+        fire_only_once = yes
+        cost = 0
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            custom_effect_tooltip = new_gameplay_CHINA_reduce_air_and_navy_focus_cost_decision_tt
+            hidden_effect = {
+               if = {
+                    limit = {
+                        tag = GXC
+                    }
+                    GXC_reduce_air_and_navy_focus_completion_cost_effect = yes
+                }
+                else_if = {
+                    limit = {
+                        tag = YUN
+                    }
+                    YUN_reduce_air_and_navy_focus_completion_cost_effect = yes
+                } 
+            }
+        }
+    }
+    new_gameplay_CHINA_remove_unequal_treaties_decision = {
+        icon = GFX_decision_generic_break_treaty
+        allowed = { is_chinese_or_potential_chinese_tag = yes }
+        available = {
+            #date < 1936.2.1
+        }
+        visible = {
+            is_ai = no
+            #date < 1936.2.1
+            OR = {
+                has_idea = unequal_treaties
+                has_idea = unequal_treaties_lesser
+                has_idea = unequal_treaties_japan
+            }
+        }
+        #fire_only_once = yes
+        cost = 0
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            add_ideas = export_focus
+        }
+    }
+    new_gameplay_CHINA_ensure_wang_jingwei_win_decision = {
+        icon = GFX_decision_generic_nationalism
+        allowed = {
+            OR = {
+                tag = GXC
+                tag = YUN
+                tag = HNN
+            }
+        }
+        available = {
+            if = {
+                limit = {
+                    tag = GXC
+                }
+                GXC_is_phase_1_trigger = no
+                china_is_aligned_with_kmt = yes
+            }
+            else_if = {
+                limit = {
+                    tag = YUN
+                }
+                OR = {
+                    YUN_is_phase_2_trigger = yes
+                    YUN_is_phase_3_trigger = yes
+                    YUN_is_phase_4_trigger = yes
+                    YUN_is_phase_5_trigger = yes
+                }
+                china_is_aligned_with_kmt = yes
+            }
+            else_if = {
+                limit = {
+                    tag = HNN
+                }
+                OR = {
+                    HNN_led_by_tang_shengzhi = yes
+				    HNN_led_by_cheng_qian = yes
+                }
+            }
+            CHI = { is_ai = yes }
+            ANQ = { is_ai = yes }
+            LEP = { is_ai = yes }
+            SHD = { is_ai = yes }
+        }
+        visible = {
+            is_ai = no
+            has_global_flag = LEP_war
+			NOT = { has_global_flag = LEP_league_war_over }
+        }
+        fire_only_once = yes
+        cost = 0
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            CHI = {
+                add_ideas = league_eusure_CHI_win
+                if = {
+                    limit = { check_variable = { china_league_war_morale < 80 } }
+                    set_variable = { china_league_war_morale = 100 }
+                }
+                if = {
+                    limit = { var:CHI.num_divisions < 35 }
+                    LEP_create_militia_template = yes
+                    set_temp_variable = { ensure_wang_jingwei_win_new_division = 36 }
+                    subtract_from_temp_variable = { ensure_wang_jingwei_win_new_division = var:CHI.num_divisions }
+                    random_controlled_state = {
+                        create_unit = {
+                            division = "division_template = \"League War Militia\" start_experience_factor = 0.99"
+                            owner = CHI
+                            count = ensure_wang_jingwei_win_new_division
+                            id = 1911
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+new_gameplay_faction_decision_category = {
+	new_gameplay_change_faction_manifest_to_player_dominate_world_decision = {
+        icon = generic_pickelhaube
+        available = {
+            #is_faction_leader = yes
+            if = {
+                limit = {
+                    is_faction_leader = no
+                    is_in_faction = yes
+                }
+                faction_leader = {
+                    ic_ratio = {
+                        tag = ROOT
+                        ratio < 1
+                    }
+                }
+            }
+            custom_faction_use_faction_manifest_player_dominate_world_not = yes
+        }
+        visible = {
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            country_event = { id = new_gameplay_faction_event.0 }
+            #set_faction_manifest = faction_manifest_player_dominate_world
+            custom_effect_tooltip = faction_manifest_player_dominate_world_extra_effect_tt
+            set_variable = {
+                var = global.faction_manifest_player_dominate_world_stage_zero_start_war_need_threat_value
+                value = 75
+                tooltip = faction_manifest_player_dominate_world_stage_zero_start_war_need_threat_value_desc
+            }
+        }
+    }
+    new_gameplay_faction_unlock_kick_ai_member_decision = {
+        icon = generic_intelligence_operation
+        available = {
+            #is_faction_leader = yes
+            if = {
+                limit = {
+                    is_faction_leader = no
+                    is_in_faction = yes
+                }
+                faction_leader = {
+                    is_ai = yes
+                    ic_ratio = {
+                        tag = ROOT
+                        ratio < 1
+                    }
+                }
+            }
+            custom_faction_use_faction_manifest_player_dominate_world_stage_two = yes
+            is_subject = no
+            #custom_trigger_tooltip = {
+            #    tooltip = new_gameplay_faction_unlock_kick_ai_member_trigger_tooltip_tt
+            #    all_state = {
+            #        OR = {
+            #            controller = {
+            #                OR = {
+            #                    is_in_faction_with = ROOT
+            #                    is_puppet_of = ROOT
+            #                    tag = ROOT
+            #                }
+            #            }
+            #        }
+            #    }
+            #}
+            all_state = {
+                controller = {
+                    OR = {
+                        is_in_faction_with = ROOT
+                        is_puppet_of = ROOT
+                        tag = ROOT
+                        is_ai = no
+                    }
+                }
+            }
+        }
+        visible = {
+            is_ai = no
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            if = {
+                limit = {
+                    is_faction_leader = no
+                }
+                set_faction_leader = yes
+            }
+            effect_tooltip = {
+                every_country = {
+                    limit = {
+                        is_ai = yes
+                        is_in_faction_with = ROOT
+                        OR = {
+                            is_subject = no
+                            NOT = { is_subject_of = ROOT }
+                        }
+                    }
+                    THIS = { leave_faction = yes }
+                }
+            }
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        is_ai = yes
+                        OR = {
+                            is_subject = no
+                            NOT = { is_subject_of = ROOT }
+                        }
+                    }
+                    #remove_from_faction = THIS
+                    THIS = { leave_faction = yes }
+                }
+            }
+        }
+    }
+    new_gameplay_faction_annex_ai_puppet_decision = {
+        icon = generic_intelligence_operation
+        available = {
+            #is_faction_leader = yes
+            custom_faction_use_faction_manifest_player_dominate_world_stage_two = yes
+            custom_faction_use_faction_manifest_player_dominate_world_directly = yes
+            #custom_trigger_tooltip = {
+            #    tooltip = new_gameplay_faction_unlock_kick_ai_member_trigger_tooltip_tt
+            #    all_state = {
+            #        OR = {
+            #            controller = {
+            #                OR = {
+            #                    is_in_faction_with = ROOT
+            #                    is_puppet_of = ROOT
+            #                    tag = ROOT
+            #                }
+            #            }
+            #        }
+            #    }
+            #}
+            all_state = {
+                controller = {
+                    OR = {
+                        is_puppet_of = ROOT
+                        tag = ROOT
+                        is_ai = no
+                    }
+                }
+            }
+        }
+        visible = {
+            is_ai = no
+            custom_faction_use_faction_manifest_player_dominate_world_directly = yes
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            every_state = {
+                limit = {
+                    NOT = { is_core_of = ROOT }
+                    NOT = { is_claimed_by = ROOT }
+                }
+                add_claim_by = ROOT
+            }
+            every_subject_country = {
+                limit = {
+                    is_ai = yes
+                    is_subject_of = ROOT
+                }
+                ROOT = {
+					annex_country = {
+						target = PREV
+						transfer_troops = no
+					}
+				}
+            }
+        }
+    }
+    new_gameplay_upgrade_faction_manifests_from_prepare_to_continent_decision = {
+        icon = generic_form_nation
+        available = {
+            #is_faction_leader = yes
+            custom_faction_use_faction_manifest_player_dominate_world_stage_zero = yes
+            custom_faction_use_faction_manifest_player_choose_trigger = yes
+            has_global_flag = second_weltkrieg_has_started
+        }
+        visible = {
+            is_ai = no
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            new_gameplay_upgrade_faction_manifests_from_prepare_to_continent_effect = yes
+        }
+    }
+    new_gameplay_upgrade_faction_manifests_from_continent_to_world_decision = {
+        icon = generic_form_nation
+        available = {
+            #is_faction_leader = yes
+            custom_faction_use_faction_manifest_player_dominate_world_stage_one = yes
+            has_global_flag = second_weltkrieg_has_ended
+        }
+        visible = {
+            is_ai = no
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            new_gameplay_upgrade_faction_manifests_from_continent_to_world_effect = yes
+        }
+    }
+    new_gameplay_faction_goals_add_more_short_slots_decision = {
+        icon = generic_civil_support
+        available = {
+            is_in_faction = yes
+        }
+        visible = {
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            country_event = { id = new_gameplay_faction_event.1 }
+        }
+    }
+    new_gameplay_faction_goals_add_more_medium_slots_decision = {
+        icon = generic_civil_support
+        available = {
+            is_in_faction = yes
+        }
+        visible = {
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            country_event = { id = new_gameplay_faction_event.2 }
+        }
+    }
+    new_gameplay_faction_goals_add_more_long_slots_decision = {
+        icon = generic_civil_support
+        available = {
+            is_in_faction = yes
+        }
+        visible = {
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            country_event = { id = new_gameplay_faction_event.3 }
+        }
+    }
+}
+
+new_gameplay_manevuer_warfare_operational_planning_category = {
+    new_gameplay_manevuer_warfare_operational_planning_decision = {
+        icon = GFX_decision_hol_draw_up_staff_plans
+        ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 5
+				has_war_with = FROM
+			}
+            modifier = {
+				factor = 2
+				FROM = {
+					is_major = yes
+				}
+			}
+            modifier = { #Muahahahaha
+				factor = 2
+				FROM = {
+					is_ai = no
+				}
+			}
+        }
+        days_remove = 365
+
+		custom_cost_trigger = {
+			command_power > 24
+			has_army_experience > 14
+		}
+
+		custom_cost_text = decision_cost_CP_25_ArmXP_15
+        visible = {
+            has_doctrine = manevuer_warfare_subdoctrine
+        }
+		available = { #Can't be target_root_trigger
+			NOT = {	has_country_flag = new_gameplay_manevuer_warfare_has_already_operational_planning_flag }
+			OR = {
+				has_war_with = FROM
+				has_wargoal_against = FROM
+			}
+		}
+
+        target_array = ROOT.manevuer_warfare_subdoctrine_war_targets_array 
+
+		target_trigger = {
+			FROM = {
+				has_war_with = ROOT
+				any_controlled_state = {
+					#is_on_continent = europe
+					any_neighbor_state = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+		}
+        #fire_only_once = yes           #should always use
+        complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+				army_experience = -15
+				set_country_flag = new_gameplay_manevuer_warfare_has_already_operational_planning_flag
+                set_variable = { ROOT.new_gameplay_manevuer_warfare_operational_planning_target = FROM }
+			}
+            every_state = {
+                limit = {
+                    is_controlled_by = FROM
+                }
+                add_dynamic_modifier = {
+                    modifier = new_gameplay_manevuer_warfare_modifier
+                    scope = ROOT
+                    days = 60
+                }
+            }
+            hidden_effect = { #This removes the flag, enabling to do the decision again. remove_effect won't work if the country in question capitulates
+                country_event = { id = new_gameplay_manevuer_warfare_operational_planning_debug_event.1 days = 60 } 
+            }
+        }
+    }
+}
+
+new_gameplay_acquire_mio_category = {
+    new_gameplay_start_acquire_mio_decision = {
+        icon = GFX_decision_generic_industry
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            set_country_flag = new_gameplay_enable_acquire_custom_mio_flag
+            custom_effect_tooltip = new_gameplay_start_acquire_mio_decision_tt
+        }
+    }
+    new_gameplay_acquire_USA_boeing_mio_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = {
+            is_american_tag = no
+        }
+        available = {
+            OR = {
+                361 = { is_owned_and_controlled_by = FROM }
+                var:361.owner = { is_subject_of = FROM }
+            }
+        }
+        visible = {
+            has_country_flag = new_gameplay_enable_acquire_custom_mio_flag
+            OR = {
+                361 = { is_owned_and_controlled_by = FROM }
+                var:361.owner = { is_subject_of = FROM }
+            }
+        }
+        fire_only_once = yes
+        cost = 100
+        days_remove = 120
+		modifier = {
+			consumer_goods_factor = 0.15
+		}
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            mio:USA_boeing_organisation_acquired = {
+                set_mio_flag = new_gameplay_mio_is_acquired
+            }
+        }
+    }
+    new_gameplay_acquire_USA_remington_mio_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = {
+            is_american_tag = no
+        }
+        available = {
+            OR = {
+                796 = { is_owned_and_controlled_by = FROM }
+                var:796.owner = { is_subject_of = FROM }
+            }
+        }
+        visible = {
+            has_country_flag = new_gameplay_enable_acquire_custom_mio_flag
+            OR = {
+                796 = { is_owned_and_controlled_by = FROM }
+                var:796.owner = { is_subject_of = FROM }
+            }
+        }
+        fire_only_once = yes
+        cost = 100
+        days_remove = 120
+		modifier = {
+			consumer_goods_factor = 0.15
+		}
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            mio:USA_remington_organisation_acquired = {
+                set_mio_flag = new_gameplay_mio_is_acquired
+            }
+        }
+    }
+    new_gameplay_acquire_RUS_av_mio_decision = {
+        icon = GFX_decision_generic_industry
+        allowed = {
+            is_russian_tag = no
+        }
+        available = {
+            OR = {
+                195 = { is_owned_and_controlled_by = FROM }
+                var:195.owner = { is_subject_of = FROM }
+            }
+        }
+        visible = {
+            has_country_flag = new_gameplay_enable_acquire_custom_mio_flag
+            OR = {
+                195 = { is_owned_and_controlled_by = FROM }
+                var:195.owner = { is_subject_of = FROM }
+            }
+        }
+        fire_only_once = yes
+        cost = 100
+        days_remove = 120
+		modifier = {
+			consumer_goods_factor = 0.15
+		}
+		cancel_if_not_visible = no
+        ai_will_do = { factor = 0 }
+        remove_effect = {
+            set_country_flag = new_gameplay_enable_RUS_av_organisation_acquired_flag
+            mio:RUS_av_organisation_acquired = {
+                set_mio_flag = new_gameplay_mio_is_acquired
+                set_variable = { Funds_Bonus = 1 }
+                set_variable = { Weekly_funds_decay = 0.03 }
+                set_variable = { Number_of_funds_decay_granted = 1 }
+                set_variable = { total_campaign_funds_bonus = 0 }
+            }
+        }
+    }
+    RUS_acquired_AV_Repeatable_Random_Funds = {
+		icon = GFX_decision_generic_research
+		name = RUS_AV_Repeatable_Random_Funds
+		allowed = { always = no }
+
+		custom_cost_trigger = {
+			mio:RUS_av_organisation_acquired = {
+				NOT = { check_variable = { funds < 250 } }
+			}
+		}
+		custom_cost_text = RUS_AV_Funds_Requirement
+
+		days_remove = 10
+
+		ai_will_do = { base = 1000 }
+		complete_effect = {
+			mio:RUS_av_organisation_acquired = { RUS_acquired_AV_set_random_decaying_funds_bonus = yes }
+		}
+		fixed_random_seed = no
+	}
+}
+

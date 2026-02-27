@@ -1,0 +1,209 @@
+new_gameplay_mio_wunderwaffen_policy_bonus_research_speed = {
+	name = new_gameplay_mio_wunderwaffen_policy_bonus_research_speed
+	icon = GFX_idea_PER_tehran_power_grid_idea
+	allowed = {
+		is_military_industrial_organization = new_gameplay_custom_mio_wunderwaffen_organizations
+	}
+    available = {
+		is_mio_trait_completed = new_gameplay_custom_mio_wunderwaffen_init_mio
+	}
+    organization_modifier = {
+        military_industrial_organization_research_bonus = 0.15
+    }
+	on_add = {
+        custom_effect_tooltip = new_gameplay_custom_mio_wunderwaffen_modifier_tt
+		add_to_variable = {
+            new_gameplay_custom_mio_wunderwaffen_special_project_speed_factor = 0.2
+            tooltip = special_project_speed_factor_tt
+        }
+	}
+	on_remove = {
+		subtract_from_variable = { new_gameplay_custom_mio_wunderwaffen_special_project_speed_factor = -0.2 }
+	}
+	ai_will_do = { base = 0 }
+}
+
+new_gameplay_mio_general_policy_reduce_size_up_requirement = {
+	name = new_gameplay_mio_general_policy_reduce_size_up_requirement
+	icon = GFX_idea_ARG_rapid_militarization
+	allowed = {
+		OR = {
+			is_military_industrial_organization = new_gameplay_custom_mio_wunderwaffen_organizations
+			is_military_industrial_organization = new_gameplay_custom_mio_autarky_organizations
+		}
+	}
+    available = {
+		has_mio_size > 5
+		#FROM = { NOT = { has_country_flag = new_gameplay_mio_general_policy_reduce_size_up_requirement_flag } }
+	}
+    organization_modifier = {
+		military_industrial_organization_size_up_requirement = -0.06
+	}
+	#on_add = {				#has BUG
+    #    custom_effect_tooltip = new_gameplay_mio_general_policy_reduce_size_up_requirement_tt
+	#	FROM = {
+	#		if = {
+	#			limit = {
+	#				NOT = { has_country_flag = new_gameplay_mio_general_policy_reduce_size_up_requirement_flag }
+	#			}
+	#			set_country_flag = new_gameplay_mio_general_policy_reduce_size_up_requirement_flag
+	#		}
+	#	}
+	#	set_variable = { mio_has_reduce_size_up_requirement = -0.00 }
+	#	hidden_effect = {
+	#		FROM = { country_event = { id = new_gameplay_mio_event.1 days = 40 } }
+	#	}
+	#}
+	#on_remove = {
+	#	custom_effect_tooltip = new_gameplay_mio_general_policy_remove_tt
+	#	hidden_effect = {
+	#		multiply_variable = { mio_has_reduce_size_up_requirement = -1 }
+	#		add_mio_size_up_requirement_factor = mio_has_reduce_size_up_requirement
+	#		clear_variable = mio_has_reduce_size_up_requirement
+	#		FROM = {
+	#			if = {
+	#				limit = {
+	#					has_country_flag = new_gameplay_mio_general_policy_reduce_size_up_requirement_flag
+	#				}
+	#				clr_country_flag = new_gameplay_mio_general_policy_reduce_size_up_requirement_flag
+	#			}
+	#		}
+	#	}
+	#}
+	ai_will_do = { base = 0 }
+}
+
+new_gameplay_mio_general_policy_increase_funds_gain = {
+	name = new_gameplay_mio_general_policy_increase_funds_gain
+	icon = GFX_idea_ARG_public_works_investment
+	allowed = {
+		OR = {
+			is_military_industrial_organization = new_gameplay_custom_mio_wunderwaffen_organizations
+			is_military_industrial_organization = new_gameplay_custom_mio_autarky_organizations
+		}
+	}
+    available = {
+		has_mio_size > 5
+		FROM = { NOT = { has_country_flag = new_gameplay_mio_general_policy_increase_funds_gain_flag } }
+	}
+    #organization_modifier = {
+	#	military_industrial_organization_funds_gain = 0.00
+	#}
+	on_add = {
+        custom_effect_tooltip = new_gameplay_mio_general_policy_increase_funds_gain_tt
+		FROM = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = new_gameplay_mio_general_policy_increase_funds_gain_flag }
+				}
+				set_country_flag = new_gameplay_mio_general_policy_increase_funds_gain_flag
+			}
+		}
+		set_variable = { mio_has_increase_funds_gain = 0.00 }
+		hidden_effect = {
+			FROM = { country_event = { id = new_gameplay_mio_event.2 days = 8 } }
+		}
+	}
+	on_remove = {
+		custom_effect_tooltip = new_gameplay_mio_general_policy_remove_tt
+		hidden_effect = {
+			multiply_variable = { mio_has_increase_funds_gain = -1 }
+			add_mio_funds_gain_factor = mio_has_increase_funds_gain
+			clear_variable = mio_has_increase_funds_gain
+			FROM = {
+				if = {
+					limit = {
+						has_country_flag = new_gameplay_mio_general_policy_increase_funds_gain_flag
+					}
+					clr_country_flag = new_gameplay_mio_general_policy_increase_funds_gain_flag
+				}
+			}
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+
+new_gameplay_mio_general_policy_reduce_production_cost_factor = {
+	name = new_gameplay_mio_general_policy_reduce_production_cost_factor
+	icon = GFX_idea_JAP_danchi
+	allowed = {
+		always = yes
+	}
+    available = {
+		has_mio_size > 5
+	}
+	visible = {
+		has_mio_flag = new_gameplay_mio_can_use_reduce_production_cost_factor_flag
+	}
+	production_bonus = {
+		same_as_mio = {
+			production_cost_factor = -0.10
+		}
+	}
+	ai_will_do = { base = 1000 }
+}
+
+new_gameplay_mio_general_policy_reduce_production_cost_factor_for_tank = {
+	name = new_gameplay_mio_general_policy_reduce_production_cost_factor_for_tank
+	icon = GFX_idea_generic_acquire_tanks
+	allowed = {
+		OR = {
+			has_mio_equipment_type = armor
+			has_mio_equipment_type = motorized
+			has_mio_equipment_type = mechanized
+			has_mio_equipment_type = anti_tank
+			has_mio_equipment_type = flame
+			has_mio_equipment_type = rocket
+			has_mio_equipment_type = mio_cat_eq_all_light_tank
+			has_mio_equipment_type = mio_cat_eq_all_medium_tank
+			has_mio_equipment_type = mio_cat_eq_all_heavy_tank
+			has_mio_equipment_type = light_tank_artillery_chassis 
+			has_mio_equipment_type = medium_tank_artillery_chassis 
+			has_mio_equipment_type = heavy_tank_artillery_chassis
+		}
+	}
+    available = {
+		has_mio_size > 5
+	}
+	visible = {
+		has_mio_flag = new_gameplay_mio_can_use_reduce_production_cost_factor_for_tank_flag
+	}
+	production_bonus = {
+		same_as_mio = {
+			production_cost_factor = -0.125
+		}
+	}
+	ai_will_do = { base = 1000 }
+}
+
+new_gameplay_mio_general_policy_reduce_production_cost_factor_for_air = {
+	name = new_gameplay_mio_general_policy_reduce_production_cost_factor_for_air
+	icon = GFX_idea_generic_air_payment
+	allowed = {
+		OR = {
+			has_mio_equipment_type = small_plane_airframe
+			has_mio_equipment_type = small_plane_airframe_0
+			has_mio_equipment_type = fighter_equipment_0
+			has_mio_equipment_type = medium_plane_airframe
+			has_mio_equipment_type = large_plane_airframe
+			has_mio_equipment_type = small_plane_cas_airframe
+			has_mio_equipment_type = small_plane_naval_bomber_airframe
+			has_mio_equipment_type = medium_plane_fighter_airframe
+			has_mio_equipment_type = medium_plane_scout_plane_airframe
+			has_mio_equipment_type = large_plane_maritime_patrol_plane_airframe
+		}
+	}
+    available = {
+		has_mio_size > 5
+	}
+	visible = {
+		has_mio_flag = new_gameplay_mio_can_use_reduce_production_cost_factor_for_air_flag
+	}
+	production_bonus = {
+		same_as_mio = {
+			production_cost_factor = -0.15
+		}
+	}
+	ai_will_do = { base = 1000 }
+}

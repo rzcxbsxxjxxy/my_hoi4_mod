@@ -1,0 +1,136 @@
+is_eligible_for_armor_production = {
+	num_of_military_factories > 24
+}
+
+is_eligible_for_breakthrought_armor_production = {
+	is_major = yes
+	num_of_military_factories > 99
+	is_special_project_completed = sp:sp_land_flamethrower_tank
+	is_special_project_completed = sp:sp_land_military_engineering_vehicles
+	has_dlc = "Gotterdammerung"
+}
+
+is_eligible_for_landcruiser_production = {
+	is_major = yes
+	num_of_military_factories > 249
+	is_special_project_completed = sp:sp_land_land_cruiser
+	has_dlc = "Gotterdammerung"
+	OR = {
+        GER_is_schleicher_path = yes
+        RUS_savinkov = yes
+		AND = {
+			num_of_military_factories > 299
+			has_dictatorship_government = yes
+		}
+    }
+}
+
+is_eligible_for_super_heavy_production = {
+	is_major = yes
+	num_of_military_factories > 249
+	OR = {
+        GER_is_schleicher_path = yes
+        RUS_savinkov = yes
+		AND = {
+			num_of_military_factories > 299
+			has_dictatorship_government = yes
+		}
+    }
+}
+
+is_eligible_for_breakthrought_heavy_armor_production = {
+	is_major = yes
+	num_of_military_factories > 179
+	is_special_project_completed = sp:sp_land_flamethrower_tank
+	is_special_project_completed = sp:sp_land_military_engineering_vehicles
+	has_dlc = "Gotterdammerung"
+}
+
+is_eligible_for_light_aircraft_production = {
+	num_of_military_factories > 19
+}
+
+is_eligible_for_improved_light_aircraft_production = {
+	num_of_military_factories > 29
+}
+
+is_eligible_for_medium_aircraft_production = {
+	OR = {
+		num_of_military_factories > 99
+		tag = ENG
+		has_country_flag = country_can_produce_medium_aircraft
+	}
+}
+
+is_eligible_for_heavy_aircraft_production = {
+	OR = {
+		num_of_military_factories > 199
+		tag = ENG
+		has_country_flag = country_can_produce_heavy_aircraft
+	}
+}
+
+is_eligible_for_naval_aircraft_production = {
+	has_navy_size = { size > 50 }
+	num_of_military_factories > 50
+}
+
+is_eligible_for_cv_aircraft_production = {
+	has_navy_size = { unit = carrier size > 1 }
+}
+
+is_eligible_for_transport_aircraft_production = {
+	is_major = yes
+	num_of_military_factories > 50
+}
+
+is_eligible_for_naval_production = {
+	num_of_naval_factories > 1
+}
+
+is_eligible_for_submarine_production = {
+	num_of_naval_factories > 3
+}
+
+has_submarine_focused_navy = {
+	has_navy_size = { size > 30 unit = submarine }
+}
+
+is_eligible_for_heavy_ship_production = {
+	### See production file for reference
+	num_of_naval_factories > 25
+	OR = {
+		tag = GER
+		tag = FRA
+		tag = NFA
+		tag = ENG
+		tag = GBR
+		tag = JAP
+		tag = CAN
+		is_american_tag = yes
+		num_of_naval_factories > 40
+	}
+}
+
+is_eligible_for_carrier_production = {
+	### See production file for reference
+	OR = {
+		tag = GER
+		tag = FRA
+		tag = NFA
+		tag = ENG
+		tag = GBR
+		tag = JAP
+		tag = CAN
+		is_american_tag = yes
+		num_of_naval_factories > 40
+	}
+	OR = {
+		date > 1942.1.1
+		num_of_naval_factories > 40
+	}
+}
+
+is_eligible_for_naval_upgrades_research = {
+	has_navy_size = { size > 20 }
+}

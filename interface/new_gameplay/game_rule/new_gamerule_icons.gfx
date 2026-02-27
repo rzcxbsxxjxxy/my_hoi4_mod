@@ -1,0 +1,72 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_new_game_rule_armor_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_armor_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_attack_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_attack_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_fighter_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_fighter_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_mio_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_mio_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_navy_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_navy_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_plane_fighter_boost_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_plane_fighter_boost_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_research_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_research_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_strategic_bomb_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_strategic_bomb_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_tank_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_tank_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_funny_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_funny_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_advisor_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_advisor_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_raids_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_raids_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_faction_goal_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_faction_goal_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_energy_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_energy_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_challenge_mode_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_challenge_mode_icon.png"
+	}
+	spriteType = {
+		name = "GFX_new_game_rule_doctrine_icon"
+		texturefile = "gfx/game_rules/new_add/game_rule_doctrine_icon.png"
+	}
+	spriteType = {
+		name = "GFX_KR_game_rule_flag_LKT_united_china"
+		texturefile = "gfx/flags/small/LKT_united_china.tga"
+		legacy_lazy_load = no
+	}
+}

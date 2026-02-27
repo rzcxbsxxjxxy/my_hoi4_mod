@@ -1,0 +1,828 @@
+
+RUS_mio_upgrade_simplify_the_operation_remove_decision = {
+    clr_country_flag = RUS_mio_upgrade_simplify_the_operation_active
+    clear_variable = RUS_mio_upgrade_simplify_the_operation_times
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_putilovets }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_okmo }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_uztm }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_tstz }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_chtz }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_dalzavod }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_bz }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_duks }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_osoavia }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_skorost }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_sokol }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_obukhov }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_naz }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_laz }
+    remove_targeted_decision = { target = ROOT decision = RUS_mio_upgrade_simplify_the_operation_amo }
+}
+
+
+#################
+###also change germany_black_monday_events.4 and germany_black_monday_events.10
+################
+GER_bm_cardgame_turn_end_simplify_the_operation_decision = {
+
+    custom_effect_tooltip = GER_bm_turn_victory_tt
+    if = {
+        limit = {
+            check_variable = { GER_economic_health < -1 }
+        }
+        add_to_variable = { GER_economic_health = 1 }
+        GER_reduce_black_monday = yes
+        #Variables needed to easily display economic health effects
+        #add_to_variable = { GER_consumer_goods_loss = -0.05 }
+        #add_to_variable = { GER_factory_output_loss = 0.05 }
+        #add_to_variable = { GER_building_production_loss = 0.05 }
+        #add_to_variable = { GER_max_efficiency_loss = 0.05 }
+    }
+    if = {
+        limit = {
+            has_country_flag = GER_ruhrkampf_begun
+        }
+        subtract_from_variable = { # Measures strength. Need to be 25-75 at the end of each Ruhrkampf turn
+            var = GER_ruhrkampf_strength
+            value = 10
+            tooltip = GER_ruhrkampf_reduced
+        }
+        clamp_variable = { var = GER_ruhrkampf_strength max = 100 min = 0 }
+    }
+    if = {
+        limit = {
+            GER_is_du_path = yes
+        }
+        add_days_mission_timeout = {
+            mission = GER_SPD_demand_action
+            days = 30
+        }
+    }
+
+	# If you have removed BM - event to turn off the mechanic
+	if = {
+		limit = {
+			check_variable = { GER_economic_health > -2 }
+		}
+		hidden_effect = {
+			country_event = germany_black_monday_events.10
+		}
+	}
+	else = {
+		hidden_effect = {
+			GER_set_bm_turn_timer_simplify_the_operation = yes
+			country_event = germany_black_monday_events.12
+		}
+	}
+}
+
+GER_card_game_simplify_the_operation_initialize = {
+    #hidden_effect = {
+    #	remove_ideas = GER_black_monday_10
+    #}
+    #add_timed_idea = {
+    #	idea = GER_disabled_black_monday_10_simplify_the_operation
+    #	days = 15
+    #}
+    set_country_flag = GER_black_monday_game_active
+    set_variable = { GER_bm_game_rounds = 1 } # increments by 1 every turn. will be useful later
+	set_variable = { GER_economic_health = -10 } # -10 - worst level. -1 - fixed economy.
+    GER_set_bm_turn_timer_simplify_the_operation = yes
+    hidden_effect = {
+		activate_targeted_decision = { target = THIS decision = GER_bm_cardgame_get_bonus_simplify_the_operation }
+	}
+    custom_effect_tooltip = GER_disabled_black_monday_simplify_the_operation_tt
+}
+
+GER_set_bm_turn_timer_simplify_the_operation = {
+	#turns are 15 days, plus 15 for each economic health level above -10
+	set_variable = { GER_bm_game_turn_timer_days = 10 }
+	add_to_variable = { GER_bm_game_turn_timer_days = GER_economic_health }
+	multiply_variable = { GER_bm_game_turn_timer_days = 15 }
+	add_to_variable = { GER_bm_game_turn_timer_days = 15 }
+
+	activate_mission = GER_bm_cardgame_turn_timer_simplify_the_operation
+}
+
+GER_bm_game_end_simplify_the_operation = {
+
+	#disable turn timer
+	remove_mission = GER_bm_cardgame_turn_timer_simplify_the_operation
+}
+
+FRA_reduce_economic_focus_completion_cost_effect = {
+    challenge_mode_FRA_reduce_economic_focus_completion_cost_effect = yes
+}
+
+FRA_reduce_army_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {        #army part 1
+        focus = { FRA_integrate_the_corps_francs FRA_eyes_on_the_ligne_bleue FRA_reform_the_high_command FRA_all_for_the_revolution FRA_the_riflemans_friend FRA_our_comrades_fight_too FRA_levee_en_masse FRA_the_methodical_war FRA_an_armys_stomach FRA_principe_de_concentration }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_integrate_the_corps_francs    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_eyes_on_the_ligne_bleue    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_reform_the_high_command    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_all_for_the_revolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_riflemans_friend    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_our_comrades_fight_too    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_levee_en_masse    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_methodical_war    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_an_armys_stomach    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_principe_de_concentration    cost = 21 }
+    reduce_focus_completion_cost = {        #army part 2
+        focus = { FRA_aero_terrestrial_integration FRA_supremacy_of_movement FRA_la_petite_reine FRA_overrun_capitals_front_lines FRA_the_modern_comrade_soldier FRA_expand_the_fusiliers FRA_corps_francs_hunters FRA_deepen_the_fog_of_war FRA_chasseurs_portes }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_aero_terrestrial_integration    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_supremacy_of_movement    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_la_petite_reine    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_overrun_capitals_front_lines    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_modern_comrade_soldier    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_expand_the_fusiliers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_corps_francs_hunters    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_deepen_the_fog_of_war    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_chasseurs_portes    cost = 21 }
+    reduce_focus_completion_cost = {        #army part 3
+        focus = { FRA_corps_du_genie_militaire FRA_rapid_response_detachments FRA_legacy_of_the_grande_batterie FRA_precise_fire_control FRA_dual_purpose_howitzers FRA_comrade_estiennes_heritage FRA_proletarian_knights FRA_chars_du_futur FRA_the_battlefields_new_queen FRA_mobile_fortresses FRA_overwhelming_firepower }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_corps_du_genie_militaire    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_rapid_response_detachments    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_legacy_of_the_grande_batterie    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_precise_fire_control    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_dual_purpose_howitzers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_comrade_estiennes_heritage    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_proletarian_knights    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_chars_du_futur    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_battlefields_new_queen    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_mobile_fortresses    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_overwhelming_firepower    cost = 21 }
+}
+
+FRA_reduce_navy_and_air_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {        #navy part 1
+        focus = { FRA_restructure_the_marine_federale FRA_shipbuilding_union_expertise FRA_expand_toulon_arsenal FRA_refurbish_atlantic_bases FRA_red_fleet_old_school FRA_the_aeronavales_day FRA_meute_tactics FRA_the_peoples_lance FRA_the_noose_around_capitals_neck }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_restructure_the_marine_federale    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_shipbuilding_union_expertise    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_expand_toulon_arsenal    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_refurbish_atlantic_bases    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_red_fleet_old_school    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_aeronavales_day    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_meute_tactics    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_peoples_lance    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_the_noose_around_capitals_neck    cost = 21 }
+    reduce_focus_completion_cost = {        #navy part 2
+        focus = { FRA_peoples_shield_and_broadside FRA_colonnes_de_neptune FRA_close_naval_coordination FRA_chasseurs_tueurs_groups FRA_protect_revolutionary_lifelines FRA_naval_power_projection FRA_squadron_warfare FRA_brest_naval_academy FRA_international_naval_intelligence }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_peoples_shield_and_broadside    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_colonnes_de_neptune    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_close_naval_coordination    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_chasseurs_tueurs_groups    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_protect_revolutionary_lifelines    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_naval_power_projection    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_squadron_warfare    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_brest_naval_academy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_international_naval_intelligence    cost = 21 }
+    reduce_focus_completion_cost = {        #navy part 3 and air part 1
+        focus = { FRA_gifts_for_enemy_ships FRA_la_lutte_aerienne FRA_ecole_de_lair FRA_naval_aerial_coordination FRA_hone_torpillage_skills FRA_arsenal_de_laeronautique FRA_barrage_david FRA_popular_aviation FRA_les_amazones FRA_politique_des_stocks }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_gifts_for_enemy_ships    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_la_lutte_aerienne    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_ecole_de_lair    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_naval_aerial_coordination    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_hone_torpillage_skills    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_arsenal_de_laeronautique    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_barrage_david    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_popular_aviation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_les_amazones    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_politique_des_stocks    cost = 21 }
+    reduce_focus_completion_cost = {        #air part 2
+        focus = { FRA_spirit_of_the_air_division FRA_beyond_the_frontiers FRA_groupes_de_linfanterie_de_lair FRA_adaptable_strike_tactics FRA_assault_brigades FRA_reaction_propulsion_experiments FRA_hurricane_of_fire }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = FRA_spirit_of_the_air_division    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_beyond_the_frontiers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_groupes_de_linfanterie_de_lair    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_adaptable_strike_tactics    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_assault_brigades    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_reaction_propulsion_experiments    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = FRA_hurricane_of_fire    cost = 21 }
+}
+
+FRA_reduce_other_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {    focus = FRA_vanguard_of_the_revolution    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_road_to_war    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_fortify_the_german_border    cost = 14 }
+    reduce_focus_completion_cost = {    focus = FRA_extend_the_line    cost = 14 }
+    reduce_focus_completion_cost = {    focus = FRA_demand_haute_savoie    cost = 7 }
+    reduce_focus_completion_cost = {    focus = FRA_take_down_germany    cost = 14 }
+    reduce_focus_completion_cost = {    focus = FRA_flank_the_rhineland    cost = 7 }
+    reduce_focus_completion_cost = {    focus = FRA_peaceful_revolution    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_european_revolution    cost = 14 }
+    reduce_focus_completion_cost = {    focus = FRA_the_red_danube    cost = 14 }
+    reduce_focus_completion_cost = {    focus = FRA_liberate_iberia    cost = 14 }
+    reduce_focus_completion_cost = {    focus = FRA_world_revolution    cost = 14 }
+    reduce_focus_completion_cost = {    focus = FRA_renseignements_generaux    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_the_haunting_spectre    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_curie_research_institute    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_mission_to_india    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_arab_committee    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_working_women    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_international_avant_garde    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_found_the_phalanstere_international    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_synthetic_chemistry    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_damocles    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_zoe_project    cost = 21 }
+    reduce_focus_completion_cost = {    focus = FRA_electric_machines    cost = 21 }
+}
+
+ENG_reduce_focus_completion_cost_effect = {
+    challenge_mode_ENG_reduce_economic_focus_completion_cost_effect = yes
+}
+
+USA_reduce_recover_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {        #dem polical part 1
+        focus = { USA_victory_in_the_civil_war USA_restore_legitimacy USA_bill_of_rights USA_american_values1 USA_defend_democracy USA_land_of_the_free USA_destroy_radicalism USA_malice_and_charity USA_democratic_education }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = USA_victory_in_the_civil_war    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_restore_legitimacy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_bill_of_rights    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_american_values1    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_defend_democracy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_land_of_the_free    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_destroy_radicalism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_malice_and_charity    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_democratic_education    cost = 21 }
+    reduce_focus_completion_cost = {        #dem polical part 2
+        focus = { USA_for_the_people USA_home_of_the_brave USA_ensure_political_stability USA_strengthen_democracy USA_civil_liberties USA_protect_democracy USA_a_more_perfect_union }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = USA_for_the_people    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_home_of_the_brave    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_ensure_political_stability    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_strengthen_democracy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_civil_liberties    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_protect_democracy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_a_more_perfect_union    cost = 21 }
+    reduce_focus_completion_cost = {        #reconstruct part 1
+        focus = { USA_begin_reconstruction USA_rebuild_americas_industry USA_business_subsidies USA_esmwt USA_american_industry USA_economic_investments USA_maritime_industry USA_aviation_industry USA_reconstruction_finished }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = USA_begin_reconstruction    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_rebuild_americas_industry    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_business_subsidies    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_esmwt    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_american_industry    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_economic_investments    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_maritime_industry    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_aviation_industry    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_reconstruction_finished    cost = 21 }
+    reduce_focus_completion_cost = {        #reconstruct part 2
+        focus = { USA_rebuild_railroads USA_rebuild_the_roads USA_rebuild_agriculture USA_synthetic_oil USA_farming_subsidies USA_electrification }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = USA_rebuild_railroads    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_rebuild_the_roads    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_rebuild_agriculture    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_synthetic_oil    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_farming_subsidies    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_electrification    cost = 21 }
+    reduce_focus_completion_cost = {        #mac polical part 1
+        focus = { USA_empower_the_army USA_loyal_officers USA_the_american_legion USA_army_education USA_nationalize_boy_scouts USA_americanism USA_root_out_traitors USA_allien_sedition_acts USA_national_rehabilition }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = USA_empower_the_army    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_loyal_officers    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_the_american_legion    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_army_education    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_nationalize_boy_scouts    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_americanism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_root_out_traitors    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_allien_sedition_acts    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = USA_national_rehabilition    cost = 21 }
+    reduce_focus_completion_cost = {        #mac polical part 2
+        focus = { USA_martial_law USA_control_congress USA_loyalty_to_macarthur USA_fbi_cointelpro USA_office_of_war_information USA_american_stratocracy }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {    focus = USA_martial_law    cost = 21 }
+    reduce_focus_completion_cost = {    focus = USA_control_congress    cost = 21 }
+    reduce_focus_completion_cost = {    focus = USA_loyalty_to_macarthur    cost = 21 }
+    reduce_focus_completion_cost = {    focus = USA_fbi_cointelpro    cost = 21 }
+    reduce_focus_completion_cost = {    focus = USA_office_of_war_information    cost = 21 }
+    reduce_focus_completion_cost = {    focus = USA_american_stratocracy    cost = 21 }
+    APG_reduce_huey_long_recover_focus_completion_cost_effect = yes
+}
+
+WCA_reduce_recover_focus_completion_cost_effect = {
+    #reduce_focus_completion_cost = {    focus = WCA_second_convention    cost = 21 }       #this focus shouldn't reduce time
+    reduce_focus_completion_cost = {        #polical part 1
+        focus = { WCA_central_planning WCA_monopoly_on_foreign_trade WCA_workers_cooperatives WCA_full_employment WCA_new_planning_districts WCA_american_syndicalism WCA_mutal_economic_comitee WCA_protect_the_working_class WCA_permanent_revolution WCA_enshrine_socialist_democracy }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = WCA_central_planning    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_monopoly_on_foreign_trade    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_workers_cooperatives    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_full_employment    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_new_planning_districts    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_american_syndicalism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_mutal_economic_comitee    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_protect_the_working_class    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_permanent_revolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_enshrine_socialist_democracy    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 2
+        focus = { WCA_empower_councils WCA_power_to_the_people WCA_unionist_economics WCA_industrial_unionism WCA_workers_self_managment WCA_industrial_democracy WCA_syndicalist_economics WCA_agricultural_unions WCA_general_defense_comitte WCA_protect_the_revolution WCA_strategic_services }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = WCA_empower_councils    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_power_to_the_people    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_unionist_economics    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_industrial_unionism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_workers_self_managment    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_industrial_democracy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_syndicalist_economics    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_agricultural_unions    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_general_defense_comitte    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_protect_the_revolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_strategic_services    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 3
+        focus = { WCA_independent_media WCA_browders_economics WCA_price_controls WCA_control_unions WCA_state_farms WCA_state_quotas WCA_planned_economy WCA_lead_the_revolution WCA_defend_the_revolution WCA_revolutionary_guards WCA_create_the_csb }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = WCA_independent_media    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_browders_economics    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_price_controls    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_control_unions    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_state_farms    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_state_quotas    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_planned_economy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_lead_the_revolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_defend_the_revolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_revolutionary_guards    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_create_the_csb    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 4
+        focus = { WCA_state_media WCA_peoples_commisars WCA_politics WCA_communist_party WCA_proletarian_dictatorship WCA_fosters_economics WCA_nat_syndicalist_econ WCA_collective_farming WCA_union_managment WCA_decentralized_planning WCA_resource_nationalization }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = WCA_state_media    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_peoples_commisars    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_politics    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_communist_party    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_proletarian_dictatorship    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_fosters_economics    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_nat_syndicalist_econ    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_collective_farming    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_union_managment    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_decentralized_planning    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_resource_nationalization    cost = 21 }
+    reduce_focus_completion_cost = {        #reconstruct part 1
+        focus = { WCA_reconstruction WCA_deal_with_feds WCA_transformative_justice WCA_deal_with_firsters WCA_destroy_jim_crow WCA_emancipation_for_all WCA_social_revolution WCA_revolutionary_education WCA_womens_liberation WCA_redistribute_wealth WCA_reconstruction_is_over }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = WCA_reconstruction    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_deal_with_feds    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_transformative_justice    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_deal_with_firsters    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_destroy_jim_crow    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_emancipation_for_all    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_social_revolution    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_revolutionary_education    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_womens_liberation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_redistribute_wealth    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_reconstruction_is_over    cost = 21 }
+    reduce_focus_completion_cost = {        #reconstruct part 2
+        focus = { WCA_rebuilding_the_country WCA_homes_for_the_people WCA_equality_for_all WCA_a_new_america }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = WCA_rebuilding_the_country    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_homes_for_the_people    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_equality_for_all    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = WCA_a_new_america    cost = 21 }
+}
+
+ACC_reduce_recover_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {        #polical part 1
+        focus = { ACC_last_bastion ACC_social_conservatives_in_power ACC_red_scare ACC_anti_unionism ACC_support_business ACC_hays_code ACC_public_schooling ACC_america_business_is_business ACC_immigration_act ACC_social_hygiene ACC_american_laisze_faire }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ACC_last_bastion    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_social_conservatives_in_power    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_red_scare    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_anti_unionism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_support_business    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_hays_code    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_public_schooling    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_america_business_is_business    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_immigration_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_social_hygiene    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_american_laisze_faire    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 2
+        focus = { ACC_moral_education ACC_new_american_century ACC_gospel_of_wealth ACC_soften_regulations ACC_labor_management ACC_fiscal_reform ACC_bureau_of_the_budget ACC_market_liberals_in_power ACC_settelment_movement ACC_small_business_support ACC_business_grants }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ACC_moral_education    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_new_american_century    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_gospel_of_wealth    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_soften_regulations    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_labor_management    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_fiscal_reform    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_bureau_of_the_budget    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_market_liberals_in_power    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_settelment_movement    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_small_business_support    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_business_grants    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 3
+        focus = { ACC_hollywood_glamor ACC_education_philanthropy ACC_new_liberalism ACC_progressive_taxation ACC_securities_act ACC_social_gospel ACC_trust_busting ACC_free_trade1 ACC_social_liberals_in_power ACC_country_life_movement ACC_efficiency_movement }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ACC_hollywood_glamor    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_education_philanthropy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_new_liberalism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_progressive_taxation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_securities_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_social_gospel    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_trust_busting    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_free_trade1    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_social_liberals_in_power    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_country_life_movement    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_efficiency_movement    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 4
+        focus = { ACC_chautauqua ACC_four_freedoms ACC_liberal_unions ACC_new_progressive_era ACC_new_nationalism ACC_strengthen_democracy ACC_labor_relations_act ACC_social_security ACC_healthcare_expansion ACC_social_democrats_in_power ACC_national_youth_adminstration }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ACC_chautauqua    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_four_freedoms    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_liberal_unions    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_new_progressive_era    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_new_nationalism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_strengthen_democracy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_labor_relations_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_social_security    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_healthcare_expansion    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_social_democrats_in_power    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_national_youth_adminstration    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 5
+        focus = { ACC_brain_trust ACC_public_works ACC_new_anti_trust_laws ACC_national_housing ACC_create_the_ccc ACC_rural_electrification_administration ACC_farm_security_act ACC_minium_wage ACC_resettlement_adminstration ACC_bread_and_roses }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = ACC_brain_trust    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_public_works    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_new_anti_trust_laws    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_national_housing    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_create_the_ccc    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_rural_electrification_administration    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_farm_security_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_minium_wage    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_resettlement_adminstration    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = ACC_bread_and_roses    cost = 21 }
+}
+
+APG_reduce_huey_long_recover_focus_completion_cost_effect = {       # for USA and APG
+    reduce_focus_completion_cost = {        #long polical part 1
+        focus = { APG_patriotic_mass_education APG_for_the_poor_man APG_federal_farm_grants APG_war_on_disease APG_target_the_picket_line APG_minuteman_law_enforcement APG_root_out_traitors APG_defang_the_klan APG_four_day_work_week APG_industrial_direction_board APG_state_public_works_projects }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_patriotic_mass_education    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_for_the_poor_man    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_federal_farm_grants    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_war_on_disease    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_target_the_picket_line    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_minuteman_law_enforcement    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_root_out_traitors    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_defang_the_klan    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_four_day_work_week    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_industrial_direction_board    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_state_public_works_projects    cost = 21 }
+    reduce_focus_completion_cost = {        #long polical part 2
+        focus = { APG_freeze_commodity_prices APG_collaborate_with_the_establishment APG_agricultural_adjusment_act APG_detente_with_big_business APG_capitol_hill_conference APG_guide_american_democracy APG_protect_the_elections APG_washingtons_inheritor APG_war_hero_repayment_act APG_the_presidents_share_of_the_wealth APG_the_young_minutemen APG_the_american_progress }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_freeze_commodity_prices    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_collaborate_with_the_establishment    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_agricultural_adjusment_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_detente_with_big_business    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_capitol_hill_conference    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_guide_american_democracy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_protect_the_elections    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_washingtons_inheritor    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_war_hero_repayment_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_the_presidents_share_of_the_wealth    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_the_young_minutemen    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_the_american_progress    cost = 21 }
+}
+
+APG_reduce_recover_focus_completion_cost_effect = {
+    APG_reduce_huey_long_recover_focus_completion_cost_effect = yes
+    reduce_focus_completion_cost = {        #polical part 1
+        focus = { APG_use_the_fbi APG_alien_and_sedition_act APG_cointelpro APG_purge_dissidents APG_office_of_policy_coordination APG_the_black_chamber APG_american_nationalism APG_the_american_legion APG_nationalize_boy_scouts APG_fordism APG_american_capitalism1 }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_use_the_fbi    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_alien_and_sedition_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_cointelpro    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_purge_dissidents    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_office_of_policy_coordination    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_the_black_chamber    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_american_nationalism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_the_american_legion    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_nationalize_boy_scouts    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_fordism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_american_capitalism1    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 2
+        focus = { APG_capitalist_education APG_captains_of_industry APG_industrial_security_act APG_pass_nira APG_red_scare APG_traditional_values APG_republic_without_democracy APG_in_defence_of_the_republic APG_loyalty_oaths APG_empower_the_huac }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_capitalist_education    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_captains_of_industry    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_industrial_security_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_pass_nira    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_red_scare    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_traditional_values    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_republic_without_democracy    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_in_defence_of_the_republic    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_loyalty_oaths    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_empower_the_huac    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 3
+        focus = { APG_strategic_blacklisting APG_expand_the_fbi APG_cointelpro_ade APG_encourage_natalism APG_expand_powers_of_congress APG_disband_paramilitary_groups APG_constitutional_protections APG_unite_the_disparate_parties APG_appeal_to_the_populist_base }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_strategic_blacklisting    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_expand_the_fbi    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_cointelpro_ade    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_encourage_natalism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_expand_powers_of_congress    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_disband_paramilitary_groups    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_constitutional_protections    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_unite_the_disparate_parties    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_appeal_to_the_populist_base    cost = 21 }
+    reduce_focus_completion_cost = {        #polical part 4 and reconstruct part 1
+        focus = { APG_executive_order_6166 APG_veteran_employment_act APG_selective_nationalisation APG_restrict_union_power APG_enshrine_the_right_to_work APG_continue_the_tariffs APG_farmer_relief_act APG_rebuilding_the_country APG_national_recovery APG_public_works APG_research_projects }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_executive_order_6166    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_veteran_employment_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_selective_nationalisation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_restrict_union_power    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_enshrine_the_right_to_work    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_continue_the_tariffs    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_farmer_relief_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_rebuilding_the_country    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_national_recovery    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_public_works    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_research_projects    cost = 21 }
+    reduce_focus_completion_cost = {        #reconstruct part 2
+        focus = { APG_civil_works_adminstration APG_the_ccc APG_rural_electrification APG_the_aaa APG_farm_security_administration APG_begin_reconstruction APG_harsh_reconstruction APG_reconciliation APG_military_industrial_complex APG_coprotate_militarism APG_business_subsides }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_civil_works_adminstration    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_the_ccc    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_rural_electrification    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_the_aaa    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_farm_security_administration    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_begin_reconstruction    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_harsh_reconstruction    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_reconciliation    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_military_industrial_complex    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_coprotate_militarism    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_business_subsides    cost = 21 }
+    reduce_focus_completion_cost = {        #reconstruct part 3
+        focus = { APG_building_grants APG_banking_act APG_military_factories APG_american_business_is_business APG_create_esmwt APG_reconstruction_is_over }
+        cost = 21
+    }
+    #reduce_focus_completion_cost = {    focus = APG_building_grants    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_banking_act    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_military_factories    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_american_business_is_business    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_create_esmwt    cost = 21 }
+    #reduce_focus_completion_cost = {    focus = APG_reconstruction_is_over    cost = 21 }
+}
+
+NEE_reduce_recover_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {    focus = NEE_Remember_Appomattox    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Confiscate_The_Rifles    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Unheard_Voice    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Labour_Standards_Act    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Expand_Educational_Opportunities    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Executive_Order_9808    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Fight_Against_Jim_Crow    cost = 21 }
+    reduce_focus_completion_cost = {    focus = NEE_American_Reconstruction_Act    cost = 21 }
+    reduce_focus_completion_cost = {    focus = NEE_Reverse_Over_Militarisation    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Connect_The_Nation    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_St_Louis_War_Memorial    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_War_Devastation_Relief_Agency    cost = 21 }
+    reduce_focus_completion_cost = {    focus = NEE_Southern_Excavation_Scheme    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Electrify_The_Nation    cost = 21 }
+    reduce_focus_completion_cost = {    focus = NEE_Rebuild_The_Steel_Belt    cost = 21 }
+    reduce_focus_completion_cost = {    focus = NEE_End_Reconstruction    cost = 21 }
+    reduce_focus_completion_cost = {    focus = NEE_Fate_of_the_Political_Parties    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Fate_of_the_General_Staff    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Maintain_Martial_Law    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Repeal_The_Posse_Comitatus_Act    cost = 21 }
+    reduce_focus_completion_cost = {    focus = NEE_Crack_Down_Syndicalist    cost = 14 }
+    reduce_focus_completion_cost = {    focus = NEE_Fight_The_Klan    cost = 14 }
+}
+
+new_gameplay_INT_ENG_exchange_resource_effect = {
+    #set_temp_variable = { coal_temp_exchange_resource_plus = ENG.resource_produced@coal }
+    set_temp_variable = { coal_temp_exchange_resource_reduce = ENG.resource_produced@coal }
+    set_temp_variable = { aluminium_temp_exchange_resource_plus = FRA.resource_produced@aluminium }
+    #set_temp_variable = { aluminium_temp_exchange_resource_reduce = FRA.resource_produced@aluminium }
+    #multiply_temp_variable = { coal_temp_exchange_resource_plus = 0.15 }
+    multiply_temp_variable = { coal_temp_exchange_resource_reduce = -0.15 }
+    multiply_temp_variable = { aluminium_temp_exchange_resource_plus = 0.15 }
+    #multiply_temp_variable = { aluminium_temp_exchange_resource_reduce = -0.15 }
+    set_variable = { new_gameplay_INT_exchange_resource_idea_aluminium = aluminium_temp_exchange_resource_plus }
+    set_variable = { new_gameplay_INT_exchange_resource_idea_coal = coal_temp_exchange_resource_reduce }
+}
+
+new_gameplay_INT_FRA_exchange_resource_effect = {
+    set_temp_variable = { coal_temp_exchange_resource_plus = ENG.resource_produced@coal }
+    #set_temp_variable = { coal_temp_exchange_resource_reduce = ENG.resource_produced@coal }
+    #set_temp_variable = { aluminium_temp_exchange_resource_plus = FRA.resource_produced@aluminium }
+    set_temp_variable = { aluminium_temp_exchange_resource_reduce = FRA.resource_produced@aluminium }
+    multiply_temp_variable = { coal_temp_exchange_resource_plus = 0.15 }
+    #multiply_temp_variable = { coal_temp_exchange_resource_reduce = -0.15 }
+    #multiply_temp_variable = { aluminium_temp_exchange_resource_plus = 0.15 }
+    multiply_temp_variable = { aluminium_temp_exchange_resource_reduce = -0.15 }
+    set_variable = { new_gameplay_INT_exchange_resource_idea_aluminium = aluminium_temp_exchange_resource_reduce }
+    set_variable = { new_gameplay_INT_exchange_resource_idea_coal = coal_temp_exchange_resource_plus }
+}
+
+GXC_reduce_economic_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {        #28 days focus
+        focus = { GXC_initiate_economic_stabilisation GXC_raise_miscellaneous_taxes_and_levies GXC_manipulate_the_liangguang_yuan GXC_bail_out_failing_industries GXC_pare_military_spending }
+        cost = 28
+    }
+    reduce_focus_completion_cost = {    focus = GXC_begin_the_yuegui_three_year_plan    cost = 56 }        #56 days focus
+    reduce_focus_completion_cost = {    focus = GXC_simplify_tax_and_duties    cost = 28 }        #28 days focus
+    reduce_focus_completion_cost = {    focus = GXC_rural_educational_effort    cost = 35 }        #35 days focus
+    reduce_focus_completion_cost = {    focus = GXC_expand_guangdong_university    cost = 56 }        #56 days focus
+    reduce_focus_completion_cost = {    focus = GXC_the_good_earth    cost = 35 }
+    reduce_focus_completion_cost = {    focus = GXC_land_rent_caps    cost = 56 }
+    reduce_focus_completion_cost = {    focus = GXC_negotiate_with_peasants_association    cost = 28 }
+    reduce_focus_completion_cost = {    focus = GXC_the_guangdong_cooperative_plan    cost = 56 }
+    reduce_focus_completion_cost = {    focus = GXC_farmers_bank_of_guangxi    cost = 28 }
+    reduce_focus_completion_cost = {    focus = GXC_root_out_guangxi_banditry    cost = 56 }
+    reduce_focus_completion_cost = {    focus = GXC_ambitious_water_control_projects    cost = 35 }
+    reduce_focus_completion_cost = {    focus = GXC_promote_harmonious_land_cooperation    cost = 56 }
+    reduce_focus_completion_cost = {    focus = GXC_ally_with_the_sugar_barons    cost = 28 }
+    reduce_focus_completion_cost = {    focus = GXC_intensify_wet_rice_production    cost = 35 }
+    reduce_focus_completion_cost = {    focus = GXC_corvee_labour_system    cost = 35 }
+    reduce_focus_completion_cost = {    focus = GXC_guangxi_infrastructure_devlopment_scheme    cost = 56 }
+    reduce_focus_completion_cost = {        #35 days focus
+        focus = { GXC_harness_southern_industrial_might GXC_develop_guangdongs_rails GXC_qiongya_green_gold GXC_wealth_of_the_hinterlands GXC_addressing_the_urban_plight GXC_promote_pearl_river_trade GXC_mobilise_the_guangzhou_syndicates GXC_nationalise_foreign_assets GXC_facilitating_exports GXC_alliance_with_the_merchants }
+        cost = 35
+    }
+    reduce_focus_completion_cost = {        #56 days focus
+        focus = { GXC_promote_the_cement_industry GXC_domestic_textile_industries GXC_protect_trade_balance GXC_regional_fiscal_independence GXC_continued_external_investment GXC_thriving_southeastern_entrepot GXC_a_model_for_the_nation }
+        cost = 56
+    }
+}
+
+YUN_reduce_economic_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {        #35 days focus
+        focus = { YUN_maintaining_the_paradigm YUN_alleviate_the_gentry YUN_expanding_tin_exports YUN_dual_development YUN_centralising_taxation YUN_nationalisation_of_critical_industries YUN_appealing_to_berlin YUN_kunming_to_guiyang }
+        cost = 35
+    }
+    reduce_focus_completion_cost = {        #35 days focus
+        focus = { YUN_united_xinan_model YUN_develop_yunnans_smelting_company YUN_provincial_reconstruction YUN_centralised_planning YUN_cultivating_the_bureaucratic_apparatus  }
+        cost = 35
+    }
+    reduce_focus_completion_cost = {        #42 days focus
+        focus = { YUN_financial_regulation YUN_militarising_guizhous_ironwork_industry YUN_expanding_the_kunming_arsenal  }
+        cost = 42
+    }
+    reduce_focus_completion_cost = {        #49 days focus
+        focus = { YUN_promoting_self_sufficiency }
+        cost = 49
+    }
+    reduce_focus_completion_cost = {        #35 days focus
+        focus = { YUN_begin_grand_southern_reconstruction_project YUN_investment_in_mining YUN_waking_the_tiger YUN_national_defence_economy YUN_industrial_self_reliance YUN_dictating_foreign_trade YUN_merchants_under_the_state YUN_urban_self_initiatives }
+        cost = 35
+    }
+    reduce_focus_completion_cost = {        #28 days focus
+        focus = { YUN_streamline_superfluous_taxes YUN_resurgent_south YUN_funding_the_guangxi_reconstruction_movement YUN_promoting_national_light_industries YUN_mechanising_agriculture }
+        cost = 28
+    }
+    reduce_focus_completion_cost = {        #56 days focus
+        focus = { YUN_union_of_state_and_industry YUN_rural_demilitarisation YUN_commercialising_agriculture YUN_land_reclamation_initiative }
+        cost = 56
+    }
+    reduce_focus_completion_cost = {        #35 days focus
+        focus = { YUN_the_south_unshackled YUN_southern_reconstruction_commission YUN_promoting_foreign_investment YUN_friendly_but_cautious YUN_developing_the_middle_man YUN_cantonese_trade_ties YUN_promoting_economic_integration YUN_guangzhou_and_kunming_united }
+        cost = 35
+    }
+    reduce_focus_completion_cost = {        #35 days focus
+        focus = { YUN_balancing_the_budget YUN_guangzhou_kunming_rail YUN_prosperous_south YUN_backbone_of_the_south YUN_land_to_the_tiller YUN_ending_rural_overtaxation YUN_material_reconstruction YUN_the_opium_question YUN_liberated_agriculture YUN_maintaining_the_course }
+        cost = 35
+    }
+    reduce_focus_completion_cost = {        #35 days focus
+        focus = { YUN_developing_local_granaries YUN_dual_policy YUN_modernism_with_yunnanese_characteristics }
+        cost = 35
+    }
+}
+
+GXC_reduce_army_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {
+        focus = { GXC_embrace_the_guangxi_style GXC_literati_and_officer_corps_are_one GXC_age_of_scientific_warfare GXC_merge_army_and_militia GXC_militia_cadre_academy GXC_threefold_self_reliance_policy GXC_unify_the_volunteer_and_conscription_system GXC_encapsulating_the_warrior_society GXC_from_a_budding_flower_may_ferocity_grow GXC_chinas_sparta }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { GXC_building_the_eliteheer GXC_song_and_dance_of_the_military_confucius GXC_victory_secured_through_reconnaissance GXC_modern_engineering_corps GXC_form_mobile_detachments GXC_fight_without_thought_of_retreat GXC_thorough_logistical_chain GXC_guangdongs_troughs_guangxis_peaks GXC_local_officer_initiative GXC_victory_through_combined_arms GXC_legacy_of_whampoa }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { GXC_will_wins_wars GXC_exalt_the_martyrs GXC_establishment_of_the_zhongyangjun GXC_the_renaissance_of_methodology GXC_quality_at_the_forefront GXC_songbirds_of_hellfire GXC_constituting_tradition GXC_battle_in_depth GXC_spirit_of_the_country GXC_mobilise_the_pearl_deltas_might GXC_secure_foreign_benefactors GXC_expand_guangdong_arsenal GXC_swell_military_production }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { GXC_mobilisation_of_the_masses GXC_understanding_of_the_land GXC_heart_of_the_soldier GXC_modern_methods_for_a_new_age GXC_good_iron_for_nails_good_men_serve_the_army GXC_citizen_soldier_unification GXC_preparing_for_the_great_bloodletting GXC_guangxi_tactics GXC_unified_militia_framework GXC_chinese_warfare_revitalised }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { GXC_strength_through_mobility GXC_modern_communication_networks GXC_unity_of_industry_and_military GXC_modern_railway_network GXC_an_innovative_army_corps GXC_formulating_a_defensive_line GXC_the_nation_as_a_frontline GXC_neutralising_superior_airpower GXC_primacy_of_the_southern_school GXC_prussia_of_the_east GXC_supremacy_of_the_new_model_army GXC_the_legion_of_the_republic }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { GXC_modern_revolutionary_soldier GXC_instilling_the_national_bushido GXC_modern_arms_in_the_middle_kingdom GXC_suzhan_sujue GXC_annihilate_enemy_fortifications GXC_power_of_tenacity GXC_amassing_dedicated_artillery GXC_stalwart_souls GXC_dedicated_hearts GXC_army_for_a_nation }
+        cost = 21
+    }
+}
+
+GXC_reduce_air_and_navy_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {
+        focus = { GXC_combine_the_aviation_programs GXC_recall_the_pilot_trainers GXC_construct_aircraft_plants GXC_expand_guangdong_naval_academy GXC_purchase_light_patrol_craft GXC_invest_in_guangnan_shipyard GXC_blockade_runners }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { GXC_establish_a_central_aviation_academy GXC_cultivating_a_chinese_airforce GXC_air_land_integration GXC_the_tactical_air_war GXC_airborne_special_service GXC_the_xp_zero_project GXC_national_military_aviation_programme GXC_prepare_air_defenses GXC_centralise_air_doctrine GXC_defend_the_coasts GXC_kings_of_the_southwest_skies }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { GXC_reorganise_the_republican_navy GXC_six_year_programme GXC_refurbish_chinese_dockyards GXC_modernise_coastal_defenses GXC_ingenuity_at_our_fingertips GXC_chinese_wolf_packs GXC_marines_of_the_republic GXC_new_spirit_of_maritime_life GXC_exporting_the_revolution_overseas GXC_guangdongs_naval_tradition }
+        cost = 21
+    }
+}
+
+YUN_reduce_army_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {
+        focus = { YUN_legacy_of_the_huguojun YUN_revitalising_kunming_academy YUN_reimplementing_drill_standards YUN_handling_overglorification YUN_officers_initiative YUN_ensuring_ideological_cohesion YUN_leading_from_the_front YUN_daring_to_die YUN_soul_of_the_rapid_offensive YUN_yunnans_militarist_credidentials YUN_militaristic_and_patriotic_spirit YUN_the_huguojuns_bureaucracy YUN_commitment_and_bravery  }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { YUN_idealisation_of_political_goals YUN_prioritisation_of_military_victory YUN_to_bear_sacrifices YUN_knowledge_of_the_land YUN_the_new_era_of_warfare YUN_drafting_a_viable_supply_corps YUN_heirs_of_national_protection YUN_fighting_for_our_stolen_land YUN_yunnans_most_premier_caste YUN_integration_of_auxillaries YUN_heroes_of_the_nation YUN_first_amongst_equals }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { YUN_an_era_of_national_struggle YUN_preserving_ones_forces YUN_engulfing_the_enemy YUN_resolute_in_ideals YUN_officers_prerogative YUN_extensive_reconnaissance YUN_fighting_in_our_favour YUN_committed_in_ideology YUN_renewed_officer_examinations YUN_the_endpoint_of_chinese_armies YUN_extolling_political_objectives YUN_concentration_of_popular_will YUN_frontlines_everywhere }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { YUN_improving_our_soldiery YUN_installing_discipline YUN_strategic_defensive_tactical_offensive YUN_qualities_of_a_leader YUN_lower_level_autonomy YUN_maintaining_flexibility YUN_a_hundred_regiments }
+        cost = 21
+    }
+}
+
+YUN_reduce_air_and_navy_focus_completion_cost_effect = {
+    reduce_focus_completion_cost = {
+        focus = { YUN_reorganising_the_airforce YUN_renovating_wujiaba_airport YUN_mass_proliferation_of_airfields YUN_equalisation_of_pilots YUN_powering_on_liangguang YUN_foreign_naval_experts YUN_securing_a_merchant_marine YUN_the_lightning_school }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { YUN_a_new_class_of_wujiaba_cadres YUN_securing_modern_equipment YUN_integrating_beiyangs_legacy YUN_defending_chinas_coastline YUN_circumnavigating_the_blockade YUN_a_central_aviation_academy YUN_constructing_aircraft_plants YUN_adopting_armoured_assaults }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { YUN_the_nation_under_siege YUN_acquiring_expertise YUN_incentivising_airfleet_production YUN_a_nascent_marine_corps YUN_a_fleet_in_six_years YUN_a_naval_guerilla_war YUN_combined_air_land_offensives YUN_wartime_service_corps YUN_hundred_years_of_resistance }
+        cost = 21
+    }
+    reduce_focus_completion_cost = {
+        focus = { YUN_scorched_earth_policies YUN_nation_building_through_turmoil YUN_revival_of_chinas_naval_prowess YUN_the_navy_of_the_national_protectors YUN_the_navy_of_export_militarism YUN_overseeing_the_seas YUN_unified_air_doctrine_cohesion YUN_from_above_and_below YUN_the_jingguojun_of_the_air }
+        cost = 21
+    }
+}
+
+egg_make_politicians_field_marshals_effect = {
+    every_character= {
+        limit = {
+            is_army_leader = no
+        }
+        #remove_field_marshal_role = yes
+        #remove_corps_commander_role = yes
+        add_field_marshal_role = {
+            character = PREV
+            traits={ politically_connected }
+            skill = 1
+            attack_skill = 1
+            defense_skill = 1
+            planning_skill = 1
+            logistics_skill = 1
+        }
+        set_character_flag = egg_make_politicians_field_marshals_character_flag
+    }
+}
+

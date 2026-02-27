@@ -1,0 +1,383 @@
+
+
+penal_battalion_subdoctrine = {
+    track = infantry
+    name = SUBDOCTRINE_PENAL_BATTALION
+    description = SUBDOCTRINE_PENAL_BATTALION_DESC
+    icon = GFX_volkssturm_medium      #TODO
+
+    xp_cost = 100           # Germany, Soviet and Finland have penal battalion in Vanilla
+    xp_type = army
+
+    available = {
+        has_any_authoritarian_government = yes
+        has_war = yes
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+		#has_template_containing_unit = penal_battalion
+	}
+    ai_will_do = {
+		base = 0
+	}
+    effect = {
+        if = {
+            limit = {
+                NOT = {
+                    has_tech = tech_penal_battalion
+                }
+            }
+            set_technology = { tech_penal_battalion = 1 popup = no }
+        }
+    }
+    enable_tactic = tactic_relentless_assault
+    political_power_factor = 0.1
+    penal_battalion = {
+        defense = 0.2
+        maximum_speed = 0.2
+    }
+    rewards = {
+        fighting_with_guilty = {
+            military_police = {
+                battalion_mult = {
+					category = category_all_infantry
+                    default_morale = 0.1
+					max_strength = 5
+					add = yes
+				}
+            }
+            motorized_military_police = {
+                battalion_mult = {
+					category = category_all_infantry
+                    default_morale = 0.1
+					max_strength = 5
+					add = yes
+				}
+            }
+        }
+        field_reorganization = {
+            penal_battalion = {
+				combat_width = -0.4
+			}
+            logistics_company = {
+                default_morale = 0.15
+                battalion_mult = {
+					category = category_light_infantry
+                    max_organisation = 10
+                    supply_consumption = -0.02
+					add = yes
+				}
+            }
+            helicopter_transport = {
+                default_morale = 0.15
+                battalion_mult = {
+					category = category_light_infantry
+                    max_organisation = 10
+                    supply_consumption = -0.02
+					add = yes
+				}
+            }
+        }
+        suicide_assault = {
+            experience_loss_factor = 0.25
+            category_light_infantry = {
+                breakthrough = 0.2
+            }
+        }
+        battlefield_atonement = {
+            compliance_gain = -0.03
+            resistance_target = -0.1
+            penal_battalion = {
+				soft_attack = 0.5               #infantry has little attack, should give more soft attack
+                hard_attack = 1                 #infantry has very little attack, should give more hard attack
+                ap_attack = 0.5
+                initiative = 0.03
+                supply_consumption = -0.01
+			}
+            effect = {
+				ability_50_cheaper_force_attack_effect = yes
+                ability_50_cheaper_last_stand_effect = yes
+			}
+        }
+        temporary_establishment = {
+            no_supply_grace = 48
+            training_time_factor = -0.2
+            attrition = -0.2
+        }
+    }
+}
+
+land_subdoctrine_emergency_command_bus = {
+    track = infantry
+    name = SUBDOCTRINE_EMERGENCY_COMMAND_BUS
+    description = SUBDOCTRINE_EMERGENCY_COMMAND_BUS_DESC
+    icon = GFX_idea_SWE_per_albin_bus
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+		#has_template_containing_unit = bus          #should hidden
+        has_tech = bus
+	}
+
+    ai_will_do = {
+		base = 0
+	}
+    bus = {
+        maximum_speed = 0.25
+        forest = {
+			movement = 0.2
+		}
+        jungle = {
+			movement = 0.2
+		}
+        marsh = {
+			movement = 0.2
+		}
+        river = {
+			movement = 0.1
+		}
+    }
+    unit_bus_design_cost_factor = -1
+    mastery = {
+        multiplier = 20.0            #bus only 10 manpower
+        categories = {
+            category_bus
+        }
+    }
+    effect = {
+        add_daily_mastery = {
+            amount = 0.1
+            days = 3000
+            name = SUBDOCTRINE_EMERGENCY_COMMAND_BUS
+            sub_doctrine = land_subdoctrine_emergency_command_bus
+        }
+    }
+    rewards = {
+        mobile_command_hub = {
+            modifier_army_sub_unit_bus_org_recovery_cap_factor = 0.2
+            weekly_bombing_war_support = 0.005
+            weekly_casualties_war_support = 0.005
+            weekly_convoys_war_support = 0.005
+        }
+        anti_raid_protection = {
+            modifier_army_sub_unit_bus_max_org_factor = 0.2
+            bus = {
+                default_morale = 0.1
+                ap_attack = 0.3
+                soft_attack = 0.3
+                hard_attack = 0.3
+                breakthrough = 0.3
+            }
+        }
+        global_communication = {
+            modifier_army_sub_unit_bus_speed_factor = 0.2
+            bus = {
+                default_morale = 0.1
+                ap_attack = 0.3
+                soft_attack = 0.3
+                hard_attack = 0.3
+                breakthrough = 0.3
+            }
+        }
+        wartime_command = {
+            modifier_army_sub_unit_bus_defence_factor = 0.2
+            bus = {
+                default_morale = 0.1
+                ap_attack = 0.3
+                soft_attack = 0.3
+                hard_attack = 0.3
+                breakthrough = 0.3
+            }
+        }
+        crisis_survival = {
+            modifier_army_sub_unit_bus_attack_factor = 0.2
+            bus = {
+                combat_width = -0.4
+                default_morale = 0.1
+                ap_attack = 0.3
+                soft_attack = 0.3
+                hard_attack = 0.3
+                breakthrough = 0.3
+            }
+        }
+    }
+}
+
+land_subdoctrine_fake_intel_unit = {
+    track = infantry
+    name = SUBDOCTRINE_FAKE_INTEL_UNIT
+    description = SUBDOCTRINE_FAKE_INTEL_UNIT_DESC
+    icon = GFX_idea_SWE_en_svensk_tiger
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+    }
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+		#has_template_containing_unit = fake_intel_unit          #should hidden
+        has_tech = fake_intel_unit
+	}
+    ai_will_do = {
+		base = 0
+	}
+    fake_intel_unit = {
+        max_strength = 6
+    }
+    unit_fake_intel_unit_design_cost_factor = -1
+    effect = {
+        add_daily_mastery = {
+            amount = 0.1
+            days = 3000
+            name = SUBDOCTRINE_FAKE_INTEL_UNIT
+            sub_doctrine = land_subdoctrine_fake_intel_unit
+        }
+    }
+    rewards = {
+        disinformation_fabrication = {
+            modifier_army_sub_unit_fake_intel_unit_org_recovery_cap_factor = 0.2
+            army_intel_to_others = -60
+            navy_intel_to_others = -60
+            airforce_intel_to_others = -60
+            intel_from_combat_factor = 0.5
+        }
+        channel_infiltration = {
+            modifier_army_sub_unit_fake_intel_unit_max_org_factor = 0.2
+            fake_intel_unit = {
+                default_morale = 0.2
+                max_strength = 6
+                suppression_factor = 0.5
+            }
+        }
+        deception_misleading = {
+            modifier_army_sub_unit_fake_intel_unit_speed_factor = 0.2
+            fake_intel_unit = {
+                max_strength = 6
+                initiative = 0.03
+            }
+        }
+        tactical_feint = {
+            modifier_army_sub_unit_fake_intel_unit_defence_factor = 0.2
+            fake_intel_unit = {
+                max_strength = 6
+                breakthrough = 0.2
+                defense = 0.2
+            }
+        }
+        strategic_deception = {
+            modifier_army_sub_unit_fake_intel_unit_attack_factor = 0.2
+            fake_intel_unit = {
+                combat_width = -0.3
+                ap_attack = 0.5
+                soft_attack = 0.2
+                hard_attack = 0.2
+            }
+        }
+    }
+}
+
+land_subdoctrine_anti_tank_infantry = {
+    track = infantry
+    name = SUBDOCTRINE_ANTI_TANK_INFANTRY
+    description = SUBDOCTRINE_ANTI_TANK_INFANTRY_DESC
+    icon = GFX_werwolf_guerillas_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+        always = no
+	}
+
+    ai_will_do = {
+		base = 0
+	}
+    effect = {
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = infantry_weapons
+			name = SUBDOCTRINE_ANTI_TANK_INFANTRY
+		}
+	}
+    engineer = {
+        battalion_mult = {
+            category = category_all_infantry
+            entrenchment = 0.25
+            add = yes
+        }
+    }
+    assault_engineer = {
+        battalion_mult = {
+            category = category_all_infantry
+            entrenchment = 0.2
+            add = yes
+        }
+    }
+    armored_engineer = {
+        battalion_mult = {
+            category = category_all_infantry
+            entrenchment = 0.2
+            add = yes
+        }
+    }
+    rewards = {
+        close_range_ambush = {
+            experience_loss_factor = 0.1
+            category_all_infantry = {
+                hard_attack = 0.15
+                ap_attack = 0.75
+            }
+            category_cavalry = {
+                hard_attack = 0.1
+                ap_attack = 0.4
+            }
+        }
+        weapon_team_organization = {
+            category_all_infantry = {
+                max_organisation = 15
+				defense = 0.10
+            }
+        }
+        terrain_utilization_warfare = {
+            category_all_infantry = {
+                urban = {
+                    attack = 0.25
+                    defence = 0.15
+                }
+                fort = {
+                    attack = 0.25
+                    defence = 0.15
+                }
+            }
+        }
+        flank_rear_assault_tactics = {
+            category_all_infantry = {
+                ap_attack = 0.75
+                hard_attack = 0.15
+                combat_width = -0.2
+            }
+            experience_loss_factor = 0.2
+        }
+        coordinated_blocking_attack = {
+            category_all_infantry = {
+				breakthrough = 0.15
+				soft_attack = 0.15
+			}
+        }
+    }
+}
+

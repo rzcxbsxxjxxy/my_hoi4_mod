@@ -1,0 +1,297 @@
+######################
+#	MARINE ROLE
+######################
+
+marine_generic = {
+	role = marine
+
+	upgrade_prio = {
+		factor = 2
+		modifier = {
+			factor = 0
+			NOT = { has_tech = marines }
+		}
+		modifier = {
+			factor = 0
+			has_country_flag = country_already_challenge_mode
+		}
+		modifier = {
+			factor = 0
+			date < 1938.1.1
+		}
+	}
+
+	marine_template_1 = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+		}
+
+		target_template = {
+			regiments = {
+				marine = 9
+				artillery_brigade = 1
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+
+	marine_template_1_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1			#more manpower 2.5, else 2
+			modifier = {
+				add = 1
+				OR = {
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 119
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				has_country_flag = ai_strategy_use_bigger_width_division_flag
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				marine = 15
+				artillery_brigade = 2
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+
+	marine_template_tank = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1				#more factory 2.5, else 2
+			modifier = {
+				add = 1
+				OR = {
+					date > 1941.1.1
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 99
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				NOT = { has_tech = amphibious_tank }
+				NOT = { has_tech = amphibious_tank_chassis }
+				factor = 0
+			}
+		}
+
+		target_template = {
+			regiments = {
+				amphibious_armor = 3
+				marine = 8
+				artillery_brigade = 2
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+
+	marine_template_tank_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1			#more manpower 3.5, else 3
+			modifier = {
+				factor = 0
+				num_of_military_factories < 100 #90% of previous threshold
+			}
+			modifier = {
+				add = 2
+				OR = {
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 129
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				has_country_flag = ai_strategy_use_bigger_width_division_flag
+			}
+			modifier = {
+				NOT = { has_tech = amphibious_tank }
+				NOT = { has_tech = amphibious_tank_chassis }
+				factor = 0
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				amphibious_armor = 4
+				marine = 11
+				artillery_brigade = 2
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+	marine_template_mechanized = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1			#more factory 3.5, else 3
+			modifier = {
+				factor = 0
+				num_of_military_factories < 100 #90% of previous threshold
+			}
+			modifier = {
+				add = 2
+				OR = {
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 129
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				NOT = { has_country_flag = ai_strategy_use_bigger_width_division_flag }
+			}
+			modifier = {
+				NOT = { has_tech = amphibious_tank }
+				NOT = { has_tech = amphibious_tank_chassis }
+				factor = 0
+			}
+			modifier = {
+				NOT = { has_tech = amphibious_mechanized_infantry }
+				factor = 0
+			}
+		}
+
+		target_template = {
+			regiments = {
+				marine = 6
+				amphibious_armor = 4
+				amphibious_mechanized = 3
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+	marine_template_mechanized_bigger = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			base = 1
+			modifier = {
+				add = 3
+				OR = {
+					has_reached_maximum_divisions = yes
+					AND = {
+						num_of_military_factories > 159
+						OR = {
+							has_reached_ninety_percent_of_maximum_divisions = yes
+							has_game_rule = { rule = unit_limit_options option = NONE }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = 1
+				has_country_flag = ai_strategy_use_bigger_width_division_flag
+			}
+			modifier = {
+				NOT = { has_tech = amphibious_tank }
+				NOT = { has_tech = amphibious_tank_chassis }
+				factor = 0
+			}
+			modifier = {
+				NOT = { has_tech = amphibious_mechanized_infantry }
+				factor = 0
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = { rule = general_ai_strategy_enable_big_width_division_options option = GENERAL_AI_STRATEGY_ENABLE_BIG_WIDTH_DIVISION_OPTIONS_CLOSE }
+			}
+		}
+
+		target_template = {
+			regiments = {
+				marine = 8
+				amphibious_armor = 6
+				amphibious_mechanized = 4
+			}
+
+			support = {
+				artillery = 1
+				engineer = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+}

@@ -1,0 +1,90 @@
+#GER_declare_war_plan = {
+#	name = "GER declare war plan"
+#	desc = ""
+
+#	allowed = {
+#		original_tag = GER
+#	}
+#	enable = {
+#		second_weltkrieg_can_start = yes
+#		can_declare_war_on = FRA
+#        FRA = { is_ai = yes }
+#	}
+#	abort = {
+#		OR = {
+#            has_completed_focus = GER_france_invaded
+#            has_completed_focus = GER_invade_france
+#        }
+#	}
+
+#	ai_national_focuses = {
+#		GER_invade_france
+#	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+#	weight = {
+#		factor = 10
+#	}
+#}
+
+#FRA_declare_war_plan = {
+#	name = "FRA declare war plan"
+#	desc = ""
+
+#	allowed = {
+#		original_tag = FRA
+#	}
+#	enable = {
+#		second_weltkrieg_can_start = yes
+#		can_declare_war_on = GER
+#        GER = { is_ai = yes }
+#	}
+#	abort = {
+#        has_completed_focus = FRA_take_down_germany
+#	}
+
+#	ai_national_focuses = {
+#		FRA_take_down_germany
+#	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+#	weight = {
+#		factor = 10
+#	}
+#}
+
+RUS_declare_war_plan = {
+	name = "RUS declare war plan"
+	desc = ""
+
+	allowed = {
+		original_tag = RUS
+	}
+	enable = {
+		second_weltkrieg_can_start = yes
+		can_declare_war_on = GER
+        #GER = { is_ai = yes }
+	}
+	abort = {
+        OR = {
+            has_completed_focus = RUS_preemptive_war
+            has_completed_focus = RUS_anti_capitalist_warfare
+        }
+	}
+
+	ai_national_focuses = {
+        RUS_operation_yekaterina
+		RUS_preemptive_war
+
+        RUS_prepare_march_of_liberation
+        RUS_anti_capitalist_warfare
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 10
+	}
+}

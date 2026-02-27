@@ -1,0 +1,27 @@
+opinion_modifiers = {
+    challenge_mode_trade_agreement_1 = {
+        value = 200
+        trade = yes
+        days = 180
+    }
+    challenge_mode_trade_agreement_2 = {
+        value = 200
+        trade = yes
+        days = 180
+    }
+    challenge_mode_trade_agreement_3 = {
+        value = 200
+        trade = yes
+        days = 180
+    }
+    challenge_mode_trade_agreement_4 = {
+        value = 200
+        trade = yes
+        days = 180
+    }
+    challenge_mode_trade_agreement_5 = {
+        value = 200
+        trade = yes
+        days = 180
+    }
+}

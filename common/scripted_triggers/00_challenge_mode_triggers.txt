@@ -1,0 +1,38 @@
+
+country_is_in_challenge_mode = {
+    OR = {
+        has_country_flag = country_already_funny_challenge_mode
+        has_country_flag = country_already_challenge_mode
+    }
+}
+
+game_rule_is_in_challenge_mode = {
+    has_game_rule = { rule = challenge_mode_options option = CHALLENGE_MODE_OPEN }
+}
+
+is_general_challenge_mode_trigger = {
+    NOT = { has_global_flag = challenge_mode_GER_enable_flag }
+    NOT = { has_global_flag = challenge_mode_RUS_enable_flag }
+}
+
+challenge_mode_can_get_upgrade_template_trigger = {
+    OR = {
+        has_country_flag = challenge_mode_tank_type_infantry_tank
+        has_country_flag = challenge_mode_tank_type_fast_tank
+        has_country_flag = challenge_mode_tank_type_howitzer_tank
+        has_country_flag = challenge_mode_tank_type_assault_guns
+        has_country_flag = challenge_mode_tank_type_heavy_tank
+        has_country_flag = challenge_mode_tank_type_amphibious_medium_tank
+        has_country_flag = challenge_mode_tank_type_amphibious_heavy_tank
+        has_country_flag = challenge_mode_tank_type_medium_tank_destroyer
+        has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+        has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+        has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+    }
+}
+
+funny_challenge_mode_can_get_upgrade_template_trigger = {
+    has_country_flag = funny_challenge_mode_use_elephant
+}
+
+

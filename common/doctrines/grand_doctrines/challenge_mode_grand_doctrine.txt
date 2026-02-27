@@ -1,0 +1,342 @@
+challenge_mode_army_grand_doctrine = {
+    folder = land
+
+    name = CHALLENGE_MODE_ARMY_GRAND_DOCTRINE
+    description = CHALLENGE_MODE_ARMY_GRAND_DOCTRINE_DESC
+    icon = GFX_doctrine_challenge_mode_army_grand_doctrine
+    available = {
+    }
+
+    visible = {
+		has_country_flag = country_already_challenge_mode_and_get_boost_buff
+        #is_ai = yes
+	}
+
+    xp_cost = 100
+    xp_type = army
+
+    ai_will_do = {
+        base = 0
+    }
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+    
+    # EFFECTS
+	additional_brigade_column_size = 1
+    planning_decay_rate_factor = -0.5
+    automatic_grant_medal_chance = 1
+	unit_medal_effectiveness = 0.25 
+    ai_focus_aggressive_factor = 1
+    ai_focus_defense_factor = -0.5
+    enable_tactic = tactic_unexpected_thrust
+    enable_tactic = tactic_delay
+    enable_tactic = tactic_overwhelming_fire
+    enable_tactic = tactic_blitz
+    enable_tactic = tactic_backhand_blow
+    enable_tactic = tactic_elastic_defense
+    enable_tactic = tactic_barrage
+    enable_tactic = tactic_tactical_withdrawal
+    enable_tactic = tactic_planned_attack
+    enable_tactic = tactic_breakthrough
+    enable_tactic = tactic_relentless_assault
+    enable_tactic = tactic_human_wave_tactics
+    milestones = {
+        {
+            #Infantry
+            land_reinforce_rate = 0.1
+            supply_consumption_factor = -0.1
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Artillery/Support
+            org_loss_at_low_org_factor = -0.33
+            category_support_battalions = {
+                max_organisation = 20
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Armor
+            coordination_bonus = 0.1
+            org_loss_when_moving = -0.5
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Operations
+            category_army = {
+                default_morale = 0.3
+            }
+            army_retreat_speed_factor = 1
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}
+challenge_mode_navy_grand_doctrine = {
+    folder = naval
+
+    name = CHALLENGE_MODE_NAVY_GRAND_DOCTRINE
+    description = CHALLENGE_MODE_NAVY_GRAND_DOCTRINE_DESC
+    icon = GFX_doctrine_challenge_mode_navy_grand_doctrine
+    available = {
+    }
+
+    visible = {
+		has_country_flag = country_already_challenge_mode_and_get_boost_buff
+        #is_ai = yes
+	}
+
+    xp_cost = 100
+    xp_type = navy
+
+    ai_will_do = {
+        base = 0
+    }
+
+    tracks = {
+        submarines
+        screens
+        carriers
+        capital_ships
+    }
+    
+    # EFFECTS
+    
+    naval_coordination = 0.2
+    naval_hit_chance = 0.33
+    navy_org = 15
+    milestones = {
+        {
+            #Submarines
+            naval_torpedo_reveal_chance_factor = -0.2
+            convoy_raiding_efficiency_factor = 0.25
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = submarines_milestone_var
+                        }
+                    }
+                    set_variable = { submarines_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { submarines_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Screens
+            navy_anti_air_attack_factor = 0.25
+            convoy_escort_efficiency = 0.25
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = screens_milestone_var
+                        }
+                    }
+                    set_variable = { screens_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { screens_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Carriers
+	        strike_force_movement_org_loss = -0.3
+            carrier_capacity_penalty_reduction = -0.5
+            port_strike = 0.5
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = carriers_milestone_var
+                        }
+                    }
+                    set_variable = { carriers_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { carriers_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Capital Ships
+            navy_capital_ship_attack_factor = 0.25
+            navy_capital_ship_defence_factor = 0.25
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = capital_ships_milestone_var
+                        }
+                    }
+                    set_variable = { capital_ships_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { capital_ships_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}
+challenge_mode_air_grand_doctrine = {
+    folder = air
+
+    name = CHALLENGE_MODE_AIR_GRAND_DOCTRINE
+    description = CHALLENGE_MODE_AIR_GRAND_DOCTRINE_DESC
+    icon = GFX_doctrine_challenge_mode_air_grand_doctrine
+    available = {
+    }
+
+    visible = {
+		has_country_flag = country_already_challenge_mode_and_get_boost_buff
+        #is_ai = yes
+	}
+
+    xp_cost = 100
+    xp_type = air
+
+    ai_will_do = {
+        base = 0
+    }
+    air_escort_efficiency = 0.25
+    air_nav_efficiency = 0.25
+    air_defence_factor = 0.25
+    tracks = {
+        fighter_aircraft
+        strike_aircraft
+        medium_aircraft
+        heavy_aircraft
+    }
+
+    # EFFECTS
+	
+    milestones = {
+        {
+            #1 Fighters
+			air_intercept_efficiency = 0.25
+            army_bonus_air_superiority_factor = 0.25
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = fighters_milestone_var
+                        }
+                    }
+                    set_variable = { fighters_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { fighters_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #2 Strike Aircraft
+            air_cas_efficiency = 0.25
+            air_cas_present_factor = 0.25
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = strikers_milestone_var
+                        }
+                    }
+                    set_variable = { strikers_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { strikers_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #3 Medium Aircraft
+			air_strategic_bomber_defence_factor = 0.25
+            air_superiority_detect_factor = 0.25
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = mediums_milestone_var
+                        }
+                    }
+                    set_variable = { mediums_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { mediums_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #4 Heavy Aircraft
+	        air_strategic_bomber_bombing_factor = 0.3
+            strategic_bomb_visibility = -0.4
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = heavies_milestone_var
+                        }
+                    }
+                    set_variable = { heavies_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { heavies_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}

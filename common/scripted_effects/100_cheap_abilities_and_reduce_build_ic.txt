@@ -1,0 +1,290 @@
+ability_can_use_quinine_effect = {
+    custom_effect_tooltip = introduce_quinine_tt
+    set_country_flag = ability_can_use_quinine
+}
+
+ability_75_cheaper_force_attack_effect = {
+    custom_effect_tooltip = ability_75_cheaper_force_attack_tt
+    set_country_flag = ability_can_use_cheap_75_force_attack
+}
+
+ability_75_cheaper_last_stand_effect = {
+    custom_effect_tooltip = ability_75_cheaper_last_stand_tt
+    set_country_flag = ability_can_use_cheap_75_last_stand
+}
+
+ability_75_cheaper_staff_office_plan_effect = {
+    custom_effect_tooltip = ability_75_cheaper_staff_office_plan_tt
+    set_country_flag = ability_can_use_cheap_75_staff_office_plan
+}
+
+ability_75_cheaper_siege_artillery_effect = {
+    custom_effect_tooltip = ability_75_cheaper_siege_artillery_tt
+    set_country_flag = ability_can_use_cheap_75_siege_artillery
+}
+
+ability_75_cheaper_glider_planes_effect = {
+    custom_effect_tooltip = ability_75_cheaper_glider_planes_tt
+    set_country_flag = ability_can_use_cheap_75_glider_planes
+}
+
+ability_75_cheaper_faster_naval_invasion_planning_effect = {
+    custom_effect_tooltip = ability_75_cheaper_faster_naval_invasion_planning_tt
+    set_country_flag = ability_can_use_cheap_75_faster_naval_invasion_planning
+}
+
+ability_75_cheaper_probing_attack_effect = {
+    custom_effect_tooltip = ability_75_cheaper_probing_attack_tt
+    set_country_flag = ability_can_use_cheap_75_probing_attack
+}
+
+ability_75_cheaper_makeshift_bridges_effect = {
+    custom_effect_tooltip = ability_75_cheaper_makeshift_bridges_tt
+    set_country_flag = ability_can_use_cheap_75_makeshift_bridges
+}
+
+ability_75_cheaper_extra_suplies_effect = {
+    custom_effect_tooltip = ability_75_cheaper_extra_suplies_tt
+    set_country_flag = ability_can_use_cheap_75_extra_suplies
+}
+
+ability_75_cheaper_requisition_winter_gear_effect = {
+    custom_effect_tooltip = ability_75_cheaper_requisition_winter_gear_tt
+    set_country_flag = ability_can_use_cheap_75_requisition_winter_gear
+}
+
+ability_75_cheaper_quinine_effect = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = ability_can_use_quinine }
+        }
+        ability_can_use_quinine_effect = yes
+    }
+    custom_effect_tooltip = tooltip_white_line
+    custom_effect_tooltip = ability_75_cheaper_quinine_tt
+    set_country_flag = ability_can_use_cheap_75_quinine
+}
+
+ability_50_cheaper_force_attack_effect = {
+    custom_effect_tooltip = ability_50_cheaper_force_attack_tt
+    set_country_flag = ability_can_use_cheap_50_force_attack
+}
+
+ability_50_cheaper_last_stand_effect = {
+    custom_effect_tooltip = ability_50_cheaper_last_stand_tt
+    set_country_flag = ability_can_use_cheap_50_last_stand
+}
+
+ability_50_cheaper_staff_office_plan_effect = {
+    custom_effect_tooltip = ability_50_cheaper_staff_office_plan_tt
+    set_country_flag = ability_can_use_cheap_50_staff_office_plan
+}
+
+ability_50_cheaper_siege_artillery_effect = {
+    custom_effect_tooltip = ability_50_cheaper_siege_artillery_tt
+    set_country_flag = ability_can_use_cheap_50_siege_artillery
+}
+
+ability_50_cheaper_glider_planes_effect = {
+    custom_effect_tooltip = ability_50_cheaper_glider_planes_tt
+    set_country_flag = ability_can_use_cheap_50_glider_planes
+}
+
+ability_50_cheaper_faster_naval_invasion_planning_effect = {
+    custom_effect_tooltip = ability_50_cheaper_faster_naval_invasion_planning_tt
+    set_country_flag = ability_can_use_cheap_50_faster_naval_invasion_planning
+}
+
+ability_50_cheaper_probing_attack_effect = {
+    custom_effect_tooltip = ability_50_cheaper_probing_attack_tt
+    set_country_flag = ability_can_use_cheap_50_probing_attack
+}
+
+ability_50_cheaper_makeshift_bridges_effect = {
+    custom_effect_tooltip = ability_50_cheaper_makeshift_bridges_tt
+    set_country_flag = ability_can_use_cheap_50_makeshift_bridges
+}
+
+ability_50_cheaper_extra_suplies_effect = {
+    custom_effect_tooltip = ability_50_cheaper_extra_suplies_tt
+    set_country_flag = ability_can_use_cheap_50_extra_suplies
+}
+
+ability_50_cheaper_requisition_winter_gear_effect = {
+    custom_effect_tooltip = ability_50_cheaper_requisition_winter_gear_tt
+    set_country_flag = ability_can_use_cheap_50_requisition_winter_gear
+}
+
+ability_50_cheaper_quinine_effect = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = ability_can_use_quinine }
+        }
+        ability_can_use_quinine_effect = yes
+    }
+    custom_effect_tooltip = tooltip_white_line
+    custom_effect_tooltip = ability_50_cheaper_quinine_tt
+    set_country_flag = ability_can_use_cheap_50_quinine
+}
+
+ability_25_cheaper_force_attack_effect = {
+    custom_effect_tooltip = ability_25_cheaper_force_attack_tt
+    set_country_flag = ability_can_use_cheap_25_force_attack
+}
+
+ability_25_cheaper_last_stand_effect = {
+    custom_effect_tooltip = ability_25_cheaper_last_stand_tt
+    set_country_flag = ability_can_use_cheap_25_last_stand
+}
+
+ability_25_cheaper_staff_office_plan_effect = {
+    custom_effect_tooltip = ability_25_cheaper_staff_office_plan_tt
+    set_country_flag = ability_can_use_cheap_25_staff_office_plan
+}
+
+ability_25_cheaper_siege_artillery_effect = {
+    custom_effect_tooltip = ability_25_cheaper_siege_artillery_tt
+    set_country_flag = ability_can_use_cheap_25_siege_artillery
+}
+
+ability_25_cheaper_glider_planes_effect = {
+    custom_effect_tooltip = ability_25_cheaper_glider_planes_tt
+    set_country_flag = ability_can_use_cheap_25_glider_planes
+}
+
+ability_25_cheaper_faster_naval_invasion_planning_effect = {
+    custom_effect_tooltip = ability_25_cheaper_faster_naval_invasion_planning_tt
+    set_country_flag = ability_can_use_cheap_25_faster_naval_invasion_planning
+}
+
+ability_25_cheaper_probing_attack_effect = {
+    custom_effect_tooltip = ability_25_cheaper_probing_attack_tt
+    set_country_flag = ability_can_use_cheap_25_probing_attack
+}
+
+ability_25_cheaper_makeshift_bridges_effect = {
+    custom_effect_tooltip = ability_25_cheaper_makeshift_bridges_tt
+    set_country_flag = ability_can_use_cheap_25_makeshift_bridges
+}
+
+ability_25_cheaper_extra_suplies_effect = {
+    custom_effect_tooltip = ability_25_cheaper_extra_suplies_tt
+    set_country_flag = ability_can_use_cheap_25_extra_suplies
+}
+
+ability_25_cheaper_requisition_winter_gear_effect = {
+    custom_effect_tooltip = ability_25_cheaper_requisition_winter_gear_tt
+    set_country_flag = ability_can_use_cheap_25_requisition_winter_gear
+}
+
+ability_25_cheaper_quinine_effect = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = ability_can_use_quinine }
+        }
+        ability_can_use_quinine_effect = yes
+    }
+    custom_effect_tooltip = tooltip_white_line
+    custom_effect_tooltip = ability_25_cheaper_quinine_tt
+    set_country_flag = ability_can_use_cheap_25_quinine
+}
+
+ability_can_use_upgrade_force_attack_effect = {
+    custom_effect_tooltip = introduce_upgrade_force_attack_tt
+    set_country_flag = ability_can_use_upgrade_force_attack
+}
+
+ability_can_use_upgrade_last_stand_effect = {
+    custom_effect_tooltip = introduce_upgrade_last_stand_tt
+    set_country_flag = ability_can_use_upgrade_last_stand
+}
+
+ability_can_use_upgrade_staff_office_plan_effect = {
+    custom_effect_tooltip = introduce_upgrade_staff_office_plan_tt
+    set_country_flag = ability_can_use_upgrade_staff_office_plan
+}
+
+ability_can_use_upgrade_extra_suplies_effect = {
+    custom_effect_tooltip = introduce_upgrade_extra_suplies_tt
+    set_country_flag = ability_can_use_upgrade_extra_suplies
+}
+
+ability_upgrade_cheap_50_upgrade_force_attack_effect = {
+    custom_effect_tooltip = ability_50_cheaper_upgrade_force_attack_tt
+    set_country_flag = ability_can_use_upgrade_cheap_50_force_attack
+}
+
+ability_upgrade_cheap_75_upgrade_force_attack_effect = {
+    custom_effect_tooltip = ability_75_cheaper_upgrade_force_attack_tt
+    set_country_flag = ability_can_use_upgrade_cheap_75_force_attack
+}
+
+ability_upgrade_cheap_50_upgrade_last_stand_effect = {
+    custom_effect_tooltip = ability_50_cheaper_upgrade_last_stand_tt
+    set_country_flag = ability_can_use_upgrade_cheap_50_last_stand
+}
+
+ability_upgrade_cheap_75_upgrade_last_stand_effect = {
+    custom_effect_tooltip = ability_75_cheaper_upgrade_last_stand_tt
+    set_country_flag = ability_can_use_upgrade_cheap_75_last_stand
+}
+
+ability_upgrade_cheap_50_upgrade_staff_office_plan_effect = {
+    custom_effect_tooltip = ability_50_cheaper_upgrade_staff_office_plan_tt
+    set_country_flag = ability_can_use_upgrade_cheap_50_staff_office_plan
+}
+
+ability_upgrade_cheap_75_upgrade_staff_office_plan_effect = {
+    custom_effect_tooltip = ability_75_cheaper_upgrade_staff_office_plan_tt
+    set_country_flag = ability_can_use_upgrade_cheap_75_staff_office_plan
+}
+
+ability_upgrade_cheap_50_upgrade_extra_suplies_effect = {
+    custom_effect_tooltip = ability_50_cheaper_upgrade_extra_suplies_tt
+    set_country_flag = ability_can_use_upgrade_cheap_50_extra_suplies
+}
+
+ability_upgrade_cheap_75_upgrade_extra_suplies_effect = {
+    custom_effect_tooltip = ability_75_cheaper_upgrade_extra_suplies_tt
+    set_country_flag = ability_can_use_upgrade_cheap_75_extra_suplies
+}
+
+reduce_20_build_ic_military_factory_effect = {
+    custom_effect_tooltip = reduce_20_build_ic_military_factory_tt
+    hidden_effect = { add_ideas = reduce_20_build_ic_military_factory_idea }
+}
+
+reduce_20_build_ic_civilian_factory_effect = {
+    custom_effect_tooltip = reduce_20_build_ic_civilian_factory_tt
+    hidden_effect = { add_ideas = reduce_20_build_ic_civilian_factory_idea }
+}
+
+reduce_80_build_ic_supply_node_effect = {
+    custom_effect_tooltip = reduce_80_build_ic_supply_node_tt
+    hidden_effect = { add_ideas = reduce_80_build_ic_supply_node_idea }
+}
+
+reduce_20_build_ic_nuclear_reactor_effect = {       #nuclear_reactor and nuclear_reactor_heavy_water and commercial_nuclear_reactor
+    custom_effect_tooltip = reduce_20_build_ic_nuclear_reactor_tt
+    hidden_effect = { add_ideas = reduce_20_build_ic_nuclear_reactor_idea }
+}
+
+reduce_20_build_ic_synthetic_refinery_effect = {        #synthetic_refinery and fuel_silo
+    custom_effect_tooltip = reduce_20_build_ic_synthetic_refinery_tt
+    hidden_effect = { add_ideas = reduce_20_build_ic_synthetic_refinery_idea }
+}
+
+reduce_20_build_ic_dockyard_effect = {
+    custom_effect_tooltip = reduce_20_build_ic_dockyard_tt
+    hidden_effect = { add_ideas = reduce_20_build_ic_dockyard_idea }
+}
+
+reduce_20_build_ic_facility_effect = {          #4 facility
+    custom_effect_tooltip = reduce_20_build_ic_facility_tt
+    hidden_effect = { add_ideas = reduce_20_build_ic_facility_idea }
+}
+
+reduce_20_build_ic_bunker_effect = {          #bunker and coastal_bunker and stronghold_network and anti_air_building
+    custom_effect_tooltip = reduce_20_build_ic_bunker_tt
+    hidden_effect = { add_ideas = reduce_20_build_ic_bunker_idea }
+}

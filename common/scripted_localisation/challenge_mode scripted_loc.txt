@@ -1,0 +1,485 @@
+defined_text = {
+	name = challenge_mode_ai_buff_modifier_level_tt
+	text = {
+		trigger = {
+			has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_ONE }
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_ONE
+	}
+	text = {
+        trigger = {
+			has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO }
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO
+	}
+    text = {
+        trigger = {
+			has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE }
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE
+	}
+	text = {
+        trigger = {
+			has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR
+	}
+    text = {
+        trigger = {
+			has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE }
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_CLOSE
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_modifier_desperate_defence_tt
+	text = {
+		trigger = {
+			has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_CLOSE }
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_AI_DESPERATE_DEFENCE_CLOSE
+	}
+	text = {
+        trigger = {
+			OR = {
+				has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+				has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN }
+			}
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_modifier_tank_type_tt
+	text = {
+		trigger = {
+			has_country_flag = country_already_funny_challenge_mode
+		}
+		localization_key = CHALLENGE_MODE_INVALID
+	}
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_infantry_tank
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_INFANTRY_TANK
+	}
+	text = {
+        trigger = {
+			has_country_flag = challenge_mode_tank_type_fast_tank
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_FAST_TANK
+	}
+    text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_howitzer_tank
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HOWITZER_TANK
+	}
+	text = {
+        trigger = {
+			has_country_flag = challenge_mode_tank_type_assault_guns
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_ASSAULT_GUNS
+	}
+    text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_heavy_tank
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK
+	}
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_amphibious_medium_tank
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_MEDIUM_TANK
+	}
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_amphibious_heavy_tank
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_HEAVY_TANK
+	}
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_medium_tank_destroyer
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_DESTROYER
+	}
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK_DESTROYER
+	}
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_SP_ARTILLARY_DESTROYER
+	}
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK_SP_ARTILLARY_DESTROYER
+	}
+	text = {
+        trigger = {
+			has_country_flag = challenge_mode_tank_type_land_cruiser
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_LAND_CRUISER
+	}
+    text = {
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_RANDOM
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_modifier_tank_armor_tt
+	text = {
+		trigger = {
+			OR = {
+				has_country_flag = challenge_mode_tank_type_land_cruiser
+				has_country_flag = country_already_funny_challenge_mode
+			}
+		}
+		localization_key = CHALLENGE_MODE_INVALID
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_mass_tank_production_low_armor
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_ARMOR_LOW
+	}
+	text = {
+        trigger = {
+			OR = {
+				has_idea = challenge_mode_mass_tank_production_high_armor
+				has_idea = challenge_mode_mass_tank_production_level_four
+			}
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_ARMOR_HIGH
+	}
+	text = {
+		localization_key = CHALLENGE_MODE_INVALID
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_basic_buff_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_basic_buff
+		}
+		localization_key = idea_desc|challenge_mode_basic_buff
+	}
+	text = {
+        trigger = {
+			NOT = { has_idea = challenge_mode_basic_buff }
+		}
+		localization_key = challenge_mode_ai_buff_no_this_buff
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_mass_tank_production_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_mass_tank_production_level_four
+		}
+		localization_key = idea_desc|challenge_mode_mass_tank_production_level_four
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_mass_tank_production_high_armor
+		}
+		localization_key = idea_desc|challenge_mode_mass_tank_production_high_armor
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_mass_tank_production_low_armor
+		}
+		localization_key = idea_desc|challenge_mode_mass_tank_production_low_armor
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_mass_equipment_production
+		}
+		localization_key = idea_desc|challenge_mode_mass_equipment_production
+	}
+	text = {
+		trigger = {
+			NOT = { has_idea = challenge_mode_mass_tank_production_high_armor }
+			NOT = { has_idea = challenge_mode_mass_tank_production_low_armor }
+			NOT = { has_idea = challenge_mode_mass_equipment_production }
+		}
+		localization_key = challenge_mode_ai_buff_no_this_buff
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_special_forces_for_land_cruiser_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_hide_for_land_cruiser_templates_idea
+		}
+		localization_key = idea_desc|challenge_mode_hide_for_land_cruiser_templates_idea
+	}
+	text = {
+		trigger = {
+			NOT = { has_idea = challenge_mode_hide_for_land_cruiser_templates_idea }
+		}
+		localization_key = challenge_mode_ai_buff_no_this_buff
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_equipment_bonus_for_land_cruiser_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_equipment_bonus_for_land_cruiser_idea
+		}
+		localization_key = idea_desc|challenge_mode_equipment_bonus_for_land_cruiser_idea
+	}
+	text = {
+		trigger = {
+			NOT = { has_idea = challenge_mode_equipment_bonus_for_land_cruiser_idea }
+		}
+		localization_key = challenge_mode_ai_buff_no_this_buff
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_reduce_resource_for_land_cruiser_tt
+	text = {
+		trigger = {
+			has_country_flag = challenge_mode_ai_can_use_land_cruiser_mio
+		}
+		localization_key = challenge_mode_ai_buff_reduce_resource_for_land_cruiser_modifier_desc_tt
+	}
+	text = {
+		trigger = {
+			NOT = { has_country_flag = challenge_mode_ai_can_use_land_cruiser_mio }
+		}
+		localization_key = challenge_mode_ai_buff_no_this_buff
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_secret_military_intelligence_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_secret_military_intelligence_level_zero
+		}
+		localization_key = idea_desc|challenge_mode_secret_military_intelligence_level_zero
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_secret_military_intelligence_level_one
+		}
+		localization_key = idea_desc|challenge_mode_secret_military_intelligence_level_one
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_secret_military_intelligence_level_two
+		}
+		localization_key = idea_desc|challenge_mode_secret_military_intelligence_level_two
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_secret_military_intelligence_level_three
+		}
+		localization_key = idea_desc|challenge_mode_secret_military_intelligence_level_three
+	}
+	text = {
+		trigger = {
+			NOT = { has_idea = challenge_mode_secret_military_intelligence_level_zero }
+			NOT = { has_idea = challenge_mode_secret_military_intelligence_level_one }
+			NOT = { has_idea = challenge_mode_secret_military_intelligence_level_two }
+			NOT = { has_idea = challenge_mode_secret_military_intelligence_level_three }
+		}
+		localization_key = challenge_mode_ai_buff_no_this_buff
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_leader_level_up_tt
+	text = {
+		trigger = {
+			has_global_flag = challenge_mode_ai_buff_level_three
+		}
+		localization_key = challenge_mode_ai_buff_leader_level_up_tt_three
+	}
+	text = {
+		trigger = {
+			has_global_flag = challenge_mode_ai_buff_level_two
+		}
+		localization_key = challenge_mode_ai_buff_leader_level_up_tt_two
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_mio_size_increased_tt
+	text = {
+		trigger = {
+			has_global_flag = challenge_mode_ai_buff_level_three
+			has_dlc = "Arms Against Tyranny"
+		}
+		localization_key = challenge_mode_ai_buff_mio_size_increased_tt_three
+	}
+	text = {
+		trigger = {
+			has_global_flag = challenge_mode_ai_buff_level_two
+			has_dlc = "Arms Against Tyranny"
+		}
+		localization_key = challenge_mode_ai_buff_mio_size_increased_tt_two
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_prevent_AI_add_mastery_bonus_early_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_prevent_AI_add_mastery_bonus_early_idea
+		}
+		localization_key = challenge_mode_ai_buff_prevent_AI_add_mastery_bonus_early_show_tt
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_AI_add_mastery_bonus_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_AI_add_mastery_bonus_level_two_idea
+		}
+		localization_key = challenge_mode_AI_add_mastery_bonus_level_two_show_tt
+	}
+	text = {
+		trigger = {
+			has_idea = challenge_mode_AI_add_mastery_bonus_level_three_idea
+		}
+		localization_key = challenge_mode_AI_add_mastery_bonus_level_three_show_tt
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_funny_challenge_mode_tt
+	text = {
+		trigger = {
+			has_country_flag = country_already_funny_challenge_mode
+		}
+		localization_key = challenge_mode_ai_buff_funny_challenge_mode_tip_tt
+	}
+	text = {
+		trigger = {
+			NOT = { has_country_flag = country_already_funny_challenge_mode }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_challenge_mode_doctrine_tt
+	text = {
+		trigger = {
+			has_global_flag = enable_challenge_mode_doctrine_flag
+		}
+		localization_key = enable_challenge_mode_doctrine_decisions
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE }
+				has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+			}
+		}
+		localization_key = enable_challenge_mode_doctrine_decisions
+	}
+	text = {
+		trigger = {
+			NOT = { has_global_flag = enable_challenge_mode_doctrine_flag }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ai_buff_funny_challenge_mode_choice_tt
+	text = {
+		trigger = {
+			has_country_flag = funny_challenge_mode_use_elephant
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_FUNNY_CHALLENGE_ELEPHANTS
+	}
+	text = {
+		trigger = {
+			has_country_flag = funny_challenge_mode_use_armored_car
+		}
+		localization_key = RULE_OPTION_CHALLENGE_MODE_FUNNY_CHALLENGE_ARMORED_CAR
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ENG_air_force_buff_mass_strategic_bomber_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_mass_strategic_bomber_production
+		}
+		localization_key = idea_desc|challenge_mode_mass_strategic_bomber_production
+	}
+	text = {
+		trigger = {
+			NOT = { has_idea = challenge_mode_mass_strategic_bomber_production }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ENG_air_force_mastery_tt
+	text = {
+		trigger = {
+			has_idea = challenge_mode_ENG_air_force_mastery_empty_tip
+		}
+		localization_key = challenge_mode_ENG_air_force_buff_mass_strategic_bomber_show_tt
+	}
+	text = {
+		trigger = {
+			NOT = { has_idea = challenge_mode_ENG_air_force_mastery_empty_tip }
+		}
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = challenge_mode_ENG_AI_air_factory_balance_tt
+	text = {
+		trigger = {
+			ENG = { is_ai = yes }
+		}
+		localization_key = challenge_mode_ENG_AI_air_factory_balance_show_tt
+	}
+	text = {
+		trigger = {
+			ENG = { is_ai = no }
+		}
+		localization_key = empty_key
+	}
+}

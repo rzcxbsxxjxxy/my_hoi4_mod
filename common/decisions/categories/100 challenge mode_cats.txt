@@ -1,0 +1,84 @@
+challenge_mode_ai_decision_category = {
+	icon = ger_military_buildup
+    visible = {
+		is_ai = yes
+        if = {
+            limit = { is_subject = yes }
+            overlord = {
+                is_ai = yes
+            }
+        }
+        game_rule_is_in_challenge_mode = yes
+	}
+}
+
+challenge_mode_player_decision_category = {
+    picture = GFX_decision_cat_picture_seize_gold_reserves
+	icon = ger_military_buildup
+    visible = {
+		is_ai = no
+        game_rule_is_in_challenge_mode = yes
+        NOT = { has_country_flag = challenge_mode_player_end_get_resources_decision_category_flag }
+	}
+}
+
+challenge_mode_player_decision_category_2 = {
+    picture = GFX_decision_cat_picture_seize_gold_reserves
+	icon = ger_military_buildup
+    visible = {
+		is_ai = no
+        game_rule_is_in_challenge_mode = yes
+	}
+}
+
+challenge_mode_ENG_decision_category = {
+	icon = ICE_infiltrate_the_british_isles
+    allowed = {
+		original_tag = ENG
+	}
+    visible = {
+        is_ai = yes
+	}
+}
+
+challenge_mode_ai_desperate_defense_decision_category = {
+	icon = generic_fortification
+    visible = {
+		is_ai = yes
+        game_rule_is_in_challenge_mode = yes
+        has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN }
+        country_is_in_challenge_mode = yes
+        OR = {
+            any_enemy_country = {
+                is_ai = no
+                casualties_inflicted_by = {         #enough damage
+                    opponent = ROOT
+                    thousands > 1
+                }
+            }
+            has_country_flag = challenge_mode_ai_desperate_defense_buff_flag
+        }
+	}
+}
+
+challenge_mode_ai_desperate_defense_for_player_decision_category = {        #let player know free num_divisions number
+	icon = generic_fortification
+    picture = GFX_decision_cat_picture_SWI_military_readiness_decisions
+    visible = {
+		is_ai = no
+        game_rule_is_in_challenge_mode = yes
+        has_game_rule = { rule = challenge_mode_ai_desperate_defense option = CHALLENGE_MODE_AI_DESPERATE_DEFENCE_OPEN }
+        OR = {
+            check_variable = { global.challenge_mode_ai_desperate_defense_free_division_num > 0 }
+            check_variable = { global.challenge_mode_ai_desperate_defense_free_infantry_equipment_num > 0 }
+            check_variable = { global.challenge_mode_ai_desperate_defense_free_armor_equipment_num > 0 }
+        }
+	}
+}
+
+challenge_mode_ai_template_decision_category = {
+    visible = {
+		is_ai = yes
+        has_country_flag = country_already_challenge_mode
+	}
+}

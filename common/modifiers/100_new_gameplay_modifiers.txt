@@ -1,0 +1,39 @@
+
+new_gameplay_first_strike_principle_subdoctrine_relation = {
+    valid_relation_trigger = {
+        FROM = {
+            has_war_with = ROOT
+        }
+    }
+
+    attack_bonus_against = 0.1
+    breakthrough_bonus_against = 0.15
+    amphibious_invasion_against = 0.15
+}
+
+new_gameplay_kantai_kessen_subdoctrine_relation = {
+    valid_relation_trigger = {
+        FROM = {
+            has_war_with = ROOT
+        }
+    }
+    navy_capital_ship_attack_factor_against = 0.15
+    navy_screen_attack_factor_against = 0.15
+    navy_submarine_attack_factor_against = 0.15
+    spotting_chance_against = 0.2
+    naval_critical_score_chance_factor_against = 0.1
+    naval_hit_chance_against = 0.1
+}
+
+new_gameplay_kantai_kessen_subdoctrine_no_screen_relation = {
+    valid_relation_trigger = {
+        FROM = {
+            has_war_with = ROOT
+        }
+    }
+    navy_capital_ship_attack_factor_against = 0.15
+    spotting_chance_against = 0.15
+    naval_critical_score_chance_factor_against = 0.1
+    naval_hit_chance_against = 0.1
+}
+

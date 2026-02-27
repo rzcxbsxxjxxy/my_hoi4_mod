@@ -1,0 +1,110 @@
+### Faction Initiative Spending Priorities ###
+
+### Facilities ###
+faction_add_facility = {
+	#allowed = { has_dlc_ncns = yes }
+	enable = {
+		has_dlc_ncns = yes
+		is_actual_major = yes # Only majors should ever assign their facilities
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = spent_faction_initiative_priority
+		id = program
+		value = 10 # Moderate Priority as not that important
+	}
+}
+
+### Military Operations ###
+faction_create_faction_theatres = {
+	#allowed = { has_dlc_ncns = yes }
+	enable = {
+		has_dlc_ncns = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = spent_faction_initiative_priority
+		id = unlock_faction_commander
+		value = 30 #AI will heavily prioritise creating faction theatres. Makes doctrine sharing more powerful.
+	}
+}
+
+faction_doctrine_sharing_focus = {
+	#allowed = { has_dlc_ncns = yes }
+	enable = {
+		has_dlc_ncns = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = spent_faction_initiative_priority
+		id = unlock_doctrine_sharing
+		value = 20 #AI will often prioritise doctrine sharing
+	}
+}
+
+default_become_faction_leader = {
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = pp_spend_priority
+		id = become_faction_leader
+		value = 100
+	}
+}
+
+default_become_spymaster = {
+	enable = {
+		has_dlc_lar = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = become_spymaster
+		value = 30
+	}
+}
+
+default_become_head_of_crypto = {
+	#allowed = {	
+	#	has_dlc_ncns = yes
+	#	has_dlc_lar = yes
+	#}
+	enable = {
+		has_dlc_ncns = yes
+		has_dlc_lar = yes
+		#always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = become_head_of_crypto
+		value = 2
+	}
+}
+
+default_become_head_of_operations = {
+	enable = {
+		has_dlc_ncns = yes
+		has_dlc_lar = yes
+		#always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = become_head_of_operations
+		value = 2
+	}
+}
+
+default_become_counter_intel = {
+	enable = {
+		has_dlc_ncns = yes
+		has_dlc_lar = yes
+		#always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = become_head_of_counter_intel
+		value = 2
+	}
+}

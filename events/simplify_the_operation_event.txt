@@ -1,0 +1,80 @@
+add_namespace = simplify_the_operation_events
+add_namespace = help_player_events
+
+country_event = {
+	id = simplify_the_operation_events.1
+	title = simplify_the_operation_events.1.title
+	desc = simplify_the_operation_events.1.desc
+	picture = GFX_report_event_SOV_tank_column
+    trigger = { is_ai = no }
+	is_triggered_only = yes
+    immediate = {
+		hidden_effect = {
+			set_country_flag = RUS_mio_upgrade_simplify_the_operation_active
+            if = {
+                limit = { has_game_rule = { rule = RUS_mio_upgrade_simplify_the_operation_options option = RUS_MIO_UPGRADE_SIMPLIFY_THE_OPERATION_OPTIONS_ONE } }
+                set_variable = { RUS_mio_upgrade_simplify_the_operation_times = 1 }
+            }
+            else_if = { limit = { has_game_rule = { rule = RUS_mio_upgrade_simplify_the_operation_options option = RUS_MIO_UPGRADE_SIMPLIFY_THE_OPERATION_OPTIONS_TWO } } 
+                set_variable = { RUS_mio_upgrade_simplify_the_operation_times = 2 }
+            }
+            else_if = { limit = { has_game_rule = { rule = RUS_mio_upgrade_simplify_the_operation_options option = RUS_MIO_UPGRADE_SIMPLIFY_THE_OPERATION_OPTIONS_THREE } } 
+                set_variable = { RUS_mio_upgrade_simplify_the_operation_times = 3 }
+            }
+		}
+	}
+	option = {
+		name = simplify_the_operation_events.1.a
+        
+		activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_putilovets target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_okmo target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_uztm target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_tstz target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_chtz target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_dalzavod target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_bz target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_duks target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_osoavia target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_skorost target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_sokol target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_obukhov target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_naz target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_laz target = ROOT }
+        activate_targeted_decision = { decision = RUS_mio_upgrade_simplify_the_operation_amo target = ROOT }
+	}
+}
+
+country_event = {
+	id = help_player_events.1
+	title = help_player_events.1.title
+	desc = help_player_events.1.desc
+	picture = GFX_report_event_generic_sign_treaty1
+    trigger = { tag = FRA }
+	is_triggered_only = yes
+	option = {
+		name = help_player_events.1.a
+        ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+                is_special_project_completed = sp:sp_air_radar
+			}
+		}
+        FRA = { give_resource_rights = { state = 21 receiver = ENG } }
+        custom_effect_tooltip = tooltip_white_line
+        if = {
+            limit = { NOT = { is_special_project_completed = sp:sp_air_radar } }
+            complete_special_project = sp:sp_air_radar
+        }
+	}
+    option = {
+		name = help_player_events.1.b
+        ai_chance = {       #You are later
+			base = 0
+			modifier = {
+				add = 10
+                is_special_project_completed = sp:sp_air_radar
+			}
+		}
+	}
+}

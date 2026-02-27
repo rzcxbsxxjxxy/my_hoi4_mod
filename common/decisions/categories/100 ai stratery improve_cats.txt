@@ -1,0 +1,6 @@
+ai_strategy_improve_decision_category = {
+    icon = generic_fortification
+    visible = {
+        is_ai = yes
+    }
+}

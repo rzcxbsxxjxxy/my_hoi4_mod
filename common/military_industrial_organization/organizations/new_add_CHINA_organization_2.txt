@@ -1,0 +1,393 @@
+
+###################
+### Armour MIOs ###
+###################
+
+
+##################
+### Naval MIOs ###
+##################
+
+
+#####################
+### Airplane MIOs ###
+#####################
+
+
+#####################
+### Materiel MIOs ###
+#####################
+
+
+
+CHN_artillery_industry_organisation_breakthrough = {
+	name = CHN_artillery_industry_organisation_breakthrough
+	icon = GFX_new_gameplay_company_SHX_taiyuan_arsenal_company_breakthrough #Famous for their artillery
+	include = generic_artillery_organization
+
+	allowed = { is_chinese_or_potential_chinese_tag = yes }
+    available = {
+ 		#china_basic_mio_available_trigger = yes        
+ 	}
+    equipment_type = {
+		artillery_equipment
+		rocket_artillery_equipment
+	}
+    visible = {
+		FROM = {
+			#has_country_flag = CHN_enable_unity_china_more_materiel_mio_flag
+			is_ai = no
+		}
+	}
+    initial_trait = {
+		name = CHN_artillery_industry_organisation_breakthrough_name
+        delete_included_values = { production_bonus }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+			military_industrial_organization_size_up_requirement = -0.15
+		}
+        equipment_bonus = {
+			reliability = 0.05
+            build_cost_ic = -0.1
+		}
+	}
+	override_trait = {
+	    token = generic_mio_trait_mobile_limbers
+        name = generic_mio_trait_big_guns
+		icon = GFX_generic_mio_trait_icon_soft_attack
+
+	    equipment_bonus = {
+			soft_attack = 0.05
+            breakthrough = 0
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_stable_platforms
+        name = generic_mio_trait_composite_cargo_bed
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+
+	    equipment_bonus = {
+			defense = 0
+            build_cost_ic = -0.05
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_improved_hydraulic_recoil_system
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+
+	    equipment_bonus = {
+			reliability = 0.05
+            maximum_speed = 0.25
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_improved_direct_fire_targeting
+		icon = GFX_generic_mio_trait_icon_soft_attack
+        delete_included_values = { limit_to_equipment_type }
+        limit_to_equipment_type = {
+            artillery_equipment
+        }
+	    equipment_bonus = {
+			ap_attack = 0
+			hard_attack = 0
+            soft_attack = 0.1
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_advanced_anti_air_targeting
+		icon = GFX_generic_mio_trait_icon_soft_attack
+        name = generic_mio_trait_sliding_breech_block
+        delete_included_values = { limit_to_equipment_type }
+	    equipment_bonus = {
+			air_attack = 0
+            soft_attack = 0.05
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_advanced_trajectory_calculations
+        icon = GFX_generic_mio_trait_icon_hard_attack
+	    equipment_bonus = {
+			hard_attack = 1
+			ap_attack = 0.25
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_sliding_breech_block
+        icon = GFX_generic_mio_trait_icon_breakthrough
+        delete_included_values = { all_parents }
+        all_parents = {
+			generic_mio_trait_rapid_fire
+		}
+	    equipment_bonus = {
+			defense = -0.1
+			breakthrough = 0.3
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_rapid_fire
+        icon = GFX_generic_mio_trait_icon_breakthrough
+        delete_included_values = { limit_to_equipment_type }
+	    equipment_bonus = {
+			soft_attack = 0
+			hard_attack = 0
+			air_attack = 0
+            defense = -0.1
+			breakthrough = 0.3
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_advanced_barrel_forging
+        icon = GFX_generic_mio_trait_icon_breakthrough
+        delete_included_values = { production_bonus }
+	    equipment_bonus = {
+            defense = -0.1
+			breakthrough = 0.3
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_big_guns
+        icon = GFX_generic_mio_trait_icon_breakthrough
+        delete_included_values = { limit_to_equipment_type }
+	    equipment_bonus = {
+            soft_attack = 0
+			build_cost_ic = 0
+            defense = -0.1
+			breakthrough = 0.3
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_gun_mass_production
+        name = generic_mio_trait_mobile_limbers
+        icon = GFX_generic_mio_trait_icon_breakthrough
+        delete_included_values = { production_bonus }
+        delete_included_values = { organization_modifier }
+	    equipment_bonus = {
+            defense = -0.1
+			breakthrough = 0.3
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_super_charges
+        icon = GFX_generic_mio_trait_icon_breakthrough
+        delete_included_values = { limit_to_equipment_type }
+        delete_included_values = { production_bonus }
+        delete_included_values = { organization_modifier }
+	    equipment_bonus = {
+            defense = -0.1
+			breakthrough = 0.3
+		}
+	}
+    override_trait = {
+	    token = generic_mio_trait_light_weight_barrels
+        icon = GFX_generic_mio_trait_icon_breakthrough
+        delete_included_values = { production_bonus }
+        delete_included_values = { organization_modifier }
+        special_trait_background = yes
+	    equipment_bonus = {
+            defense = -0.2
+			breakthrough = 0.6
+		}
+	}
+	add_trait = {
+		token = CHN_mio_trait_merge_foreign_tank_factory
+		name = CHN_mio_trait_merge_foreign_tank_factory
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes 
+
+		position = { x = 9 y = 4 }
+
+		available = {
+			OR = {
+				51 = { is_owned_and_controlled_by = FROM }
+				var:51.owner = { is_subject_of = FROM }
+				223 = { is_owned_and_controlled_by = FROM }
+				var:223.owner = { is_subject_of = FROM }
+				20 = { is_owned_and_controlled_by = FROM }
+				var:20.owner = { is_subject_of = FROM }
+			}
+		}
+		equipment_bonus = {
+			breakthrough = 0.6
+			soft_attack = 0.15
+			reliability = 0.1
+			defense = -0.1
+		}
+	}
+	available = {
+		if = {
+			limit = { has_mio_flag = CHN_mio_unlocked }
+			#no more checks needed
+		}
+		else = {
+			FROM = {
+				OR = {
+					if = {
+						limit = { original_tag = CHI }
+						has_completed_focus = CHI_repossesed_national_arsenals
+					}
+					else_if = {
+						limit = { original_tag = SZC }
+						has_completed_focus = SZC_Expand_Production_Artillery
+					}
+					else = {
+						hidden_trigger = { always = no }
+					}
+					owns_any_state_of = {
+						#Major Arsenals
+						716 #Shenyang (Shenyang Arsenal)
+						1072 #West Shanxi (Taiyuan Arsenal)
+						1059 #Kaifeng (Gongxian Arsenal)
+						1048 #Wuhan (Hanyang Arsenal)
+						592 #Canton (Guangdong Arsenal)
+						743 #Shanghai (Shanghai Arsenal)
+						613 #Nanjing (Jinling Arsenal)
+
+						#Minor Arsenals
+						283 #Lanzhou (Lanzhou Arsenal)
+					}
+				}
+			}
+		}
+	}
+}
+
+CHN_national_railway_corporation = {
+	name = CHN_national_railway_corporation
+	icon = GFX_new_gameplay_company_CHI_national_railway_corporation_train #Famous for their artillery
+
+	allowed = { is_chinese_or_potential_chinese_tag = yes }
+    available = {
+ 		#china_basic_mio_available_trigger = yes        
+ 	}
+    equipment_type = {
+		railway_gun_equipment
+		super_heavy_railway_gun_equipment
+		train_equipment
+	}
+    research_categories = {
+        industry
+		train_tech
+	}
+    tree_header_text = {
+		text = mio_header_trains
+		x = 1
+	}
+
+	tree_header_text = {
+		text = mio_header_CHN_national_railway_corporation_develop
+		x = 6
+	}
+    visible = {
+		FROM = { has_country_flag = CHN_enable_unity_china_more_materiel_mio_flag }
+	}
+    initial_trait = {
+		name = CHN_national_railway_corporation_name
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+        equipment_bonus = { reliability = 0.1 }
+	}
+    available = {
+        FROM = {
+            owns_any_state_of = {
+                #Major Arsenals
+                716 #Shenyang (Shenyang Arsenal)
+                1072 #West Shanxi (Taiyuan Arsenal)
+                1059 #Kaifeng (Gongxian Arsenal)
+                1048 #Wuhan (Hanyang Arsenal)
+                592 #Canton (Guangdong Arsenal)
+                743 #Shanghai (Shanghai Arsenal)
+                613 #Nanjing (Jinling Arsenal)
+            }
+        }
+	}
+    trait = {
+		token = CHN_national_railway_corporation_train_anti_air
+		name = CHN_national_railway_corporation_train_anti_air
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+
+		position = { x = 0 y = 0 }
+
+		limit_to_equipment_type = { train_equipment }
+
+		equipment_bonus = {
+			air_attack = 0.25
+		}
+	}
+    trait = {
+		token = CHN_national_railway_corporation_train_armor
+		name = CHN_national_railway_corporation_train_armor
+		icon = GFX_generic_mio_trait_icon_armor_value
+
+		position = { x = 0 y = 2 }
+        relative_position_id = CHN_national_railway_corporation_train_anti_air
+
+        any_parent = { CHN_national_railway_corporation_train_anti_air }
+
+		limit_to_equipment_type = { train_equipment }
+
+		equipment_bonus = {
+			armor_value = 0.33
+		}
+	}
+    trait = {
+		token = CHN_national_railway_corporation_railway_gun_hours_between_redistribution
+		name = CHN_national_railway_corporation_railway_gun_hours_between_redistribution
+		icon = GFX_generic_mio_trait_icon_naval_strike_targetting
+
+		position = { x = 2 y = 0 }
+        relative_position_id = CHN_national_railway_corporation_train_anti_air
+        
+		limit_to_equipment_type = { railway_gun_equipment   super_heavy_railway_gun_equipment }
+
+		equipment_bonus = {
+			railway_gun_hours_between_redistribution = -0.33
+		}
+	}
+    trait = {
+		token = CHN_national_railway_corporation_railway_gun_attack
+		name = CHN_national_railway_corporation_railway_gun_attack
+		icon = GFX_generic_mio_trait_icon_hg_attack
+
+		position = { x = 0 y = 1 }
+        relative_position_id = CHN_national_railway_corporation_railway_gun_hours_between_redistribution
+
+        any_parent = { CHN_national_railway_corporation_railway_gun_hours_between_redistribution }
+
+		limit_to_equipment_type = { railway_gun_equipment   super_heavy_railway_gun_equipment }
+
+		equipment_bonus = {
+			railway_gun_attack = 0.25
+		}
+	}
+    trait = {
+		token = CHN_national_railway_corporation_railway_gun_annex_ratio
+		name = CHN_national_railway_corporation_railway_gun_annex_ratio
+		icon = GFX_generic_mio_trait_icon_unique
+
+		position = { x = 0 y = 1 }
+        relative_position_id = CHN_national_railway_corporation_railway_gun_attack
+
+        any_parent = { CHN_national_railway_corporation_railway_gun_attack }
+
+		limit_to_equipment_type = { railway_gun_equipment   super_heavy_railway_gun_equipment }
+
+		equipment_bonus = {
+			railway_gun_annex_ratio = -0.5
+		}
+	}
+    trait = {
+		token = CHN_national_railway_corporation_reduce_build_cost
+		name = CHN_armour_reduce_build_cost_ic_trait
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+
+		position = { x = -1 y = 1 }
+        relative_position_id = CHN_national_railway_corporation_railway_gun_annex_ratio
+
+        any_parent = { CHN_national_railway_corporation_train_armor     CHN_national_railway_corporation_railway_gun_annex_ratio }
+
+		equipment_bonus = {
+			build_cost_ic = -0.25
+		}
+	}
+}

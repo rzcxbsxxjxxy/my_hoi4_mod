@@ -1,0 +1,67 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_doctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_doctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_army_grand_doctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_army_grand_doctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_navy_grand_doctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_navy_grand_doctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_air_grand_doctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_air_grand_doctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_infantry_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_infantry_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_artillery_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_artillery_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_armor_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_armor_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_operation_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_operation_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_submarine_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_submarine_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_screen_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_screen_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_carrier_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_carrier_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_battleship_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_battleship_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_fighter_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_fighter_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_cas_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_cas_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_medium_airplane_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_medium_airplane_subdoctrine.png"
+	}
+	spriteType = {
+		name = "GFX_doctrine_challenge_mode_heavy_airplane_subdoctrine"
+		texturefile = "gfx/interface/doctrine/new_gameplay_add/challenge_mode_heavy_airplane_subdoctrine.png"
+	}
+}
+

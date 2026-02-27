@@ -1,0 +1,44 @@
+difficulty_settings = {
+	difficulty_setting = {
+		key = "custom_diff_strong_all_usa"	#All USA tags
+		modifier = diff_strong_ai_generic
+		countries = { USA WCA APG ACC NEE }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ma"		#Russia + Belgrade
+		modifier = diff_strong_ai_generic
+		countries = { RUS SER ROM GRE RSA FER }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ee"		#East Europe
+		modifier = diff_strong_ai_generic
+		countries = { POL UKR BLR LIT LAT EST }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_sac"		#Scandinavia
+		modifier = diff_strong_ai_generic
+		countries = { SWE NOR DEN FIN ICE SCA }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ce"		#Center Europe(except GER)
+		modifier = diff_strong_ai_generic
+		countries = { AUS SWI HUN CZE GAL BUL }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_all_italy"		#All Italy tags(except SRI and SRD)
+		modifier = diff_strong_ai_generic
+		countries = { ITA SIC PAP LOM VNC }
+		multiplier = 2.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_we"		#Westearn Europe(except ENG and FRA)
+		modifier = diff_strong_ai_generic
+		countries = { HOL BEL IRE SPA }
+		multiplier = 2.0
+	}
+}

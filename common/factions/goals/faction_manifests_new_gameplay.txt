@@ -1,0 +1,254 @@
+@manifest_fulfilled_value_1 = 0
+@manifest_fulfilled_value_2 = 0.75
+
+faction_manifest_player_dominate_world_stage_zero = {
+	name = player_dominate_world_stage_zero_goal_name
+	description = player_dominate_world_goal_desc
+	is_manifest = yes
+	ratio_progress = {
+		completed_amount_custom_tooltip = faction_manifest_player_dominate_world_stage_zero_current_threat_value_desc
+		total_amount_custom_tooltip = faction_manifest_player_dominate_world_stage_zero_start_war_need_threat_value_desc
+		total_amount = global.faction_manifest_player_dominate_world_stage_zero_start_war_need_threat_value
+		completed_amount = global.faction_manifest_player_dominate_world_stage_zero_current_threat_value
+			
+		scale = {
+			production_cost_arms_factory_factor = -0.1
+		}
+		reversed = {
+			land_mastery_gain_factor = 0.1
+            naval_mastery_gain_factor = 0.1
+			air_mastery_gain_factor = 0.1
+		}
+		progress_sections = {
+			manifest_fulfilled = {
+				min = 0
+				max = 0.8
+	
+				modifier = {
+                    production_cost_industrial_complex_factor = -0.1
+				}
+			}
+		}
+        progress_sections = {
+			manifest_fulfilled = {
+				min = 0.8
+	
+				modifier = {
+					consumer_goods_factor = -0.1
+				}
+			}
+		}
+	}
+}
+
+faction_manifest_player_dominate_world_by_puppet_stage_one = {
+	name = player_dominate_world_stage_one_goal_name
+	description = player_dominate_world_goal_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = collection:countries_on_my_continent
+		completed_amount_collection = collection:continent_player_or_subject_countries
+			
+		scale = {
+			cic_to_overlord_factor = 0.1
+            mic_to_overlord_factor = 0.1
+            resources_to_overlord_factor = 0.1
+            peace_score_ratio_transferred_to_overlord = 0.5
+		}
+		reversed = {
+			land_mastery_gain_factor = 0.2
+            naval_mastery_gain_factor = 0.2
+			air_mastery_gain_factor = 0.2
+		}
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_1
+	
+				modifier = {
+                    subjects_autonomy_gain = -1
+                    can_master_build_for_us = 1
+                    autonomy_manpower_share = 0.8
+                    justify_war_goal_time = -1
+					war_stability_factor = 0.2
+				}
+			}
+		}
+        progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_2
+	
+				modifier = {
+					cic_to_overlord_factor = 0.2
+                    mic_to_overlord_factor = 0.2
+                    resources_to_overlord_factor = 0.2
+				}
+			}
+		}
+	}
+}
+
+faction_manifest_player_dominate_world_by_puppet_stage_two = {
+	name = player_dominate_world_stage_two_goal_name
+	description = player_dominate_world_goal_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = game:all_countries
+		completed_amount_collection = collection:world_player_or_subject_countries
+			
+		scale = {
+			cic_to_overlord_factor = 0.3
+            mic_to_overlord_factor = 0.3
+            resources_to_overlord_factor = 0.3
+            peace_score_ratio_transferred_to_overlord = 1
+		}
+		reversed = {
+			land_mastery_gain_factor = 0.15
+            naval_mastery_gain_factor = 0.15
+			air_mastery_gain_factor = 0.15
+		}
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_1
+	
+				modifier = {
+                    subjects_autonomy_gain = -1
+                    can_master_build_for_us = 1
+                    autonomy_manpower_share = 0.8
+                    justify_war_goal_time = -1
+					war_stability_factor = 0.2
+				}
+			}
+		}
+        progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_2
+	
+				modifier = {
+					cic_to_overlord_factor = 0.45
+                    mic_to_overlord_factor = 0.45
+                    resources_to_overlord_factor = 0.45
+				}
+			}
+		}
+	}
+}
+
+faction_manifest_player_dominate_world_directly_stage_one = {
+	name = player_dominate_world_stage_one_goal_name
+	description = player_dominate_world_goal_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = collection:states_on_my_continent
+		completed_amount_collection = collection:continent_player_or_subject_states
+			
+		scale = {
+			cic_to_overlord_factor = 0.1
+            mic_to_overlord_factor = 0.1
+            resources_to_overlord_factor = 0.1
+            peace_score_ratio_transferred_to_overlord = 0.5
+		}
+		reversed = {
+			land_mastery_gain_factor = 0.2
+            naval_mastery_gain_factor = 0.2
+			air_mastery_gain_factor = 0.2
+		}
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_1
+	
+				modifier = {
+                    subjects_autonomy_gain = -1
+                    can_master_build_for_us = 1
+                    compliance_growth = 0.1
+                    justify_war_goal_time = -1
+					war_stability_factor = 0.2
+					resistance_target = -0.4
+				}
+			}
+		}
+        progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_2
+	
+				modifier = {
+					compliance_gain = 0.05
+					resistance_target = -0.2
+				}
+			}
+		}
+	}
+}
+
+faction_manifest_player_dominate_world_directly_stage_two = {
+	name = player_dominate_world_stage_two_goal_name
+	description = player_dominate_world_goal_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = game:all_states
+		completed_amount_collection = collection:world_player_or_subject_states
+			
+		scale = {
+			cic_to_overlord_factor = 0.3
+            mic_to_overlord_factor = 0.3
+            resources_to_overlord_factor = 0.3
+            peace_score_ratio_transferred_to_overlord = 1
+		}
+		reversed = {
+			land_mastery_gain_factor = 0.15
+            naval_mastery_gain_factor = 0.15
+			air_mastery_gain_factor = 0.15
+		}
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_1
+	
+				modifier = {
+                    subjects_autonomy_gain = -1
+                    can_master_build_for_us = 1
+                    compliance_growth = 0.25
+                    justify_war_goal_time = -1
+					war_stability_factor = 0.2
+					resistance_target = -0.4
+				}
+			}
+		}
+        progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value_2
+	
+				modifier = {
+					compliance_gain = 0.15
+					resistance_target = -0.35
+				}
+			}
+		}
+	}
+}
+
+faction_manifest_challenge_mode_get_faction_initiative = {
+	name = challenge_mode_get_faction_initiative_goal_name
+	description = challenge_mode_get_faction_initiative_goal_desc
+	is_manifest = yes
+	ratio_progress = {
+		completed_amount_custom_tooltip = challenge_mode_get_faction_initiative_value_desc
+		total_amount_custom_tooltip = challenge_mode_get_faction_initiative_value_desc
+		total_amount = 1
+		completed_amount = 1
+			
+		#scale = {
+		#	
+		#}
+		#reversed = {
+		#	
+		#}
+        progress_sections = {
+			manifest_fulfilled = {
+				min = 0
+				modifier = {
+					production_speed_arms_factory_factor = 0.1
+					production_speed_industrial_complex_factor = 0.1
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,7 @@
+challenge_mode_doctrine_constants = {
+    schema = {
+        any_key = yes
+        data = int
+    }
+    required_mastery = 10
+}

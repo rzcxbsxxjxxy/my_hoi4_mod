@@ -1,0 +1,456 @@
+@challenge_mode_doctrine_required_mastery = 10
+
+challenge_mode_infantry_subdoctrine = {
+    track = infantry
+    name = CHALLENGE_MODE_SUBDOCTRINE_INFANTRY
+    description = CHALLENGE_MODE_SUBDOCTRINE_INFANTRY_DESC
+    icon = GFX_doctrine_challenge_mode_infantry_subdoctrine
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_army_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    category_all_infantry = {
+        max_organisation = 15
+        maximum_speed = 0.25
+        max_strength = 7.5
+    }
+    army_org = 10
+    rewards = {
+        infantry_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            pocket_penalty = -0.3
+            max_dig_in = 8
+            dig_in_speed = 1
+            category_all_infantry = {
+                entrenchment = 0.6
+                supply_consumption = -0.03
+            }
+        }
+        infantry_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            category_all_infantry = {
+                max_organisation = 15
+                defense = 0.15
+            }
+            equipment_bonus = {
+                infantry_equipment = {
+                    hard_attack = 3
+			        ap_attack = 3
+                    defense = 0.3
+                    instant = yes
+                }
+            }
+        }
+        infantry_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            infantry = {
+                combat_width = -0.4
+            }
+            motorized = {
+                combat_width = -0.4
+            }
+            mechanized = {
+                combat_width = -0.4
+            }
+            experience_loss_factor = -0.25
+        }
+        infantry_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            army_defence_factor = 0.15
+            logistics_company = {
+                battalion_mult = {
+                    category = category_all_infantry
+                    max_strength = 5
+                    add = yes
+                }
+            }
+            field_hospital = {
+                casualty_trickleback = 0.25
+            }
+        }
+        infantry_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            mechanized = {
+                defense = 0.15
+                max_organisation = 15
+                maximum_speed = 0.25
+            }
+            equipment_bonus = {
+                mechanized_equipment = {
+                    hardness = 0.1
+                    instant = yes
+                }
+            }
+        }
+    }
+}
+challenge_mode_artillery_subdoctrine = {
+    track = combat_support
+    name = CHALLENGE_MODE_SUBDOCTRINE_ARTILLERY
+    description = CHALLENGE_MODE_SUBDOCTRINE_ARTILLERY_DESC
+    icon = GFX_doctrine_challenge_mode_artillery_subdoctrine
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_army_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    army_morale = 0.2
+    engineer = {
+        max_organisation = 5
+        max_strength = 0.5
+        battalion_mult = {
+            category = category_all_infantry
+            entrenchment = 0.2
+        }
+        river = {
+            movement = 0.33
+        }
+        forest = {
+            movement = 0.33
+        }
+    }
+    armored_engineer = {
+        max_organisation = 5
+        max_strength = 0.5
+        battalion_mult = {
+            category = category_all_infantry
+            entrenchment = 0.2
+        }
+        river = {
+            movement = 0.33
+        }
+        forest = {
+            movement = 0.33
+        }
+    }
+    rewards = {
+        artillery_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            equipment_bonus = {
+				light_tank_artillery_chassis = {
+				instant = yes
+					hard_attack = 0.50
+					ap_attack = 1
+				}
+			}
+			equipment_bonus = {
+				medium_tank_artillery_chassis = {
+				instant = yes
+					hard_attack = 0.50
+					ap_attack = 1
+				}
+			}
+			equipment_bonus = {
+				heavy_tank_artillery_chassis = {
+				instant = yes
+					hard_attack = 0.50
+					ap_attack = 1
+				}
+			} 				
+			equipment_bonus = {
+				modern_tank_artillery_chassis = {
+				instant = yes
+					hard_attack = 0.50
+					ap_attack = 1
+				}
+			}
+            light_tank_recon = {
+                battalion_mult = {
+                    category = category_all_armor
+                    breakthrough = 0.1
+                    soft_attack = 0.05
+                }
+            }
+        }
+        artillery_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            category_self_propelled_artillery = {
+                soft_attack = 0.10
+                hard_attack = 0.25
+                default_morale = 0.2
+            }
+            category_tank_destroyers = {
+                soft_attack = 0.1
+                hard_attack = 0.1
+                ap_attack = 0.1
+                default_morale = 0.2
+            }
+            category_self_propelled_anti_air = {
+                air_attack = 0.15
+                default_morale = 0.2
+            }
+        }
+        artillery_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            category_self_propelled_artillery = {
+                max_organisation = 10
+                maximum_speed = 0.3
+                soft_attack = 0.1
+                hard_attack = 0.1
+            }
+            category_tank_destroyers = {
+                max_organisation = 10
+                maximum_speed = 0.3
+                soft_attack = 0.1
+                hard_attack = 0.1
+            }
+            category_self_propelled_anti_air = {
+                max_organisation = 10
+                maximum_speed = 0.3
+                soft_attack = 0.1
+                hard_attack = 0.1
+            }
+        }
+        artillery_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            category_recon = {
+                maximum_speed = 0.25
+            }
+            light_tank_recon = {
+                recon = 0.25
+                battalion_mult = {
+                    category = category_all_armor
+                    breakthrough = 0.1
+                    soft_attack = 0.05
+                    hard_attack = 0.05
+                }
+            }
+        }
+        artillery_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            equipment_bonus = {
+                railway_gun_equipment = {
+                    railway_gun_hours_between_redistribution = -0.5
+                    railway_gun_attack = 0.25
+                    railway_gun_annex_ratio = -0.33
+                    build_cost_ic = -0.25
+                    instant = yes
+                }
+                super_heavy_railway_gun_equipment = {
+                    railway_gun_hours_between_redistribution = -0.5
+                    railway_gun_attack = 0.25
+                    railway_gun_annex_ratio = -0.33
+                    build_cost_ic = -0.25
+                    instant = yes
+                }  
+            }
+        }
+    }
+}
+challenge_mode_armor_subdoctrine = {
+    track = armor
+    name = CHALLENGE_MODE_SUBDOCTRINE_ARMOR
+    description = CHALLENGE_MODE_SUBDOCTRINE_ARMOR_DESC
+    icon = GFX_doctrine_challenge_mode_armor_subdoctrine
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_army_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    armor_factor = 0.2
+    breakthrough_factor = 0.15
+    army_armor_attack_factor = 0.1
+    army_attack_factor = 0.1
+    rewards = {
+        armor_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            equipment_bonus = {
+                armored_support_vehicle = {
+                    instant = yes
+                    build_cost_ic = -0.15
+                }
+            }
+            category_all_armor = {
+                default_morale = 0.2
+            }
+        }
+        armor_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            medium_flame_tank = {
+                max_organisation = 10
+                max_strength = 0.5
+                fort = {
+                    attack = 0.15
+                    defence = 0.1
+                }
+                urban = {
+                    attack = 0.1
+                    defence = 0.1
+                }
+                battalion_mult = {
+                    category = category_all_armor
+                    soft_attack = 0.05
+                    hard_attack = 0.05
+                }
+            }
+            armored_signal = {
+                max_organisation = 10
+                max_strength = 0.5
+                fort = {
+                    attack = 0.15
+                    defence = 0.1
+                }
+                urban = {
+                    attack = 0.1
+                    defence = 0.1
+                }
+                battalion_mult = {
+                    category = category_all_armor
+                    soft_attack = 0.05
+                    hard_attack = 0.05
+                }
+            }
+            armored_engineer = {
+                max_organisation = 5
+                fort = {
+                    attack = 0.15
+                    defence = 0.1
+                }
+                urban = {
+                    attack = 0.1
+                    defence = 0.1
+                }
+                battalion_mult = {
+                    category = category_all_armor
+                    soft_attack = 0.05
+                    hard_attack = 0.05
+                }
+            }
+        }
+        armor_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            category_tanks= {
+                max_organisation = 10
+                breakthrough = 0.25
+                maximum_speed = 0.2
+                soft_attack = 0.1
+                hard_attack = 0.1
+            }
+            category_amphibious_tanks = {
+                max_organisation = 10
+                breakthrough = 0.25
+                maximum_speed = 0.2
+                soft_attack = 0.1
+                hard_attack = 0.1
+            }
+        }
+        armor_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            army_speed_factor = 0.2
+            category_all_armor = {
+                supply_consumption = -0.06
+                initiative = 0.03
+            }
+        }
+        armor_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            equipment_bonus = {
+                armor = {
+                    soft_attack = 0.1
+                    hard_attack = 0.1
+                    breakthrough = 0.1
+                    hardness = 0.1
+                    instant = yes
+                }
+            }
+        }
+    }
+}
+challenge_mode_operations_subdoctrine = {
+    track = operations
+    name = CHALLENGE_MODE_SUBDOCTRINE_OPERATIONS
+    description = CHALLENGE_MODE_SUBDOCTRINE_OPERATIONS_DESC
+    icon = GFX_doctrine_challenge_mode_operation_subdoctrine
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_doctrine = challenge_mode_army_grand_doctrine
+	}
+    ai_will_do = {
+		base = 0
+	}
+    terrain_penalty_reduction = 0.15
+    acclimatization_cold_climate_gain_factor = 3
+    acclimatization_hot_climate_gain_factor = 3
+    naval_invasion_penalty = -0.5
+    river_crossing_factor = -0.5
+
+    rewards = {
+        operations_subdoctrine_one = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            category_anti_air = {
+                air_attack = 0.25
+            }
+            category_self_propelled_anti_air = {
+                air_attack = 0.25
+            }
+            enemy_army_bonus_air_superiority_factor = -0.25
+            cas_damage_reduction = 0.25
+        }
+        operations_subdoctrine_two = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            experience_gain_army_unit = 0.15
+            initiative_factor = 0.25
+            army_strength_factor = 0.15
+            category_army = {
+                breakthrough = 0.15
+            }
+        }
+        operations_subdoctrine_three = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            land_night_attack = 0.25
+            max_planning = 0.2
+            max_planning_factor = 0.25
+            intel_from_combat_factor = 1
+        }
+        operations_subdoctrine_four = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            combat_width_factor = -0.15
+            no_supply_grace = 72
+            dont_lose_dig_in_on_attack = 1
+            category_recon = {
+               recon = 1.5
+            }
+        }
+        operations_subdoctrine_five = {
+            mastery = @challenge_mode_doctrine_required_mastery
+            coordination_bonus = 0.1
+            army_attack_speed_factor = 0.2
+            category_army = {
+                soft_attack = 0.1
+                hard_attack = 0.1
+                initiative = 0.02
+            }
+        }
+    }
+}

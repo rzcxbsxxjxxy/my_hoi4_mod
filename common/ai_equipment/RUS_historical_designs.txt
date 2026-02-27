@@ -1,0 +1,3 @@
+# "Historical designs", AI priority is set to zero. These can be accessed from "Presets" button when creating new tank/plane design from a chassis.
+# Industrial waste, clear it away
+
