@@ -85,6 +85,11 @@ UKR_defend_yourself_socialism = {
 		id = CZE
 		value = 1000
 	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = POL
+		value = 1000
+	}
 }
 
 UKR_dont_concentrate_divs = {

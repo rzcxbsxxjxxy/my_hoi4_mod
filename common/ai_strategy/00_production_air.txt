@@ -13,6 +13,28 @@ default_aircraft_factory_balance_production = {
 	ai_strategy = { type = air_factory_balance value = 30 }
 }
 
+light_aircraft_production_multi_air = {
+	enable = {
+		is_eligible_for_light_aircraft_production = yes
+		has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = unit_ratio id = fighter value = 60 }
+	ai_strategy = { type = unit_ratio id = cas value = 60 }
+}
+
+light_aircraft_production_80_to_20_multi = {
+	enable = {
+		is_eligible_for_light_aircraft_production = yes
+		has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = unit_ratio id = fighter value = 80 }
+	ai_strategy = { type = unit_ratio id = cas value = 20 }
+}
+
 light_aircraft_production_70_to_30 = {
 	enable = {
 		is_eligible_for_light_aircraft_production = yes
@@ -52,6 +74,8 @@ tac_bomber_production_70_to_30_or_50_to_50 = {
 		OR = {
 			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_70_to_30_OPTIONS }
 			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_50_to_50_OPTIONS }
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
 		}
 	}
 	abort_when_not_enabled = yes
@@ -130,12 +154,12 @@ tac_bomber_production_35_to_65 = {
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = -25
+		value = -15
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
-		value = 25
+		value = 15
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -253,4 +277,90 @@ default_produce_more_air_if_major_reach_maximum_units_limit = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = air_factory_balance value = 30 }			#70 to 100
+}
+
+#######research#############
+air_research_rocket_rails_1 = {
+	enable = {
+		is_eligible_for_light_aircraft_production = yes
+		OR = {
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+		}
+		#amount_research_slots > 3
+		NOT = {
+			has_tech = gw_artillery
+		}
+		date > 1936.2.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech	id = gw_artillery	value = 1000 }
+}
+
+air_research_rocket_rails_2 = {
+	enable = {
+		is_eligible_for_light_aircraft_production = yes
+		OR = {
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+		}
+		#amount_research_slots > 3
+		NOT = {
+			has_tech = interwar_artillery
+		}
+		date > 1936.2.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech	id = interwar_artillery	value = 1000 }
+}
+
+air_research_rocket_rails_3 = {
+	enable = {
+		is_eligible_for_light_aircraft_production = yes
+		OR = {
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+		}
+		amount_research_slots > 3
+		NOT = {
+			has_tech = artillery1
+		}
+		date > 1939.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech	id = artillery1	value = 1000 }
+}
+
+air_research_rocket_rails_4 = {
+	enable = {
+		is_eligible_for_light_aircraft_production = yes
+		OR = {
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+		}
+		amount_research_slots > 3
+		NOT = {
+			has_tech = artillery2
+		}
+		date > 1940.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech	id = artillery2	value = 1000 }
+}
+
+air_research_rocket_rails_5 = {
+	enable = {
+		is_eligible_for_light_aircraft_production = yes
+		OR = {
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+		}
+		amount_research_slots > 3
+		NOT = {
+			has_tech = rocket_artillery
+		}
+		date > 1940.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech	id = rocket_artillery	value = 1000 }
 }

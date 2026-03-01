@@ -396,16 +396,16 @@ FRA_industrial_strategy_early = {
 	ai_strategy = { type = research_tech id = basic_fortification_tech value = 1500 }
 }
 
-FRA_build_more_cas = {
-	allowed = {
-		original_tag = FRA
-	}
-	enable = {
-		is_in_faction_with = ENG
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = { type = unit_ratio id = cas value = 20 }
-}
+#FRA_build_more_cas = {
+#	allowed = {
+#		original_tag = FRA
+#	}
+#	enable = {
+#		is_in_faction_with = ENG
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = { type = unit_ratio id = cas value = 20 }
+#}
 
 FRA_industrial_strategy_war = {
 	allowed = {

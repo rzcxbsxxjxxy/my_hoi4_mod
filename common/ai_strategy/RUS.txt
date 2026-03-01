@@ -1911,11 +1911,11 @@ RUS_total_war_against_germany = {
 		id = armor
 		value = 10
 	}
-	ai_strategy = {
-		type = unit_ratio
-		id = cas
-		value = 30
-	}
+	#ai_strategy = {
+	#	type = unit_ratio
+	#	id = cas
+	#	value = 15
+	#}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = cas
