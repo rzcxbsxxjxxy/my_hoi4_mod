@@ -846,11 +846,11 @@ technologies = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 2
+				add = 10
 				is_eligible_for_armor_production = yes
 			}
 			modifier = {
-				add = 5
+				add = 10
 				has_country_flag = country_already_challenge_mode
 				is_eligible_for_armor_production = yes
 			}

@@ -298,27 +298,6 @@ ENG_build_patrol_bombers = {
 	}
 }
 
-ENG_build_fighter = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		country_is_in_challenge_mode = no
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = build_airplane
-		id = fighter
-		value = 5000
-	}
-	ai_strategy = {
-		type = unit_ratio
-		id = fighter
-		value = 25
-	}
-}
-
 ENG_the_wooden_wall = {
 	allowed = {
 		original_tag = ENG

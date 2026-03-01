@@ -9,10 +9,12 @@ ENG_fighter = {
 		ENG
 	}
 	priority = {
-		base = 100
+		base = 0
 		modifier = {
-			add = 500
+			add = 2000
 			tag = ENG
+			NOT = { has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS } }
+			NOT = { has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS } }
 		}
 	}
 
@@ -360,6 +362,747 @@ ENG_fighter = {
 			large_aircraft_cannon_1x
 			large_aircraft_cannon_2x
 
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+}
+
+ENG_multi_light_airframe_cas = {
+	category = air
+
+	roles = {
+		air_cas
+	}
+	available_for = {
+		ENG
+	}
+	priority = {
+		base = 0
+		modifier = {
+			add = 2000
+			tag = ENG
+			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+		}
+	}
+
+	early_fighter_1933 = {
+		priority = {
+			factor = 1
+			modifier = {
+				has_tech = basic_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = small_plane_airframe_0
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			bomb_locks
+			light_mg_4x
+			light_mg_2x
+			engine_1_1x
+		}
+	}
+
+	basic_fighter_1936 = {
+		priority = {
+			factor = 100
+			#modifier = {
+			#	has_tech = improved_small_airframe
+			#	factor = 0 #let's not waste XP here
+			#}
+		}
+
+		target_variant = {
+			match_value = 2000
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
+				engine_type_slot > engine_1_1x
+				special_type_slot_1 = { module = drop_tanks module = empty }
+				special_type_slot_2 = { module = dive_brakes_small module = empty } 
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			bomb_locks
+			dive_brakes_small
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	improved_fighter_1940 = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = { module = rocket_rails module = bomb_locks }
+				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = heavy_mg_4x module = light_mg_4x }
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = non_strategic_materials_small
+				special_type_slot_3 = dive_brakes_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			bomb_locks
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	improved_fighter_1940_jet_engine = {
+		priority = {
+			factor = 0			#block
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { is_special_project_completed = sp:sp_air_jet_engine }
+				factor = 0
+			}
+		}
+
+		target_variant = {
+			match_value = 3900
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = { module = rocket_rails module = bomb_locks }
+				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = heavy_mg_4x module = light_mg_4x }
+				engine_type_slot = jet_engine_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = non_strategic_materials_small
+				special_type_slot_3 = dive_brakes_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			bomb_locks
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	advanced_fighter_1944 = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = modern_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = rocket_rails
+				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = rocket_rails
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = non_strategic_materials_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = armor_plate_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	advanced_fighter_1944_jet_engine = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = modern_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { is_special_project_completed = sp:sp_air_axial_jet_engine }
+				factor = 0
+			}
+		}
+
+		target_variant = {
+			match_value = 4900
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = rocket_rails
+				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = rocket_rails
+				engine_type_slot = jet_engine_axial_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = armor_plate_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	modern_fighter_1945 = {
+		priority = {
+			factor = 100
+		}
+
+		target_variant = {
+			match_value = 5000
+			type = small_plane_airframe_4
+			modules = {
+				fixed_main_weapon_slot = rocket_rails
+				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				engine_type_slot = { module = jet_engine_axial_1x module = engine_4_1x }
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = { module = armor_plate_small module = empty }
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			plane_jet_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	supersonic_jet_fighter_1945 = {			#weight:43/45		air attack:120
+		priority = {
+			factor = 100
+		}
+		enable = {
+			is_special_project_completed = sp:sp_air_supersonic_jet
+		}
+		target_variant = {
+			match_value = 10000
+			type = small_plane_airframe_5
+			modules = {
+				fixed_main_weapon_slot = rocket_rails
+				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_4 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				engine_type_slot = jet_engine_axial_2x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = armor_plate_small
+			}
+		}
+
+		allowed_modules = {
+			plane_jet_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+}
+
+ENG_multi_light_airframe_fighter = {
+	category = air
+
+	roles = {
+		air_fighter
+	}
+	available_for = {
+		ENG
+	}
+	priority = {
+		base = 0
+		modifier = {
+			add = 2000
+			tag = ENG
+			OR = {
+				has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+				has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+			}
+		}
+	}
+
+	early_fighter_1933 = {
+		priority = {
+			factor = 1
+			modifier = {
+				has_tech = basic_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = small_plane_airframe_0
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			bomb_locks
+			light_mg_4x
+			light_mg_2x
+			engine_1_1x
+		}
+	}
+
+	basic_fighter_1936 = {
+		priority = {
+			factor = 100
+			#modifier = {
+			#	has_tech = improved_small_airframe
+			#	factor = 0 #let's not waste XP here
+			#}
+		}
+
+		target_variant = {
+			match_value = 2000
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot > engine_1_1x
+				special_type_slot_1 = { module = drop_tanks module = empty }
+				special_type_slot_2 = { module = dive_brakes_small module = empty } 
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			bomb_locks
+			dive_brakes_small
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	improved_fighter_1940 = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = rocket_rails module = bomb_locks }
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = non_strategic_materials_small
+				special_type_slot_3 = dive_brakes_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			bomb_locks
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	improved_fighter_1940_jet_engine = {
+		priority = {
+			factor = 0			#block
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { is_special_project_completed = sp:sp_air_jet_engine }
+				factor = 0
+			}
+		}
+
+		target_variant = {
+			match_value = 3900
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = rocket_rails module = bomb_locks }
+				engine_type_slot = jet_engine_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = non_strategic_materials_small
+				special_type_slot_3 = dive_brakes_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			bomb_locks
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	advanced_fighter_1944 = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = modern_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2 module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = rocket_rails
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = non_strategic_materials_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = armor_plate_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	advanced_fighter_1944_jet_engine = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = modern_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { is_special_project_completed = sp:sp_air_axial_jet_engine }
+				factor = 0
+			}
+		}
+
+		target_variant = {
+			match_value = 4900
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2 module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = rocket_rails
+				engine_type_slot = jet_engine_axial_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = armor_plate_small
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	modern_fighter_1945 = {
+		priority = {
+			factor = 100
+		}
+
+		target_variant = {
+			match_value = 5000
+			type = small_plane_airframe_4
+			modules = {
+				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = rocket_rails
+				engine_type_slot = { module = jet_engine_axial_1x module = engine_4_1x }
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = { module = armor_plate_small module = empty }
+			}
+		}
+
+		allowed_modules = {
+			plane_engine_type
+			plane_jet_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	supersonic_jet_fighter_1945 = {			#weight:43/45		air attack:120
+		priority = {
+			factor = 100
+		}
+		enable = {
+			is_special_project_completed = sp:sp_air_supersonic_jet
+		}
+		target_variant = {
+			match_value = 10000
+			type = small_plane_airframe_5
+			modules = {
+				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_3 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_4 = rocket_rails
+				engine_type_slot = jet_engine_axial_2x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+				special_type_slot_4 = armor_plate_small
+			}
+		}
+
+		allowed_modules = {
+			plane_jet_engine_type
+			rocket_rails
+			light_mg_2x
+			light_mg_4x
+			heavy_mg_2x
+			heavy_mg_4x
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			large_aircraft_cannon_1x
+			large_aircraft_cannon_2x
+			dive_brakes_small
 			drop_tanks
 			fuel_tanks_small
 			armor_plate_small

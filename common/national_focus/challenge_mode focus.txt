@@ -350,19 +350,43 @@ shared_focus = {
                     special_type_slot_2 = armor_plate_small
                 }
             }
-            create_equipment_variant = {
-                name = "Small Plane Airframe 1940"
-                type = small_plane_airframe_2
-                #allow_without_tech = yes
-                design_team = mio:ENG_supermarine_organisation
-                modules = {
-                    fixed_main_weapon_slot = heavy_mg_4x
-                    fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
-                    fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
-                    engine_type_slot = engine_3_1x
-                    special_type_slot_1 = fuel_tanks_small
-                    special_type_slot_2 = non_strategic_materials_small
-                    special_type_slot_3 = armor_plate_small
+            if = {
+                limit = {
+                    NOT = {
+                        has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+                    }
+                }
+                create_equipment_variant = {
+                    name = "Small Plane Airframe 1940"
+                    type = small_plane_airframe_2
+                    #allow_without_tech = yes
+                    design_team = mio:ENG_supermarine_organisation
+                    modules = {
+                        fixed_main_weapon_slot = heavy_mg_4x
+                        fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+                        fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+                        engine_type_slot = engine_3_1x
+                        special_type_slot_1 = fuel_tanks_small
+                        special_type_slot_2 = non_strategic_materials_small
+                        special_type_slot_3 = armor_plate_small
+                    }
+                }
+            }
+            else = {
+                create_equipment_variant = {
+                    name = "Small Plane Airframe 1940"
+                    type = small_plane_airframe_2
+                    #allow_without_tech = yes
+                    design_team = mio:ENG_supermarine_organisation
+                    modules = {
+                        fixed_main_weapon_slot = heavy_mg_4x
+                        fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+                        fixed_auxiliary_weapon_slot_2 = rocket_rails
+                        engine_type_slot = engine_3_1x
+                        special_type_slot_1 = drop_tanks
+                        special_type_slot_2 = non_strategic_materials_small
+                        special_type_slot_3 = dive_brakes_small
+                    }
                 }
             }
         }

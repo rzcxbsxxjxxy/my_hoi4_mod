@@ -18,6 +18,8 @@ generic_fighter = {
 			OR = {
 				has_country_flag = country_already_challenge_mode
 				has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
+				has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+				has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
 			}
 		}
 	}

@@ -296,12 +296,12 @@ challenge_mode_armour_howitzer_tank_low_armor = {
 			has_country_flag = challenge_mode_tank_type_howitzer_tank
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
 		}
-		modifier = {
-			add = 2000
-			is_eligible_for_armor_production = yes
-			NOT = { has_country_flag = country_already_challenge_mode }
-			has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
-		}
+		#modifier = {
+		#	add = 2000
+		#	is_eligible_for_armor_production = yes
+		#	NOT = { has_country_flag = country_already_challenge_mode }
+		#	has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
+		#}
 	}
 
 	interwar_armour_default = { #1918 chassis

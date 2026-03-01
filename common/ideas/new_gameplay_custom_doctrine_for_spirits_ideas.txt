@@ -1464,6 +1464,24 @@ ideas = {
 			}
 			ai_will_do = { factor = 1 }
 		}
+		continuous_strike_spirit_2 = {
+			name = continuous_strike_spirit
+            picture = continuous_strike_spirit
+			ledger = air
+			visible = {
+                is_ai = yes
+				OR = {
+					has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+					has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+				}
+            }
+			modifier = {
+				air_cas_efficiency = 0.25
+			}
+			ai_will_do = {
+				base = 100000
+			}
+		}
         strategic_strike_spirit_1 = {
 			name = strategic_strike_spirit
             picture = strategic_strike_spirit
