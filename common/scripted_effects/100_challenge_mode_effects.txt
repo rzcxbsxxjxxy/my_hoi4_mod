@@ -208,19 +208,19 @@ challenge_mode_make_choice_type_effects = {
         limit = {
             has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
         }
-        #random_list = {
-        #    seed = random
-        #    100 = { challenge_mode_infantry_tank_template_and_equipment = yes }
-        #    100 = { challenge_mode_fast_tank_template_and_equipment = yes }
-        #    100 = { challenge_mode_howitzer_tank_template_and_equipment = yes }
-        #    100 = { challenge_mode_assault_guns_template_and_equipment = yes }
-        #    100 = { challenge_mode_heavy_tank_template_and_equipment = yes }
-        #    100 = { challenge_mode_amphibious_medium_tank_template_and_equipment = yes }
-        #    100 = { challenge_mode_medium_tank_destroyer_template_and_equipment = yes }
-        #    100 = { challenge_mode_heavy_tank_destroyer_template_and_equipment = yes }
-        #    100 = { challenge_mode_medium_tank_sp_artillary_destroyer_template_and_equipment = yes }
-        #}
-        country_event = challenge_mode_event.1
+        random_list = {
+            seed = random
+            100 = { challenge_mode_infantry_tank_template_and_equipment = yes }
+            100 = { challenge_mode_fast_tank_template_and_equipment = yes }
+            100 = { challenge_mode_howitzer_tank_template_and_equipment = yes }
+            100 = { challenge_mode_assault_guns_template_and_equipment = yes }
+            100 = { challenge_mode_heavy_tank_template_and_equipment = yes }
+            100 = { challenge_mode_amphibious_medium_tank_template_and_equipment = yes }
+            100 = { challenge_mode_medium_tank_destroyer_template_and_equipment = yes }
+            100 = { challenge_mode_heavy_tank_destroyer_template_and_equipment = yes }
+            100 = { challenge_mode_medium_tank_sp_artillary_destroyer_template_and_equipment = yes }
+        }
+        #country_event = challenge_mode_event.1
     }
     else_if = {
         limit = {

@@ -1,4 +1,4 @@
-l_english:
+﻿l_english:
   
  ## Game Rules ###
  GAMERULE_OPTIONS_CLOSE: "Turn Off"
@@ -30,7 +30,7 @@ l_english:
  RULE_OPTION_USA_REDUCE_RECONSTRUCT_FOCUS_COMPLETION_COST_OPTIONS_OPEN: "$GAMERULE_OPTIONS_OPEN$"
  RULE_OPTION_USA_REDUCE_RECONSTRUCT_FOCUS_COMPLETION_COST_OPTIONS_OPEN_DESC: "Unlock decision to reduce Reconstruct focus cmpletion cost, and remove resistance instantly."
  new_gameplay_china_boost_decision_category: "Decision Category for Optimising and Enhancing Chinese faction"
- CHINA_BOOST_OPTIONS: "£GFX_KR_game_rule_flag_united_china  GFX_KR_game_rule_flag_LKT_united_china  $new_gameplay_china_boost_decision_category$"
+ CHINA_BOOST_OPTIONS: "£GFX_KR_game_rule_flag_united_china  £GFX_KR_game_rule_flag_LKT_united_china  $new_gameplay_china_boost_decision_category$"
  CHINA_BOOST_OPTIONS_OPEN_DESC: "Includes the following:\n\n1.$new_gameplay_get_suppression_template_decision$\n\n2.$new_add_unity_CHN_get_new_mio_decision$\n\n3.£KR_game_rule_flag_GXC_OGXC  £KR_game_rule_flag_YUN  $INT_reduce_focus_completion_cost_decision_category$\n\n4.£KR_game_rule_flag_GXC_OGXC  £KR_game_rule_flag_YUN  Ensure £KR_game_rule_flag_CHI Government Win in Eastern China.\n\n5.$new_gameplay_CHINA_remove_unequal_treaties_decision$"
 
 ## GER black monday ###

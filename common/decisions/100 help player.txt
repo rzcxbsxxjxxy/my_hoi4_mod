@@ -45,6 +45,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_okmo = {
         #RUS_okmo_kr_organisation
@@ -64,6 +65,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_uztm = {
         #RUS_uztm_organisation
@@ -83,6 +85,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_tstz = {
         #RUS_tstz_organisation
@@ -102,6 +105,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_chtz = {
         #RUS_chtz_organisation
@@ -122,6 +126,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_dalzavod = {
         #RUS_dalzavod_organisation
@@ -141,6 +146,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_bz = {
         #RUS_bz_organisation
@@ -160,6 +166,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_duks = {
         #RUS_duks_organisation
@@ -179,6 +186,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_osoavia = {
         #RUS_osoavia_organisation
@@ -198,6 +206,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_skorost = {
         #RUS_skorost_organisation
@@ -217,6 +226,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_sokol = {
         #RUS_sokol_organisation
@@ -242,6 +252,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_obukhov = {
         #RUS_obukhov_organisation
@@ -261,6 +272,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_naz = {
         #RUS_naz_organisation
@@ -280,6 +292,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_laz = {
         #RUS_laz_organisation
@@ -299,6 +312,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
     RUS_mio_upgrade_simplify_the_operation_amo = {
         #RUS_amo_organisation
@@ -318,6 +332,7 @@ RUS_mio_upgrade_simplify_the_operation_decision_category = {
                 }
             }
 		}
+        fixed_random_seed = no
     }
 }
 
@@ -383,6 +398,7 @@ GER_black_monday_simplify_the_operation_decision_category = {
 				}
 			}
 		}
+        fixed_random_seed = no
 	}
 }
 
@@ -407,6 +423,7 @@ INT_reduce_focus_completion_cost_decision_category = {
         complete_effect = {
             FRA_reduce_economic_focus_completion_cost_effect = yes
         }
+        fixed_random_seed = no
     }
     FRA_reduce_army_focus_cost_completion_decision = {
         icon = generic_civil_support
@@ -428,6 +445,7 @@ INT_reduce_focus_completion_cost_decision_category = {
         complete_effect = {
             FRA_reduce_army_focus_completion_cost_effect = yes
         }
+        fixed_random_seed = no
     }
     FRA_reduce_navy_and_air_focus_cost_completion_decision = {
         icon = generic_civil_support
@@ -449,6 +467,7 @@ INT_reduce_focus_completion_cost_decision_category = {
         complete_effect = {
             FRA_reduce_navy_and_air_focus_completion_cost_effect = yes
         }
+        fixed_random_seed = no
     }
     FRA_reduce_other_focus_cost_completion_decision = {
         icon = generic_civil_support
@@ -470,6 +489,7 @@ INT_reduce_focus_completion_cost_decision_category = {
         complete_effect = {
             FRA_reduce_other_focus_completion_cost_effect = yes
         }
+        fixed_random_seed = no
     }
     ENG_reduce_focus_cost_completion_decision = {
         icon = generic_civil_support
@@ -491,6 +511,7 @@ INT_reduce_focus_completion_cost_decision_category = {
         complete_effect = {
             ENG_reduce_focus_completion_cost_effect = yes
         }
+        fixed_random_seed = no
     }
     INT_exchange_resource_decision = {
         icon = GFX_decision_generic_industry
@@ -538,6 +559,7 @@ INT_reduce_focus_completion_cost_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
     enable_ENG_ai_air_support_decision = {
         icon = GFX_decision_SWE_set_air_budget
@@ -566,6 +588,7 @@ INT_reduce_focus_completion_cost_decision_category = {
             activate_targeted_decision = { target = 64 decision = ENG_ai_air_support_on_strategic_regions_decision }
             activate_targeted_decision = { target = 126 decision = reset_ENG_ai_air_support_on_strategic_regions_decision }
         }
+        fixed_random_seed = no
     }
     ENG_ai_air_support_on_strategic_regions_decision = {
 		icon = GFX_decision_SWE_set_air_budget
@@ -709,6 +732,7 @@ USA_reduce_reconstruct_focus_completion_cost_decision_category = {
                 NEE_reduce_recover_focus_completion_cost_effect = yes
             }
         }
+        fixed_random_seed = no
     }
     USA_remove_all_resistance_instantly_decision = {
         icon = GFX_decision_generic_industry
@@ -798,6 +822,7 @@ USA_reduce_reconstruct_focus_completion_cost_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
 }
 

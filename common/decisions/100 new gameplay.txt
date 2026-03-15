@@ -12,6 +12,7 @@ new_gameplay_naval_battle_decision_category = {
             set_country_flag = new_gameplay_play_naval_battle_mode
             add_ideas = new_gameplay_ai_build_navy_idea
         }
+        fixed_random_seed = no
     }
     new_gameplay_naval_battle_ai_get_first_naval_facility_decision = {
         icon = generic_civil_support
@@ -32,6 +33,7 @@ new_gameplay_naval_battle_decision_category = {
                 construct_building_in_random_province = { naval_facility = 1 }
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_naval_battle_ai_get_second_naval_facility_decision = {
         icon = generic_civil_support
@@ -53,6 +55,7 @@ new_gameplay_naval_battle_decision_category = {
                 construct_building_in_random_province = { naval_facility = 1 }
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_naval_battle_ai_build_dockyard_decision = {
         icon = generic_civil_support
@@ -72,6 +75,7 @@ new_gameplay_naval_battle_decision_category = {
                 
             }
         }
+        fixed_random_seed = no
     }
 }
 
@@ -146,6 +150,7 @@ help_player_decision_category = {
                 }   
             }
         }
+        fixed_random_seed = no
     }
     ####################
     ######dont_defend_player_borders
@@ -172,6 +177,7 @@ help_player_decision_category = {
                 NOT = { has_global_flag = HELP_PLAYER_dont_defend_player_borders }
             }
         }
+        fixed_random_seed = no
     }
     help_player_dont_defend_player_borders_turn_off_decision = {
         icon = CHL_carabineros
@@ -193,6 +199,7 @@ help_player_decision_category = {
         }
         days_remove = 0
         cost = 0
+        fixed_random_seed = no
     }
     ####################
     ######dont_call_player_allies
@@ -219,6 +226,7 @@ help_player_decision_category = {
                 NOT = { has_global_flag = HELP_PLAYER_dont_call_player_allies }
             }
         }
+        fixed_random_seed = no
     }
     help_player_dont_call_player_allies_turn_off_decision = {
         icon = eng_propaganda_campaigns
@@ -240,6 +248,7 @@ help_player_decision_category = {
         }
         days_remove = 0
         cost = 0
+        fixed_random_seed = no
     }
     ####################
     ######dont_join_player_allies
@@ -267,6 +276,7 @@ help_player_decision_category = {
                 NOT = { has_global_flag = HELP_PLAYER_dont_join_player_allies }
             }
         }
+        fixed_random_seed = no
     }
     help_player_dont_join_player_allies_turn_off_decision = {
         icon = eng_blackshirt_march
@@ -288,6 +298,7 @@ help_player_decision_category = {
         }
         days_remove = 0
         cost = 0
+        fixed_random_seed = no
     }
 }
 
@@ -300,6 +311,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { tech_militias = 1 popup = no }
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_irregular_infantry_decision = {
         icon = generic_civil_support
@@ -309,6 +321,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { tech_irregulars = 1 popup = no }
         }
+        fixed_random_seed = no
     }
 	new_gameplay_unlock_hidden_tech_bicycle_battalion_decision = {
         icon = generic_civil_support
@@ -318,6 +331,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { tech_bicycle_battalion = 1 popup = no }
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_penal_battalion_decision = {
         icon = generic_civil_support
@@ -327,6 +341,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { tech_penal_battalion = 1 popup = no }
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_assault_battalion_decision = {
         icon = generic_civil_support
@@ -336,6 +351,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { tech_assault_battalion = 1 popup = no }
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_sturmtruppe_battalion_tech_decision = {
         icon = generic_civil_support
@@ -345,6 +361,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { sturmtruppe_battalion_tech = 1 popup = no }
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_divine_wind_decision = {
         icon = generic_civil_support
@@ -362,6 +379,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
 				set_technology = { suicide_charge = 1 popup = no }
 			}
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_elephantry_decision = {
         icon = generic_civil_support
@@ -371,6 +389,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { elephantry = 1 popup = no }
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_coastal_defense_ships_decision = {
         icon = generic_civil_support
@@ -380,6 +399,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_technology = { coastal_defense_ships = 1 popup = no } 
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_bus_decision = {
         icon = generic_civil_support
@@ -390,6 +410,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
             set_technology = { bus = 1 popup = no }
             custom_effect_tooltip = new_gameplay_unlock_hidden_tech_bus_decision_tt
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_fake_intel_unit_decision = {
         icon = generic_civil_support
@@ -400,6 +421,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
             set_technology = { fake_intel_unit = 1 popup = no }
             custom_effect_tooltip = new_gameplay_unlock_hidden_tech_fake_intel_unit_decision_tt
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_kamikaze_pilots_decision = {
         icon = generic_civil_support
@@ -414,6 +436,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
 				set_rule = { can_use_kamikaze_pilots = yes }
 			} 
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_quinine_decision = {
         icon = generic_civil_support
@@ -423,6 +446,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             ability_75_cheaper_quinine_effect = yes
         }
+        fixed_random_seed = no
     }
     new_gameplay_unlock_hidden_tech_end_decision_category = {
         icon = CHL_carabineros
@@ -432,6 +456,7 @@ new_gameplay_unlock_hidden_tech_decision_category = {
         complete_effect = {
             set_country_flag = new_gameplay_unlock_hidden_tech_end_decision_category_flag
         }
+        fixed_random_seed = no
     }
 }
 
@@ -486,6 +511,7 @@ new_gameplay_custom_mio_autarky_decision_category = {
                 tooltip = army_fuel_capacity_factor_tt
             }
         }
+        fixed_random_seed = no
     }
 	new_gameplay_custom_mio_autarky_resource_trade_mission = {
         icon = GFX_decision_generic_fundraising
@@ -526,6 +552,7 @@ new_gameplay_custom_mio_autarky_decision_category = {
                 tooltip = production_lack_of_resource_penalty_factor_tt
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_custom_mio_autarky_bonus_get_resources_mission = {
         icon = GFX_decision_generic_industry
@@ -593,6 +620,7 @@ new_gameplay_custom_mio_autarky_decision_category = {
                 tooltip = production_lack_of_resource_penalty_factor_tt
             }
         }
+        fixed_random_seed = no
     }
 }
 
@@ -749,6 +777,7 @@ war_measures = {
 			#	}
 			#}
         }
+        fixed_random_seed = no
     }
     new_gameplay_country_can_use_military_raid_to_landmark_decision = {
         icon = generic_ignite_civil_war
@@ -779,6 +808,7 @@ war_measures = {
                 set_country_flag = country_can_use_military_raid_to_landmark
             }
         }
+        fixed_random_seed = no
     }
 }
 new_gameplay_china_boost_decision_category = {
@@ -855,6 +885,7 @@ new_gameplay_china_boost_decision_category = {
 				}
 			}
         }
+        fixed_random_seed = no
     }
     new_gameplay_air_subdoctrine_strategic_nuclear_strike_can_civilian_factory_and_dockyard_decision = {
         icon = generic_ignite_civil_war
@@ -951,6 +982,7 @@ new_gameplay_china_boost_decision_category = {
                 show_modifiers = no
             }
         }
+        fixed_random_seed = no
     }
     new_add_unity_CHN_get_new_more_tank_mio_decision = {
         icon = GFX_decision_generic_industry
@@ -987,6 +1019,7 @@ new_gameplay_china_boost_decision_category = {
                 add_mio_size_up_requirement_factor = -0.2
             }
         }
+        fixed_random_seed = no
     }
     new_add_unity_CHN_get_new_more_navy_mio_decision = {
         icon = GFX_decision_generic_industry
@@ -1015,6 +1048,7 @@ new_gameplay_china_boost_decision_category = {
                 add_mio_size_up_requirement_factor = -0.2
             }
         }
+        fixed_random_seed = no
     }
     new_add_unity_CHN_get_new_more_air_mio_decision = {
         icon = GFX_decision_generic_industry
@@ -1047,6 +1081,7 @@ new_gameplay_china_boost_decision_category = {
                 add_mio_size_up_requirement_factor = -0.2
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_CHINA_reduce_economic_focus_cost_decision = {
         icon = GFX_decision_generic_break_treaty
@@ -1084,6 +1119,7 @@ new_gameplay_china_boost_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_CHINA_reduce_army_focus_cost_decision = {
         icon = GFX_decision_generic_break_treaty
@@ -1121,6 +1157,7 @@ new_gameplay_china_boost_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_CHINA_reduce_air_and_navy_focus_cost_decision = {
         icon = GFX_decision_generic_break_treaty
@@ -1158,6 +1195,7 @@ new_gameplay_china_boost_decision_category = {
                 } 
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_CHINA_remove_unequal_treaties_decision = {
         icon = GFX_decision_generic_break_treaty
@@ -1181,6 +1219,7 @@ new_gameplay_china_boost_decision_category = {
         complete_effect = {
             add_ideas = export_focus
         }
+        fixed_random_seed = no
     }
     new_gameplay_CHINA_ensure_wang_jingwei_win_decision = {
         icon = GFX_decision_generic_nationalism
@@ -1257,6 +1296,7 @@ new_gameplay_china_boost_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
 }
 
@@ -1294,6 +1334,7 @@ new_gameplay_faction_decision_category = {
                 tooltip = faction_manifest_player_dominate_world_stage_zero_start_war_need_threat_value_desc
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_faction_unlock_kick_ai_member_decision = {
         icon = generic_intelligence_operation
@@ -1379,6 +1420,7 @@ new_gameplay_faction_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_faction_annex_ai_puppet_decision = {
         icon = generic_intelligence_operation
@@ -1438,6 +1480,7 @@ new_gameplay_faction_decision_category = {
 				}
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_upgrade_faction_manifests_from_prepare_to_continent_decision = {
         icon = generic_form_nation
@@ -1456,6 +1499,7 @@ new_gameplay_faction_decision_category = {
         complete_effect = {
             new_gameplay_upgrade_faction_manifests_from_prepare_to_continent_effect = yes
         }
+        fixed_random_seed = no
     }
     new_gameplay_upgrade_faction_manifests_from_continent_to_world_decision = {
         icon = generic_form_nation
@@ -1473,6 +1517,7 @@ new_gameplay_faction_decision_category = {
         complete_effect = {
             new_gameplay_upgrade_faction_manifests_from_continent_to_world_effect = yes
         }
+        fixed_random_seed = no
     }
     new_gameplay_faction_goals_add_more_short_slots_decision = {
         icon = generic_civil_support
@@ -1487,6 +1532,7 @@ new_gameplay_faction_decision_category = {
         complete_effect = {
             country_event = { id = new_gameplay_faction_event.1 }
         }
+        fixed_random_seed = no
     }
     new_gameplay_faction_goals_add_more_medium_slots_decision = {
         icon = generic_civil_support
@@ -1501,6 +1547,7 @@ new_gameplay_faction_decision_category = {
         complete_effect = {
             country_event = { id = new_gameplay_faction_event.2 }
         }
+        fixed_random_seed = no
     }
     new_gameplay_faction_goals_add_more_long_slots_decision = {
         icon = generic_civil_support
@@ -1515,6 +1562,7 @@ new_gameplay_faction_decision_category = {
         complete_effect = {
             country_event = { id = new_gameplay_faction_event.3 }
         }
+        fixed_random_seed = no
     }
 }
 
@@ -1594,6 +1642,7 @@ new_gameplay_manevuer_warfare_operational_planning_category = {
                 country_event = { id = new_gameplay_manevuer_warfare_operational_planning_debug_event.1 days = 60 } 
             }
         }
+        fixed_random_seed = no
     }
 }
 
@@ -1607,6 +1656,7 @@ new_gameplay_acquire_mio_category = {
             set_country_flag = new_gameplay_enable_acquire_custom_mio_flag
             custom_effect_tooltip = new_gameplay_start_acquire_mio_decision_tt
         }
+        fixed_random_seed = no
     }
     new_gameplay_acquire_USA_boeing_mio_decision = {
         icon = GFX_decision_generic_industry
@@ -1639,6 +1689,7 @@ new_gameplay_acquire_mio_category = {
                 set_mio_flag = new_gameplay_mio_is_acquired
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_acquire_USA_remington_mio_decision = {
         icon = GFX_decision_generic_industry
@@ -1671,6 +1722,7 @@ new_gameplay_acquire_mio_category = {
                 set_mio_flag = new_gameplay_mio_is_acquired
             }
         }
+        fixed_random_seed = no
     }
     new_gameplay_acquire_RUS_av_mio_decision = {
         icon = GFX_decision_generic_industry
@@ -1708,6 +1760,7 @@ new_gameplay_acquire_mio_category = {
                 set_variable = { total_campaign_funds_bonus = 0 }
             }
         }
+        fixed_random_seed = no
     }
     RUS_acquired_AV_Repeatable_Random_Funds = {
 		icon = GFX_decision_generic_research

@@ -345,6 +345,7 @@ ai_strategy_improve_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
     ai_strategy_improve_build_energy_infrastructure = {
         icon = GFX_decision_generic_protection
@@ -449,6 +450,7 @@ ai_strategy_improve_decision_category = {
                 add_building_construction = { type = infrastructure level = 5 instant_build = no }
             }
         }
+        fixed_random_seed = no
     }
     ai_strategy_improve_build_industrial_infrastructure = {
         icon = GFX_decision_generic_protection
@@ -559,6 +561,7 @@ ai_strategy_improve_decision_category = {
                 add_building_construction = { type = infrastructure level = 2 instant_build = no }
             }
         }
+        fixed_random_seed = no
     }
     ai_strategy_change_economy_law_from_total_mob_to_war_eco = {
         icon = GFX_decision_generic_protection
@@ -579,6 +582,7 @@ ai_strategy_improve_decision_category = {
                 add_idea = war_economy
             } 
         }
+        fixed_random_seed = no
     }
     ai_strategy_GER_declare_war_france_decision = {
         icon = GFX_decision_generic_protection
@@ -616,6 +620,7 @@ ai_strategy_improve_decision_category = {
             load_oob = GER_declare_war_focus
             reduce_focus_completion_cost = {    focus = GER_invade_france    cost = 7 }
         }
+        fixed_random_seed = no
     }
     ai_strategy_choose_army_doctrine_decision = {
         icon = GFX_decision_generic_protection
@@ -653,6 +658,7 @@ ai_strategy_improve_decision_category = {
                 normal_mode_ai_get_free_division_template_effect = yes
             }
         }
+        fixed_random_seed = no
     }
     #ai_strategy_choose_army_doctrine_decision = {
     #    icon = GFX_decision_generic_protection
@@ -733,6 +739,7 @@ ai_strategy_improve_decision_category = {
         complete_effect = {
             set_country_flag = ai_strategy_use_bigger_width_division_flag
         }
+        fixed_random_seed = no
     }
     ai_strategy_disuse_bigger_width_division_decision = {
         icon = GFX_decision_generic_protection
@@ -753,5 +760,6 @@ ai_strategy_improve_decision_category = {
         complete_effect = {
             clr_country_flag = ai_strategy_use_bigger_width_division_flag
         }
+        fixed_random_seed = no
     }
 }
