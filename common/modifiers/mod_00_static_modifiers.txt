@@ -40,10 +40,11 @@ diff_strong_ai_generic = {
 
 	# new add
 	military_industrial_organization_funds_gain = 0.25
-	special_project_speed_factor = 0.15
+	special_project_speed_factor = 0.25
 	scientist_breakthrough_bonus_factor = 0.25
 	factory_energy_consumption = -0.25
 	mobilization_speed = 0.5
+	global_building_slots = 1
 	#hidden_modifier = {
 	#	infantry_track_mastery_gain_factor = 0.25
 	#	combat_support_track_mastery_gain_factor = 0.25

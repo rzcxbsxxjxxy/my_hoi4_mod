@@ -1,18 +1,6 @@
-#air_factory_balance:
-#ENG_build_up_civs_2(38-war):60
-#ENG_per_ardua_ad_astra_2(39-):50
-#ENG_per_ardua_ad_astra_3(always):60
-#new:ENG_upgrade_strategic_bombing(38-break):50
-#new:ENG_upgrade_strategic_bombing_again(war-break):50
-#00_production_air:30
-#so we can get ENG's air_factory_balance:
-#1936-1938:90
-#1938-1939:150
-#1939-war:210
-#war-break:210 (Max value)
-#break-:110
+#@ENG_ai_air_support_on_strategic_regions_value = 1000000
 
-#################
+
 ### Diplomacy ###
 #################
 ENG_hates_reichspakt = {
@@ -127,11 +115,6 @@ ENG_build_up_mils_1 = {
 	abort = {
 		num_of_military_factories > 150
 	}
-
-	#ai_strategy = {
-	#	type = added_military_to_civilian_factory_ratio
-	#	value = 50
-	#}
 	ai_strategy = {
 		type = building_target
 		id = arms_factory
@@ -139,22 +122,7 @@ ENG_build_up_mils_1 = {
 	}
 }
 
-ENG_build_up_mils_2 = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		num_of_military_factories > 150
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = added_military_to_civilian_factory_ratio
-		value = 20
-	}
-}
-
-ENG_per_ardua_ad_astra_1 = {
+ENG_build_air_force_1 = {
 	allowed = {
 		original_tag = ENG
 	}
@@ -180,35 +148,7 @@ ENG_per_ardua_ad_astra_1 = {
 	}
 }
 
-ENG_per_ardua_ad_astra_2 = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		date > 1939.1.1
-		GER = { exists = yes }
-		has_war = no
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = fighter
-		value = 5
-	}
-	#ai_strategy = {
-	#	type = equipment_variant_production_factor
-	#	id = large_plane_airframe
-	#	value = 5
-	#}
-
-	ai_strategy = {
-		type = air_factory_balance
-		value = 40
-	}
-}
-
-ENG_per_ardua_ad_astra_3 = {
+ENG_build_air_force_2 = {
 	allowed = {
 		original_tag = ENG
 	}
@@ -223,7 +163,7 @@ ENG_per_ardua_ad_astra_3 = {
 	}
 }
 
-ENG_per_ardua_ad_astra_4 = {
+ENG_build_air_force_3 = {
 	allowed = {
 		original_tag = ENG
 	}
@@ -245,26 +185,21 @@ ENG_per_ardua_ad_astra_4 = {
 	}
 }
 
-#ENG_build_naval_bombers = {
-#	allowed = {
-#		original_tag = ENG
-#	}
-#	enable = {
-#		always = yes
-#	}
-#	abort_when_not_enabled = yes
-#
-#	ai_strategy = {
-#		type = unit_ratio
-#		id = naval_bomber
-#		value = 5
-#	}
-#	ai_strategy = {
-#		type = equipment_production_factor
-#		id = naval_bomber
-#		value = 15
-#	}
-#}
+ENG_build_naval_bombers = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 2
+	}
+}
 
 ENG_build_patrol_bombers = {
 	allowed = {
@@ -288,11 +223,6 @@ ENG_build_patrol_bombers = {
 	}
 	ai_strategy = {
 		type = equipment_production_min_factories
-		id = naval_bomber
-		value = -2
-	}
-	ai_strategy = {
-		type = equipment_production_min_factories
 		id = maritime_patrol_plane
 		value = 1
 	}
@@ -312,7 +242,7 @@ ENG_the_wooden_wall = {
 
 	ai_strategy = {
 		type = naval_invasion_focus
-		value = 80
+		value = 50
 	}
 
 	ai_strategy = {
@@ -343,16 +273,38 @@ ENG_produce_synthetic_oil = {
 	}
 }
 
-ENG_build_radars_sussex = {
+ENG_build_radars = {
 	allowed = {
 		original_tag = ENG
 	}
 	enable = {
 		date > 1939.7.1
 		is_special_project_completed = sp:sp_air_radar
-		127 = { #Sussex
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
+		OR = {
+			127 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			126 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			125 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			123 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			130 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			121 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
 		}
 	}
 	abort_when_not_enabled = yes
@@ -363,110 +315,30 @@ ENG_build_radars_sussex = {
 		target = 127 #Sussex
 		value = 2000
 	}
-}
-
-ENG_build_radars_london = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		126 = { #Greater London
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 126 #Greater London
 		value = 2000
 	}
-}
-
-ENG_build_radars_east_anglia = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		125 = { #East Anglia
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 125 #East Anglia
 		value = 2000
 	}
-}
-
-ENG_build_radars_cornwall = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		123 = { #Cornwall
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 123 #Cornwall
 		value = 2000
 	}
-}
-
-ENG_build_radars_yorkshire = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		130 = { #Yorkshire
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 130 #Yorkshire
 		value = 2000
 	}
-}
-
-ENG_build_radars_lothian = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		121 = { #Lothian
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
@@ -758,7 +630,10 @@ ENG_dont_invade_GER_early = {
 			has_capitulated = no
 			surrender_progress < 0.5
 		}
-		GER = { surrender_progress < 0.15 }
+		GER = {
+			surrender_progress < 0.15
+			is_ai = yes
+		}
 		war_length_with = { tag = GER months < 18 }
 	}
 	abort_when_not_enabled = yes
@@ -786,12 +661,12 @@ ENG_dont_invade_GER_early = {
 	ai_strategy = {
 		type = force_defend_ally_borders
 		id = FRA
-		value = 300
+		value = 100
 	}
 	ai_strategy = {
 		type = dont_defend_ally_borders
 		id = FRA
-		value = -300
+		value = -100
 	}
 	ai_strategy = {
 		type = spare_unit_factor
@@ -860,7 +735,7 @@ ENG_remain_army = {
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = naval_invasion_focus
-		value = -80 #counteracts ENG_the_wooden_wall
+		value = -50 #counteracts ENG_the_wooden_wall
 	}
 	ai_strategy = {
 		type = put_unit_buffers
@@ -1188,28 +1063,23 @@ ENG_protect_against_invasions = {
 			}
 		}
 		surrender_progress < 0.01
+		threat < 0.76
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = strategic_air_importance id = 1 value = 15000 }
+	ai_strategy = { type = strategic_air_importance id = 1 value = 20000 }
 	ai_strategy = { type = strategic_air_importance id = 2 value = 15000 }
 
 	ai_strategy = {
 		type = garrison
-		value = 200
+		value = 100
 	}
-	#ai_strategy = {
-	#	type = role_ratio
-	#	id = garrison
-	#	value = 200
-	#}
 
 	ai_strategy = {
 		type = put_unit_buffers
-		ratio = 0.25
+		ratio = 0.3
 		states = {
 			127
-			126
             125
             129
             130
@@ -1227,6 +1097,20 @@ ENG_protect_against_invasions = {
 	    }
 		subtract_fronts_from_need = no
 		subtract_invasions_from_need = no
+	}
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.1
+		states = {
+			126
+	    }
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+	ai_strategy = {
+		type = theatre_distribution_demand_increase
+		id = 126 #Greater London
+		value = 10
 	}
 }
 
@@ -1270,8 +1154,6 @@ ENG_leave_the_european_continent = {
 	}
 }
 
-
-
 ENG_push_back_invasions = {
 	allowed = {
 		original_tag = ENG
@@ -1286,7 +1168,7 @@ ENG_push_back_invasions = {
 
 	ai_strategy = {
 		type = naval_invasion_focus
-		value = -80 #counteracts ENG_the_wooden_wall
+		value = -50 #counteracts ENG_the_wooden_wall
 	}
 
 	ai_strategy = {
@@ -1294,9 +1176,8 @@ ENG_push_back_invasions = {
 	    state_trigger = {
 	        is_core_of = ENG
 	    }
-	    area = UK_excluding_ni
-	    priority = 250
-	    ratio = 0
+	    priority = 1000
+	    ratio = 1
 	    ordertype = front
 	    execution_type = rush
 	    execute_order = yes
@@ -1305,7 +1186,7 @@ ENG_push_back_invasions = {
 
 	ai_strategy = { #closest sea zones
 	    type = put_unit_buffers
-	    ratio = 0
+	    ratio = 0.2
 	    states = {
 			127
 			126
@@ -1361,7 +1242,7 @@ ENG_invade_ireland = {
 	ai_strategy = {
 		type = invasion_unit_request
 		tag = IRE
-		value = 40
+		value = 100
 	}
 	ai_strategy = {
 		type = front_unit_request
@@ -1374,10 +1255,10 @@ ENG_invade_ireland = {
 		ratio = 0.6
 		priority = 150
 		ordertype = front
-		execution_type = rush_weak
+		execution_type = rush		#rush_weak
 		execute_order = yes
 	}
-	ai_strategy = { type = strategic_air_importance id = 4 value = 30000 }		#Ireland
+	ai_strategy = { type = strategic_air_importance id = 4 value = 35000 }		#Ireland
 }
 
 ENG_invade_iceland = {
@@ -1388,10 +1269,6 @@ ENG_invade_iceland = {
 		has_war_with = ICE
 		ICE = { has_capitulated = no }
 		NOT = { surrender_progress > 0.01 }
-		#OR = {
-		#	NOT = { has_war_with = IRE }
-		#	IRE = { has_capitulated = yes }
-		#}
 	}
 	abort_when_not_enabled = yes
 
@@ -1424,14 +1301,6 @@ ENG_invade_canada = {
 		CAN = { has_capitulated = no }
 		NOT = { surrender_progress > 0.01 }
 		NOT = { has_war_with = GER }
-		#OR = {
-		#	NOT = { has_war_with = IRE }
-		#	IRE = { has_capitulated = yes }
-		#}
-		#OR = {
-		#	NOT = { has_war_with = ICE }
-		#	ICE = { has_capitulated = yes }
-		#}
 	}
 	abort_when_not_enabled = yes
 
@@ -1463,14 +1332,14 @@ ENG_crush_the_american_dream = {		#Crush the American Dream in vanilla?
 		}
 	}
 	enable = {
-		country_exists = USAMERICA
-		has_war_with = USAMERICA
+		country_exists = var:361.owner
+		has_war_with = var:361.owner
 		NOT = { has_war_with = GER }
 		NOT = { has_war_with = RUS }
-		ENG = { naval_strength_ratio = { tag = USAMERICA ratio > 0.8 } }
+		ENG = { naval_strength_ratio = { tag = var:361.owner ratio > 0.8 } }
 		OR = {
-			ENG = { strength_ratio = { tag = USAMERICA ratio > 0.75 } }
-			FRA = { strength_ratio = { tag = USAMERICA ratio > 1 } }
+			ENG = { strength_ratio = { tag = var:361.owner ratio > 0.75 } }
+			FRA = { strength_ratio = { tag = var:361.owner ratio > 1 } }
 			is_in_faction_with = RUS
 		}
 		NOT = { surrender_progress > 0.01 }
@@ -1482,7 +1351,7 @@ ENG_crush_the_american_dream = {		#Crush the American Dream in vanilla?
 				is_in_faction_with = ENG
 				surrender_progress < 0.3
 			}
-			USAMERICA = { surrender_progress > 0.05 }
+			var:361.owner = { surrender_progress > 0.05 }
 			CAN = { surrender_progress > 0.1 }
 		}
 		OR = {
@@ -1498,17 +1367,17 @@ ENG_crush_the_american_dream = {		#Crush the American Dream in vanilla?
 
 	ai_strategy = {
 		type = invade
-		id = USAMERICA
+		id = var:361.owner
 		value = 200
 	}
 	ai_strategy = {
 		type = invasion_unit_request
-		tag = USAMERICA
+		tag = var:361.owner
 		value = 100
 	}
 	ai_strategy = {
 		type = front_unit_request
-		tag = USAMERICA
+		tag = var:361.owner
 		value = 300
 	}
 	ai_strategy = { type = area_priority id = north_america		value = 50 }
@@ -1541,10 +1410,6 @@ ENG_strategic_bombing_GER = {
 		has_deployed_air_force_size = { size > 99 type = strategic_bomber }
 		has_deployed_air_force_size = { size > 3999 type = fighter }
 		has_war_with = GER
-		#FRA = { 
-		#	surrender_progress < 0.15
-		#	has_capitulated = no
-		#}
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 6 value = 15000 }		#Rhineland
@@ -1572,3 +1437,80 @@ ENG_prepare_military_raid_to_germany = {
 }
 
 #TODO:operation_strats
+###########################
+### AI Airforce Support ###
+###########################
+ENG_ai_air_support_on_strategic_regions_5_strategy = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_country_flag = set_ai_airforce_on_strategic_regions_5
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = strategic_air_importance
+		id = 5
+		value = 800000
+	}
+}
+
+ENG_ai_air_support_on_strategic_regions_19_strategy = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_country_flag = set_ai_airforce_on_strategic_regions_19
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = strategic_air_importance
+		id = 19
+		value = 800000
+	}
+}
+
+ENG_ai_air_support_on_strategic_regions_6_strategy = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_country_flag = set_ai_airforce_on_strategic_regions_6
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = strategic_air_importance
+		id = 6
+		value = 800000
+	}
+}
+
+ENG_ai_air_support_on_strategic_regions_7_strategy = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_country_flag = set_ai_airforce_on_strategic_regions_7
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = strategic_air_importance
+		id = 7
+		value = 800000
+	}
+}
+
+ENG_ai_air_support_on_strategic_regions_8_strategy = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_country_flag = set_ai_airforce_on_strategic_regions_8
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = strategic_air_importance
+		id = 8
+		value = 800000
+	}
+}

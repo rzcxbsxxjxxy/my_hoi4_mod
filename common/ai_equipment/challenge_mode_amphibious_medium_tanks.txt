@@ -19,6 +19,7 @@ challenge_mode_medium_amphibious_tank_high_armor = {
 		}
 	}
 	interwar_amphibious_armour_default = { #1922 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_high_armor_1918
 		priority = {
 			factor = 500
 			modifier = {
@@ -49,6 +50,7 @@ challenge_mode_medium_amphibious_tank_high_armor = {
 		}
 	}
 	basic_amphibious_armour_default = { #1936 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_high_armor_1938
 		#enable = {
 		#	has_tech = improved_medium_tank_chassis
 		#	NOT = { has_tech = advanced_medium_tank_chassis }
@@ -83,6 +85,7 @@ challenge_mode_medium_amphibious_tank_high_armor = {
 		}
 	}
 	improved_amphibious_armour_default = { #1940 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_high_armor_1940
 		#enable = {
 		#	has_tech = improved_medium_tank_chassis
 		#	NOT = { has_tech = advanced_medium_tank_chassis }
@@ -118,6 +121,7 @@ challenge_mode_medium_amphibious_tank_high_armor = {
 	}
 
 	advanced_amphibious_armour_default = { #1943 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_high_armor_1943
 		enable = {
 			has_tech = advanced_medium_tank_chassis
 		}
@@ -169,6 +173,7 @@ challenge_mode_medium_amphibious_tank_low_armor = {
 		}
 	}
 	interwar_amphibious_armour_default = { #1922 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_low_armor_1918
 		priority = {
 			factor = 500
 			modifier = {
@@ -199,6 +204,7 @@ challenge_mode_medium_amphibious_tank_low_armor = {
 		}
 	}
 	basic_amphibious_armour_default = { #1936 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_high_armor_1938
 		#enable = {
 		#	has_tech = improved_medium_tank_chassis
 		#	NOT = { has_tech = advanced_medium_tank_chassis }
@@ -233,6 +239,7 @@ challenge_mode_medium_amphibious_tank_low_armor = {
 		}
 	}
 	improved_amphibious_armour_default = { #1940 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_high_armor_1940
 		#enable = {
 		#	has_tech = improved_medium_tank_chassis
 		#	NOT = { has_tech = advanced_medium_tank_chassis }
@@ -268,6 +275,7 @@ challenge_mode_medium_amphibious_tank_low_armor = {
 	}
 
 	advanced_amphibious_armour_default = { #1943 chassis
+		name = ai_equipment_challenge_mode_medium_amphibious_armour_high_armor_1943
 		enable = {
 			has_tech = advanced_medium_tank_chassis
 		}

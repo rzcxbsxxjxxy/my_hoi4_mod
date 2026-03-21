@@ -160,7 +160,7 @@ ideas = {
 				intel_network_gain_factor = 0.5
 				operative_death_on_capture_chance = 1
 				intelligence_operation_speed = 0.3
-				justify_war_goal_time = -1
+				#justify_war_goal_time = -1
 			}
         }
 		challenge_mode_player_super_operation_idea_2 = {

@@ -13,8 +13,8 @@ ENG_fighter = {
 		modifier = {
 			add = 2000
 			tag = ENG
-			NOT = { has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS } }
-			NOT = { has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS } }
+			#NOT = { has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS } }
+			#NOT = { has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS } }
 		}
 	}
 
@@ -429,7 +429,7 @@ ENG_multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 2000
-			type = small_plane_airframe_1
+			type = small_plane_cas_airframe_1
 			modules = {
 				fixed_main_weapon_slot = bomb_locks
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
@@ -466,7 +466,7 @@ ENG_multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 3000
-			type = small_plane_airframe_2
+			type = small_plane_cas_airframe_2
 			modules = {
 				fixed_main_weapon_slot = { module = rocket_rails module = bomb_locks }
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
@@ -516,7 +516,7 @@ ENG_multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 3900
-			type = small_plane_airframe_2
+			type = small_plane_cas_airframe_2
 			modules = {
 				fixed_main_weapon_slot = { module = rocket_rails module = bomb_locks }
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
@@ -562,7 +562,7 @@ ENG_multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 4000
-			type = small_plane_airframe_3
+			type = small_plane_cas_airframe_3
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
@@ -613,7 +613,7 @@ ENG_multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 4900
-			type = small_plane_airframe_3
+			type = small_plane_cas_airframe_3
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
@@ -656,7 +656,7 @@ ENG_multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 5000
-			type = small_plane_airframe_4
+			type = small_plane_cas_airframe_4
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
@@ -702,7 +702,7 @@ ENG_multi_light_airframe_cas = {
 		}
 		target_variant = {
 			match_value = 10000
-			type = small_plane_airframe_5
+			type = small_plane_cas_airframe_5
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
@@ -754,10 +754,10 @@ ENG_multi_light_airframe_fighter = {
 		modifier = {
 			add = 2000
 			tag = ENG
-			OR = {
-				has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
-				has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
-			}
+			#OR = {
+			#	has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
+			#	has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+			#}
 		}
 	}
 
@@ -938,7 +938,7 @@ ENG_multi_light_airframe_fighter = {
 			modules = {
 				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
-				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2 module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
 				fixed_auxiliary_weapon_slot_3 = rocket_rails
 				engine_type_slot = engine_4_1x
 				special_type_slot_1 = drop_tanks
@@ -989,7 +989,7 @@ ENG_multi_light_airframe_fighter = {
 			modules = {
 				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
-				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2 module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_1x module = heavy_mg_4x }
 				fixed_auxiliary_weapon_slot_3 = rocket_rails
 				engine_type_slot = jet_engine_axial_1x
 				special_type_slot_1 = fuel_tanks_small

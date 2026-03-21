@@ -115,3 +115,79 @@ land_subdoctrine_field_anti_air = {
         }
     }
 }
+
+land_subdoctrine_assault_artillary = {
+    track = combat_support
+    name = SUBDOCTRINE_ASSAULT_ARTILLARY
+    description = SUBDOCTRINE_ASSAULT_ARTILLARY_DESC
+    icon = GFX_ideas_icon_assault_artillary
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+	}
+
+    ai_will_do = {
+		base = 0
+	}
+    enable_tactic = tactic_overwhelming_fire
+    army_artillery_attack_factor = 0.1
+    artillery_brigade = {
+        combat_width = -0.5
+    }
+    rocket_artillery_brigade = {
+        combat_width = -0.5
+    }
+    rewards = {
+        accompanying_direct_fire = {
+            recon = {
+                battalion_mult = {
+                    category = category_line_artillery 
+                    soft_attack = 0.1
+                }
+                recon = 0.25
+            }
+            mot_recon = {
+                battalion_mult = {
+                    category = category_line_artillery 
+                    soft_attack = 0.1
+                }
+                recon = 0.25
+            }
+        }
+        armored_assault_support = {
+            armored_signal = {
+                battalion_mult = {
+                    category = category_line_artillery
+                    initiative = 0.02
+                    supply_consumption = -0.01
+                }
+            }
+        }
+        infantry_assault_core = {
+            category_line_artillery = {
+                default_morale = 0.1
+                max_organisation = 10
+            }
+        }
+        flank_suppression_fire = {
+            artillery_brigade = {
+                maximum_speed = 0.5
+            }
+            rocket_artillery_brigade = {
+                maximum_speed = 0.5
+            }
+        }
+        line_breaker_weapon = {
+            category_line_artillery = {
+                breakthrough = 2
+                defense = -0.8
+            }
+        }
+    }
+}

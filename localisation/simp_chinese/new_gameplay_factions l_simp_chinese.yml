@@ -1,5 +1,5 @@
 ﻿l_simp_chinese:
- 
+ goals_only_first_player_then_faction_leader: "玩家优先，其次是阵营领导"
  player_dominate_world_stage_zero_goal_name: "战前准备"
  player_dominate_world_stage_one_goal_name: "玩家统治[ROOT.GetCountryContinent]"
  player_dominate_world_stage_two_goal_name: "玩家统治世界"

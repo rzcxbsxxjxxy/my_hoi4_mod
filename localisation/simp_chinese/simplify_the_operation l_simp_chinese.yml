@@ -30,7 +30,7 @@
  RULE_OPTION_USA_REDUCE_RECONSTRUCT_FOCUS_COMPLETION_COST_OPTIONS_OPEN: "$GAMERULE_OPTIONS_OPEN$"
  RULE_OPTION_USA_REDUCE_RECONSTRUCT_FOCUS_COMPLETION_COST_OPTIONS_OPEN_DESC: "解锁决议，减少内战后的相关的国策时长，并快速移除抵抗"
  new_gameplay_china_boost_decision_category: "中国势力优化与增强决议组"
- CHINA_BOOST_OPTIONS: "£GFX_KR_game_rule_flag_united_china  £GFX_KR_game_rule_flag_LKT_united_china  $new_gameplay_china_boost_decision_category$"
+ CHINA_BOOST_OPTIONS: "£GFX_KR_game_rule_flag_CHN  £GFX_KR_game_rule_flag_LKT_united_china  $new_gameplay_china_boost_decision_category$"
  CHINA_BOOST_OPTIONS_OPEN_DESC: "包含以下内容：\n\n1.$new_gameplay_get_suppression_template_decision$\n\n2.$new_add_unity_CHN_get_new_mio_decision$\n\n3.£KR_game_rule_flag_GXC_OGXC  £KR_game_rule_flag_YUN  $INT_reduce_focus_completion_cost_decision_category$\n\n4.£KR_game_rule_flag_GXC_OGXC  £KR_game_rule_flag_YUN  确保 £KR_game_rule_flag_CHI 政权在华东获胜\n\n5.$new_gameplay_CHINA_remove_unequal_treaties_decision$"
 
  ## GER black monday ###
@@ -187,3 +187,4 @@
  CHN_tank_mio_trait_integrate_upstream_and_downstream_flag: "$generic_has_already_completed_this_trait$"
 
  new_gameplay_get_suppression_template_decision: "使用§Y疑兵营§!镇压模板"
+ ENG_extra_air_force_buff: "$challenge_mode_ENG_air_force_buff$"

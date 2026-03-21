@@ -203,23 +203,23 @@ general_ai_strategy_get_free_division_template_options = {
 	}
 }
 
-#general_ai_strategy_choose_doctrine_options = {
-#	name = GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS
-#	group = RULE_AI_STRATEGY_INPROVE_RULES
-#	icon = "GFX_new_game_rule_doctrine_icon"
-#	default = {
-#		name = GAME_RULE_OPEN
-#		text = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_OPEN
-#		desc = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_OPEN_DESC
-#		allow_achievements = yes
-#	}
-#    option = {
-#		name = GAME_RULE_CLOSE
-#		text = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_CLOSE
-#		desc = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_CLOSE_DESC
-#		allow_achievements = yes
-#	}
-#}
+general_ai_strategy_choose_doctrine_options = {
+	name = GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS
+	group = RULE_AI_STRATEGY_INPROVE_RULES
+	icon = "GFX_new_game_rule_doctrine_icon"
+	default = {
+		name = GAME_RULE_OPEN
+		text = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_OPEN
+		desc = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_OPEN_DESC
+		allow_achievements = yes
+	}
+    option = {
+		name = GAME_RULE_CLOSE
+		text = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_CLOSE
+		desc = RULE_OPTION_GENERAL_AI_STRATEGY_CHOOSE_DOCTRINE_OPTIONS_CLOSE_DESC
+		allow_achievements = yes
+	}
+}
 
 ENG_ai_strategy_strategic_bombing_options = {
 	name = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS
@@ -602,6 +602,12 @@ challenge_mode_country_buff = {
     name = CHALLENGE_MODE_COUNTRY_BUFF
     group = RULE_GROUP_CHALLENGE_MODE_RULES
 	icon = "GFX_boosting_party_popularity"
+	default = {
+		name = CHALLENGE_MODE_COUNTRY_BUFF_NO
+		text = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_NO
+		desc = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_NO_DESC
+		allow_achievements = yes
+	}
 	default = {
 		name = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE
 		text = RULE_OPTION_CHALLENGE_MODE_COUNTRY_BUFF_CLOSE

@@ -112,7 +112,16 @@ default_specialised_production = {
 		id = artillery
 		value = 50
 	}
-
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = anti_tank
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_tank
+		value = 20
+	}
 	ai_strategy = {
 		type = equipment_production_min_factories
 		id = anti_air
@@ -330,12 +339,12 @@ default_tank_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = armor_role
-		value = 30
+		value = 35
 	}
 	ai_strategy = {
 		type = role_ratio
 		id = motorized
-		value = 25
+		value = 15
 	}
 	ai_strategy = {
 		type = role_ratio
@@ -403,21 +412,6 @@ super_boost_light_for_med_armor = {
 		type = template_prio
 		id = ranger_battalion
 		value = -100
-	}
-	ai_strategy = {
-		type = template_prio
-		id = anti_tank
-		value = -100
-	}
-	ai_strategy = {
-		type = template_prio
-		id = infantry
-		value = -50
-	}
-	ai_strategy = {
-		type = template_prio
-		id = artillery_brigade
-		value = -75
 	}
 }
 
@@ -488,7 +482,7 @@ later_tank_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = armor_role
-		value = 15
+		value = 25
 	}
 	ai_strategy = {
 		type = role_ratio
@@ -498,7 +492,7 @@ later_tank_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = -30
+		value = -25
 	}
 }
 

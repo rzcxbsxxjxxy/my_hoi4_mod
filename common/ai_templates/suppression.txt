@@ -50,6 +50,10 @@ suppression_generic = {
 			factor = 0
 			country_is_in_challenge_mode = yes
 		}
+		modifier = {
+			factor = 0
+			ai_template_dont_upgrade_special_forces_until_select_all_land_doctrine_trigger = no
+		}
 	}
 	suppression_template_0 = {
 		reinforce_prio = 0

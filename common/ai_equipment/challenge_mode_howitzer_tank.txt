@@ -121,6 +121,7 @@ challenge_mode_armour_howitzer_tank_high_armor = {
 	}
 
 	interwar_armour_default = { #1918 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_high_armor_1918
 		#enable = {
 		#	NOT = { has_tech = basic_medium_tank_chassis }
 		#}
@@ -155,6 +156,7 @@ challenge_mode_armour_howitzer_tank_high_armor = {
 	}
 
 	basic_armour_default = { #1938 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_high_armor_1938
 		#enable = {
 		#	has_tech = basic_medium_tank_chassis
 		#	NOT = { has_tech = improved_medium_tank_chassis }
@@ -189,6 +191,7 @@ challenge_mode_armour_howitzer_tank_high_armor = {
 	}
 
 	improved_armour_default = { #1940 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_high_armor_1940
 		#enable = {
 		#	has_tech = improved_medium_tank_chassis
 		#	NOT = { has_tech = advanced_medium_tank_chassis }
@@ -223,6 +226,7 @@ challenge_mode_armour_howitzer_tank_high_armor = {
 	}
 
 	advanced_armour_default = { #1943 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_high_armor_1943
 		#enable = {
 		#	has_tech = advanced_medium_tank_chassis
 		#}
@@ -252,6 +256,7 @@ challenge_mode_armour_howitzer_tank_high_armor = {
 	}
 
 	modern_armour_default = { #1945 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_high_armor_1945
 		#enable = {
 		#	has_tech = main_battle_tank_chassis
 		#}
@@ -305,6 +310,7 @@ challenge_mode_armour_howitzer_tank_low_armor = {
 	}
 
 	interwar_armour_default = { #1918 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_low_armor_1918
 		#enable = {
 		#	NOT = { has_tech = basic_medium_tank_chassis }
 		#}
@@ -339,6 +345,7 @@ challenge_mode_armour_howitzer_tank_low_armor = {
 	}
 
 	basic_armour_default = { #1938 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_low_armor_1938
 		#enable = {
 		#	has_tech = basic_medium_tank_chassis
 		#	NOT = { has_tech = improved_medium_tank_chassis }
@@ -373,6 +380,7 @@ challenge_mode_armour_howitzer_tank_low_armor = {
 	}
 
 	improved_armour_default = { #1940 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_low_armor_1940
 		#enable = {
 		#	has_tech = improved_medium_tank_chassis
 		#	NOT = { has_tech = advanced_medium_tank_chassis }
@@ -407,6 +415,7 @@ challenge_mode_armour_howitzer_tank_low_armor = {
 	}
 
 	advanced_armour_default = { #1943 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_low_armor_1943
 		#enable = {
 		#	has_tech = advanced_medium_tank_chassis
 		#}
@@ -436,6 +445,7 @@ challenge_mode_armour_howitzer_tank_low_armor = {
 	}
 
 	modern_armour_default = { #1945 chassis
+		name = ai_equipment_challenge_mode_howitzer_tank_low_armor_1945
 		#enable = {
 		#	has_tech = main_battle_tank_chassis
 		#}

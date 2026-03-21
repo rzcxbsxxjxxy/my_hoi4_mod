@@ -33,12 +33,12 @@ challenge_mode_fighter_subdoctrine = {
         }
         fighter_subdoctrine_two = {
             mastery = @challenge_mode_doctrine_required_mastery
-            air_superiority_efficiency = 0.15
-            air_superiority_detect_factor = 0.15
+            air_superiority_efficiency = 0.25
+            air_superiority_detect_factor = 0.25
         }
         fighter_subdoctrine_three = {
             mastery = @challenge_mode_doctrine_required_mastery
-            ace_effectiveness_factor = 0.15
+            ace_effectiveness_factor = 0.25
             category_fighter = {
 				air_attack = 0.15
                 maximum_speed = 0.15
@@ -105,8 +105,7 @@ challenge_mode_cas_subdoctrine = {
         }
         cas_subdoctrine_four = {
             mastery = @challenge_mode_doctrine_required_mastery
-            air_mission_efficiency = 0.15
-        	ground_attack_factor = 0.15
+        	ground_attack_factor = 0.25
         }
         cas_subdoctrine_five = {
             mastery = @challenge_mode_doctrine_required_mastery
@@ -143,7 +142,7 @@ challenge_mode_medium_airplane_subdoctrine = {
         medium_airplane_subdoctrine_one = {
             mastery = @challenge_mode_doctrine_required_mastery
             air_night_penalty = -0.25
-            air_intercept_efficiency = 0.2
+            air_intercept_efficiency = 0.25
         }
         medium_airplane_subdoctrine_two = {
             mastery = @challenge_mode_doctrine_required_mastery
@@ -152,8 +151,7 @@ challenge_mode_medium_airplane_subdoctrine = {
         }
         medium_airplane_subdoctrine_three = {
             mastery = @challenge_mode_doctrine_required_mastery
-            ground_attack_factor = 0.15
-            ace_effectiveness_factor = 0.15
+            air_mission_efficiency = 0.25
         }
         medium_airplane_subdoctrine_four = {
             mastery = @challenge_mode_doctrine_required_mastery
@@ -190,7 +188,6 @@ challenge_mode_heavy_aircraft_subdoctrine = {
 	}
     air_bombing_targetting = 0.25
     air_strategic_bomber_night_penalty = -0.25
-    air_night_penalty = -0.15
 
     rewards = {
         heavy_aircraft_subdoctrine_one = {
@@ -200,7 +197,7 @@ challenge_mode_heavy_aircraft_subdoctrine = {
         }
         heavy_aircraft_subdoctrine_two = {
             mastery = @challenge_mode_doctrine_required_mastery
-            air_strategic_bomber_bombing_factor = 0.25
+            air_strategic_bomber_bombing_factor = 0.2
             category_strat_bomber = {
                 air_bombing = 0.2
             }

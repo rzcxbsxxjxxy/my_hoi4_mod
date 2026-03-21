@@ -20,7 +20,7 @@ challenge_mode_submarine_subdoctrine = {
 	}
     submarine = {
 		max_organisation = 30
-        max_strength = 0.1
+        max_strength = 0.2
         sub_detection = 0.2
 	}
 
@@ -39,7 +39,7 @@ challenge_mode_submarine_subdoctrine = {
             equipment_bonus = {
                 ship_hull_submarine = {
 				    naval_weather_penalty_factor = -0.25
-                    torpedo_attack = 0.2
+                    torpedo_attack = 0.25
 		        }
             }
         }
@@ -92,12 +92,15 @@ challenge_mode_screen_subdoctrine = {
     destroyer = {
         max_organisation = 30
     }
+    light_cruiser = {
+        max_organisation = 30
+    }
     convoy_escort_efficiency = 0.25
     navy_org = 10
     rewards = {
         screen_subdoctrine_one = {
             mastery = @challenge_mode_doctrine_required_mastery
-            positioning = 0.2
+            positioning = 0.25
             destroyer = {
 				surface_detection = 0.15
                 naval_torpedo_damage_reduction_factor = -0.15
@@ -126,16 +129,16 @@ challenge_mode_screen_subdoctrine = {
             mastery = @challenge_mode_doctrine_required_mastery
             screening_efficiency = 0.15
             destroyer = {
-                max_strength = 0.1
+                max_strength = 0.15
     			anti_air_attack = 0.25
     			lg_attack = 0.25
     		}
         }
         screen_subdoctrine_five = {
             mastery = @challenge_mode_doctrine_required_mastery
-            convoy_retreat_speed = 0.10
+            convoy_retreat_speed = 0.25
             destroyer = {
-    			naval_range = 0.1
+    			naval_range = 0.15
                 convoy_raiding_coordination = 0.15
                 naval_speed = 0.15
     		}
@@ -168,32 +171,32 @@ challenge_mode_carrier_subdoctrine = {
     rewards = {
         carrier_subdoctrine_one = {
             mastery = @challenge_mode_doctrine_required_mastery
-            navy_max_range_factor = 0.15
-            navy_carrier_air_targetting_factor = 0.15
-            port_strike = 0.20
+            navy_max_range_factor = 0.25
+            navy_carrier_air_targetting_factor = 0.25
+            port_strike = 0.40
         }
         carrier_subdoctrine_two = {
             mastery = @challenge_mode_doctrine_required_mastery
             carrier_capacity_penalty_reduction = -0.25
             equipment_bonus = {
                 mio_cat_eq_all_carrier = {
-                    carrier_size = 4
+                    carrier_size = 5
                     instant = yes
                 }
             }
         }   
         carrier_subdoctrine_three = {
             mastery = @challenge_mode_doctrine_required_mastery
-            ships_at_battle_start = 0.15
-            naval_morale_factor	= 0.2
-            strike_force_movement_org_loss = -0.2
+            ships_at_battle_start = 0.25
+            naval_morale_factor	= 0.25
+            strike_force_movement_org_loss = -0.25
         }
         carrier_subdoctrine_four = {
             mastery = @challenge_mode_doctrine_required_mastery
             carrier = {
     			reliability = 0.05
-    			naval_range = 0.2
-                surface_visibility = -0.15
+    			naval_range = 0.25
+                surface_visibility = -0.25
     		}
         }
         carrier_subdoctrine_five = {
@@ -229,7 +232,7 @@ challenge_mode_battleship_subdoctrine = {
     rewards = {
         battleship_subdoctrine_one = {
             mastery = @challenge_mode_doctrine_required_mastery
-            naval_critical_score_chance_factor = 0.1
+            naval_critical_score_chance_factor = 0.15
             battleship = {
 				hg_attack = 0.15
 				lg_attack = 0.15
@@ -241,16 +244,16 @@ challenge_mode_battleship_subdoctrine = {
             
             battleship = {
 				naval_torpedo_damage_reduction_factor = 0.33
-                surface_detection = 0.2
+                surface_detection = 0.25
 			}
         }
         battleship_subdoctrine_three = {
             mastery = @challenge_mode_doctrine_required_mastery
             equipment_bonus = {
                 capital_ship = {
-                    naval_range = 0.10
-                    armor_value = 0.15
-    				max_strength = 0.1
+                    naval_range = 0.20
+                    armor_value = 0.25
+    				max_strength = 0.2
                     instant = yes
                 }
             }
@@ -262,7 +265,7 @@ challenge_mode_battleship_subdoctrine = {
         }
         battleship_subdoctrine_five = {
             mastery = @challenge_mode_doctrine_required_mastery
-            ships_at_battle_start = 0.15
+            ships_at_battle_start = 0.25
             battleship = {
     			surface_visibility = -0.15
                 anti_air_attack = 0.33

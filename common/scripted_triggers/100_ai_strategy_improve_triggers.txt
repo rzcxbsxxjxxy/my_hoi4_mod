@@ -61,3 +61,29 @@ ai_strategy_energy_question_tot_economic_mobilisation_trigger = {           #pre
         tooltip = "ai_strategy_energy_question_trigger_trigger_tt"
     }
 }
+
+ai_template_dont_upgrade_special_forces_until_select_all_land_doctrine_trigger = {
+    has_subdoctrine_in_track = infantry
+    has_subdoctrine_in_track = combat_support
+    has_subdoctrine_in_track = armor
+    has_subdoctrine_in_track = operations
+}
+
+state_is_fully_controlled_by_ROOT_subject_or_faction_member = {
+	OR = {
+        is_fully_controlled_by = ROOT
+        controller = {
+            OR = {
+                is_subject_of = ROOT
+                is_in_faction_with = ROOT
+            }
+            has_full_control_of_state = PREV
+        }
+    }
+}
+
+ai_strategy_choose_doctrine_decision_trigger = {
+    is_ai = yes
+    has_game_rule = { rule = general_ai_strategy_choose_doctrine_options option = GAME_RULE_OPEN }
+    has_game_rule = { rule = challenge_mode_options option = CHALLENGE_MODE_CLOSE }
+}

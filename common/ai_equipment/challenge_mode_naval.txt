@@ -23,6 +23,7 @@ naval_submarine = {
     }
 
 	cruiser_submarine = {
+		name = ai_equipment_challenge_mode_cruiser_submarine
 		role_icon_index = 6
 
 		priority = {
@@ -44,6 +45,7 @@ naval_submarine = {
 	}
 
 	submarine_1922 = {
+		name = ai_equipment_challenge_mode_submarine_1922
 		role_icon_index = 6
 
 		priority = {
@@ -63,6 +65,7 @@ naval_submarine = {
 	}
 
 	submarine_1936 = {
+		name = ai_equipment_challenge_mode_submarine_1936
 		role_icon_index = 6
 
 		priority = {
@@ -81,7 +84,8 @@ naval_submarine = {
 		}
 	}
 
-	submarine_1940 = {
+	submarine_1939 = {
+		name = ai_equipment_challenge_mode_submarine_1939
 		role_icon_index = 6
 
 		priority = {
@@ -102,7 +106,8 @@ naval_submarine = {
 		}
 	}
 
-	submarine_1940_add_sp = {			#"Gotterdammerung"
+	submarine_1939_add_sp = {			#"Gotterdammerung"
+		name = ai_equipment_challenge_mode_submarine_1939_sp
 		role_icon_index = 6
 
 		priority = {
@@ -127,7 +132,8 @@ naval_submarine = {
 		}
 	}
 
-	submarine_1944 = {
+	submarine_1943 = {
+		name = ai_equipment_challenge_mode_submarine_1943
 		role_icon_index = 6
 		priority = {
 			base = 50
@@ -147,7 +153,8 @@ naval_submarine = {
 		}
 	}
 
-	submarine_1944_add_sp = {			#"Gotterdammerung"
+	submarine_1943_add_sp = {			#"Gotterdammerung"
+		name = ai_equipment_challenge_mode_submarine_1943_sp
 		role_icon_index = 6
 		priority = {
 			base = 60
@@ -172,6 +179,7 @@ naval_submarine = {
 	}
 
 	nuclear_submarine_add_sp = {			#"Gotterdammerung"
+		name = ai_equipment_challenge_mode_nuclear_submarine_sp
 		role_icon_index = 6
 		priority = {
 			base = 60
@@ -216,6 +224,7 @@ naval_super_heavy_battleship = {
 	}
 
 	SHBB = {
+		name = ai_equipment_challenge_mode_super_heavy_battleship
 		role_icon_index = 1
 		priority = { base = 10 }
 
@@ -263,6 +272,7 @@ naval_cruiser_light = {
     }
 
 	light_cruiser_1922_upgrade = {
+		name = ai_equipment_challenge_mode_cruiser_light_1922
 		role_icon_index = 1
 
 		priority = {
@@ -289,6 +299,7 @@ naval_cruiser_light = {
 	}
 
 	light_cruiser_1936 = {
+		name = ai_equipment_challenge_mode_cruiser_light_1936
 		role_icon_index = 1
 
 		priority = {
@@ -315,7 +326,8 @@ naval_cruiser_light = {
 		}
 	}
 
-	light_cruiser_1940 = {
+	light_cruiser_1939 = {
+		name = ai_equipment_challenge_mode_cruiser_light_1939
 		role_icon_index = 1
 
 		priority = {
@@ -344,7 +356,8 @@ naval_cruiser_light = {
 		}
 	}
 
-	light_cruiser_1944 = {
+	light_cruiser_1943 = {
+		name = ai_equipment_challenge_mode_cruiser_light_1943
 		role_icon_index = 1
 
 		priority = {
@@ -391,6 +404,7 @@ naval_cruiser_heavy = {
 	}
 
 	armoured_cruiser = {            #NO CHANGE!!
+		name = ai_equipment_challenge_mode_armoured_cruiser
 		role_icon_index = 1
 
 		priority = {
@@ -418,6 +432,7 @@ naval_cruiser_heavy = {
 	}
 
 	capital_cruiser_1936 = {
+		name = ai_equipment_challenge_mode_cruiser_heavy_1936
 		role_icon_index = 1
 
 		priority = {
@@ -447,7 +462,8 @@ naval_cruiser_heavy = {
 		}
 	}
 
-	capital_cruiser_1940 = {
+	capital_cruiser_1939 = {
+		name = ai_equipment_challenge_mode_cruiser_heavy_1939
 		role_icon_index = 1
 
 		priority = {
@@ -479,7 +495,8 @@ naval_cruiser_heavy = {
 		}
 	}
 
-	capital_cruiser_1944 = {
+	capital_cruiser_1943 = {
+		name = ai_equipment_challenge_mode_cruiser_heavy_1943
 		role_icon_index = 1
 
 		priority = {
@@ -578,6 +595,7 @@ naval_carrier = {
 	}
 
 	carrier_1936 = {
+		name = ai_equipment_challenge_mode_carrier_1936
 		role_icon_index = 7
 
 		priority = {
@@ -603,7 +621,8 @@ naval_carrier = {
 		}
 	}
 
-	carrier_1940 = {
+	carrier_1939 = {
+		name = ai_equipment_challenge_mode_carrier_1939
 		role_icon_index = 7
 
 		priority = {
@@ -630,7 +649,8 @@ naval_carrier = {
 		}
 	}
 
-	carrier_1944 = {
+	carrier_1943 = {
+		name = ai_equipment_challenge_mode_carrier_1943
 		role_icon_index = 7
 
 		priority = {
@@ -658,6 +678,7 @@ naval_carrier = {
 	}
 
 	nuclear_carrier = {
+		name = ai_equipment_challenge_mode_nuclear_carrier
 		role_icon_index = 7
 
 		priority = {
@@ -711,6 +732,7 @@ naval_escort_carrier = {
 	}
 
 	carrier_escort_1 = {
+		name = ai_equipment_challenge_mode_carrier_escort
 		role_icon_index = 7
 
 		priority = {
@@ -759,6 +781,7 @@ naval_capital_battleship = {
 	}
 
 	capital_battleship_1922 = {
+		name = ai_equipment_challenge_mode_battleship_1922
 		role_icon_index = 1
 
 		priority = {
@@ -787,6 +810,7 @@ naval_capital_battleship = {
 	}
 
 	capital_battleship_1936 = {
+		name = ai_equipment_challenge_mode_battleship_1936
 		role_icon_index = 1
 
 		priority = {
@@ -814,7 +838,8 @@ naval_capital_battleship = {
 		}
 	}
 
-	capital_battleship_1940 = {
+	capital_battleship_1939 = {
+		name = ai_equipment_challenge_mode_battleship_1939
 		role_icon_index = 1
 
 		priority = {
@@ -842,7 +867,8 @@ naval_capital_battleship = {
 			}
 		}
 	}
-	capital_battleship_1944 = {
+	capital_battleship_1943 = {
+		name = ai_equipment_challenge_mode_battleship_1943
 		role_icon_index = 1
 
 		priority = {
@@ -872,6 +898,7 @@ naval_capital_battleship = {
 	}
 
 	nuclear_battleship = {
+		name = ai_equipment_challenge_mode_nuclear_battleship
 		role_icon_index = 7
 
 		priority = {
@@ -921,6 +948,7 @@ naval_screen = {
 	}
 
 	screen_1922 = {
+		name = ai_equipment_challenge_mode_screen_1922
 		role_icon_index = 2
 
 		priority = {
@@ -945,6 +973,7 @@ naval_screen = {
 	}
 
 	screen_1936 = {
+		name = ai_equipment_challenge_mode_screen_1936
 		role_icon_index = 2
 
 		priority = {
@@ -968,7 +997,8 @@ naval_screen = {
 		}
 	}
 
-	screen_1940 = {
+	screen_1939 = {
+		name = ai_equipment_challenge_mode_screen_1939
 		role_icon_index = 2
 
 		priority = {
@@ -994,7 +1024,8 @@ naval_screen = {
 		}
 	}
 
-	screen_1944 = {
+	screen_1943 = {
+		name = ai_equipment_challenge_mode_screen_1943
 		role_icon_index = 2
 
 		priority = {

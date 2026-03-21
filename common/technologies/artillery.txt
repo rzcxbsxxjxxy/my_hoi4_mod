@@ -985,11 +985,11 @@ technologies = {
 		ai_will_do = {
 			factor = 1
 			modifier = {
-				factor = 4
+				factor = 15
 				is_major = yes
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1937.1.1
 			}
 			modifier = {
@@ -1042,15 +1042,15 @@ technologies = {
 		ai_will_do = {
 			factor = 1
 			modifier = {
-				factor = 2
+				factor = 10
 				is_major = yes
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1939.1.1
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1940.1.1
 			}
 			modifier = {
@@ -1103,15 +1103,15 @@ technologies = {
 		ai_will_do = {
 			factor = 1
 			modifier = {
-				factor = 2
+				factor = 10
 				is_major = yes
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1940.1.1
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1941.1.1
 			}
 			modifier = {
@@ -1171,15 +1171,15 @@ technologies = {
 		ai_will_do = {
 			factor = 1
 			modifier = {
-				factor = 2
+				factor = 10
 				is_major = yes
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1941.1.1
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1942.1.1
 			}
 			modifier = {
@@ -1225,15 +1225,15 @@ technologies = {
 		ai_will_do = {
 			factor = 1
 			modifier = {
-				factor = 2
+				factor = 10
 				is_major = yes
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1942.1.1
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1943.1.1
 			}
 			modifier = {
@@ -1280,15 +1280,15 @@ technologies = {
 		ai_will_do = {
 			factor = 1
 			modifier = {
-				factor = 2
+				factor = 10
 				is_major = yes
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1943.1.1
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				date > 1944.1.1
 			}
 			modifier = {

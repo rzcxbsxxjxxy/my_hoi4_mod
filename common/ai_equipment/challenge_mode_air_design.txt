@@ -27,6 +27,7 @@ challenge_mode_fighter = {
 	}
 
 	early_fighter_1933 = {
+		name = ai_equipment_challenge_mode_fighter_1933
 		priority = {
 			factor = 1
 			modifier = {
@@ -55,6 +56,7 @@ challenge_mode_fighter = {
 	}
 
 	basic_fighter_1936 = {
+		name = ai_equipment_challenge_mode_fighter_1936
 		priority = {
 			factor = 100
 			#modifier = {
@@ -98,6 +100,7 @@ challenge_mode_fighter = {
 	}
 
 	improved_fighter_1940 = {
+		name = ai_equipment_challenge_mode_fighter_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -143,6 +146,7 @@ challenge_mode_fighter = {
 	}
 
 	improved_fighter_1940_jet_engine = {
+		name = ai_equipment_challenge_mode_fighter_1940
 		priority = {
 			factor = 0			#block
 			modifier = {
@@ -192,6 +196,7 @@ challenge_mode_fighter = {
 	}
 
 	advanced_fighter_1944 = {
+		name = ai_equipment_challenge_mode_fighter_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -239,6 +244,7 @@ challenge_mode_fighter = {
 	}
 
 	advanced_fighter_1944_jet_engine = {
+		name = ai_equipment_challenge_mode_fighter_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -290,6 +296,7 @@ challenge_mode_fighter = {
 	}
 
 	modern_fighter_1945 = {
+		name = ai_equipment_challenge_mode_fighter_1945
 		priority = {
 			factor = 100
 		}
@@ -333,6 +340,7 @@ challenge_mode_fighter = {
 	}
 
 	supersonic_jet_fighter_1945 = {			#weight:43/45		air attack:120
+		name = ai_equipment_challenge_mode_fighter_supersonic
 		priority = {
 			factor = 100
 		}
@@ -402,6 +410,7 @@ challenge_mode_cas = {
 		}
 	}
 	early_cas_1933 = {
+		name = ai_equipment_challenge_mode_cas_1933
 		priority = {
 			factor = 1
 			modifier = {
@@ -429,6 +438,7 @@ challenge_mode_cas = {
 	}
 
 	basic_cas_1936 = {
+		name = ai_equipment_challenge_mode_cas_1936
 		priority = {
 			factor = 100
 			modifier = {
@@ -469,6 +479,7 @@ challenge_mode_cas = {
 	}
 
 	improved_cas_1940 = {
+		name = ai_equipment_challenge_mode_cas_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -500,6 +511,7 @@ challenge_mode_cas = {
 	}
 
 	advanced_cas_1944 = {
+		name = ai_equipment_challenge_mode_cas_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -534,6 +546,7 @@ challenge_mode_cas = {
 	}
 
 	modern_cas_1945 = {
+		name = ai_equipment_challenge_mode_cas_1945
 		priority = {
 			factor = 100
 		}
@@ -564,6 +577,7 @@ challenge_mode_cas = {
 		}
 	}
 	supersonic_jet_cas_1945 = {			#weight:43/45		air attack:120
+		name = ai_equipment_challenge_mode_cas_supersonic
 		priority = {
 			factor = 100
 		}
@@ -615,6 +629,7 @@ challenge_mode_cv_fighter = {
 	}
 
 	early_cv_fighter_1933 = {
+		name = ai_equipment_challenge_mode_cv_fighter_1933
 		priority = {
 			factor = 1
 			modifier = {
@@ -643,6 +658,7 @@ challenge_mode_cv_fighter = {
 	}
 
 	basic_cv_fighter_1936 = {
+		name = ai_equipment_challenge_mode_cv_fighter_1936
 		priority = {
 			factor = 100
 			modifier = {
@@ -675,6 +691,7 @@ challenge_mode_cv_fighter = {
 	}
 
 	improved_cv_fighter_1940 = {
+		name = ai_equipment_challenge_mode_cv_fighter_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -711,6 +728,7 @@ challenge_mode_cv_fighter = {
 	}
 
 	advanced_cv_fighter_1944 = {
+		name = ai_equipment_challenge_mode_cv_fighter_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -747,6 +765,7 @@ challenge_mode_cv_fighter = {
 	}
 
 	modern_cv_fighter_1945 = {
+		name = ai_equipment_challenge_mode_cv_fighter_1945
 		priority = {
 			factor = 10
 		}
@@ -804,6 +823,7 @@ challenge_mode_cv_naval_bomber = {
 	}
 
 	early_cv_naval_bomber_1933 = {
+		name = ai_equipment_challenge_mode_cv_naval_bomber_1933
 		priority = {
 			factor = 100
 			modifier = {
@@ -830,6 +850,7 @@ challenge_mode_cv_naval_bomber = {
 	}
 
 	basic_cv_naval_bomber_1936 = {
+		name = ai_equipment_challenge_mode_cv_naval_bomber_1936
 		priority = {
 			factor = 100
 			modifier = {
@@ -857,6 +878,7 @@ challenge_mode_cv_naval_bomber = {
 	}
 
 	improved_cv_naval_bomber_1940 = {
+		name = ai_equipment_challenge_mode_cv_naval_bomber_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -888,6 +910,7 @@ challenge_mode_cv_naval_bomber = {
 	}
 
 	advanced_cv_naval_bomber_1944 = {
+		name = ai_equipment_challenge_mode_cv_naval_bomber_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -924,6 +947,7 @@ challenge_mode_cv_naval_bomber = {
 	}
 
 	modern_cv_naval_bomber_1945 = {
+		name = ai_equipment_challenge_mode_cv_naval_bomber_1945
 		priority = {
 			factor = 100
 		}
@@ -985,6 +1009,7 @@ challenge_mode_strategic_bomber = {
 	}
 
 	early_strat_bomber_1933 = {
+		name = ai_equipment_challenge_mode_strat_bomber_1933
 		priority = {
 			factor = 0
 			modifier = {
@@ -1017,6 +1042,7 @@ challenge_mode_strategic_bomber = {
 	}
 
 	basic_strat_bomber_1936 = {
+		name = ai_equipment_challenge_mode_strat_bomber_1936
 		priority = {
 			factor = 10
 			modifier = {
@@ -1052,6 +1078,7 @@ challenge_mode_strategic_bomber = {
 	}
 
 	improved_strat_bomber_1940 = {
+		name = ai_equipment_challenge_mode_strat_bomber_1940
 		priority = {
 			factor = 10
 			modifier = {
@@ -1094,6 +1121,7 @@ challenge_mode_strategic_bomber = {
 	}
 
 	advanced_strat_bomber_1944 = {
+		name = ai_equipment_challenge_mode_strat_bomber_1944
 		priority = {
 			factor = 10
 			modifier = {
@@ -1136,6 +1164,7 @@ challenge_mode_strategic_bomber = {
 	}
 
 	modern_strat_bomber_1945 = {
+		name = ai_equipment_challenge_mode_strat_bomber_1945
 		priority = {
 			factor = 10
 		}
@@ -1200,6 +1229,7 @@ challenge_mode_heavy_fighter = {
 	}
 
 	basic_heavy_fighter_1936 = {
+		name = ai_equipment_challenge_mode_heavy_fighter_1936
 		priority = {
 			factor = 10
 			modifier = {
@@ -1252,6 +1282,7 @@ challenge_mode_heavy_fighter = {
 	}
 
 	improved_heavy_fighter_1940 = {
+		name = ai_equipment_challenge_mode_heavy_fighter_1940
 		priority = {
 			factor = 10
 			modifier = {
@@ -1305,6 +1336,7 @@ challenge_mode_heavy_fighter = {
 	}
 
 	advanced_heavy_fighter_1944 = {
+		name = ai_equipment_challenge_mode_heavy_fighter_1944
 		priority = {
 			factor = 10
 			modifier = {
@@ -1359,6 +1391,7 @@ challenge_mode_heavy_fighter = {
 	}
 
 	modern_heavy_fighter_1945 = {
+		name = ai_equipment_challenge_mode_heavy_fighter_1945
 		priority = {
 			factor = 10
 		}
@@ -1431,6 +1464,7 @@ challenge_mode_tactical_bomber = {
 	}
 
 	early_tac_bomber_1933 = {
+		name = ai_equipment_challenge_mode_tac_bomber_1933
 		priority = {
 			factor = 100
 			modifier = {
@@ -1458,6 +1492,7 @@ challenge_mode_tactical_bomber = {
 	}
 
 	basic_tac_bomber_1936 = {
+		name = ai_equipment_challenge_mode_tac_bomber_1936
 		priority = {
 			factor = 100
 			modifier = {
@@ -1491,6 +1526,7 @@ challenge_mode_tactical_bomber = {
 	}
 
 	improved_tac_bomber_1940 = {
+		name = ai_equipment_challenge_mode_tac_bomber_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -1526,6 +1562,7 @@ challenge_mode_tactical_bomber = {
 	}
 
 	advanced_tac_bomber_1944 = {
+		name = ai_equipment_challenge_mode_tac_bomber_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -1563,6 +1600,7 @@ challenge_mode_tactical_bomber = {
 	}
 
 	modern_tac_bomber_1945 = {
+		name = ai_equipment_challenge_mode_tac_bomber_1945
 		priority = {
 			factor = 100
 		}
@@ -1606,11 +1644,12 @@ challenge_mode_maritime_patrol = {
 		base = 0
 		modifier = {
 			add = 1000
-			tag = ENG			#supermarine can give maritime patrol bonus.
+			tag = ENG
 		}
 	}
 
 	maritime_patrol_1_default = {
+		name = ai_equipment_challenge_mode_maritime_patrol_1936
 		priority = {
 			factor = 100
 			modifier = {
@@ -1648,6 +1687,7 @@ challenge_mode_maritime_patrol = {
 	}
 
 	maritime_patrol_2_default = {
+		name = ai_equipment_challenge_mode_maritime_patrol_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -1688,6 +1728,7 @@ challenge_mode_maritime_patrol = {
 	}
 
 	maritime_patrol_3_default = {
+		name = ai_equipment_challenge_mode_maritime_patrol_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -1731,6 +1772,7 @@ challenge_mode_maritime_patrol = {
 	}
 
 	maritime_patrol_modern_default = {
+		name = ai_equipment_challenge_mode_maritime_patrol_1945
 		priority = {
 			factor = 100
 		}

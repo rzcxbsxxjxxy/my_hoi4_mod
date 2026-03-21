@@ -43,11 +43,11 @@ default_pp_spend_amount_2 = {				#improve relation have a little help, increase 
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = {
-		type = pp_spend_amount
-		id = relation
-		value = -9999
-	}
+	#ai_strategy = {
+	#	type = pp_spend_amount
+	#	id = relation
+	#	value = -9999
+	#}
 	ai_strategy = {
 		type = pp_spend_priority
 		id = relation
@@ -64,11 +64,11 @@ try_use_pp_spend_amount = {				#improve relation have a little help, increase tr
 		has_political_power < 300
 	}
 
-	ai_strategy = {
-		type = pp_spend_amount
-		id = relation
-		value = 80
-	}
+	#ai_strategy = {
+	#	type = pp_spend_amount
+	#	id = relation
+	#	value = 80
+	#}
 	ai_strategy = {
 		type = pp_spend_priority
 		id = relation
@@ -414,12 +414,16 @@ major_more_mic_to_cic_in_the_war = {
 	enable = {
 		is_major = yes
 		threat > 0.75
-		has_war = yes
+		has_war_with_major = yes
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = added_military_to_civilian_factory_ratio
-		value = 50
+		value = 999
+	}
+	ai_strategy = {			#AI can use build_building to build dockyard
+		type = dockyard_to_military_factory_ratio
+		value = -999
 	}
 }

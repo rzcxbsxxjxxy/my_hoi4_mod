@@ -35,4 +35,99 @@ funny_challenge_mode_can_get_upgrade_template_trigger = {
     has_country_flag = funny_challenge_mode_use_elephant
 }
 
-
+challenge_mode_ai_will_use_infantry_tank_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_INFANTRY_TANK }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_infantry_tank
+        }
+    }
+}
+challenge_mode_ai_will_use_fast_tank_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_FAST_TANK }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_fast_tank
+        }
+    }
+}
+challenge_mode_ai_will_use_howitzer_tank_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_HOWITZER_TANK  }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_howitzer_tank
+        }
+    }
+}
+challenge_mode_ai_will_use_assault_guns_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_ASSAULT_GUNS }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_assault_guns
+        }
+    }
+}
+challenge_mode_ai_will_use_heavy_tank_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_heavy_tank
+        }
+    }
+}
+challenge_mode_ai_will_use_amphibious_medium_tank_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_MEDIUM_TANK }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_amphibious_medium_tank
+        }
+    }
+}
+challenge_mode_ai_will_use_amphibious_heavy_tank_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_HEAVY_TANK }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_amphibious_heavy_tank
+        }
+    }
+}
+challenge_mode_ai_will_use_medium_tank_destroyer_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_DESTROYER }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_medium_tank_destroyer
+        }
+    }
+}
+challenge_mode_ai_will_use_heavy_tank_destroyer_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK_DESTROYER }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+        }
+    }
+}
+challenge_mode_ai_will_use_medium_tank_sp_artillary_destroyer_tank_type_trigger = {
+    OR = {
+        has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_SP_ARTILLARY_DESTROYER }
+        AND = {
+            has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_RANDOM }
+            has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+        }
+    }
+}
+challenge_mode_ai_will_use_heavy_tank_sp_artillary_destroyer_tank_type_trigger = {
+    has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+}
+challenge_mode_ai_will_use_land_cruiser_tank_type_trigger = {
+    has_game_rule = { rule = challenge_mode_tank_type option = CHALLENGE_MODE_TANK_TYPE_LAND_CRUISER }
+}

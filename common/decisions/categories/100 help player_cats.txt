@@ -1,10 +1,3 @@
-ENG_help_player_decision_category = {
-	icon = ICE_infiltrate_the_british_isles
-	allowed = { original_tag = ENG }
-    visible = {
-		is_ai = no
-	}
-}
 
 RUS_mio_upgrade_simplify_the_operation_decision_category = {
 	icon = gre_faction_management

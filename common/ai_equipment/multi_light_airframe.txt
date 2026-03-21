@@ -16,6 +16,7 @@ multi_light_airframe_cas = {
 	}
 
 	early_fighter_1933 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_1933
 		priority = {
 			factor = 1
 			modifier = {
@@ -26,7 +27,7 @@ multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 1000
-			type = small_plane_airframe_0
+			type = small_plane_cas_airframe_0
 			modules = {
 				fixed_main_weapon_slot = bomb_locks
 				fixed_auxiliary_weapon_slot_1 = light_mg_4x
@@ -45,6 +46,7 @@ multi_light_airframe_cas = {
 	}
 
 	basic_fighter_1936 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_1936
 		priority = {
 			factor = 100
 			#modifier = {
@@ -55,7 +57,7 @@ multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 2000
-			type = small_plane_airframe_1
+			type = small_plane_cas_airframe_1
 			modules = {
 				fixed_main_weapon_slot = bomb_locks
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
@@ -82,6 +84,7 @@ multi_light_airframe_cas = {
 	}
 
 	improved_fighter_1940 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -92,7 +95,7 @@ multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 3000
-			type = small_plane_airframe_2
+			type = small_plane_cas_airframe_2
 			modules = {
 				fixed_main_weapon_slot = { module = rocket_rails module = bomb_locks }
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
@@ -128,6 +131,7 @@ multi_light_airframe_cas = {
 	}
 
 	improved_fighter_1940_jet_engine = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_1940
 		priority = {
 			factor = 0			#block
 			modifier = {
@@ -142,7 +146,7 @@ multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 3900
-			type = small_plane_airframe_2
+			type = small_plane_cas_airframe_2
 			modules = {
 				fixed_main_weapon_slot = { module = rocket_rails module = bomb_locks }
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
@@ -178,6 +182,7 @@ multi_light_airframe_cas = {
 	}
 
 	advanced_fighter_1944 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -188,7 +193,7 @@ multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 4000
-			type = small_plane_airframe_3
+			type = small_plane_cas_airframe_3
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
@@ -225,6 +230,7 @@ multi_light_airframe_cas = {
 	}
 
 	advanced_fighter_1944_jet_engine = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -239,7 +245,7 @@ multi_light_airframe_cas = {
 
 		target_variant = {
 			match_value = 4900
-			type = small_plane_airframe_3
+			type = small_plane_cas_airframe_3
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
@@ -276,13 +282,14 @@ multi_light_airframe_cas = {
 	}
 
 	modern_fighter_1945 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_1945
 		priority = {
 			factor = 100
 		}
 
 		target_variant = {
 			match_value = 5000
-			type = small_plane_airframe_4
+			type = small_plane_cas_airframe_4
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
@@ -320,6 +327,7 @@ multi_light_airframe_cas = {
 	}
 
 	supersonic_jet_fighter_1945 = {			#weight:43/45		air attack:120
+		name = ai_equipment_challenge_mode_multi_light_airframe_cas_supersonic
 		priority = {
 			factor = 100
 		}
@@ -328,7 +336,7 @@ multi_light_airframe_cas = {
 		}
 		target_variant = {
 			match_value = 10000
-			type = small_plane_airframe_5
+			type = small_plane_cas_airframe_5
 			modules = {
 				fixed_main_weapon_slot = rocket_rails
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
@@ -387,6 +395,7 @@ multi_light_airframe_fighter = {
 	}
 
 	early_fighter_1933 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_1933
 		priority = {
 			factor = 1
 			modifier = {
@@ -416,6 +425,7 @@ multi_light_airframe_fighter = {
 	}
 
 	basic_fighter_1936 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_1936
 		priority = {
 			factor = 100
 			#modifier = {
@@ -453,6 +463,7 @@ multi_light_airframe_fighter = {
 	}
 
 	improved_fighter_1940 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_1940
 		priority = {
 			factor = 100
 			modifier = {
@@ -499,6 +510,7 @@ multi_light_airframe_fighter = {
 	}
 
 	improved_fighter_1940_jet_engine = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_1940
 		priority = {
 			factor = 0			#block
 			modifier = {
@@ -549,6 +561,7 @@ multi_light_airframe_fighter = {
 	}
 
 	advanced_fighter_1944 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -563,7 +576,7 @@ multi_light_airframe_fighter = {
 			modules = {
 				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
-				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2 module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_1x module = heavy_mg_4x }
 				fixed_auxiliary_weapon_slot_3 = rocket_rails
 				engine_type_slot = engine_4_1x
 				special_type_slot_1 = fuel_tanks_small
@@ -596,6 +609,7 @@ multi_light_airframe_fighter = {
 	}
 
 	advanced_fighter_1944_jet_engine = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_1944
 		priority = {
 			factor = 100
 			modifier = {
@@ -614,7 +628,7 @@ multi_light_airframe_fighter = {
 			modules = {
 				fixed_main_weapon_slot = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
 				fixed_auxiliary_weapon_slot_1 = { module = aircraft_cannon_2_2x module = heavy_mg_4x }
-				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2 module = heavy_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_2_1x module = heavy_mg_4x }
 				fixed_auxiliary_weapon_slot_3 = rocket_rails
 				engine_type_slot = jet_engine_axial_1x
 				special_type_slot_1 = fuel_tanks_small
@@ -647,6 +661,7 @@ multi_light_airframe_fighter = {
 	}
 
 	modern_fighter_1945 = {
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_1945
 		priority = {
 			factor = 100
 		}
@@ -691,6 +706,7 @@ multi_light_airframe_fighter = {
 	}
 
 	supersonic_jet_fighter_1945 = {			#weight:43/45		air attack:120
+		name = ai_equipment_challenge_mode_multi_light_airframe_fighter_supersonic
 		priority = {
 			factor = 100
 		}

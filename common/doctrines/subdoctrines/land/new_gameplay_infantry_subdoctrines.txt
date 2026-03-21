@@ -4,7 +4,7 @@ penal_battalion_subdoctrine = {
     track = infantry
     name = SUBDOCTRINE_PENAL_BATTALION
     description = SUBDOCTRINE_PENAL_BATTALION_DESC
-    icon = GFX_volkssturm_medium      #TODO
+    icon = GFX_ideas_icon_penal_bataillon
 
     xp_cost = 100           # Germany, Soviet and Finland have penal battalion in Vanilla
     xp_type = army
@@ -104,6 +104,101 @@ penal_battalion_subdoctrine = {
             no_supply_grace = 48
             training_time_factor = -0.2
             attrition = -0.2
+        }
+    }
+}
+
+land_subdoctrine_thunder_elephants = {
+    track = infantry
+    name = SUBDOCTRINE_THUNDER_ELEPHANTS
+    description = SUBDOCTRINE_THUNDER_ELEPHANTS_DESC
+    icon = GFX_ideas_icon_war_elephant
+
+    xp_cost = 100
+    xp_type = army
+
+    mastery = {
+        categories = {
+            category_cavalry
+            category_all_infantry
+        }
+    }
+    available = {
+	}
+
+    visible = {
+		has_game_rule = { rule = new_gameplay_custom_doctrine_options option = GAME_RULE_OPEN }
+		#has_template_containing_unit = bus          #should hidden
+        has_tech = elephantry
+	}
+    ai_will_do = {
+		base = 0
+	}
+    elephantry = {
+        soft_attack = 0.1
+        breakthrough = 0.2
+        supply_consumption = -0.03
+    }
+    unit_elephantry_design_cost_factor = -1
+    rewards = {
+        beast_assault = {
+            modifier_army_sub_unit_elephantry_org_recovery_cap_factor = 0.2
+            elephantry = {
+                soft_attack = 0.15
+                hard_attack = 0.2
+                ap_attack = 0.2
+            }
+        }
+        heavy_armored_elephant = {
+            modifier_army_sub_unit_elephantry_max_org_factor = 0.2
+            elephantry = {
+                max_organisation = 5
+                defense = 0.1
+                breakthrough = 0.1
+            }
+        }
+        elephant_rider_team = {
+            modifier_army_sub_unit_elephantry_speed_factor = 0.2
+            elephantry = {
+                maximum_speed = 0.5
+                max_strength = 0.15
+                default_morale = 0.1
+            }
+        }
+        formation_breaker = {
+            modifier_army_sub_unit_elephantry_defence_factor = 0.2
+            elephantry = {
+                combat_width = -0.4
+                reliability = 0.1
+            }
+        }
+        fear_charge = {
+            modifier_army_sub_unit_elephantry_attack_factor = 0.2
+            elephantry = {
+                desert = {
+                    attack = 0.05
+                    movement = 0.1
+                }
+                jungle = {
+                    attack = 0.05
+                    movement = 0.1
+                }
+                hills = {
+                    attack = 0.05
+                    movement = 0.1
+                }
+                marsh = {
+                    attack = 0.05
+                    movement = 0.1
+                }
+                urban = {
+                    attack = 0.1
+                    movement = 0.1
+                }
+                amphibious = {
+                    attack = 0.25
+                }
+            }
         }
     }
 }

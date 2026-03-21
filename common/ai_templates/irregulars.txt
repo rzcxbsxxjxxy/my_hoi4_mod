@@ -28,7 +28,7 @@ line_irregulars = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				engineer = 1
 			}
 		}
@@ -70,7 +70,7 @@ line_irregulars = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -115,7 +115,7 @@ line_irregulars = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -165,7 +165,7 @@ line_irregulars = {
 
 			support = {
 				engineer = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				field_hospital = 1
@@ -213,7 +213,7 @@ line_irregulars = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1

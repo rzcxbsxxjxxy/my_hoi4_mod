@@ -43,12 +43,21 @@ on_actions = {
     }
     on_monthly = {
         effect = {
-            if = {
-                limit = {
-                    is_ai = no
-                    has_country_flag = challenge_mode_player_get_resources_bug_fix_flag
-                }
-                challenge_mode_calculate_player_get_resources_by_bug_fix = yes
+            #if = {
+            #    limit = {
+            #        is_ai = no
+            #        has_country_flag = challenge_mode_player_get_resources_bug_fix_flag
+            #    }
+            #    challenge_mode_calculate_player_get_resources_by_bug_fix = yes
+            #}
+            random_country = {
+                if = {
+                    limit = {
+                        game_rule_is_in_challenge_mode = yes
+                        has_variable = global.challenge_mode_ai_buff_base_value
+                    }
+                    challenge_mode_update_apply_ai_buff_dynamic_modifiers_effect = yes
+                } 
             }
         }
     }

@@ -10,81 +10,82 @@ country_event = {
 	id = new_add_test_event.1
     hidden = yes
     trigger = {
+        is_ai = yes
     }
 	is_triggered_only = yes
     immediate = {
 		set_research_slots = 2
-        every_core_state = {
-            if = {
-                limit = { dockyard  > 0 }
-                random_list = {
-                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
-                    80 = { remove_building = { type = dockyard level = 1 } }
-                    20 = { FROM = { add_stability = -0.02 } }
-                }
-            }
-            if = {
-                limit = { arms_factory  > 0 }
-                random_list = {
-                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
-                    80 = { remove_building = { type = arms_factory level = 1 } }
-                    20 = { FROM = { add_stability = -0.02 } }
-                }
-            }
-            if = {
-                limit = { industrial_complex  > 0 }
-                random_list = {
-                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
-                    80 = { remove_building = { type = industrial_complex level = 1 } }
-                    20 = { FROM = { add_stability = -0.02 } }
-                }
-            }
-            if = {
-                limit = { infrastructure > 1 }
-                random_list = {
-                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
-                    80 = { remove_building = { type = infrastructure level = 2 } }
-                    20 = { FROM = { add_stability = -0.02 } }
-                }
-            }
-            else_if = {
-                limit = { infrastructure > 0 }
-                random_list = {
-                    seed = random #if specified, it will use this seed instead of scope seed for picking a random
-                    80 = { remove_building = { type = infrastructure level = 1 } }
-                    20 = { FROM = { add_stability = -0.01 } }
-                }
-            }
-            add_dynamic_modifier = {
-                modifier = semi_autonomous_state
-                days = 1430
-            }
-            random_list = {
-                seed = random #if specified, it will use this seed instead of scope seed for picking a random
-                80 = { add_extra_state_shared_building_slots = -1 }
-                20 = { FROM = { add_stability = -0.02 } }
-            }
-        }
-        country_event = { id = new_add_test_event.2 days = 1825 }
+        #every_core_state = {
+        #    if = {
+        #        limit = { dockyard  > 0 }
+        #        random_list = {
+        #            seed = random #if specified, it will use this seed instead of scope seed for picking a random
+        #            80 = { remove_building = { type = dockyard level = 1 } }
+        #            20 = { FROM = { add_stability = -0.02 } }
+        #        }
+        #    }
+        #    if = {
+        #        limit = { arms_factory  > 0 }
+        #        random_list = {
+        #            seed = random #if specified, it will use this seed instead of scope seed for picking a random
+        #            80 = { remove_building = { type = arms_factory level = 1 } }
+        #            20 = { FROM = { add_stability = -0.02 } }
+        #        }
+        #    }
+        #    if = {
+        #        limit = { industrial_complex  > 0 }
+        #        random_list = {
+        #            seed = random #if specified, it will use this seed instead of scope seed for picking a random
+        #            80 = { remove_building = { type = industrial_complex level = 1 } }
+        #            20 = { FROM = { add_stability = -0.02 } }
+        #        }
+        #    }
+        #    if = {
+        #        limit = { infrastructure > 1 }
+        #        random_list = {
+        #            seed = random #if specified, it will use this seed instead of scope seed for picking a random
+        #            80 = { remove_building = { type = infrastructure level = 2 } }
+        #            20 = { FROM = { add_stability = -0.02 } }
+        #        }
+        #    }
+        #    else_if = {
+        #        limit = { infrastructure > 0 }
+        #        random_list = {
+        #            seed = random #if specified, it will use this seed instead of scope seed for picking a random
+        #            80 = { remove_building = { type = infrastructure level = 1 } }
+        #            20 = { FROM = { add_stability = -0.01 } }
+        #        }
+        #    }
+        #    add_dynamic_modifier = {
+        #        modifier = semi_autonomous_state
+        #        days = 1430
+        #    }
+        #    random_list = {
+        #        seed = random #if specified, it will use this seed instead of scope seed for picking a random
+        #        80 = { add_extra_state_shared_building_slots = -1 }
+        #        20 = { FROM = { add_stability = -0.02 } }
+        #    }
+        #}
+        country_event = { id = new_add_test_event.2 days = 1460 }
 	}
 	option = {
 		name = new_add_test_event.1.a
-        add_stability = -0.1
+        #add_stability = -0.1
 	}
 }
 
 country_event = {
 	id = new_add_test_event.2
     hidden = yes
-    trigger = {
-        RAJ = { is_ai = yes }
-        HND = { is_ai = yes }
-        PRF = { is_ai = yes }
-    }
+    #trigger = {
+    #    RAJ = { is_ai = yes }
+    #    HND = { is_ai = yes }
+    #    PRF = { is_ai = yes }
+    #}
 	is_triggered_only = yes
     immediate = {
 		add_research_slot_until_five = yes
-        add_stability = 0.1
+        #add_stability = 0.1
         #every_core_state = {
         #    
         #}

@@ -294,6 +294,7 @@ FRA_we_are_weaker_than_germany = {
 					NOT = { has_completed_focus = GER_invade_france }
 				}
 			}
+			war_length_with = { tag = GER months < 12 }
 		}
 	}
 	abort = {
@@ -301,7 +302,7 @@ FRA_we_are_weaker_than_germany = {
 			GER = { surrender_progress > 0.1 }
 			10 = { controller = { has_war_with = GER } }		#poland
 			war_length_with = { tag = GER months > 12 }
-			strength_ratio = { tag = GER ratio < 1.5 }
+			#strength_ratio = { tag = GER ratio < 1.35 }
 		}
 	}
 	ai_strategy = {
@@ -535,3 +536,67 @@ FRA_build_radars_provence = {
 		value = 2000
 	}
 }
+
+FRA_we_need_anti_tank_equipment = {
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		OR = {
+			has_template_majority_unit = anti_tank_brigade
+			has_template_majority_unit = anti_tank
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_market_for_sale_threshold
+		id = anti_tank
+		value = 2000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = anti_tank
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_tank
+		value = 50
+	}
+	#ai_strategy = {
+	#	type = equipment_production_factor
+	#	id = artillery
+	#	value = -50
+	#}
+}
+
+FRA_try_raid_trade_route = {
+	allowed = {
+		OR = {
+			original_tag = FRA
+			original_tag = ENG
+		}
+	}
+	enable = {
+		has_war_with = GER
+		surrender_progress < 0.2
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_convoy_raid_region
+		id = 18					#english channel
+		value = 250
+	}
+	ai_strategy = {
+		type = naval_convoy_raid_region
+		id = 16					# north sea
+		value = 250
+	}
+	ai_strategy = {
+		type = naval_convoy_raid_region
+		id = 174				#norway coast
+		value = 250
+	}
+}
+
+

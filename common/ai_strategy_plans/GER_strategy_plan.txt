@@ -1,3 +1,32 @@
+GER_game_starting_plan = {
+	name = "GER_schleicher_ai_plan"
+	desc = ""
+
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date < 1936.4.10
+	}
+	abort = {
+		date > 1936.4.10
+	}
+
+	ai_national_focuses = {
+		GER_master_of_the_world
+		GER_ostwall
+		GER_new_ee_partnership
+		GER_treaty_of_metz
+		GER_buying_time_with_spies
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 3.0
+	}
+}
+
 GER_bm_starting_plan = {
 	name = "GER_schleicher_ai_plan"
 	desc = ""
@@ -104,6 +133,7 @@ GER_dkp_ai_plan = {
 	}
 
 	ai_national_focuses = {
+		GER_leader_of_the_flock		#ASAP
 		GER_ruhrkampf
 		GER_conservative_revolution
 		GER_organic_statehood
@@ -234,6 +264,7 @@ GER_schleicher_ai_plan = {
 	}
 
 	ai_national_focuses = {
+		GER_leader_of_the_flock		#ASAP
 		GER_kamarilla
 		GER_tarnow_baade_plan
 		GER_renew_rathenauplan
@@ -324,6 +355,7 @@ GER_du_ai_plan = {
 	}
 
 	ai_national_focuses = {
+		GER_european_brotherhood		#ASAP
 		GER_ruhrkampf
 		GER_victory_of_democracy
 		GER_yearning_for_cannae

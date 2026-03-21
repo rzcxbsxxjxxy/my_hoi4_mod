@@ -23,5 +23,21 @@ spriteTypes = {
 		name = "GFX_ideas_icon_the_divine_wind"
 		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_the_divine_wind.png"
 	}
+	spriteType = {
+		name = "GFX_ideas_icon_assault_artillary"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_assault_artillary.png"
+	}
+	spriteType = {
+		name = "GFX_ideas_icon_assault_bataillon"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_assault_bataillon.png"
+	}
+	spriteType = {
+		name = "GFX_ideas_icon_bicycle_bataillon"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_bicycle_bataillon.png"
+	}
+	spriteType = {
+		name = "GFX_ideas_icon_penal_bataillon"
+		texturefile = "gfx/interface/ideas/new_gameplay_add/ideas_icon_penal_bataillon.png"
+	}
 }
 

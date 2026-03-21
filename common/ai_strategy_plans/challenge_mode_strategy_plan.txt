@@ -76,27 +76,27 @@ GER_challenge_mode_for_RUS_knock_western_front = {
 	}
 }
 
-#GER_challenge_mode_for_RUS_wait_eastern_front = {
-#	allowed = {
-#		original_tag = GER
-#	}
-#	enable = {
-#		has_game_rule = { rule = RUS_challenge_mode_options option = RUS_CHALLENGE_MODE_OPEN }
-#        has_country_flag = country_already_challenge_mode
-#        date < 1941.1.1
-#	}
-#	abort = {
-#        date > 1941.1.1
-#	}
-#    
-#	focus_factors = {
-#		GER_cross_the_ostwall = 0
-#	}
-#
-#	weight = {
-#		factor = 5.0
-#	}
-#}
+GER_challenge_mode_for_RUS_wait_eastern_front = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_global_flag = challenge_mode_RUS_enable_flag
+        has_country_flag = country_already_challenge_mode
+        date < 1941.1.1
+	}
+	abort = {
+        date > 1941.1.1
+	}
+    
+	focus_factors = {
+		GER_cross_the_ostwall = 0
+	}
+
+	weight = {
+		factor = 5.0
+	}
+}
 
 GER_challenge_mode_for_RUS_knock_eastern_front = {
 	name = "GER knock eastern front"

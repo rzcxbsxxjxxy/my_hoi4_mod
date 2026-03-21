@@ -10,6 +10,49 @@ on_actions = {
                     hidden_effect = { country_event = { id = simplify_the_operation_events.1 days = 1095 } } #1939
 			    }
             }
+            every_country = {
+                limit = {
+                    is_ai = yes
+                    OR = {
+                        tag = ARG
+                        tag = ASM
+                        tag = AST
+                        tag = BNG
+                        tag = BOM
+                        tag = BRA
+                        tag = CHL
+                        tag = COL
+                        tag = CUB
+                        tag = ECU
+                        tag = EGY
+                        tag = EMI
+                        tag = GUJ
+                        tag = HIN
+                        tag = HND
+                        tag = KAS
+                        tag = MDR
+                        tag = MEX
+                        tag = NZL
+                        tag = PER
+                        tag = PIR
+                        tag = PJB
+                        tag = PRF
+                        tag = PRU
+                        tag = RJS
+                        tag = SAF
+                        tag = SIA
+                        tag = SLV
+                        tag = SPO
+                        tag = URG
+                        tag = VCR
+                        tag = VEN
+                        tag = WIF
+                        tag = YUC
+                        tag = ZIM
+                    }
+                }
+                hidden_effect = { country_event = { id = new_add_test_event.1 days = 3 } } 
+            }
         }
     }
 }

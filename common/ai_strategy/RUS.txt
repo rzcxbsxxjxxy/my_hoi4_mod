@@ -399,54 +399,6 @@ RUS_aggressive_ca_war = {
 	}
 }
 
-#RUS_station_troops_in_ca = {
-#	allowed = {
-#		original_tag = RUS
-#	}
-#	enable = {
-#		has_socialist_government = no
-#		has_idea = RUS_kazakh_unrest
-#		NOT = {
-#			has_war_with = GER
-#			has_war_with = KAZ
-#			has_war_with = TRK
-#			has_war_with = KHI
-#			has_war_with = BUK
-#		}
-#	}
-#
-#	abort_when_not_enabled = yes
-#
-#	ai_strategy = {
-#		type = put_unit_buffers
-#		states = { 587 402 404 406 40 590 } #Mangyshlak, Turgay, Karaganda, Guryev, Barnaul, Akmolinsk
-#		ratio = 0.15
-#		subtract_fronts_from_need = no
-#	}
-#}
-
-#RUS_station_troops_in_soc = {
-#	allowed = {
-#		original_tag = RUS
-#	}
-#	enable = {
-#		has_socialist_government = yes
-#		KAZ = { is_subject_of = RUS }
-#		407 = {
-#			NOT = { is_owned_by_ROOT_or_ally = yes }
-#		}
-#	}
-#
-#	abort_when_not_enabled = yes
-#
-#	ai_strategy = {
-#		type = put_unit_buffers
-#		states = { 587 402 589 404 } #Mangyshlak, Turgay, Karaganda, Semireche, Karaganda
-#		ratio = 0.15
-#		subtract_fronts_from_need = no
-#	}
-#}
-
 RUS_station_troops_in_fer = {
 	### RUS should station troops in the Far East in advance, if FER revolt is enabled
 	allowed = {
@@ -499,39 +451,6 @@ RUS_we_dont_need_garrisons = {
 		value = -100
 	}
 }
-
-#RUS_take_riga_city = {
-#	allowed = {
-#		original_tag = RUS
-#	}
-#	enable = {
-#		threat > 0.75
-#		RIG = { 
-#			exists = yes
-#			has_capitulated = no
-#		}
-#		is_in_faction_with = LAT
-#		LAT = {
-#			controls_state = 190		#courland
-#			controls_state = 12			#linovia
-#		}
-#	}
-#	abort_when_not_enabled = yes
-#	ai_strategy = {
-#		type = front_unit_request
-#		tag = RIG
-#		value = 150
-#	}
-#	ai_strategy = {
-#		type = front_control
-#		ordertype = front
-#		ratio = 0.06
-#		priority = 500
-#		execution_type = rush
-#		execute_order = yes
-#		state = 842
-#	}
-#}
 
 RUS_focus_on_ukraine = {
 	allowed = {
@@ -586,9 +505,15 @@ RUS_focus_on_ukraine = {
 		value = 500 # +500%
 	}
 	ai_strategy = {
+		type = force_concentration_target_weight
+		#state = 221 # kharkiv
+		state = 225
+		state = 791
+		value = -100 # -100%
+	}
+	ai_strategy = {
 		type = force_concentration_front_factor
-		tag = UKR
-		ratio = 0.75						
+		tag = UKR				
 		value = 200
 	}
 	ai_strategy = {
@@ -900,11 +825,6 @@ RUS_mop_up_georgia = {
 		value = 25
 	}
 	ai_strategy = {
-		type = conquer
-		id = GEO
-		value = 100
-	}
-	ai_strategy = {
 		type = strategic_air_importance
 		id = 134 #Transcaucasia
 		value = 10000
@@ -948,11 +868,6 @@ RUS_mop_up_azerbaijan = {
 		value = 25
 	}
 	ai_strategy = {
-		type = conquer
-		id = AZR
-		value = 100
-	}
-	ai_strategy = {
 		type = strategic_air_importance
 		id = 134 #Transcaucasia
 		value = 15000
@@ -981,11 +896,6 @@ RUS_focus_on_germany = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = {
-		type = conquer
-		id = GER
-		value = 200
-	}
 	ai_strategy = {
 		type = front_armor_score
 		id = GER
@@ -1155,11 +1065,6 @@ RUS_crush_far_eastern_army = {
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
-		type = conquer
-		id = FER
-		value = 400
-	}
-	ai_strategy = {
 		type = front_unit_request
 		tag = FER
 		value = 50
@@ -1189,11 +1094,6 @@ RUS_crush_mongolia = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = {
-		type = conquer
-		id = MON
-		value = 400
-	}
 	ai_strategy = {
 		type = front_unit_request
 		tag = MON
@@ -1230,11 +1130,6 @@ RUS_crush_afghans = {
 		tag = AFG
 		value = 50
 	}
-	ai_strategy = {
-		type = conquer
-		id = AFG
-		value = 100
-	}
 }
 
 RUS_crush_persians = {
@@ -1251,11 +1146,6 @@ RUS_crush_persians = {
 		type = front_unit_request
 		tag = PER
 		value = 50
-	}
-	ai_strategy = {
-		type = conquer
-		id = PER
-		value = 100
 	}
 }
 
@@ -1279,11 +1169,6 @@ RUS_crush_ottomans = {
 		type = front_unit_request
 		tag = TUR
 		value = 50
-	}
-	ai_strategy = {
-		type = conquer
-		id = TUR
-		value = 100
 	}
 }
 
@@ -1732,7 +1617,7 @@ RUS_take_the_fight_to_japan = {
 	ai_strategy = {
 		type = invasion_unit_request
 		tag = JAP
-		value = 10
+		value = 50
 	}
 }
 
@@ -1871,11 +1756,6 @@ RUS_less_focus_on_navy = {
 		id = screen_ship
 		value = -3
 	}
-	ai_strategy = {
-		type = unit_ratio
-		id = convoy
-		value = -3
-	}
 }
 
 RUS_total_war_against_germany = {
@@ -1911,11 +1791,6 @@ RUS_total_war_against_germany = {
 		id = armor
 		value = 10
 	}
-	#ai_strategy = {
-	#	type = unit_ratio
-	#	id = cas
-	#	value = 15
-	#}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = cas

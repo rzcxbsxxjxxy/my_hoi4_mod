@@ -281,7 +281,7 @@ WCA_protect_nyc = {
 		area = north_america
 	}
 }
-ACW_WCA_rush_USA = {
+ACW_WCA_rush_USA_in_1vs1 = {
 	allowed = {
  		tag = WCA 
 	}

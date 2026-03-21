@@ -53,7 +53,7 @@ breakthrought_armour_generic = {
 				assault_engineer = 1
 				light_tank_recon = 1
 				anti_tank = 1
-				artillery = 1
+				anti_air = 1
 				light_flame_tank = 1
 			}
 		}
@@ -93,7 +93,7 @@ breakthrought_armour_generic = {
 				assault_engineer = 1
 				light_tank_recon = 1
 				anti_tank = 1
-				artillery = 1
+				anti_air = 1
 				light_flame_tank = 1
 			}
 		}
@@ -129,7 +129,7 @@ breakthrought_armour_generic = {
 				assault_engineer = 1
 				light_tank_recon = 1
 				anti_tank = 1
-				artillery = 1
+				anti_air = 1
 				light_flame_tank = 1
 			}
 		}
@@ -173,7 +173,7 @@ breakthrought_armour_generic = {
 				assault_engineer = 1
 				light_tank_recon = 1
 				anti_tank = 1
-				artillery = 1
+				anti_air = 1
 				light_flame_tank = 1
 			}
 		}
@@ -214,7 +214,7 @@ breakthrought_armour_generic = {
 				assault_engineer = 1
 				light_tank_recon = 1
 				anti_tank = 1
-				artillery = 1
+				anti_air = 1
 				light_flame_tank = 1
 			}
 		}
@@ -263,7 +263,7 @@ breakthrought_armour_generic = {
 				assault_engineer = 1
 				light_tank_recon = 1
 				anti_tank = 1
-				artillery = 1
+				anti_air = 1
 				light_flame_tank = 1
 			}
 		}

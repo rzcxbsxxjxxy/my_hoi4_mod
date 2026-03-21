@@ -67,11 +67,11 @@ air_subdoctrine_suicide_craft = {
         mass_production = {
             equipment_bonus = {
 				small_plane_suicide_airframe = {
-					build_cost_ic = -0.3
+					build_cost_ic = -0.33
 					instant = yes
 				}
                 cv_small_plane_suicide_airframe = {
-					build_cost_ic = -0.3
+					build_cost_ic = -0.33
 					instant = yes
 				}
 			}

@@ -82,95 +82,6 @@ ENG_vauxhall_organisation = {
 ##################
 ### Naval MIOs ###
 ##################
-ENG_harland_wolff_organization = {
-	include = generic_task_force_ship_organization
-	name = harland_wolff
-	icon = GFX_idea_harland_wolff
-	
-	allowed = {	
-		original_tag = ENG
-	}
-
-	override_trait = {
-		token = generic_mio_trait_underway_replenishment_equipment
-
-		position = { x=1 y=0 }
-		relative_position_id = generic_mio_trait_transom_stern
-	}
-
-	add_trait = { 
-		token = ENG_mio_trait_flared_bow
-		name = ENG_mio_trait_flared_bow
-		icon = GFX_generic_mio_department_icon_ship_general_quality
-		special_trait_background = yes
-
-		position = { x=1 y=0 }
-		relative_position_id = generic_mio_trait_underway_replenishment_equipment
-
-		any_parent = { generic_mio_trait_splinter_protection }
-
-		equipment_bonus = {
-			naval_weather_penalty_factor = -0.1
-		}
-	}
-
-	add_trait = { 
-		token = generic_mio_trait_semi_armor_piercing_shells
-		name = generic_mio_trait_semi_armor_piercing_shells
-		icon = GFX_generic_mio_trait_icon_lg_attack
-		special_trait_background = yes
-
-		any_parent = { generic_mio_trait_secondary_fire_director_control }
-		position = { x=0 y=1 }
-		relative_position_id = generic_mio_trait_secondary_fire_director_control
-
-		equipment_bonus = {
-			lg_attack = 0.05
-			lg_armor_piercing = 0.05
-		}
-	}
-	#add_trait = {
-	#	token = ENG_mio_trait_test_test_test
-	#	name = CHN_dalian_shipbuilding_company_new_design
-	#	icon = GFX_generic_mio_department_icon_ship_carrier_quality
-	#	special_trait_background = yes
-	#	visible = {
-			#has_game_rule = { rule = ENG_ai_strategy_strategic_bombing_options option = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS_OPEN }
-	#		FROM = { is_ai = yes }
-	#	}
-	#	position = { x = 9 y = 3 }
-
-	#	limit_to_equipment_type = { carrier }
-
-	#	equipment_bonus = {
-	#		carrier_size = 2
-	#	}
-	#	ai_will_do = {
-    #        base = 1000
-    #    }
-	#}
-	add_trait = {
-		token = ENG_mio_trait_reduce_resource_costs
-		name = generic_mio_trait_standardized_components
-		icon = GFX_generic_mio_trait_icon_resources
-		special_trait_background = yes
-		visible = {
-			#has_game_rule = { rule = ENG_ai_strategy_strategic_bombing_options option = ENG_AI_STRATEGY_STRATEGIC_BOMBING_OPTIONS_OPEN }
-			FROM = { is_ai = yes }
-		}
-		position = { x = 9 y = 4 }
-
-		production_bonus = {
-            production_resource_need_factor = -0.6
-        }
-		on_complete = {
-            add_mio_size = 1
-		}
-		ai_will_do = {
-            base = 1000
-        }
-	}
-}
 
 ENG_kr_cammell_laird_organisation = {
 	include = generic_battle_line_ship_organization
@@ -233,7 +144,7 @@ ENG_kr_cammell_laird_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -250,6 +161,52 @@ ENG_john_brown_company_organisation = {
 	allowed = {
 		original_tag = ENG
 	}
+	equipment_type = {
+		capital_ship
+		carrier
+		screen_ship
+		submarine
+	}
+	research_categories = {
+		mio_cat_tech_all_capital_ship_and_modules
+		mio_cat_tech_all_carrier_and_modules
+		mio_cat_tech_all_screen_ship_and_modules
+		mio_cat_tech_all_submarine_and_modules
+	}
+	override_trait = {
+	    token = generic_mio_trait_spotting_tops
+	    limit_to_equipment_type = { capital_ship carrier screen_ship }
+	}
+	override_trait = {
+	    token = generic_mio_trait_raiding_capital_ships
+	    limit_to_equipment_type = { capital_ship carrier }
+	    icon = GFX_generic_mio_trait_icon_surface_visibility
+
+	    equipment_bonus = {
+	    	surface_visibility = -0.05
+	    	naval_speed = 0.05
+	    }
+	}
+	override_trait = {
+	    token = generic_mio_trait_long_range_engagement_ethos
+	    limit_to_equipment_type = { capital_ship carrier }
+	    icon = GFX_generic_mio_department_icon_ship_carrier_offense
+
+	    equipment_bonus = {
+	    	naval_range = 0.05
+	    	anti_air_attack = 0.05
+	    }
+	}
+	override_trait = {
+	    token = generic_mio_trait_unescorted_raider_requirements
+	    limit_to_equipment_type = { capital_ship carrier }
+		icon = GFX_generic_mio_trait_icon_max_strength
+
+	    equipment_bonus = {
+	    	max_strength = 0.1
+	    	naval_speed = 0.05
+	    }
+	}
 	add_trait = {
 		token = ENG_mio_trait_reduce_resource_costs
 		name = generic_mio_trait_standardized_components
@@ -262,7 +219,7 @@ ENG_john_brown_company_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -291,7 +248,7 @@ ENG_swan_hunter_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -324,7 +281,7 @@ ENG_hawker_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -432,7 +389,7 @@ ENG_supermarine_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -461,7 +418,7 @@ ENG_baulton_paul_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -490,7 +447,7 @@ ENG_westland_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -519,7 +476,7 @@ ENG_short_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -548,7 +505,7 @@ ENG_handley_page_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1
@@ -577,7 +534,7 @@ ENG_blackburn_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.6
+            production_resource_need_factor = -0.45
         }
 		on_complete = {
             add_mio_size = 1

@@ -1,5 +1,5 @@
-@set_ENG_ai_air_support_on_strategic_regions_value = 350000
-@clear_ENG_ai_air_support_on_strategic_regions_value = -350000
+@set_ENG_ai_air_support_on_strategic_regions_value = 1000000
+@clear_ENG_ai_air_support_on_strategic_regions_value = -1000000
 
 #TODO
 normal_mode_ai_get_free_division_template_effect = {
@@ -699,13 +699,11 @@ set_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #7 - Holland
 		ENG = {
 			set_country_flag = set_ai_airforce_on_strategic_regions_5
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 5
-				value = @set_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#5 = { save_event_target_as = strategic_air_importance_target }	#5 - Low Countries
-			#set_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 5
+			#	value = @set_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -717,13 +715,11 @@ set_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #16 - Ile de France
 		ENG = {
 			set_country_flag = set_ai_airforce_on_strategic_regions_19
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 19
-				value = @set_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#19 = { save_event_target_as = strategic_air_importance_target }		#19 - Northern France
-			#set_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 19
+			#	value = @set_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -735,13 +731,11 @@ set_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #51 - Eastern Rhineland
 		ENG = {
 			set_country_flag = set_ai_airforce_on_strategic_regions_6
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 6
-				value = @set_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#6 = { save_event_target_as = strategic_air_importance_target }		#6 - Rhineland
-			#set_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 6
+			#	value = @set_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -753,13 +747,11 @@ set_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #52 - Upper Bavaria
 		ENG = {
 			set_country_flag = set_ai_airforce_on_strategic_regions_7
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 7
-				value = @set_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#7 = { save_event_target_as = strategic_air_importance_target }		#7 - Upper Germany
-			#set_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 7
+			#	value = @set_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -771,13 +763,11 @@ set_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #64
 		ENG = {
 			set_country_flag = set_ai_airforce_on_strategic_regions_8
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 8
-				value = @set_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#8 = { save_event_target_as = strategic_air_importance_target }		#8 - Lower Germany
-			#set_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 8
+			#	value = @set_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 }
@@ -791,13 +781,11 @@ clear_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #7 - Holland
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_5
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 5
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#5 = { save_event_target_as = strategic_air_importance_target }	#5 - Low Countries
-			#clear_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 5
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -807,13 +795,11 @@ clear_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #16 - Ile de France
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_19
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 19
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#19 = { save_event_target_as = strategic_air_importance_target }		#19 - Northern France
-			#clear_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 19
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -823,13 +809,11 @@ clear_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #51 - Eastern Rhineland
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_6
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 6
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#6 = { save_event_target_as = strategic_air_importance_target }		#6 - Rhineland
-			#clear_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 6
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -839,13 +823,11 @@ clear_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #52 - Upper Bavaria
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_7
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 7
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#7 = { save_event_target_as = strategic_air_importance_target }		#7 - Upper Germany
-			#clear_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 7
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	else_if = {
@@ -855,13 +837,11 @@ clear_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #64
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_8
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 8
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
-			#8 = { save_event_target_as = strategic_air_importance_target }		#8 - Lower Germany
-			#clear_ai_airforce_strategic_air_importance_on_TARGET = yes
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 8
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 }
@@ -873,11 +853,11 @@ clear_all_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #7 - Holland
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_5
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 5
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 5
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	if = {
@@ -886,11 +866,11 @@ clear_all_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #16 - Ile de France
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_19
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 19
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 19
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	if = {
@@ -899,11 +879,11 @@ clear_all_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #51 - Eastern Rhineland
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_6
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 6
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 6
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	if = {
@@ -912,11 +892,11 @@ clear_all_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #52 - Upper Bavaria
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_7
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 7
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 7
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 	if = {
@@ -925,11 +905,11 @@ clear_all_ENG_ai_air_support_on_strategic_regions_effects = {
 		} #64
 		ENG = {
 			clr_country_flag = set_ai_airforce_on_strategic_regions_8
-			add_ai_strategy = {
-				type = strategic_air_importance
-				id = 8
-				value = @clear_ENG_ai_air_support_on_strategic_regions_value
-			}
+			#add_ai_strategy = {
+			#	type = strategic_air_importance
+			#	id = 8
+			#	value = @clear_ENG_ai_air_support_on_strategic_regions_value
+			#}
 		}
 	}
 }

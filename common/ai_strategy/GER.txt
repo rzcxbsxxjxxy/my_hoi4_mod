@@ -284,7 +284,7 @@ GER_eyes_on_france = {
 	ai_strategy = {
 		type = front_unit_request
 		tag = RUS
-		value = -30			#garrison_ostwall_captial
+		value = -25			#garrison_ostwall_captial
 	}
 }
 
@@ -538,7 +538,7 @@ GER_less_focus_on_russia = {
 	ai_strategy = {
 		type = front_unit_request
 		tag = RUS
-		value = -100
+		value = -50
 	}
 }
 
@@ -755,17 +755,17 @@ GER_try_dominate_british_sea_area = {
 	ai_strategy = {
 		type = naval_dominance
 		id = 18					#English Channel
-		value = 50
+		value = 100
 	}
 	ai_strategy = {
 		type = naval_dominance
 		id = 16					#north sea
-		value = 50
+		value = 100
 	}
 	ai_strategy = {
 		type = naval_dominance
 		id = 174				#norway coast
-		value = 50
+		value = 100
 	}
 }
 
@@ -1299,7 +1299,7 @@ GER_protect_ostwall_capital = {
 			203			#UKR's cherkasy
 			226			#UKR's katerinoslav
 		}
-		ratio = 0.15
+		ratio = 0.5
 		subtract_invasions_from_need = no
 		subtract_fronts_from_need = yes
 	}
@@ -1309,9 +1309,114 @@ GER_protect_ostwall_capital = {
 			10			#POL
 			5			#konigsberg
 		}
-		ratio = 0.05
+		ratio = 0.15
 		subtract_invasions_from_need = no
 		subtract_fronts_from_need = yes
+	}
+}
+
+GER_support_eastern_country_UKR = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		has_war_with_major = no
+		is_in_faction_with = UKR
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = support
+		id = UKR
+		value = 100
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = UKR
+		value = 500
+	}
+}
+
+GER_support_eastern_country_BLR = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		has_war_with_major = no
+		is_in_faction_with = BLR
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = support
+		id = BLR
+		value = 100
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = BLR
+		value = 500
+	}
+}
+
+GER_support_eastern_country_BAT = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		has_war_with_major = no
+		is_in_faction_with = BAT
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = support
+		id = BAT
+		value = 100
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = BAT
+		value = 500
+	}
+}
+
+GER_support_eastern_country_POL = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		has_war_with_major = no
+		is_in_faction_with = POL
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = support
+		id = POL
+		value = 100
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = POL
+		value = 500
+	}
+}
+
+GER_support_eastern_country_LIT = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		has_war_with_major = no
+		is_in_faction_with = LIT
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = support
+		id = LIT
+		value = 100
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = LIT
+		value = 500
 	}
 }
 
@@ -1652,20 +1757,6 @@ GER_dont_call_allies_into_minor_wars_before_weltkrieg = {
 ################
 ### Industry ###
 ################
-#GER_reduce_industry_waste_early_stage = {
-#	allowed = {
-#		original_tag = GER
-#	}
-#	enable = {
-#		date < 1940.1.1
-#	}
-#	abort_when_not_enabled = yes
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = -15
-#	}
-#}
 
 GER_dispersed_industry_to_avoid_bombing = {
 	allowed = {
@@ -1736,47 +1827,6 @@ GER_pp_spending = {
 		value = -200
 	}
 }
-
-#GER_du_path_maintain_war_support = {
-#	allowed = {
-#		original_tag = GER
-#	}
-#	enable = {
-#		GER_is_du_path = yes
-#		has_war = no
-#		OR = {
-#			has_idea = volunteer_only
-#			has_idea = limited_conscription
-#		}
-#		has_war_support < 0.5
-#	}
-#	abort = {
-#		OR = {
-#			has_war = yes
-#			has_idea = extensive_conscription
-#			date > 1940.8.1
-#			has_war_support > 0.55
-#			has_global_flag = second_weltkrieg_has_started
-#		}
-#	}
-#	ai_strategy = {
-#		type = send_volunteers_desire
-#		area = globally
-#		value = -999
-#	}
-#	ai_strategy = {
-#		type = front_control
-#		area = globally
-#		priority = 1000
-#		ordertype = front
-#		execute_order = no
-#	}
-#	ai_strategy = {
-#		type = pp_spend_priority
-#		id = idea
-#		value = 200
-#	}
-#}
 
 GER_pp_spending_hugenberg = {
 	allowed = {
@@ -1851,33 +1901,6 @@ GER_build_luffwaffe = {
 		value = 150
 	}
 }
-
-#GER_jaegernotprogramm = {		# first try to defeat france first, if cant do long time 
-#	allowed = {
-#		original_tag = GER
-#	}
-#	enable = {
-#		FRA = { is_faction_leader = yes }
-#		var:global.russia = { is_faction_leader = yes }
-#		has_war = yes
-#		has_deployed_air_force_size = { size < 3000 type = fighter }
-#	}
-#	abort={
-#		OR = {
-#			NOT = { FRA = { is_faction_leader = yes } }
-#			NOT = { RUS = { is_faction_leader = yes } }
-#		}
-#	}
-#	ai_strategy = {
-#		type = air_factory_balance
-#		value = 50
-#	}
-#	ai_strategy = {
-#		type = unit_ratio
-#		id = fighter
-#		value = 75
-#	}
-#}
 
 GER_defense_of_the_reich = {
 	allowed = { tag = GER }
@@ -2017,16 +2040,50 @@ GER_total_war_against_russia = {
 	}
 }
 
-GER_build_radars_brabant = {
+GER_build_radars = {
 	allowed = {
 		original_tag = GER
 	}
 	enable = {
 		date > 1939.7.1
 		is_special_project_completed = sp:sp_air_radar
-		925 = { #Brabant
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
+		OR = {
+			925 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			28 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			7 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			8 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			55 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			10 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			842 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			206 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
+			202 = {
+				controller = { is_ally_with = FROM }
+				free_building_slots = { building = radar_station size > 0 }
+			}
 		}
 	}
 	abort_when_not_enabled = yes
@@ -2037,176 +2094,48 @@ GER_build_radars_brabant = {
 		target = 925 #Brabant
 		value = 2000
 	}
-}
-
-GER_build_radars_alsace = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		28 = { #Alsace-Lorraine
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 28 #Alsace-Lorraine
 		value = 2000
 	}
-}
-
-GER_build_radars_holland = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		7 = { #Holland
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 7 #Holland
 		value = 2000
 	}
-}
-
-GER_build_radars_rhineland = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		8 = { #Luxembourg
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 8 #Luxembourg
 		value = 2000
 	}
-}
-
-GER_build_radars_hesse = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		55 = { #Hesse
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 55 #Hesse
 		value = 2000
 	}
-}
-
-GER_build_radars_warsaw = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		10 = { #Warsaw
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 10 #Warsaw
 		value = 2000
 	}
-}
-
-GER_build_radars_riga = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		842 = { #Riga
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 842 #Riga
 		value = 2000
 	}
-}
-
-GER_build_radars_minsk = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		206 = { #Minsk
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station
 		target = 206 #Minsk
 		value = 2000
 	}
-}
-
-GER_build_radars_kiev = {
-	allowed = {
-		original_tag = GER
-	}
-	enable = {
-		date > 1939.7.1
-		is_special_project_completed = sp:sp_air_radar
-		202 = { #Kiev
-			controller = { is_ally_with = FROM }
-			free_building_slots = { building = radar_station size > 0 }
-		}
-	}
-	abort_when_not_enabled = yes
-
 	ai_strategy = {
 		type = build_building
 		id = radar_station

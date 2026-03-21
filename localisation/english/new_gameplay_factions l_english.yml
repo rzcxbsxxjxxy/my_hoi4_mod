@@ -1,5 +1,5 @@
 ﻿l_english:
- 
+ goals_only_first_player_then_faction_leader: "Players first, followed by faction leaders"
  player_dominate_world_stage_zero_goal_name: "Prepare for War"
  player_dominate_world_stage_one_goal_name: "Player Dominate [ROOT.GetCountryContinent]"
  player_dominate_world_stage_two_goal_name: "Player Dominate World"

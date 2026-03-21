@@ -32,6 +32,7 @@ player_bug_fix_decision_category = {
         complete_effect = {
             effect_player_bug_fix_fuel_reduce = yes
         }
+        fixed_random_seed = no
     }
 }
 
@@ -55,5 +56,6 @@ ai_bug_fix_decision_category = {
     #    remove_effect = {
     #        remove_ideas = fix_bug_embargo_cost_factor
     #    }
+    #    fixed_random_seed = no
     #}
 }

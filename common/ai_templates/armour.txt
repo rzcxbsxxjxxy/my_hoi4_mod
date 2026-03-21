@@ -52,7 +52,7 @@ armour_generic = {
 
 			support = {
 				light_tank_recon = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 			}
 		}
@@ -75,7 +75,7 @@ armour_generic = {
 
 			support = {
 				light_tank_recon = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				light_flame_tank = 1
@@ -120,7 +120,7 @@ armour_generic = {
 
 			support = {
 				light_tank_recon = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				light_flame_tank = 1
@@ -156,7 +156,7 @@ armour_generic = {
 
 			support = {
 				light_tank_recon = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				light_flame_tank = 1
@@ -204,7 +204,7 @@ armour_generic = {
 
 			support = {
 				light_tank_recon = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				light_flame_tank = 1
@@ -243,7 +243,7 @@ armour_generic = {
 
 			support = {
 				light_tank_recon = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				light_flame_tank = 1
@@ -294,7 +294,7 @@ armour_generic = {
 
 			support = {
 				light_tank_recon = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				light_flame_tank = 1

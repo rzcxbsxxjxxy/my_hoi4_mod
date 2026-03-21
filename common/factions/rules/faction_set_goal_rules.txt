@@ -24,3 +24,26 @@ goals_only_faction_leader_or_player = {
 		always = no
 	}
 }
+
+goals_only_first_player_then_faction_leader = {
+	type = member_rules
+	trigger = {
+		hidden_trigger = {
+			if = {
+				limit = {
+					is_ai = yes
+					all_allied_country = {
+						is_ai = yes
+					}
+				}
+				is_faction_leader = yes
+			}
+			else = {
+				is_ai = no
+			}
+		}
+	}
+	can_remove = {
+		always = no
+	}
+}

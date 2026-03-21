@@ -24,16 +24,6 @@ challenge_mode_unit_ratio_infantry = {
 	}
     abort_when_not_enabled = yes
     ai_strategy = { type = role_ratio	id = infantry value = 200 }
-	ai_strategy = {
-		type = equipment_production_min_factories
-		id = infantry
-		value = 2
-	}
-	#ai_strategy = {
-	#	type = equipment_production_min_factories
-	#	id = support_equipment
-	#	value = 1
-	#}
 }
 
 challenge_mode_unit_ratio_get_boost_buff = {
@@ -49,6 +39,42 @@ challenge_mode_unit_ratio_get_boost_buff = {
 	ai_strategy = { type = role_ratio	id = infantry value = -200 }
 }
 
+challenge_mode_unit_ratio_infantry_role_ratio_0 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_NO }
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	id = infantry value = 200 }
+}
+
+challenge_mode_unit_ratio_infantry_role_ratio_1 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE }
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	id = infantry value = 150 }
+}
+
+challenge_mode_unit_ratio_infantry_role_ratio_2 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_ONE }
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	id = infantry value = 100 }
+}
+
+challenge_mode_unit_ratio_infantry_role_ratio_3 = {
+    enable = {
+		has_country_flag = country_already_challenge_mode
+		has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO }
+	}
+    abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio	id = infantry value = 50 }
+}
+
 challenge_mode_unit_ratio_0 = {
     enable = {
 		has_country_flag = country_already_challenge_mode
@@ -59,26 +85,6 @@ challenge_mode_unit_ratio_0 = {
 	}
     abort_when_not_enabled = yes
 	ai_strategy = { type = role_ratio	id = armor_role	value = 200 }
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = medium_tank_chassis
-		value = 10
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = support_equipment
-		value = 10
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = anti_air
-		value = 15
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = heavy_tank_chassis
-		value = 10
-	}
 }
 
 challenge_mode_unit_ratio_offense = {
@@ -170,11 +176,6 @@ challenge_mode_twilight_of_the_gods_default = {
 	ai_strategy = { type = role_ratio	id = armor_role		value = -200 }
 	ai_strategy = { type = role_ratio	id = anti_armor		value = -200 }
 	ai_strategy = {
-		type = equipment_production_factor
-		id = land_cruiser_equipment
-		value = 50
-	}
-	ai_strategy = {
 		type = equipment_variant_production_factor
 		id = self_propelled_super_heavy_artillery_equipment
 		value = 50
@@ -206,7 +207,7 @@ challenge_mode_navy_init = {
 			num_of_naval_factories < 11
 			NOT = {
 				has_doctrine = new_fleet_in_being
-				has_doctrine = new_trade_interdiction
+				has_doctrine = new_convoy_raiding
 				has_doctrine = new_base_strike
 				has_doctrine = challenge_mode_navy_grand_doctrine
 			}
@@ -241,7 +242,7 @@ challenge_mode_navy_for_trade_interdiction = {
 			has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
 			has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
 		}
-		has_doctrine = new_trade_interdiction
+		has_doctrine = new_convoy_raiding
 		num_of_naval_factories > 10
 	}
     abort_when_not_enabled = yes
@@ -318,19 +319,16 @@ challenge_mode_navy_build_super_heavy_battleship = {
 
 challenge_mode_level_four_build_army = {
 	enable = {
+		num_of_military_factories > 12
 		#has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
 		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
+		NOT = { has_country_flag = country_already_funny_challenge_mode }
 	}
 
 	abort_when_not_enabled = yes
 
 	#AI roles
 	ai_strategy = { type = build_army id = armor_role			value = 2999 }
-	ai_strategy = {
-		type = equipment_production_factor
-		id = mechanized
-		value = 20
-	}
 	ai_strategy = { #added to railway gun define (set to 0 by default, increased in default strategies)
 		type = railway_gun_divisions_ratio
 		value = 2
@@ -586,14 +584,14 @@ ENG_challenge_mode_build_more_strategic_bomber = {
 		GER = { exists = yes }
 	}
     abort_when_not_enabled = yes
-    ai_strategy = { type = unit_ratio id = fighter value = -30 }
+    ai_strategy = { type = unit_ratio id = fighter value = -20 }
 	ai_strategy = { type = unit_ratio id = cas value = -20 }
-    ai_strategy = { type = unit_ratio id = heavy_fighter value = 50 }
-    ai_strategy = { type = unit_ratio id = strategic_bomber value = 10 }
-	ai_strategy = { type = unit_ratio id = tactical_bomber value = -10 }
+    ai_strategy = { type = unit_ratio id = heavy_fighter value = 30 }
+    ai_strategy = { type = unit_ratio id = strategic_bomber value = 5 }
+	ai_strategy = { type = unit_ratio id = tactical_bomber value = -5 }
 	ai_strategy = {
 		type = air_factory_balance
-		value = -20
+		value = -15
 	}
 }
 
@@ -791,55 +789,6 @@ FRA_challenge_mode_dont_concentrate_divs = {
 	}
 }
 
-#challenge_mode_test_naval_blockade_ai_strategy = {
-#	allowed = {
-#		OR = {
-#			original_tag = FRA
-#			original_tag = ENG
-#		}
-#	}
-#	enable = {
-#		has_dlc = "No Compromise, No Surrender"
-#		country_is_in_challenge_mode = yes
-#		GER = { is_ai = no }
-#		has_war = no
-#	}
-#	abort_when_not_enabled = yes
-#	ai_strategy = {
-#		type = naval_dominance
-#		id = 18
-#		value = 100
-#	}
-#	ai_strategy = {
-#		type = naval_blockade
-#		target_country = GER
-#		id = 18 # Strategic region Id
-#		value = 100 # Percentage between 0 and 100
-#	}
-#	ai_strategy = {
-#		type = naval_dominance
-#		id = 16
-#		value = 100
-#	}
-#	ai_strategy = {
-#		type = naval_blockade
-#		target_country = GER
-#		id = 16 # Strategic region Id
-#		value = 100 # Percentage between 0 and 100
-#	}
-#	ai_strategy = {
-#		type = naval_dominance
-#		id = 174
-#		value = 100
-#	}
-#	ai_strategy = {
-#		type = naval_blockade
-#		target_country = GER
-#		id = 174 # Strategic region Id
-#		value = 100 # Percentage between 0 and 100
-#	}
-#}
-
 ##############################
 ### 4.funny challenge mode ###
 ##############################
@@ -860,3 +809,7 @@ funny_challenge_mode_elephanty_template = {
 	ai_strategy = { type = template_prio	id = elephantry			value = 200 }
 	ai_strategy = { type = template_prio	id = infantry			value = -200 }
 }
+##############################
+### 5.production rebalance ###
+##############################
+#TODO

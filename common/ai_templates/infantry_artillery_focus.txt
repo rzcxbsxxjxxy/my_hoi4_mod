@@ -41,12 +41,12 @@ infantry_artillery_focus = {
 			regiments = {
 				infantry = 9
 				artillery_brigade = 2
-				anti_tank_brigade = 2
+				anti_tank_brigade = 1
 				anti_air_brigade = 1
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -97,12 +97,12 @@ infantry_artillery_focus = {
 			regiments = {
 				infantry = 12
 				artillery_brigade = 3
-				anti_tank_brigade = 2
+				anti_tank_brigade = 1
 				anti_air_brigade = 1
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -150,13 +150,13 @@ infantry_artillery_focus = {
 			regiments = {
 				motorized = 9
 				mot_artillery_brigade = 2
-				mot_anti_tank_brigade = 2
+				mot_anti_tank_brigade = 1
 				mot_anti_air_brigade = 1
 			}
 
 			support = {
 				engineer = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				field_hospital = 1
@@ -211,13 +211,13 @@ infantry_artillery_focus = {
 			regiments = {
 				motorized = 12
 				mot_artillery_brigade = 3
-				mot_anti_tank_brigade = 2
+				mot_anti_tank_brigade = 1
 				mot_anti_air_brigade = 1
 			}
 
 			support = {
 				engineer = 1
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				logistics_company = 1
 				field_hospital = 1
@@ -264,12 +264,12 @@ infantry_artillery_focus = {
 			regiments = {
 				mechanized = 9
 				mot_artillery_brigade = 2
-				mot_anti_tank_brigade = 2
+				mot_anti_tank_brigade = 1
 				mot_anti_air_brigade = 1
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -326,7 +326,7 @@ infantry_artillery_focus = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -383,7 +383,7 @@ infantry_artillery_focus = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -439,12 +439,12 @@ infantry_artillery_focus = {
 			regiments = {
 				mechanized = 12
 				mot_artillery_brigade = 3
-				mot_anti_tank_brigade = 2
+				mot_anti_tank_brigade = 1
 				mot_anti_air_brigade = 1
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -508,7 +508,7 @@ infantry_artillery_focus = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1
@@ -568,7 +568,7 @@ infantry_artillery_focus = {
 			}
 
 			support = {
-				artillery = 1
+				anti_tank = 1
 				anti_air = 1
 				engineer = 1
 				logistics_company = 1

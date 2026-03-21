@@ -19,6 +19,7 @@ challenge_mode_player_decision_category = {
 		is_ai = no
         game_rule_is_in_challenge_mode = yes
         NOT = { has_country_flag = challenge_mode_player_end_get_resources_decision_category_flag }
+        NOT = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_NO } }
 	}
 }
 

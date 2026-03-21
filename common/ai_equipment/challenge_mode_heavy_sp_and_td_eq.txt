@@ -14,6 +14,7 @@ challenge_mode_heavy_tank_destroyer_high_armor = {
 		}
 	}
 	interwar_heavy_tank_destroyer = { #1918 chassis
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_destroyer_high_armor_1918
 		#enable = {
 		#	NOT = { has_tech = basic_heavy_tank_chassis }
 		#}
@@ -48,6 +49,7 @@ challenge_mode_heavy_tank_destroyer_high_armor = {
 	}
 
     basic_heavy_tank_destroyer = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_destroyer_high_armor_1936
 		#enable = {
 		#	has_tech = basic_heavy_tank_chassis
 		#	NOT = { has_tech = improved_heavy_tank_chassis }
@@ -82,6 +84,7 @@ challenge_mode_heavy_tank_destroyer_high_armor = {
         }
     }
     improved_heavy_tank_destroyer = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_destroyer_high_armor_1940
 		#enable = {
 		#	has_tech = improved_heavy_tank_chassis
 		#	NOT = { has_tech = advanced_heavy_tank_chassis }
@@ -115,6 +118,7 @@ challenge_mode_heavy_tank_destroyer_high_armor = {
         }
     }
     advanced_heavy_tank_destroyer = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_destroyer_high_armor_1943
 		#enable = {
 		#	has_tech = advanced_heavy_tank_chassis
 		#}
@@ -159,6 +163,7 @@ challenge_mode_heavy_tank_artillery_high_armor = {
 		}
 	}
 	interwar_heavy_tank_artillery = { #1918 chassis
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_artillery_high_armor_1918
 		#enable = {
 		#	NOT = { has_tech = basic_heavy_tank_chassis }
 		#}
@@ -193,6 +198,7 @@ challenge_mode_heavy_tank_artillery_high_armor = {
 	}
 
     basic_heavy_tank_artillery = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_artillery_high_armor_1936
 		#enable = {
 		#	has_tech = basic_heavy_tank_chassis
 		#	NOT = { has_tech = improved_heavy_tank_chassis }
@@ -227,6 +233,7 @@ challenge_mode_heavy_tank_artillery_high_armor = {
         }
     }
     improved_heavy_tank_artillery = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_artillery_high_armor_1940
 		#enable = {
 		#	has_tech = improved_heavy_tank_chassis
 		#	NOT = { has_tech = advanced_heavy_tank_chassis }
@@ -260,6 +267,7 @@ challenge_mode_heavy_tank_artillery_high_armor = {
         }
     }
     advanced_heavy_tank_artillery = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_artillery_high_armor_1943
 		#enable = {
 		#	has_tech = advanced_heavy_tank_chassis
 		#}
@@ -304,6 +312,7 @@ challenge_mode_heavy_tank_anti_air_high_armor = {
 		}
 	}
 	interwar_heavy_tank_anti_air = { #1918 chassis
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_anti_air_high_armor_1918
 		#enable = {
 		#	NOT = { has_tech = basic_heavy_tank_chassis }
 		#}
@@ -338,6 +347,7 @@ challenge_mode_heavy_tank_anti_air_high_armor = {
 	}
 
     basic_heavy_tank_anti_air = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_anti_air_high_armor_1936
 		#enable = {
 		#	has_tech = basic_heavy_tank_chassis
 		#	NOT = { has_tech = improved_heavy_tank_chassis }
@@ -372,6 +382,7 @@ challenge_mode_heavy_tank_anti_air_high_armor = {
         }
     }
     improved_heavy_tank_anti_air = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_anti_air_high_armor_1940
 		#enable = {
 		#	has_tech = improved_heavy_tank_chassis
 		#	NOT = { has_tech = advanced_heavy_tank_chassis }
@@ -405,6 +416,7 @@ challenge_mode_heavy_tank_anti_air_high_armor = {
         }
     }
     advanced_heavy_tank_anti_air = {
+		name = ai_equipment_challenge_mode_fearless_heavy_tank_anti_air_high_armor_1943
 		#enable = {
 		#	has_tech = advanced_heavy_tank_chassis
 		#}
@@ -453,6 +465,7 @@ challenge_mode_heavy_amphibious_tank_high_armor = {
 		}
 	}
 	interwar_heavy_tank_destroyer = { #1918 chassis
+		name = ai_equipment_challenge_mode_fearless_heavy_amphibious_tank_high_armor_1918
 		#enable = {
 		#	NOT = { has_tech = basic_heavy_tank_chassis }
 		#}
@@ -487,6 +500,7 @@ challenge_mode_heavy_amphibious_tank_high_armor = {
 	}
 
     basic_heavy_tank_destroyer = {
+		name = ai_equipment_challenge_mode_fearless_heavy_amphibious_tank_high_armor_1936
 		#enable = {
 		#	has_tech = basic_heavy_tank_chassis
 		#	NOT = { has_tech = improved_heavy_tank_chassis }
@@ -521,6 +535,7 @@ challenge_mode_heavy_amphibious_tank_high_armor = {
         }
     }
     improved_heavy_tank_destroyer = {
+		name = ai_equipment_challenge_mode_fearless_heavy_amphibious_tank_high_armor_1940
 		#enable = {
 		#	has_tech = improved_heavy_tank_chassis
 		#	NOT = { has_tech = advanced_heavy_tank_chassis }
@@ -554,6 +569,7 @@ challenge_mode_heavy_amphibious_tank_high_armor = {
         }
     }
     advanced_heavy_tank_destroyer = {
+		name = ai_equipment_challenge_mode_fearless_heavy_amphibious_tank_high_armor_1943
 		#enable = {
 		#	has_tech = advanced_heavy_tank_chassis
 		#}

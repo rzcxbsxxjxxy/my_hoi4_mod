@@ -345,6 +345,7 @@ ai_strategy_improve_decision_category = {
                 }
             }
         }
+        fixed_random_seed = no
     }
     ai_strategy_improve_build_energy_infrastructure = {
         icon = GFX_decision_generic_protection
@@ -449,6 +450,7 @@ ai_strategy_improve_decision_category = {
                 add_building_construction = { type = infrastructure level = 5 instant_build = no }
             }
         }
+        fixed_random_seed = no
     }
     ai_strategy_improve_build_industrial_infrastructure = {
         icon = GFX_decision_generic_protection
@@ -559,6 +561,7 @@ ai_strategy_improve_decision_category = {
                 add_building_construction = { type = infrastructure level = 2 instant_build = no }
             }
         }
+        fixed_random_seed = no
     }
     ai_strategy_change_economy_law_from_total_mob_to_war_eco = {
         icon = GFX_decision_generic_protection
@@ -579,6 +582,7 @@ ai_strategy_improve_decision_category = {
                 add_idea = war_economy
             } 
         }
+        fixed_random_seed = no
     }
     ai_strategy_GER_declare_war_france_decision = {
         icon = GFX_decision_generic_protection
@@ -591,6 +595,7 @@ ai_strategy_improve_decision_category = {
             FRA = { is_ai = yes }
         }
         visible = {
+            date > 1940.1.1
             is_ai = yes
             RUS = {
                 OR = {
@@ -615,9 +620,14 @@ ai_strategy_improve_decision_category = {
         complete_effect = {
             load_oob = GER_declare_war_focus
             reduce_focus_completion_cost = {    focus = GER_invade_france    cost = 7 }
+            add_named_threat = { 
+                threat = 5
+                name = GER_invade_france
+            }
         }
+        fixed_random_seed = no
     }
-    ai_strategy_choose_army_doctrine_decision = {
+    ai_strategy_get_free_template_decision = {
         icon = GFX_decision_generic_protection
         visible = {
             date > 1936.1.11
@@ -653,69 +663,540 @@ ai_strategy_improve_decision_category = {
                 normal_mode_ai_get_free_division_template_effect = yes
             }
         }
+        fixed_random_seed = no
     }
-    #ai_strategy_choose_army_doctrine_decision = {
-    #    icon = GFX_decision_generic_protection
-    #    available = {
-    #        has_army_experience > 99               #100
-    #    }
-    #    visible = {
-    #        is_ai = yes
-    #        has_game_rule = { rule = general_ai_strategy_choose_doctrine_options option = GAME_RULE_OPEN }
-    #        NOT = {
-    #            OR = {
-    #                has_doctrine = new_mobile_warfare
-    #                has_doctrine = superior_firepower 
-    #                has_doctrine = grand_battleplan 
-    #                has_doctrine = mass_assault
-    #            }
-    #            has_subdoctrine_in_track = infantry
-    #            has_subdoctrine_in_track = combat_support
-    #            has_subdoctrine_in_track = armor
-    #            has_subdoctrine_in_track = operations
-    #        }
-    #    }
-    #    cost = 0
-    #    #fire_only_once = yes
-    #    ai_will_do = {
-    #        base = 1000
-    #    }
-    #    complete_effect = {
-    #        army_experience = -100
-    #        if = {
-    #            limit = {
-    #                NOT = {
-    #                    OR = {
-    #                        has_doctrine = new_mobile_warfare
-    #                        has_doctrine = superior_firepower 
-    #                        has_doctrine = grand_battleplan 
-    #                        has_doctrine = mass_assault
-    #                    }
-    #                }
-    #            }
-    #        }
-    #    }
-    #}
-    #test_show_use_coal_inf_decision = {
-    #    icon = GFX_coal
-    #    available = {
-    #        #has_war_with_major = yes
-    #        NOT = { has_idea = test_show_use_coal_inf_idea }
-    #    }
-    #    visible = {
-    #        #is_ai = yes
-    #        
-    #        #NOT = { has_game_rule = { rule = general_ai_strategy_build_bunker_in_important_province_options option = GENERAL_AI_STRATEGY_BUILD_BUNKER_IN_IMPORTANT_PROVINCE_OPTIONS_CLOSE } }
-    #    }
-    #    cost = 0
-        
-    #    ai_will_do = {
-    #        base = 1000
-    #    }
-    #    complete_effect = {
-    #        add_ideas = test_show_use_coal_inf_idea
-    #    }
-    #}
+    ai_strategy_choose_army_grand_doctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            OR = {
+                has_doctrine = new_mobile_warfare
+                has_doctrine = superior_firepower
+                has_doctrine = grand_battleplan
+                has_doctrine = mass_assault
+            }
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    OR = {
+                        has_doctrine = new_mobile_warfare
+                        has_doctrine = mass_assault
+                    }
+                }
+                random_list = {
+                    seed = random
+                    100 = { set_grand_doctrine = superior_firepower }
+                    100 = { set_grand_doctrine = grand_battleplan }
+                }
+            }
+            else = {
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_army_infantry_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = infantry
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    OR = {
+                        has_doctrine = defensive_postures
+                        has_doctrine = mounted_infantry
+                    }
+                }
+                random_list = {
+                    seed = random
+                    100 = { set_sub_doctrine = large_unit_tactics }
+                    100 = { set_sub_doctrine = mobile_infantry }
+                }
+            }
+            else_if = {
+                limit = {
+                    OR = {
+                        has_doctrine = peoples_war
+                        has_doctrine = great_war_infantry
+                    }
+                }
+                army_experience = -50
+                random_list = {
+                    seed = random
+                    100 = { set_sub_doctrine = large_unit_tactics }
+                    100 = { set_sub_doctrine = mobile_infantry }
+                }
+            }
+            else = {
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_army_combat_support_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = combat_support
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    tag = FRA           #Yes, they should choose this, ai will destory more tank.
+                }
+                set_sub_doctrine = anti_tank_frontline
+            }
+            else_if = {
+                limit = {
+                    has_doctrine = field_engineering
+                }
+                if = {
+                    limit = {
+                        has_dlc_lar = yes
+                    }
+                    random_list = {
+                        seed = random
+                        100 = { set_sub_doctrine = fire_concentration }
+                        100 = { set_sub_doctrine = mobile_recon_and_assault }
+                    }
+                }
+                else = {
+                    random_list = {
+                        seed = random
+                        100 = { set_sub_doctrine = fire_concentration }
+                        100 = { set_sub_doctrine = mobile_recon_and_assault_no_lar }
+                    }
+                }
+            }
+            else = {
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_upgrade_army_combat_support_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            date > 1939.1.1
+            hidden_trigger = {
+                set_temp_variable = { ai_strategy_upgrade_army_combat_support_subdoctrine_min_num_battalions = num_battalions }
+                multiply_temp_variable = { ai_strategy_upgrade_army_combat_support_subdoctrine_min_num_battalions = 0.08 }
+            }
+            count_in_collection = {
+                collection = {
+                    input = game:scope
+                    #operators = { faction_members }
+                    name = MYSELF_COUNTRY
+                }
+                unit_category = { category_self_propelled_artillery category_tank_destroyers }
+                equipment_ratio = 0.9
+                size > ai_strategy_upgrade_army_combat_support_subdoctrine_min_num_battalions
+            }
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+            has_subdoctrine_in_track = combat_support
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            set_sub_doctrine = self_propelled_support
+        }
+        fixed_random_seed = no
+    }
+    #TODO: upgrade combat_support doctrine to self_propelled_support
+    ai_strategy_choose_army_armor_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = armor
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    OR = {
+                        has_doctrine = armored_spearhead
+                        has_doctrine = armored_spearhead_no_lar
+                        has_doctrine = armored_infantry_support
+                        has_doctrine = armored_cavalry
+                        has_doctrine = armored_cavalry_no_lar
+                    }
+                }
+                random_list = {
+                    seed = random
+                    100 = { set_sub_doctrine = streamlined_deployment }
+                    100 = { set_sub_doctrine = mobile_defense }
+                }
+            }
+            else = {
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_army_operations_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = operations
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    OR = {
+                        has_doctrine = mission_type_tactics
+                        has_doctrine = deep_battle
+                        has_doctrine = deep_battle_no_lar
+                        has_doctrine = guerilla_war
+                        has_doctrine = rapid_domination
+                    }
+                }
+                random_list = {
+                    seed = random
+                    100 = { set_sub_doctrine = infiltration_tactics }
+                    100 = { set_sub_doctrine = grand_assault }
+                }
+            }
+            else = {
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_naval_grand_doctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            OR = {
+                has_doctrine = new_fleet_in_being
+                has_doctrine = new_convoy_raiding
+                has_doctrine = new_base_strike
+            }
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {          #grand
+                limit = {
+                    is_major = no
+                }
+                set_grand_doctrine = new_convoy_raiding
+            }
+            else_if = {
+                if = {
+                    limit = {
+                        has_navy_size = {
+                            archetype = ship_hull_heavy
+                            size > 4
+                        }
+                        has_navy_size = {
+                            unit = carrier
+                            size > 2
+                        }
+                    }
+                    random_list = {
+                        seed = random
+                        250 = { set_grand_doctrine = new_base_strike }
+                        100 = { set_grand_doctrine = new_fleet_in_being }
+                    }
+                }
+                else_if = {
+                    limit = {
+                        has_navy_size = {
+                            archetype = ship_hull_heavy
+                            size > 5
+                        }
+                    }
+                    random_list = {
+                        seed = random
+                        75 = { set_grand_doctrine = new_base_strike }
+                        100 = { set_grand_doctrine = new_fleet_in_being }
+                    }
+                }
+                else = {
+                    random_list = {
+                        seed = random
+                        100 = { set_grand_doctrine = new_convoy_raiding }
+                        100 = { set_grand_doctrine = new_convoy_raiding }
+                        100 = { set_grand_doctrine = new_fleet_in_being }
+                    }
+                }
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_naval_submarines_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = submarines
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            random_list = {
+                seed = random
+                100 = { set_sub_doctrine = wolfpacks }
+                100 = { set_sub_doctrine = submarine_fleet_operations }
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_naval_screens_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = screens
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = { has_dlc = "No Compromise, No Surrender" }
+                set_sub_doctrine = torpedo_primacy
+            }
+            else = {
+                random_list = {
+                    seed = random
+                    100 = { set_sub_doctrine = convoy_escort }
+                    100 = { set_sub_doctrine = support_integrated_operations }
+                    100 = { set_sub_doctrine = hunter_killers }
+                }
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_naval_carriers_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = carriers
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    has_navy_size = {
+                        unit = carrier
+                        size > 2
+                    }
+                }
+                set_sub_doctrine = massed_carrier_fleet
+            }
+            else = {
+                set_sub_doctrine = light_task_forces
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_naval_capital_ships_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        available = {
+            has_subdoctrine_in_track = capital_ships
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {
+                limit = {
+                    is_major = yes
+                    has_navy_size = {
+                        archetype = ship_hull_heavy
+                        size > 4
+                    }
+                }
+                set_sub_doctrine = line_of_battle
+            }
+            else = {
+                random_list = {
+                    seed = random
+                    100 = { set_sub_doctrine = line_of_battle }
+                    100 = { set_sub_doctrine = battlecruiser_supremacy }
+                    100 = { set_sub_doctrine = armored_raiders }
+                }
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_air_grand_doctrine_decision = {
+        icon = GFX_decision_generic_protection
+        allowed = {
+            NOT = {
+                original_tag = ENG
+            }
+        }
+        available = {
+            OR = {
+                has_doctrine = new_strategic_destruction
+                has_doctrine = new_battlefield_support
+                has_doctrine = new_operational_integrity
+            }
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            set_grand_doctrine = new_battlefield_support
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_air_fighter_aircraft_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        allowed = {
+            NOT = {
+                original_tag = ENG
+            }
+        }
+        available = {
+            has_subdoctrine_in_track = fighter_aircraft
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            if = {          #fighter
+                limit = {
+                    is_major = yes
+                }
+                random_list = {
+                    seed = random
+                    100 = { set_sub_doctrine = air_subdoctrine_tactical_flexibility }
+                    100 = { set_sub_doctrine = air_subdoctrine_dogfighting_mastery }
+                }
+            }
+            else = {
+                set_sub_doctrine = air_subdoctrine_fighter_homeland_defense
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_air_strike_aircraft_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        allowed = {
+            NOT = {
+                original_tag = ENG
+            }
+        }
+        available = {
+            has_subdoctrine_in_track = strike_aircraft
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            random_list = {
+                seed = random
+                100 = { set_sub_doctrine = air_subdoctrine_flying_artillery }
+                100 = { set_sub_doctrine = air_subdoctrine_dive_bombers }
+            }
+        }
+        fixed_random_seed = no
+    }
+    ai_strategy_choose_air_medium_aircraft_subdoctrine_decision = {
+        icon = GFX_decision_generic_protection
+        allowed = {
+            NOT = {
+                original_tag = ENG
+            }
+        }
+        available = {
+            has_subdoctrine_in_track = medium_aircraft
+        }
+        visible = {
+            ai_strategy_choose_doctrine_decision_trigger = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 1000
+        }
+        complete_effect = {
+            random_list = {
+                seed = random
+                100 = { set_sub_doctrine = air_subdoctrine_operational_air_support }
+                100 = { set_sub_doctrine = air_subdoctrine_tactical_battlefield_support }
+            }
+        }
+        fixed_random_seed = no
+    }
     ai_strategy_use_bigger_width_division_decision = {
         icon = GFX_decision_generic_protection
         visible = {
@@ -733,6 +1214,7 @@ ai_strategy_improve_decision_category = {
         complete_effect = {
             set_country_flag = ai_strategy_use_bigger_width_division_flag
         }
+        fixed_random_seed = no
     }
     ai_strategy_disuse_bigger_width_division_decision = {
         icon = GFX_decision_generic_protection
@@ -753,5 +1235,6 @@ ai_strategy_improve_decision_category = {
         complete_effect = {
             clr_country_flag = ai_strategy_use_bigger_width_division_flag
         }
+        fixed_random_seed = no
     }
 }
