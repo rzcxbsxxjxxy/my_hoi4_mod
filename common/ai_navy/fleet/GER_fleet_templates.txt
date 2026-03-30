@@ -1,0 +1,65 @@
+GER_dominance_fleet_1 = {
+	required_taskforces = {
+		GER_StrikeForceCarrier_1 = 3
+		GER_StrikeForce_1 = 2
+		GER_PatrolDominanceForce_1 = 4
+		GER_PatrolReconForce_1 = 12
+	}	
+	optional_taskforces = {
+		GER_StrikeForceCarrier_1 = 3
+		GER_PatrolReconForce_1 = 4
+		GER_PatrolDominanceForce_1 = 4
+	}
+}
+
+GEA_dominance_fleet_1 = {
+	required_taskforces = {
+		GER_StrikeForceCarrier_1 = 4
+		GER_StrikeForce_1 = 2
+		GER_PatrolDominanceForce_1 = 4
+		GER_PatrolReconForce_1 = 12
+	}	
+	optional_taskforces = {
+		GER_StrikeForceCarrier_1 = 3
+		GER_PatrolReconForce_1 = 4
+		GER_PatrolDominanceForce_1 = 4
+	}
+}
+
+GER_raiding_fleet_2 = {
+	required_taskforces = {
+		GER_ConvoyRaiding_1 = 8
+	}	
+	optional_taskforces = {
+		GER_ConvoyRaiding_1 = 1
+		GER_ConvoySurfaceRaiding_1 = 1
+	}
+}
+
+GEA_raiding_fleet_2 = {
+	required_taskforces = {
+		GER_ConvoyRaiding_1 = 8
+	}	
+	optional_taskforces = {
+		GER_ConvoyRaiding_1 = 1
+		GER_ConvoySurfaceRaiding_1 = 1
+	}
+}
+
+GER_escort_fleet_3 = {
+	required_taskforces = {
+		GER_ConvoyEscort_1 = 6
+	}
+	optional_taskforces = {
+		GER_ConvoyEscort_1 = 2
+	}
+}
+
+GEA_escort_fleet_3 = {
+	required_taskforces = {
+		GER_ConvoyEscort_1 = 6
+	}
+	optional_taskforces = {
+		GER_ConvoyEscort_1 = 2
+	}
+}

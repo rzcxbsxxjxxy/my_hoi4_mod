@@ -1037,23 +1037,6 @@ RUS_war_against_germany_init_rush = {
 	}
 }
 
-RUS_eyes_on_far_eastern_army = {
-	allowed = {
-		original_tag = RUS
-	}
-	enable = {
-		country_exists = FER
-		FER = { is_subject = no }
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = conquer
-		id = FER
-		value = 50
-	}
-}
-
 RUS_crush_far_eastern_army = {
 	allowed = {
 		original_tag = RUS
@@ -1067,7 +1050,7 @@ RUS_crush_far_eastern_army = {
 	ai_strategy = {
 		type = front_unit_request
 		tag = FER
-		value = 50
+		value = 100
 	}
 	ai_strategy = {
 		type = strategic_air_importance
@@ -1080,7 +1063,7 @@ RUS_crush_far_eastern_army = {
 		tag = FER
 		priority = 100
 		ordertype = front
-		execution_type = rush_weak
+		execution_type = rush
 		execute_order = yes
 	}
 }
@@ -1398,12 +1381,12 @@ RUS_prepare_for_third_angel = {
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = -5
+		value = -250
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
-		value = -10
+		value = -500
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -1413,7 +1396,7 @@ RUS_prepare_for_third_angel = {
 	ai_strategy = {
 		type = unit_ratio
 		id = strategic_bomber
-		value = 20
+		value = 750
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -1590,20 +1573,21 @@ RUS_take_the_fight_to_japan = {
 		original_tag = RUS
 	}
 	enable = {
-		has_war_with = JAP
-		has_navy_size = { size > 0 }
-		JAP = { naval_strength_comparison = { other = ROOT ratio < 0.6 } }
-		surrender_progress < 0.05
-		FNG = {
-			OR = {
-				has_capitulated = yes
-				exists = no
-				has_war_with = JAP
+		OR = {
+			has_war_with = JAP
+			focus_progress = {
+				focus = RUS_burnt_sun
+				progress > 0
 			}
 		}
+		surrender_progress < 0.05
 	}
 	abort_when_not_enabled = yes
-
+	ai_strategy = {
+		type = prepare_for_war
+		id = "JAP"
+		value = 200
+	}
 	ai_strategy = {
 		type = invade
 		id = "JAP"
@@ -1612,12 +1596,17 @@ RUS_take_the_fight_to_japan = {
 	ai_strategy = {
 		type = front_unit_request
 		tag = JAP
-		value = 100
+		value = 150
 	}
 	ai_strategy = {
 		type = invasion_unit_request
 		tag = JAP
 		value = 50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = FNG
+		value = 150
 	}
 }
 
@@ -1778,16 +1767,6 @@ RUS_total_war_against_germany = {
 
 	ai_strategy = {
 		type = role_ratio
-		id = armor
-		value = 10
-	}
-	ai_strategy = {
-		type = front_armor_score
-		id = RUS
-		value = 250
-	}
-	ai_strategy = {
-		type = equipment_production_factor
 		id = armor
 		value = 10
 	}

@@ -35,7 +35,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -89,7 +89,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -139,7 +139,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -197,7 +197,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -246,7 +246,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -304,7 +304,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -358,7 +358,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -421,7 +421,7 @@ anti_armor = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {

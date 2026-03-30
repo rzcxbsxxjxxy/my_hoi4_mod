@@ -737,23 +737,6 @@ we_dont_need_convoys_2 = {
 	ai_strategy = {
 		type = equipment_variant_production_factor
 		id = convoy
-		value = -500
+		value = -200
 	}
-}
-
-better_navy_production_block_unused_technology = {
-	enable = {
-		has_game_rule = { rule = general_ai_strategy_better_navy_production_options option = GENERAL_AI_STRATEGY_BETTER_NAVY_PRODUCTION_OPTIONS_OPEN }
-		date < 1945.1.1
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = { type = research_weight_factor	id = early_ship_hull_cruiser	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = basic_ship_hull_cruiser	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = improved_ship_hull_cruiser	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = advanced_ship_hull_cruiser	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = basic_medium_battery	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = basic_medium_shell	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = improved_medium_battery	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = improved_medium_shell	value = -1000 }
-	ai_strategy = { type = research_weight_factor	id = advanced_medium_battery	value = -1000 }
 }

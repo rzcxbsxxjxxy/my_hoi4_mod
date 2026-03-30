@@ -395,15 +395,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         
         available = {
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = early_ship_hull_submarine
-                }
-                else = {
-                    has_tech = early_submarine
-                }
+                has_tech = early_ship_hull_submarine
             }
         }
 		organization_modifier = {
@@ -440,15 +432,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         
         available = {
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = improved_ship_hull_submarine
-                }
-                else = {
-                    has_tech = improved_submarine 
-                }
+                has_tech = improved_ship_hull_submarine
             }
         }
 		organization_modifier = {
@@ -620,15 +604,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
 		position = { x = 8 y = 1 }
         available = {
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = early_ship_hull_submarine
-                }
-                else = {
-                    has_tech = early_submarine
-                }
+                has_tech = early_ship_hull_submarine
 		    }
         }
 		organization_modifier = {
@@ -665,15 +641,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         available = {
             has_dlc = "Gotterdammerung"
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = basic_ship_hull_submarine
-                }
-                else = {
-                    has_tech = basic_submarine 
-                }
+                has_tech = basic_ship_hull_submarine
             }
         }
 		organization_modifier = {
@@ -710,15 +678,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         available = {
             has_dlc = "Gotterdammerung"
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = basic_ship_hull_submarine
-                }
-                else = {
-                    has_tech = basic_submarine 
-                }
+                has_tech = basic_ship_hull_submarine
             }
         }
 		organization_modifier = {
@@ -755,15 +715,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         
         available = {
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = early_ship_hull_cruiser
-                }
-                else = {
-                    has_tech = early_light_cruiser
-                }
+                has_tech = early_ship_hull_cruiser
             }
         }
 		organization_modifier = {
@@ -800,15 +752,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         
         available = {
             FROM = {
-                if = {
-                    limit = { 
-                        has_dlc = "Man the Guns"
-                        }
-                    has_tech = early_ship_hull_heavy
-                }
-                else = {
-                    has_tech = early_battleship
-                }
+                has_tech = early_ship_hull_heavy
             }
         }
 		organization_modifier = {
@@ -845,16 +789,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         available = {
             has_dlc = "Gotterdammerung"
             FROM = {
-                if = {
-                    limit = { 
-                        has_dlc = "Man the Guns"
-                        }
                 has_tech = advanced_ship_hull_heavy
-                    
-                }
-                else = {
-                    has_tech = advanced_battleship
-                }
             }
         }
 		organization_modifier = {
@@ -891,15 +826,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         available = {
             has_dlc = "Gotterdammerung"
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = advanced_ship_hull_carrier
-                }
-                else = {
-                    has_tech = advanced_carrier
-                }
+                has_tech = advanced_ship_hull_carrier
             }
         }
 		organization_modifier = {
@@ -936,15 +863,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         available = {
             has_dlc = "Gotterdammerung"
             FROM = {
-                if = {
-                    limit = {
-                        has_dlc = "Man the Guns"
-                    }  
-                    has_tech = improved_ship_hull_carrier
-                }
-                else = {
-                    has_tech = improved_carrier
-                }
+                has_tech = improved_ship_hull_carrier
             }
         }
 		organization_modifier = {
@@ -1058,15 +977,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         available = {
             has_dlc = "No Compromise, No Surrender"
             FROM = {
-                if = {
-                    limit = { 
-                        has_dlc = "Man the Guns"
-                    }
-                has_tech = mtg_transport				
-                }
-                else = {
-                    has_tech = transport
-                }
+                has_tech = mtg_transport
             }
         }
 		organization_modifier = {
@@ -1103,15 +1014,7 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
         available = {
             has_dlc = "No Compromise, No Surrender"
             FROM = {
-                if = {
-                    limit = { 
-                        has_dlc = "Man the Guns"
-                    }
-                    has_tech = basic_ship_hull_carrier				
-                }
-                else = {
-                    has_tech = basic_carrier
-                }
+                has_tech = basic_ship_hull_carrier
             }
         }
 		organization_modifier = {
@@ -2462,7 +2365,6 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
             hard_attack = 0.1
             ap_attack = 0.1
             air_attack = 0.1
-            armor_value = 0.1
             railway_gun_attack = 0.1
 		}
 	}
@@ -2506,7 +2408,6 @@ new_gameplay_custom_mio_wunderwaffen_organizations = {
             naval_speed = 0.1
             naval_range = 0.1
             max_strength = 0.1
-            naval_supremacy_factor = 0.1
             naval_torpedo_enemy_critical_chance_factor = -0.1
             naval_torpedo_damage_reduction_factor = 0.1
             carrier_size = 1
@@ -3445,30 +3346,32 @@ new_gameplay_custom_mio_autarky_organizations = {
 	}
 }
 
-new_gameplay_custom_mio_tank_designer_organizations = {
-    name = new_gameplay_custom_mio_tank_designer_organizations_name
+new_gameplay_custom_mio_divine_wind_organizations = {
+    name = new_gameplay_custom_mio_divine_wind_organizations_name
 
-    icon = GFX_idea_GER_aufrustung
+    icon = GFX_ideas_icon_the_divine_wind
 
     allowed = {
-        always = no             #no finish, block
+        always = yes
     }
 
     visible = {
         has_game_rule = { rule = new_gameplay_custom_mio_options     option = NEW_GAMEPLAY_CUSTOM_MIO_OPTIONS_OPEN }
-        #is_ai = no
+        FROM = { has_country_flag = new_gameplay_custom_mio_divine_wind_organizations_unlock }
     } 
 
     available = {
-        hidden_trigger = { FROM = { is_ai = no } }
     }
 
     equipment_type = {
-        armor
+        small_plane_suicide_airframe
+        cv_small_plane_suicide_airframe
     }
 
     research_categories = {
-        armor
+        mio_cat_all_light_fighter_and_modules 
+		mio_cat_all_cas_and_modules
+        mio_cat_all_naval_bomber_and_modules
     }
 
     ai_will_do = {
@@ -3476,65 +3379,307 @@ new_gameplay_custom_mio_tank_designer_organizations = {
     }
 
     initial_trait = {
-        name = new_gameplay_custom_mio_tank_designer_initial_trait
+        name = new_gameplay_custom_mio_divine_wind_initial_trait
         organization_modifier = {
-			military_industrial_organization_research_bonus = 0.15
+			military_industrial_organization_research_bonus = 0.25
+            military_industrial_organization_size_up_requirement = -0.5
 		}
     }
+
+    tree_header_text = {
+		text = mio_header_divine_wind_equipment
+		x = 2
+	}
+
+	tree_header_text = {
+		text = mio_header_divine_wind_production
+		x = 7
+	}
+
     trait = {
-		token = new_gameplay_custom_mio_tank_designer_focus_on_armor_value
-		name = new_gameplay_custom_mio_tank_designer_focus_on_armor_value
-		icon = GFX_generic_mio_trait_icon_armor_value
-		position = { x = 1 y = 1 }
+		token = new_gameplay_custom_mio_divine_wind_boost_doctrine
+		name = new_gameplay_custom_mio_divine_wind_boost_doctrine
+		icon = GFX_mio_new_gameplay_mio_icons_divine_wind_icon
+        available = {
+            #FROM = {
+			#    has_doctrine = air_subdoctrine_suicide_craft
+		    #}
+        }
+		position = { x=4 y=0 }
+        special_trait_background = yes 
 		on_complete = {
+            FROM = {
+                activate_targeted_decision = { decision = new_gameplay_custom_mio_divine_wind_boost_doctrine_decision  target = FROM }
+                add_stability = -0.1
+            }
 		}
 	}
     trait = {
-		token = new_gameplay_custom_mio_tank_designer_focus_on_breakthrough
-		name = new_gameplay_custom_mio_tank_designer_focus_on_breakthrough
-		icon = GFX_generic_mio_trait_icon_breakthrough
-		position = { x = 2 y = 1 }
-		on_complete = {
+		token = new_gameplay_custom_mio_divine_wind_air_range
+		name = new_gameplay_custom_mio_divine_wind_air_range
+		icon = GFX_generic_mio_department_icon_plane_fighter_engine
+        all_parents = { new_gameplay_custom_mio_divine_wind_boost_doctrine }
+		position = { x=0 y=1 }
+
+		equipment_bonus = {
+			air_range = 1
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
 		}
 	}
     trait = {
-		token = new_gameplay_custom_mio_tank_designer_focus_on_defense
-		name = new_gameplay_custom_mio_tank_designer_focus_on_defense
+		token = new_gameplay_custom_mio_divine_wind_maximum_speed
+		name = new_gameplay_custom_mio_divine_wind_maximum_speed
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+        all_parents = { new_gameplay_custom_mio_divine_wind_boost_doctrine }
+		position = { x=2 y=1 }
+
+		equipment_bonus = {
+			maximum_speed = 1
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_divine_wind_air_defence
+		name = new_gameplay_custom_mio_divine_wind_air_defence
 		icon = GFX_generic_mio_trait_icon_defense
-		position = { x = 3 y = 1 }
-		on_complete = {
+        all_parents = { new_gameplay_custom_mio_divine_wind_boost_doctrine }
+		position = { x=4 y=1 }
+
+		equipment_bonus = {
+			air_defence = 1
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
 		}
 	}
     trait = {
-		token = new_gameplay_custom_mio_tank_designer_focus_on_entrenchment
-		name = new_gameplay_custom_mio_tank_designer_focus_on_entrenchment
-		icon = GFX_generic_mio_trait_icon_entrenchment
-		position = { x = 4 y = 1 }
-		on_complete = {
+		token = new_gameplay_custom_mio_divine_wind_naval_strike_attack
+		name = new_gameplay_custom_mio_divine_wind_naval_strike_attack
+		icon = GFX_generic_mio_trait_icon_torpedo_attack
+        any_parent = {
+            new_gameplay_custom_mio_divine_wind_air_range
+            new_gameplay_custom_mio_divine_wind_maximum_speed
+            new_gameplay_custom_mio_divine_wind_air_defence
+        }
+		position = { x=1 y=2 }
+
+		equipment_bonus = {
+			naval_strike_attack = 1
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
 		}
 	}
     trait = {
-		token = new_gameplay_custom_mio_tank_designer_focus_on_hard_attack
-		name = new_gameplay_custom_mio_tank_designer_focus_on_hard_attack
-		icon = GFX_generic_mio_trait_icon_hard_attack
-		position = { x = 5 y = 1 }
-		on_complete = {
+		token = new_gameplay_custom_mio_divine_wind_naval_strike_targetting
+		name = new_gameplay_custom_mio_divine_wind_naval_strike_targetting
+		icon = GFX_generic_mio_trait_icon_detection
+        any_parent = {
+            new_gameplay_custom_mio_divine_wind_air_range
+            new_gameplay_custom_mio_divine_wind_maximum_speed
+            new_gameplay_custom_mio_divine_wind_air_defence
+        }
+		position = { x=3 y=2 }
+
+		equipment_bonus = {
+			naval_strike_targetting = 1
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
 		}
 	}
     trait = {
-		token = new_gameplay_custom_mio_tank_designer_focus_on_hardness
-		name = new_gameplay_custom_mio_tank_designer_focus_on_hardness
-		icon = GFX_generic_mio_trait_icon_hardness
-		position = { x = 6 y = 1 }
-		on_complete = {
+		token = new_gameplay_custom_mio_divine_wind_production_efficiency_gain_factor
+		name = new_gameplay_custom_mio_divine_wind_production_efficiency_gain_factor
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+        all_parents = { new_gameplay_custom_mio_divine_wind_boost_doctrine }
+		position = { x=6 y=1 }
+
+		production_bonus = {
+			production_efficiency_gain_factor = 1
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
 		}
 	}
     trait = {
-		token = new_gameplay_custom_mio_tank_designer_focus_on_soft_attack
-		name = new_gameplay_custom_mio_tank_designer_focus_on_soft_attack
-		icon = GFX_generic_mio_trait_icon_soft_attack
-		position = { x = 7 y = 1 }
+		token = new_gameplay_custom_mio_divine_wind_production_efficiency_cap_factor
+		name = new_gameplay_custom_mio_divine_wind_production_efficiency_cap_factor
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+        all_parents = { new_gameplay_custom_mio_divine_wind_boost_doctrine }
+		position = { x=8 y=1 }
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.25
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_divine_wind_production_cost_factor
+		name = new_gameplay_custom_mio_divine_wind_production_cost_factor
+		icon = GFX_generic_mio_department_icon_facilities
+        any_parent = {
+            new_gameplay_custom_mio_divine_wind_production_efficiency_gain_factor
+            new_gameplay_custom_mio_divine_wind_production_efficiency_cap_factor
+        }
+		position = { x=5 y=2 }
+
+		production_bonus = {
+			production_cost_factor = -0.2
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_divine_wind_production_capacity_factor
+		name = new_gameplay_custom_mio_divine_wind_production_capacity_factor
+		icon = GFX_generic_mio_trait_icon_production_capacity
+        any_parent = {
+            new_gameplay_custom_mio_divine_wind_production_efficiency_gain_factor
+            new_gameplay_custom_mio_divine_wind_production_efficiency_cap_factor
+        }
+		position = { x=7 y=2 }
+
+		production_bonus = {
+			production_capacity_factor = 0.5
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_divine_wind_production_resource_need_factor
+		name = new_gameplay_custom_mio_divine_wind_production_resource_need_factor
+		icon = GFX_generic_mio_trait_icon_resources
+        any_parent = {
+            new_gameplay_custom_mio_divine_wind_production_efficiency_gain_factor
+            new_gameplay_custom_mio_divine_wind_production_efficiency_cap_factor
+        }
+		position = { x=9 y=2 }
+
+		production_bonus = {
+			production_resource_need_factor = -0.6
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_divine_wind_build_cost_ic
+		name = new_gameplay_custom_mio_divine_wind_build_cost_ic
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+        any_parent = {
+            new_gameplay_custom_mio_divine_wind_naval_strike_attack
+            new_gameplay_custom_mio_divine_wind_naval_strike_targetting
+            new_gameplay_custom_mio_divine_wind_production_cost_factor
+            new_gameplay_custom_mio_divine_wind_production_capacity_factor
+            new_gameplay_custom_mio_divine_wind_production_resource_need_factor
+        }
+		position = { x=4 y=3 }
+
+		equipment_bonus = {
+			build_cost_ic = -0.3
+		}
+        on_complete = {
+            FROM = {
+                add_stability = -0.1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_divine_wind_advance_one_hundred_million_fireballs
+		name = new_gameplay_custom_mio_divine_wind_advance_one_hundred_million_fireballs
+		icon = GFX_mio_new_gameplay_mio_icons_advance_one_hundred_million_fireballs_icon
+        mutually_exclusive= { new_gameplay_custom_mio_divine_wind_eternal_kingdom }
+        available = {
+            FROM = {
+                any_other_country = {
+                    has_war_with = FROM
+                    naval_strength_ratio = {
+                        tag = FROM
+                        ratio > 1
+                    }
+                }
+		    }
+        }
+		position = { x=3 y=4 }
+        all_parents = { new_gameplay_custom_mio_divine_wind_build_cost_ic }
+        special_trait_background = yes 
+		equipment_bonus = {
+			build_cost_ic = -0.15
+            air_range = 0.5
+            maximum_speed = 0.5
+            air_defence = 0.5
+            naval_strike_attack = 0.5
+            naval_strike_targetting = 0.5
+		}
+        production_bonus = {
+			production_efficiency_gain_factor = 0.5
+            production_efficiency_cap_factor = 0.15
+            production_cost_factor = -0.1
+            production_capacity_factor = 0.25
+            production_resource_need_factor = -0.2
+		}
+        on_complete = {
+            FROM = {
+                set_stability = -1
+                set_war_support = 1
+            }
+		}
+	}
+    trait = {
+		token = new_gameplay_custom_mio_divine_wind_eternal_kingdom
+		name = new_gameplay_custom_mio_divine_wind_eternal_kingdom
+		icon = GFX_mio_new_gameplay_mio_icons_eternal_kingdom_icon
+        mutually_exclusive= { new_gameplay_custom_mio_divine_wind_advance_one_hundred_million_fireballs }
+        available = {
+            FROM = {
+                all_other_country = {
+                    OR = {
+                        is_subject_of = FROM
+                        has_navy_size = {
+                            size < 2
+                            type = capital_ship
+                            archetype = ship_hull_heavy
+                        }
+                    }
+                }
+		    }
+        }
+		position = { x=5 y=4 }
+        all_parents = { new_gameplay_custom_mio_divine_wind_build_cost_ic }
+        special_trait_background = yes 
 		on_complete = {
+            FROM = {
+                add_stability = 2.0
+            }
 		}
 	}
 }

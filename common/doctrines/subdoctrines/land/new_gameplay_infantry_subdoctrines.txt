@@ -82,7 +82,7 @@ penal_battalion_subdoctrine = {
         suicide_assault = {
             experience_loss_factor = 0.25
             category_light_infantry = {
-                breakthrough = 0.2
+                breakthrough = 0.25
             }
         }
         battlefield_atonement = {

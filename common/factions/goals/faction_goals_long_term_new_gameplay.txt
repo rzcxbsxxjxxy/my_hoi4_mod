@@ -185,22 +185,22 @@ faction_goal_challenge_mode_win_the_world_war = {
 				navy_experience = 100
 				air_experience = 100
 				custom_effect_tooltip = faction_goal_challenge_mode_win_the_world_war_more_bonus_tt
-				if = {
-					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_attack_skills }
-					ability_upgrade_cheap_75_upgrade_force_attack_effect = yes
-				}
-				if = {
-					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_defense_skills }
-					ability_upgrade_cheap_75_upgrade_last_stand_effect = yes
-				}
-				if = {
-					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_planning_skills }
-					ability_upgrade_cheap_75_upgrade_staff_office_plan_effect = yes
-				}
-				if = {
-					limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_logistics_skills }
-					ability_upgrade_cheap_75_upgrade_extra_suplies_effect = yes
-				}
+				#if = {		#TODO: fix this
+				#	limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_attack_skills }
+				#	ability_upgrade_cheap_75_upgrade_force_attack_effect = yes
+				#}
+				#if = {
+				#	limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_defense_skills }
+				#	ability_upgrade_cheap_75_upgrade_last_stand_effect = yes
+				#}
+				#if = {
+				#	limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_planning_skills }
+				#	ability_upgrade_cheap_75_upgrade_staff_office_plan_effect = yes
+				#}
+				#if = {
+				#	limit = { has_completed_faction_goal = faction_goal_challenge_mode_improve_army_leader_logistics_skills }
+				#	ability_upgrade_cheap_75_upgrade_extra_suplies_effect = yes
+				#}
 			}
 		}
 	}

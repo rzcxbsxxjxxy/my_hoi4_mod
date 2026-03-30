@@ -10,7 +10,7 @@ challenge_mode_heavy_tank_destroyer_high_armor = {
 		modifier = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+			challenge_mode_ai_will_use_heavy_tank_sp_artillary_destroyer_tank_type_trigger = yes
 		}
 	}
 	interwar_heavy_tank_destroyer = { #1918 chassis
@@ -159,7 +159,7 @@ challenge_mode_heavy_tank_artillery_high_armor = {
 		modifier = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+			challenge_mode_ai_will_use_heavy_tank_sp_artillary_destroyer_tank_type_trigger = yes
 		}
 	}
 	interwar_heavy_tank_artillery = { #1918 chassis
@@ -308,7 +308,7 @@ challenge_mode_heavy_tank_anti_air_high_armor = {
 		modifier = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+			challenge_mode_ai_will_use_heavy_tank_sp_artillary_destroyer_tank_type_trigger = yes
 		}
 	}
 	interwar_heavy_tank_anti_air = { #1918 chassis
@@ -457,7 +457,7 @@ challenge_mode_heavy_amphibious_tank_high_armor = {
 		modifier = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+			challenge_mode_ai_will_use_heavy_tank_sp_artillary_destroyer_tank_type_trigger = yes
 		}
 		modifier = {
 			factor = 0

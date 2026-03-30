@@ -1,4 +1,4 @@
-version="26.3.21"
+version="26.3.30(v1)"
 replace_path="common/ai_templates"
 tags={
 	"Military"

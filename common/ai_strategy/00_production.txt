@@ -47,12 +47,12 @@ more_guns_in_the_early_game = {
 	ai_strategy = {
 		type = equipment_production_factor
 		id = infantry
-		value = 40
+		value = 30
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = artillery
-		value = 25
+		value = 15
 	}
 	ai_strategy = {
 		type = equipment_variant_production_factor
@@ -105,12 +105,7 @@ default_specialised_production = {
 	ai_strategy = {
 		type = equipment_production_min_factories_archetype
 		id = artillery_equipment
-		value = 3
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 50
+		value = 1
 	}
 	ai_strategy = {
 		type = equipment_production_min_factories
@@ -118,31 +113,14 @@ default_specialised_production = {
 		value = 1
 	}
 	ai_strategy = {
-		type = equipment_production_factor
-		id = anti_tank
-		value = 20
-	}
-	ai_strategy = {
 		type = equipment_production_min_factories
 		id = anti_air
 		value = 1
 	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = anti_air
-		value = 15
-	}
-
 	ai_strategy = {
 		type = equipment_production_min_factories_archetype
 		id = motorized_equipment
 		value = 1
-	}
-
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = medium_tank_chassis
-		value = 20
 	}
 }
 
@@ -321,21 +299,6 @@ default_tank_production = {
 		country_is_in_challenge_mode = no
 	}
 	abort_when_not_enabled = yes
-	#ai_strategy = {
-	#	type = equipment_variant_production_factor
-	#	id = light_tank_chassis
-	#	value = -50
-	#}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = medium_tank_chassis
-		value = 20
-	}
-	#ai_strategy = {
-	#	type = role_ratio
-	#	id = armor_role
-	#	value = 8
-	#}
 	ai_strategy = {
 		type = role_ratio
 		id = armor_role
@@ -415,54 +378,6 @@ super_boost_light_for_med_armor = {
 	}
 }
 
-#less_use_light_tank = {
-#	enable = {
-#		NOT = { has_template_ai_majority_unit = medium_armor }
-#		date < 1938.1.1
-#		country_is_in_challenge_mode = no
-#	}
-#	abort_when_not_enabled = yes
-#	ai_strategy = { type = build_army id = armor_role			value = -200 }
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = -30
-#	}
-#}
-
-halt_light_armor_production_in_transitioning = {
-	enable = {
-		has_template_majority_unit = medium_armor
-		OR = {
-			has_equipment = { light_tank_chassis > 600 }
-			date > 1938.1.1
-		}
-		country_is_in_challenge_mode = no
-	}
-	abort = {
-		always = no  # once we start we never go back to light armor
-	}
-
-	#ai_strategy = {
-	#	type = equipment_variant_production_factor
-	#	id = light_tank_chassis
-	#	value = -50
-	#}
-
-	#ai_strategy = {
-	#	type = equipment_variant_production_factor
-	#	id = light_tank_flame_chassis
-	#	value = 50
-	#}
-
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = medium_tank_chassis
-		value = 20
-	}
-
-}
-
 later_tank_production = {
 	enable = {
 		is_eligible_for_armor_production = yes
@@ -474,11 +389,6 @@ later_tank_production = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = medium_tank_chassis
-		value = 25
-	}
 	ai_strategy = {
 		type = role_ratio
 		id = armor_role
@@ -496,97 +406,6 @@ later_tank_production = {
 	}
 }
 
-#increased_tank_production_1 = {
-#	enable = {
-#		num_of_military_factories > 49
-#		num_divisions > 19 #build enough infantry first
-#		country_is_in_challenge_mode = no
-#	}
-#	abort_when_not_enabled = yes
-
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = 8
-#	}
-#}
-
-#increased_tank_production_2 = {
-#	enable = {
-#		num_of_military_factories > 99
-#		country_is_in_challenge_mode = no
-#	}
-#	abort_when_not_enabled = yes
-
-#	ai_strategy = {
-#		type = equipment_variant_production_factor
-#		id = medium_tank_chassis
-#		value = 25
-#	}
-
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = 8
-#	}
-#}
-
-#increased_tank_production_3 = {
-#	enable = {
-#		num_of_military_factories > 119
-#		country_is_in_challenge_mode = no
-#	}
-#	abort_when_not_enabled = yes
-
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = 8
-#	}
-#}
-
-#increased_tank_production_4 = {
-#	enable = {
-#		num_of_military_factories > 149
-#		country_is_in_challenge_mode = no
-#	}
-#	abort_when_not_enabled = yes
-
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = 8
-#	}
-#}
-
-#increased_tank_production_5 = {
-#	enable = {
-#		num_of_military_factories > 179
-#		country_is_in_challenge_mode = no
-#	}
-#	abort_when_not_enabled = yes
-
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = 10
-#	}
-#}
-
-#increased_tank_production_6 = {
-#	enable = {
-#		num_of_military_factories > 199
-#		country_is_in_challenge_mode = no
-#	}
-#	abort_when_not_enabled = yes
-
-#	ai_strategy = {
-#		type = role_ratio
-#		id = armor_role
-#		value = 10
-#	}
-#}
-
 stockpile_less_early_game = {
 	enable = {
 		date < 1940.1.1
@@ -598,19 +417,6 @@ stockpile_less_early_game = {
 		value = -20
 	}
 }
-
-#division_upgrades_are_very_important = {		#no need do it, because ai dont like change division in field.
-#	enable = {
-#		has_war = yes
-#	}
-#	abort_when_not_enabled = yes
-
-#	ai_strategy = {
-#		type = land_xp_spend_priority
-#		id = division_template
-#		value = 100
-#	}
-#}
 
 DEFAULT_template_design_low_factories = {
 	enable = {

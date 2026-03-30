@@ -1,4 +1,4 @@
-#change: russia_events.12 (turn to socialist faster)
+﻿#change: russia_events.12 (turn to socialist faster)
 #change2: russia_events.32(#Navy demands funds, Savinkov always agree navy demand)
 #change3: russia_foreign_policy_events.105 (ENG also always agree if RUS is player)
 
@@ -1099,7 +1099,7 @@ country_event = { #Great Patriotic War
 
 	option = {
 		log = "[GetLogInfo]: event russia_events.50 option russia_events.50.a"
-		name = russia_events.50.a #We will march through Avenue des Champs-Elysées!
+		name = russia_events.50.a #We will march through Avenue des Champs-Elys茅es!
 		trigger = {
 			has_war_with = FRA
 		}
@@ -34600,7 +34600,7 @@ country_event = { #Skirmish over Torosozero
 	}
 }
 
-country_event = { #Skirmish over Torasjärvi
+country_event = { #Skirmish over Torasj盲rvi
 	id = russia_foreign_policy_events.23
 	title = russia_foreign_policy_events.23.t
 	desc = russia_foreign_policy_events.23.d
@@ -40984,7 +40984,7 @@ country_event = { #The Church of the Third Testament
 	}
 }
 
-country_event = { #The Conducător's Visit
+country_event = { #The Conduc膬tor's Visit
 	id = russia_flavour_events.6
 	title = russia_flavour_events.6.t
 	desc = russia_flavour_events.6.d

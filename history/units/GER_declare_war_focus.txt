@@ -1,4 +1,4 @@
-focus = {
+﻿focus = {
 	current = GER_invade_france
 	progress = 0
 }

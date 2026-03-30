@@ -45,7 +45,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -89,7 +89,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -144,7 +144,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -194,7 +194,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -252,7 +252,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -302,7 +302,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -356,7 +356,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -410,7 +410,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -468,7 +468,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -531,7 +531,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -594,7 +594,7 @@ line_infantry = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {

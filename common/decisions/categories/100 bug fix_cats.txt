@@ -1,7 +1,0 @@
-player_bug_fix_decision_category = {
-	icon = ICE_the_viking_spirit
-}
-
-ai_bug_fix_decision_category = {
-	icon = ICE_the_viking_spirit
-}

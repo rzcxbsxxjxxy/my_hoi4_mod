@@ -191,7 +191,7 @@ CHN_artillery_industry_organisation_breakthrough = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 4 }

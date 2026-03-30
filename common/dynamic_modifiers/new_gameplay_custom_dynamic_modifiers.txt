@@ -129,7 +129,7 @@ new_gameplay_resource_control_modifier = {
 	icon = GFX_modifiers_SOV_civilian_labor_in_defense
 
 	remove_trigger = {      # remove modifier if infrastructure is damaged
-        damaged_building_level@infrastructure > 3 
+        #damaged_building_level@infrastructure > 3 
         infrastructure < 2
 	}
 

@@ -1,0 +1,150 @@
+USA_dominance_fleet_1 = {
+	required_taskforces = {
+		USA_StrikeForce_1 = 6
+		USA_PatrolDominanceForce_1 = 8
+		USA_PatrolReconForce_1 = 16
+	}	
+	optional_taskforces = {
+		USA_StrikeForce_1 = 2
+		USA_PatrolDominanceForce_1 = 4
+		USA_PatrolReconForce_1 = 8
+	}
+}
+
+WCA_dominance_fleet_1 = {
+	required_taskforces = {
+		USA_StrikeForce_1 = 6
+		USA_PatrolDominanceForce_1 = 8
+		USA_PatrolReconForce_1 = 16
+	}	
+	optional_taskforces = {
+		USA_StrikeForce_1 = 2
+		USA_PatrolDominanceForce_1 = 4
+		USA_PatrolReconForce_1 = 8
+	}
+}
+
+APG_dominance_fleet_1 = {
+	required_taskforces = {
+		USA_StrikeForce_1 = 6
+		USA_PatrolDominanceForce_1 = 8
+		USA_PatrolReconForce_1 = 16
+	}	
+	optional_taskforces = {
+		USA_StrikeForce_1 = 2
+		USA_PatrolDominanceForce_1 = 4
+		USA_PatrolReconForce_1 = 8
+	}
+}
+
+ACC_dominance_fleet_1 = {
+	required_taskforces = {
+		USA_StrikeForce_1 = 6
+		USA_PatrolDominanceForce_1 = 8
+		USA_PatrolReconForce_1 = 16
+	}	
+	optional_taskforces = {
+		USA_StrikeForce_1 = 2
+		USA_PatrolDominanceForce_1 = 4
+		USA_PatrolReconForce_1 = 8
+	}
+}
+
+NEE_dominance_fleet_1 = {
+	required_taskforces = {
+		USA_StrikeForce_1 = 6
+		USA_PatrolDominanceForce_1 = 8
+		USA_PatrolReconForce_1 = 16
+	}	
+	optional_taskforces = {
+		USA_StrikeForce_1 = 2
+		USA_PatrolDominanceForce_1 = 4
+		USA_PatrolReconForce_1 = 8
+	}
+}
+
+USA_raiding_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyRaiding_1 = 8
+	}	
+	optional_taskforces = {
+		USA_ConvoyRaiding_1 = 2
+	}
+}
+
+WCA_raiding_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyRaiding_1 = 8
+	}	
+	optional_taskforces = {
+		USA_ConvoyRaiding_1 = 2
+	}
+}
+
+APG_raiding_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyRaiding_1 = 8
+	}	
+	optional_taskforces = {
+		USA_ConvoyRaiding_1 = 2
+	}
+}
+
+ACC_raiding_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyRaiding_1 = 8
+	}	
+	optional_taskforces = {
+		USA_ConvoyRaiding_1 = 2
+	}
+}
+
+NEE_raiding_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyRaiding_1 = 8
+	}	
+	optional_taskforces = {
+		USA_ConvoyRaiding_1 = 2
+	}
+}
+
+USA_escort_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyEscort_1 = 8
+	}
+	optional_taskforces = {
+		USA_ConvoyEscort_1 = 4
+	}
+}
+WCA_escort_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyEscort_1 = 8
+	}
+	optional_taskforces = {
+		USA_ConvoyEscort_1 = 4
+	}
+}
+APG_escort_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyEscort_1 = 8
+	}
+	optional_taskforces = {
+		USA_ConvoyEscort_1 = 4
+	}
+}
+ACC_escort_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyEscort_1 = 8
+	}
+	optional_taskforces = {
+		USA_ConvoyEscort_1 = 4
+	}
+}
+NEE_escort_fleet_1 = {
+	required_taskforces = {
+		USA_ConvoyEscort_1 = 8
+	}
+	optional_taskforces = {
+		USA_ConvoyEscort_1 = 4
+	}
+}

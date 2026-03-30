@@ -4,6 +4,7 @@ spriteTypes = {
 		name = "GFX_mio_cat_eq_all_equipments"
 		texturefile = "gfx/interface/military_industrial_organization/department_icons/generic_mio_department_icon_facilities.dds"
 	}
+
 	spriteType = {
 		name = "GFX_military_industrial_organization_land_cruiser_chassis"
 		texturefile = "gfx/interface/military_industrial_organization/department_icons/generic_mio_department_icon_tank_general_quality.dds"
@@ -231,5 +232,21 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_mio_new_gameplay_mio_icons_escort_carrier_icon"
 		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/escort_carrier_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_divine_wind_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/divine_wind_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_advance_one_hundred_million_fireballs_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/advance_one_hundred_million_fireballs_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_eternal_kingdom_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/eternal_kingdom_icon.png"
+	}
+	spriteType = {
+		name = "GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/new_gameplay_mio_icons/cradle_of_civilization_icon.png"
 	}
 }

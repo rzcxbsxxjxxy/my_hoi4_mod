@@ -3,6 +3,7 @@ challenge_mode_ai_decision_category = {
         icon = generic_civil_support
         available = {
             country_is_in_challenge_mode = no
+            NOT = { has_country_flag = country_stop_challenge_mode_flag }
         }
         visible = {
             date > 1936.1.8
@@ -10,7 +11,7 @@ challenge_mode_ai_decision_category = {
             game_rule_is_in_challenge_mode = yes
             country_is_in_challenge_mode = no
         }
-        fire_only_once = yes
+        #fire_only_once = yes
         cost = 0
         ai_will_do = {
             base = 1000
@@ -22,7 +23,6 @@ challenge_mode_ai_decision_category = {
         }
         complete_effect = {
             challenge_mode_add_buff_and_effects = yes
-            set_country_flag = challenge_mode_balance
         }
         fixed_random_seed = no
     }
@@ -45,34 +45,13 @@ challenge_mode_ai_decision_category = {
             has_global_flag = challenge_mode_GER_enable_flag
             country_is_in_challenge_mode = no
         }
-        fire_only_once = yes
+        #fire_only_once = yes
         cost = 0
         ai_will_do = {
             base = 1000
         }
         complete_effect = {
             challenge_mode_add_buff_and_effects = yes
-            if = {
-                limit = {
-                    original_tag = RUS
-                }
-                set_country_flag = challenge_mode_offense
-            }
-            if = {
-                limit = {
-                    original_tag = FRA
-                }
-                set_country_flag = challenge_mode_defense
-            }
-            if = {
-                limit = {
-                    OR = {
-                        original_tag = ENG
-                        original_tag = SRI
-                    }
-                }
-                set_country_flag = challenge_mode_balance
-            }
         }
         fixed_random_seed = no
     }
@@ -98,36 +77,13 @@ challenge_mode_ai_decision_category = {
             has_global_flag = challenge_mode_RUS_enable_flag
             country_is_in_challenge_mode = no
         }
-        fire_only_once = yes
+        #fire_only_once = yes
         cost = 0
         ai_will_do = {
             base = 1000
         }
         complete_effect = {
             challenge_mode_add_buff_and_effects = yes
-            if = {
-                limit = {
-                    original_tag = GER
-                }
-                set_country_flag = challenge_mode_offense
-            }
-            if = {
-                limit = {
-                    original_tag = AUS
-                }
-                set_country_flag = challenge_mode_balance
-            }
-            if = {
-                limit = {
-                    OR = {
-                        original_tag = UKR
-                        original_tag = POL
-                        original_tag = BAT
-                        original_tag = BLR
-                    }
-                }
-                set_country_flag = challenge_mode_defense
-            }
         }
         fixed_random_seed = no
     }
@@ -135,13 +91,14 @@ challenge_mode_ai_decision_category = {
         icon = CHL_carabineros
         available = {
             is_ai = yes
-            NOT = { has_country_flag = country_already_challenge_mode_and_get_boost_buff }
+            NOT = { has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier } }
         }
         visible = {
             country_is_in_challenge_mode = yes
             NOT= {
                 has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_NO }
             }
+            NOT = { has_country_flag = country_stop_challenge_mode_flag }
         }
         days_remove = -1
         cost = 0
@@ -149,18 +106,6 @@ challenge_mode_ai_decision_category = {
             base = 1000
         }
         complete_effect = {
-            #add_ideas = challenge_mode_mass_mobilisation
-            #add_ideas = challenge_mode_mass_production
-            #add_ideas = challenge_mode_stable_politics
-            #if = {
-            #    limit = {
-            #        NOT = { has_idea = challenge_mode_twilight_of_the_gods_idea_1 }
-            #        NOT = { has_idea = challenge_mode_twilight_of_the_gods_idea_2 }
-            #    }
-            #    add_ideas = challenge_mode_twilight_of_the_gods_idea_1
-            #}
-            #challenge_mode_set_ai_buff_dynamic_modifiers = yes         #put it in global variable !!!
-            set_country_flag = country_already_challenge_mode_and_get_boost_buff
             add_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
             if = {
                 limit = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_TWO } }
@@ -186,14 +131,10 @@ challenge_mode_ai_decision_category = {
                         is_ai = no
                     }
                 }
+                has_country_flag = country_stop_challenge_mode_flag
             }
         }
         remove_effect = {
-            clr_country_flag = country_already_challenge_mode_and_get_boost_buff
-            #remove_ideas = challenge_mode_mass_mobilisation
-            #remove_ideas = challenge_mode_mass_production
-            #remove_ideas = challenge_mode_stable_politics
-            #remove_ideas = challenge_mode_twilight_of_the_gods_idea_1
             remove_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
         }
         fixed_random_seed = no
@@ -209,6 +150,7 @@ challenge_mode_ai_decision_category = {
             NOT= {
                 has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_NO }
             }
+            NOT = { has_country_flag = country_stop_challenge_mode_flag }
         }
         days_remove = -1
         cost = 0
@@ -244,21 +186,12 @@ challenge_mode_ai_decision_category = {
                         is_ai = no
                     }
                 }
+                has_country_flag = country_stop_challenge_mode_flag
             }
         }
         remove_effect = {
             remove_dynamic_modifier = { modifier = challenge_mode_ai_buff_2_modifier }
-            remove_ideas = challenge_mode_basic_buff
-            remove_ideas = challenge_mode_mass_tank_production_high_armor
-            remove_ideas = challenge_mode_mass_tank_production_level_four
-            remove_ideas = challenge_mode_mass_tank_production_low_armor
-            remove_ideas = challenge_mode_mass_equipment_production
-            remove_ideas = challenge_mode_equipment_bonus_for_land_cruiser_idea
-            remove_ideas = challenge_mode_hide_for_land_cruiser_templates_idea
-            remove_ideas = challenge_mode_secret_military_intelligence_level_zero
-            remove_ideas = challenge_mode_secret_military_intelligence_level_one
-            remove_ideas = challenge_mode_secret_military_intelligence_level_two
-            remove_ideas = challenge_mode_secret_military_intelligence_level_three
+            remove_all_challenge_mode_ideas_effect = yes
         }
         fixed_random_seed = no
     }
@@ -282,37 +215,6 @@ challenge_mode_ai_decision_category = {
         }
         complete_effect = {
             challenge_mode_get_upgrade_template = yes
-            if = {
-                limit = {
-                    OR = {
-                        has_country_flag = challenge_mode_tank_type_medium_tank_destoyer
-                        has_country_flag = challenge_mode_tank_type_heavy_tank_destoyer
-                        has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
-                    }
-                    add_units_to_division_template = {
-                        template_name = "Challenge Mode Template 0"
-                        support = {
-                            logistics_company = 0
-                            helicopter_brigade = 0
-                            armored_signal = 0
-				            assault_engineer = 0
-                            medium_flame_tank = 0
-                        }
-                    }
-                }
-            }
-            else = {
-                add_units_to_division_template = {
-                    template_name = "Challenge Mode Template 0"
-                    support = {
-                        logistics_company = 0
-                        light_tank_recon = 0
-                        field_hospital = 0
-                        armored_engineer = 0
-                        medium_flame_tank = 0
-                    }
-                }
-            }
             if = {
                 limit = {
                     NOT = {
@@ -343,7 +245,7 @@ challenge_mode_ai_decision_category = {
         }
         visible = {
             has_country_flag = country_already_challenge_mode
-            has_country_flag = challenge_mode_tank_type_land_cruiser
+            challenge_mode_ai_will_use_land_cruiser_tank_type_trigger = yes
         }
         fire_only_once = yes
         cost = 0
@@ -383,7 +285,12 @@ challenge_mode_ai_decision_category = {
             challenge_mode_ai_get_new_air_doctrine_effect = yes
             challenge_mode_ai_get_new_navy_doctrine_effect = yes
             if = {
-                limit = { is_american_tag = no }
+                limit = {
+                    OR = {
+                        date < 1937.1.1
+                        NOT = { has_global_flag = challenge_mode_player_get_free_doctrine_flag }
+                    }
+                }
                 challenge_mode_prevent_AI_add_mastery_bonus_early_effect = yes
             }
         }
@@ -397,6 +304,7 @@ challenge_mode_ai_decision_category = {
                 has_global_flag = enable_challenge_mode_doctrine_flag
             }
             country_is_in_challenge_mode = yes
+            NOT = { has_country_flag = country_stop_challenge_mode_flag }
         }
         #fire_only_once = yes
         cost = 0
@@ -416,6 +324,7 @@ challenge_mode_ai_decision_category = {
                         is_ai = no
                     }
                 }
+                has_country_flag = country_stop_challenge_mode_flag
             }
         }
         remove_effect = {
@@ -448,6 +357,7 @@ challenge_mode_ai_decision_category = {
         icon = generic_civil_support
         visible = {
             country_is_in_challenge_mode = yes
+            NOT = { has_country_flag = country_stop_challenge_mode_flag }
         }
         days_remove = -1
         cost = 0
@@ -482,6 +392,7 @@ challenge_mode_ai_decision_category = {
                         is_ai = no
                     }
                 }
+                has_country_flag = country_stop_challenge_mode_flag
             }
         }
         remove_effect = {
@@ -559,44 +470,6 @@ challenge_mode_ai_decision_category = {
                 value = 0
             }
             add_political_power = -25
-        }
-        fixed_random_seed = no
-    }
-    challenge_mode_FRA_reduce_economic_focus_completion_decision = {
-        icon = generic_civil_support
-        allowed = {
-            original_tag = FRA
-	    }
-        visible = {
-            country_is_in_challenge_mode = yes
-            NOT = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_NO } }
-        }
-        fire_only_once = yes
-        cost = 0
-        ai_will_do = {
-            base = 1000
-        }
-        complete_effect = {
-            challenge_mode_FRA_reduce_economic_focus_completion_cost_effect = yes
-        }
-        fixed_random_seed = no
-    }
-    challenge_mode_ENG_reduce_economic_focus_completion_decision = {
-        icon = generic_civil_support
-        allowed = {
-            original_tag = ENG
-	    }
-        visible = {
-            country_is_in_challenge_mode = yes
-            NOT = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_NO } }
-        }
-        fire_only_once = yes
-        cost = 0
-        ai_will_do = {
-            base = 1000
-        }
-        complete_effect = {
-            challenge_mode_ENG_reduce_economic_focus_completion_cost_effect = yes
         }
         fixed_random_seed = no
     }
@@ -990,6 +863,75 @@ challenge_mode_player_decision_category = {
         }
         fixed_random_seed = no
     }
+    challenge_mode_player_get_free_doctrine_decisions = {
+        icon = generic_intelligence_operation
+        available = {
+        }
+        visible = {
+            is_ai = no
+            game_rule_is_in_challenge_mode = yes
+        }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = {
+            base = 0
+        }
+        complete_effect = {
+            add_doctrine_cost_reduction = {
+				name = enable_challenge_mode_doctrine_decisions
+				cost_reduction = 1
+				uses = 5
+				category = land_doctrine
+			}
+            add_doctrine_cost_reduction = {
+				name = enable_challenge_mode_doctrine_decisions
+				cost_reduction = 1
+				uses = 5
+				category = naval_doctrine
+			}
+            add_doctrine_cost_reduction = {
+				name = enable_challenge_mode_doctrine_decisions
+				cost_reduction = 1
+				uses = 5
+				category = air_doctrine
+			}
+            add_mastery_bonus = {
+				name = challenge_mode_player_get_free_doctrine_decisions
+				bonus = 0.1
+				days = 1825
+				folder = land
+			}
+            add_mastery_bonus = {
+				name = challenge_mode_player_get_free_doctrine_decisions
+				bonus = 0.25
+				days = 1825
+				folder = naval
+			}
+            add_mastery_bonus = {
+				name = challenge_mode_player_get_free_doctrine_decisions
+				bonus = 0.15
+				days = 1825
+				folder = air
+			}
+            hidden_effect = {
+                if = {
+                    limit= {
+                        NOT = { has_global_flag = challenge_mode_player_get_free_doctrine_flag }
+                    }
+                    set_global_flag = challenge_mode_player_get_free_doctrine_flag
+                }
+                every_other_country = {
+                    limit = {
+                        is_ai = yes
+                        has_idea = challenge_mode_prevent_AI_add_mastery_bonus_early_idea
+                    }
+                    remove_ideas = challenge_mode_prevent_AI_add_mastery_bonus_early_idea
+                    clr_country_flag = challenge_mode_prevent_AI_add_mastery_bonus_early_flag
+                }
+            }
+        }
+        fixed_random_seed = no
+    }
 }
 
 challenge_mode_player_decision_category_2 = {
@@ -1129,36 +1071,35 @@ challenge_mode_player_decision_category_2 = {
         }
         complete_effect = {
 			set_global_flag = enable_challenge_mode_doctrine_flag
-            custom_effect_tooltip = enable_challenge_mode_doctrine_decisions_tt
-            add_doctrine_cost_reduction = {
-				name = enable_challenge_mode_doctrine_decisions
-				cost_reduction = 1
-				uses = 5
-				category = land_doctrine
-			}
-            add_doctrine_cost_reduction = {
-				name = enable_challenge_mode_doctrine_decisions
-				cost_reduction = 1
-				uses = 5
-				category = naval_doctrine
-			}
-            add_doctrine_cost_reduction = {
-				name = enable_challenge_mode_doctrine_decisions
-				cost_reduction = 1
-				uses = 5
-				category = air_doctrine
-			}
+            custom_effect_tooltip = challenge_mode_high_difficulty_warning_tt
         }
         fixed_random_seed = no
     }
-    player_get_free_doctrine_because_enable_challenge_mode_doctrine_decisions = {
+    player_civil_war_prevent_other_get_buff_decisions = {
         icon = generic_intelligence_operation
         available = {
         }
         visible = {
             is_ai = no
             game_rule_is_in_challenge_mode = yes
-            has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+            if = {
+                limit = { is_american_tag = yes }
+                count_triggers = {
+                    amount = 2
+                    country_exists = USA
+                    country_exists = WCA
+                    country_exists = APG
+                    country_exists = ACC
+                    country_exists = NEE
+                }
+            }
+            else_if = {
+                limit = { is_italian_tag = yes }
+                date > 1936.1.10
+            }
+            else = {
+                has_civil_war = yes
+            }
         }
         cost = 0
         fire_only_once = yes
@@ -1166,25 +1107,42 @@ challenge_mode_player_decision_category_2 = {
             base = 0
         }
         complete_effect = {
-            custom_effect_tooltip = enable_challenge_mode_doctrine_decisions_tt
-            add_doctrine_cost_reduction = {
-				name = enable_challenge_mode_doctrine_decisions
-				cost_reduction = 1
-				uses = 5
-				category = land_doctrine
-			}
-            add_doctrine_cost_reduction = {
-				name = enable_challenge_mode_doctrine_decisions
-				cost_reduction = 1
-				uses = 5
-				category = naval_doctrine
-			}
-            add_doctrine_cost_reduction = {
-				name = enable_challenge_mode_doctrine_decisions
-				cost_reduction = 1
-				uses = 5
-				category = air_doctrine
-			}
+            custom_effect_tooltip = player_civil_war_prevent_other_get_buff_decisions_tt
+            if = {
+                limit = { is_american_tag = yes}
+                every_other_country = {
+                    limit = {
+                        is_american_tag = yes
+                        is_ai = yes
+                    }
+                    hidden_effect = {
+                        set_country_flag = country_stop_challenge_mode_flag
+                    }
+                }
+            }
+            else_if = {
+                limit = { is_italian_tag = yes }
+                every_other_country = {
+                    limit = {
+                        is_italian_tag = yes
+                        is_ai = yes
+                    }
+                    hidden_effect = {
+                        set_country_flag = country_stop_challenge_mode_flag
+                    }
+                }
+            }
+            else = {
+                every_other_country = {
+                    limit = {
+                        has_civil_war = yes
+                        has_war_with = ROOT
+                    }
+                    hidden_effect = {
+                        set_country_flag = country_stop_challenge_mode_flag
+                    }
+                }
+            }
         }
         fixed_random_seed = no
     }

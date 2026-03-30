@@ -286,6 +286,85 @@ GER_eyes_on_france = {
 		tag = RUS
 		value = -25			#garrison_ostwall_captial
 	}
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			OR = {
+				tag = RUS
+				is_in_faction_with = RUS
+			}
+		}
+		priority = 100
+		ordertype = front
+		execution_type = careful
+	}
+}
+
+GER_armor_always_focus_on_france_first = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		FRA = {
+			has_capitulated = no
+			is_neighbor_of = GER
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_armor_score
+		id = FRA
+		value = 50000
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = HOL
+		value = 50000
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = BEL
+		value = 50000
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = RUS
+		value = -100
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = SRI
+		value = -100
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = SER
+		value = -100
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = ROM
+		value = -100
+	}
+}
+
+GER_prepare_for_war_on_france = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		OR = {
+			date > 1939.7.1
+			threat > 0.75
+		}
+		FRA = { exists = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = prepare_for_war
+		id = FRA
+		value = 100
+	}
 }
 
 GER_eyes_on_netherlands = {
@@ -1894,7 +1973,7 @@ GER_build_luffwaffe = {
 	ai_strategy = {
 		type = unit_ratio
 		id = fighter
-		value = 50 		#+50 from light_aircraft_production = 120
+		value = 2500 		#+50 from light_aircraft_production = 120
 	}
 	ai_strategy = {
 		type = build_army
@@ -1965,11 +2044,6 @@ GER_build_tanks_if_france_is_aggressive = {
 		type = role_ratio
 		id = armor
 		value = 10
-	}
-	ai_strategy = {
-		type = front_armor_score
-		id = FRA
-		value = 250 # GER already gets a 100 score on FRA, but maybe this will make them focus even more.
 	}
 	ai_strategy = {
 		type = front_unit_request

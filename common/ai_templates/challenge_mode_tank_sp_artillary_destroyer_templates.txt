@@ -16,7 +16,7 @@ challenge_mode_medium_tank_sp_artillary_destroyer_generic = {
 		}
 		modifier = {
 			factor = 0
-			NOT = { has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer }
+			challenge_mode_ai_will_use_medium_tank_sp_artillary_destroyer_tank_type_trigger = no
 		}
 	}
 
@@ -30,9 +30,9 @@ challenge_mode_medium_tank_sp_artillary_destroyer_generic = {
 		target_template = {
 			regiments = {
 				medium_sp_artillery_brigade = 3
-				medium_tank_destroyer_brigade = 5
+				medium_tank_destroyer_brigade = 6
 				infantry = 8
-				anti_air_brigade = 3
+				anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -61,9 +61,9 @@ challenge_mode_medium_tank_sp_artillary_destroyer_generic = {
 		target_template = {
 			regiments = {
 				medium_sp_artillery_brigade = 3
-				medium_tank_destroyer_brigade = 5
+				medium_tank_destroyer_brigade = 6
 				infantry = 8
-				anti_air_brigade = 3
+				anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -90,9 +90,9 @@ challenge_mode_medium_tank_sp_artillary_destroyer_generic = {
 		target_template = {
 			regiments = {
 				medium_sp_artillery_brigade = 3
-				medium_tank_destroyer_brigade = 5
+				medium_tank_destroyer_brigade = 6
 				mechanized = 8
-				mot_anti_air_brigade = 3
+				mot_anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -125,9 +125,9 @@ challenge_mode_medium_tank_sp_artillary_destroyer_generic = {
 		target_template = {
 			regiments = {
 				medium_sp_artillery_brigade = 3
-				medium_tank_destroyer_brigade = 5
+				medium_tank_destroyer_brigade = 6
 				mechanized = 8
-				mot_anti_air_brigade = 3
+				mot_anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -155,9 +155,9 @@ challenge_mode_medium_tank_sp_artillary_destroyer_generic = {
 		target_template = {
 			regiments = {
 				modern_sp_artillery_brigade = 3
-				modern_tank_destroyer_brigade = 5
+				modern_tank_destroyer_brigade = 6
 				mechanized = 8
-				mot_anti_air_brigade = 3
+				mot_anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -189,9 +189,9 @@ challenge_mode_medium_tank_sp_artillary_destroyer_generic = {
 		target_template = {
 			regiments = {
 				modern_sp_artillery_brigade = 3
-				modern_tank_destroyer_brigade = 5
+				modern_tank_destroyer_brigade = 6
 				mechanized = 8
-				mot_anti_air_brigade = 3
+				mot_anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1

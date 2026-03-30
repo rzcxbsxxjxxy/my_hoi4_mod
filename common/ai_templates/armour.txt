@@ -64,7 +64,7 @@ armour_generic = {
 			base = 1
 		}
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 		target_template = {
 			regiments = {
@@ -108,7 +108,7 @@ armour_generic = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -144,7 +144,7 @@ armour_generic = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -192,7 +192,7 @@ armour_generic = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -232,7 +232,7 @@ armour_generic = {
 			}
 		}
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 		target_template = {
 			regiments = {
@@ -283,7 +283,7 @@ armour_generic = {
 			}
 		}
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 		target_template = {
 			regiments = {

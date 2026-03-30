@@ -1087,33 +1087,6 @@ RUS_non_socialist_path_should_make_army_decision_ASAP = {
 	}
 }
 
-RUS_get_an_air_facility_by_national_focus = {
-	name = "RUS_get_an_air_facility_by_national_focus"
-	allowed = {
-		original_tag = RUS
-	}
-	enable = {
-		date > 1938.6.1
-		air_facility < 1 # one is enough
-	}
-	abort = {
-		NOT = { air_facility < 1 }
-	}
-	ai_national_focuses = {
-		RUS_military_production
-		RUS_nizhegorodsky_avtomobilny_focus
-		RUS_expand_ird
-	}
-	#focus_factors = {
-	#	RUS_military_production = 1000
-	#	RUS_nizhegorodsky_avtomobilny_focus = 1000
-	#	RUS_expand_ird = 1000
-	#}
-	weight = {
-		factor = 2.0
-	}
-}
-
 RUS_non_socialist_path_solve_center_asia_question = {
 	name = "RUS_non_socialist_path_solve_center_asia_question"
 	allowed = {
@@ -1166,7 +1139,7 @@ RUS_choose_more_tank = {		#If normal AI can build more total tank IC than total 
 		original_tag = RUS
 	}
 	enable = {
-		always = yes
+		date > 1938.8.1
 	}
 	abort = {
 		has_completed_focus = RUS_motorisation
@@ -1175,6 +1148,8 @@ RUS_choose_more_tank = {		#If normal AI can build more total tank IC than total 
 		factor = 2.0
 	}
 	focus_factors = {
+		RUS_military_production = 100
+		RUS_update_equipment = 100
 		RUS_nizhegorodsky_avtomobilny_focus = 100
 		RUS_motorisation = 100
 		RUS_artillery_production = 0

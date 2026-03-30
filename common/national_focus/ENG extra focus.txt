@@ -1,0 +1,1125 @@
+shared_focus = {
+	id = challenge_mode_strategic_bomb_focus
+	icon = GFX_focus_SWE_marauder_bombers
+	cost = 4
+
+	x = 0
+	y = 0
+	offset = {
+		x = 32
+		y = 1
+		trigger = {
+			original_tag = ENG
+		}
+	}
+
+	allow_branch = {
+		original_tag = ENG
+        #OR = {
+        #    has_country_flag = ENG_ai_strategy_strategic_bombing_focus
+        #    is_ai = no
+        #}
+	}
+	available = {
+	}
+	ai_will_do = {
+        base = 0
+        modifier = {
+            add = 10000
+            has_completed_focus = ENG_expand_industry_1
+            has_completed_focus = ENG_expand_industry_2
+            has_completed_focus = ENG_technical_expertise
+            has_completed_focus = ENG_military_industry
+            has_completed_focus = ENG_military_industry2
+        }
+    }
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            custom_override_tooltip = {
+                tooltip = {
+                    localization_key = tooltip_add_dynmod
+                    DYNMOD = challenge_mode_ENG_air_force_buff
+                }
+                add_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_range_factor = 0.1
+                tooltip = air_range_factor_tt
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_strategic_bomber_bombing_factor = 0.1
+                tooltip = air_strategic_bomber_bombing_factor_tt
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_bombing_targetting = 0.1
+                tooltip = air_bombing_targetting_tt
+            }
+            #set_variable = { challenge_mode_ENG_air_force_buff_faction_influence_contribution_factor = 10 }
+            set_variable = { challenge_mode_ENG_air_force_buff_faction_influence_war_score_factor = 0.25 }
+            reduce_focus_completion_cost = {
+                focus = {
+                    challenge_mode_new_strategic_destruction_focus
+                    challenge_mode_new_operational_integrity_focus
+                    challenge_mode_air_tech_focus
+                    challenge_mode_destory_landmark_focus
+                    challenge_mode_doctrine_mastery_focus
+                    challenge_mode_air_production_focus
+                    challenge_mode_expand_mic_factory_focus
+                    challenge_mode_air_wing_flying_focus
+                    challenge_mode_high_command_focus
+                    challenge_mode_bomb_dam_focus
+                    challenge_mode_all_for_victory_focus
+                }
+                cost = 14
+            }
+        }
+		else = {
+            hidden_effect = {
+                set_variable = { ENG_extra_air_force_buff_air_wing_xp_loss_when_killed_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_range_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_defence_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_mission_efficiency = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_accidents_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_agility_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_nav_efficiency = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_strategic_bomber_bombing_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_fuel_consumption_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_attack = 0 }
+                set_variable = { ENG_extra_air_force_buff_strategic_bomb_visibility = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_superiority_efficiency = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_power_projection_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_untrained_pilots_penalty_factor = 0 }
+                set_variable = { ENG_extra_air_force_buff_air_escort_efficiency = 0 }
+            }
+            custom_override_tooltip = {
+                tooltip = {
+                    localization_key = tooltip_add_dynmod
+                    DYNMOD = ENG_extra_air_force_buff
+                }
+                add_dynamic_modifier = { modifier = ENG_extra_air_force_buff }
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_wing_xp_loss_when_killed_factor = -0.25
+                tooltip = air_wing_xp_loss_when_killed_factor_tt
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_range_factor = 0.1
+                tooltip = air_range_factor_tt
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_new_strategic_destruction_focus
+	icon = GFX_focus_generic_long_range_aircraft
+	cost = 4
+
+	relative_position_id = challenge_mode_strategic_bomb_focus
+	x = -1
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_strategic_bomb_focus
+	}
+    mutually_exclusive = {
+        focus = challenge_mode_new_operational_integrity_focus
+    }
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = challenge_mode_ENG_air_force_buff
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_strategic_bomber_bombing_factor = 0.1
+                tooltip = air_strategic_bomber_bombing_factor_tt
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+        else = {
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = ENG_extra_air_force_buff
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_strategic_bomber_bombing_factor = 0.1
+                tooltip = air_strategic_bomber_bombing_factor_tt
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+        if = {
+            limit = { NOT = { has_doctrine = challenge_mode_air_grand_doctrine } }
+            set_grand_doctrine = new_strategic_destruction
+            set_sub_doctrine = air_subdoctrine_escort_fighter
+            random_list = {
+                seed = random
+                100 = { set_sub_doctrine = air_subdoctrine_flying_artillery }
+                100 = { set_sub_doctrine = air_subdoctrine_dive_bombers }
+            }
+            set_sub_doctrine = air_subdoctrine_theater_interdiction
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_new_operational_integrity_focus
+	icon = GFX_goal_generic_air_bomber
+	cost = 4
+
+	relative_position_id = challenge_mode_strategic_bomb_focus
+	x = 1
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_strategic_bomb_focus
+	}
+    mutually_exclusive = {
+        focus = challenge_mode_new_strategic_destruction_focus
+    }
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = challenge_mode_ENG_air_force_buff
+            }
+            set_variable = {
+                challenge_mode_ENG_air_force_buff_strategic_bomb_visibility = -0.1
+                tooltip = strategic_bomb_visibility_tooltip
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+        else = {
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = ENG_extra_air_force_buff
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_strategic_bomb_visibility = -0.1
+                tooltip = strategic_bomb_visibility_tooltip
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+        if = {
+            limit = { NOT = { has_doctrine = challenge_mode_air_grand_doctrine } }
+            set_grand_doctrine = new_operational_integrity
+            set_sub_doctrine = air_subdoctrine_escort_fighter
+            random_list = {
+                seed = random
+                100 = { set_sub_doctrine = air_subdoctrine_flying_artillery }
+                100 = { set_sub_doctrine = air_subdoctrine_dive_bombers }
+            }
+            set_sub_doctrine = air_subdoctrine_theater_interdiction
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_night_bombing_focus
+	icon = GFX_focus_generic_nighttime_bombing
+	cost = 2
+
+	relative_position_id = challenge_mode_new_strategic_destruction_focus
+	x = 0
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_new_strategic_destruction_focus
+        focus = challenge_mode_new_operational_integrity_focus
+	}
+    mutually_exclusive = {
+        focus = challenge_mode_carpet_bombing_focus
+    }
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = challenge_mode_ENG_air_force_buff
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_night_penalty = -0.1
+                tooltip = air_night_penalty_tooltip
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_power_projection_factor = 0.05
+                tooltip = air_power_projection_factor_tt
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+        if = {
+            limit = { NOT = { has_doctrine = challenge_mode_air_grand_doctrine } }
+            set_sub_doctrine = air_subdoctrine_night_bombing
+            add_mastery = {
+                amount = 50
+                sub_doctrine = air_subdoctrine_night_bombing
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_carpet_bombing_focus
+	icon = GFX_focus_generic_daytime_bombing
+	cost = 2
+
+	relative_position_id = challenge_mode_new_operational_integrity_focus
+	x = 0
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_new_strategic_destruction_focus
+        focus = challenge_mode_new_operational_integrity_focus
+	}
+    mutually_exclusive = {
+        focus = challenge_mode_night_bombing_focus
+    }
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = challenge_mode_ENG_air_force_buff
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_power_projection_factor = 0.1
+                tooltip = air_power_projection_factor_tt
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+        if = {
+            limit = { NOT = { has_doctrine = challenge_mode_air_grand_doctrine } }
+            set_sub_doctrine = air_subdoctrine_carpet_bombing
+            add_mastery = {
+                amount = 50
+                sub_doctrine = air_subdoctrine_carpet_bombing
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_air_tech_focus
+	icon = GFX_focus_generic_air_research_boost
+	cost = 6
+
+	relative_position_id = challenge_mode_night_bombing_focus
+	x = -3
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_night_bombing_focus
+        focus = challenge_mode_carpet_bombing_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 1
+                category = light_fighter
+            }
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 1
+                category = heavy_air
+            }
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 1
+                category = medium_air
+            }
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 1
+                category = cat_air_engine
+            }
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 3
+                category = plane_modules_tech
+            }
+        }
+		else = {
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 1
+                category = heavy_air
+            }
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 1
+                category = light_fighter
+            }
+            add_tech_bonus = {
+                ahead_reduction = 1
+                uses = 1
+                category = cat_air_engine
+            }
+        }
+        create_equipment_variant = {
+            name = "Small Plane Airframe 1936"
+            type = small_plane_airframe_1
+            #allow_without_tech = yes
+            design_team = mio:ENG_supermarine_organisation
+            modules = {
+                fixed_main_weapon_slot = heavy_mg_4x
+                fixed_auxiliary_weapon_slot_1 = light_mg_4x
+                engine_type_slot = engine_2_1x
+                special_type_slot_1 = drop_tanks
+                special_type_slot_2 = armor_plate_small
+            }
+        }
+        if = {
+            limit = {
+                NOT = {
+                    has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+                }
+            }
+            create_equipment_variant = {
+                name = "Small Plane Airframe 1940"
+                type = small_plane_airframe_2
+                #allow_without_tech = yes
+                design_team = mio:ENG_supermarine_organisation
+                modules = {
+                    fixed_main_weapon_slot = heavy_mg_4x
+                    fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+                    fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+                    engine_type_slot = engine_3_1x
+                    special_type_slot_1 = fuel_tanks_small
+                    special_type_slot_2 = non_strategic_materials_small
+                    special_type_slot_3 = armor_plate_small
+                }
+            }
+        }
+        else = {
+            create_equipment_variant = {
+                name = "Small Plane Airframe 1940"
+                type = small_plane_airframe_2
+                #allow_without_tech = yes
+                design_team = mio:ENG_supermarine_organisation
+                modules = {
+                    fixed_main_weapon_slot = heavy_mg_4x
+                    fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+                    fixed_auxiliary_weapon_slot_2 = rocket_rails
+                    engine_type_slot = engine_3_1x
+                    special_type_slot_1 = drop_tanks
+                    special_type_slot_2 = non_strategic_materials_small
+                    special_type_slot_3 = dive_brakes_small
+                }
+            }
+        }
+        if = {
+            limit = {
+                is_ai = yes
+            }
+            create_equipment_variant = {
+                name = "Small Plane Airframe 1944"
+                type = small_plane_airframe_3
+                #allow_without_tech = yes
+                design_team = mio:ENG_supermarine_organisation
+                modules = {
+                    fixed_main_weapon_slot = heavy_mg_4x
+                    fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+                    fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+                    fixed_auxiliary_weapon_slot_3 = empty
+                    engine_type_slot = engine_4_1x
+                    special_type_slot_1 = fuel_tanks_small
+                    special_type_slot_2 = non_strategic_materials_small
+                    special_type_slot_3 = armor_plate_small
+                    special_type_slot_4 = armor_plate_small
+                }
+            }
+            create_equipment_variant = {
+                name = "Small Plane Airframe 1945"
+                type = small_plane_airframe_4
+                #allow_without_tech = yes
+                design_team = mio:ENG_supermarine_organisation
+                modules = {
+                    fixed_main_weapon_slot = aircraft_cannon_2_2x
+                    fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+                    fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+                    fixed_auxiliary_weapon_slot_3 = empty
+                    engine_type_slot = jet_engine_axial_1x
+                    special_type_slot_1 = drop_tanks
+                    special_type_slot_2 = fuel_tanks_small
+                    special_type_slot_3 = self_sealing_fuel_tanks_small
+                    special_type_slot_4 = empty
+                }
+            }
+            create_equipment_variant = {
+                name = "Small Plane Airframe 1950"
+                type = small_plane_airframe_5
+                #allow_without_tech = yes
+                design_team = mio:ENG_supermarine_organisation
+                modules = {
+                    fixed_main_weapon_slot = aircraft_cannon_2_2x
+                    fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+                    fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+                    fixed_auxiliary_weapon_slot_3 = aircraft_cannon_2_2x
+                    fixed_auxiliary_weapon_slot_4 = aircraft_cannon_2_2x
+                    engine_type_slot = jet_engine_axial_2x
+                    special_type_slot_1 = drop_tanks
+                    special_type_slot_2 = fuel_tanks_small
+                    special_type_slot_3 = self_sealing_fuel_tanks_small
+                    special_type_slot_4 = armor_plate_small
+                }
+            }
+        }
+        random_owned_controlled_state = {
+            prioritize = { 125 }
+            limit = {
+                is_core_of = ROOT
+                can_construct_building = air_facility
+            }
+            construct_building_in_random_province = { air_facility = 1 }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_destory_landmark_focus
+	icon = GFX_focus_SWE_neither_death_nor_dishonor
+	cost = 4
+
+	relative_position_id = challenge_mode_night_bombing_focus
+	x = -1
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_night_bombing_focus
+        focus = challenge_mode_carpet_bombing_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                NOT = {
+                    has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+                }
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = ENG_extra_air_force_buff
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_mission_efficiency = 0.1
+                tooltip = air_mission_efficiency_tt
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+		custom_effect_tooltip = new_gameplay_country_can_use_military_raid_to_landmark_trigger_tt
+        hidden_effect = {
+            set_country_flag = country_can_use_military_raid_to_landmark
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_doctrine_mastery_focus
+	icon = GFX_goal_generic_air_doctrine
+	cost = 4
+
+	relative_position_id = challenge_mode_night_bombing_focus
+	x = 1
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_night_bombing_focus
+        focus = challenge_mode_carpet_bombing_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                NOT = {
+                    has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+                }
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = ENG_extra_air_force_buff
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_agility_factor = 0.05
+                tooltip = air_agility_factor_tt
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_defence_factor = 0.05
+                tooltip = air_defence_factor_tt
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_attack_factor = 0.05
+                tooltip = air_attack_factor_tt
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_nav_efficiency = 0.05
+                tooltip = air_nav_efficiency_tt
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+		if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            add_daily_mastery = {
+                amount = 0.2
+                days = 1500
+                name =  challenge_mode_ENG_strategy_bombing_decisions
+                folder = air			
+            }
+            set_country_flag = { 
+                flag = challenge_mode_ENG_strategy_bombing_add_mastery_flag
+                days = 1499
+            }
+            hidden_effect = {
+                add_timed_idea = {
+                    idea = challenge_mode_ENG_air_force_mastery_empty_tip
+                    days = 1500
+                }
+            }
+        }
+        else = {
+            add_daily_mastery = {
+                amount = 0.2
+                days = 730
+                name =  challenge_mode_ENG_strategy_bombing_decisions
+                folder = air		
+            }
+            set_country_flag = { 
+                flag = challenge_mode_ENG_strategy_bombing_add_mastery_flag
+                days = 729
+            }
+            hidden_effect = {
+                add_timed_idea = {
+                    idea = challenge_mode_ENG_air_force_mastery_empty_tip
+                    days = 730
+                }
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_air_production_focus
+	icon = GFX_focus_PRC_establish_domestic_aircraft_production
+	cost = 6
+
+	relative_position_id = challenge_mode_night_bombing_focus
+	x = 3
+	y = 1
+
+	available = {
+        if = {
+            limit = { game_rule_is_in_challenge_mode = yes }
+            always = yes
+        }
+        else = {
+            if = {
+                limit = { has_dlc = "By Blood Alone" }
+                has_tech = basic_large_airframe
+            }
+            else = {
+                has_tech = strategic_bomber1
+            }
+        }
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_night_bombing_focus
+        focus = challenge_mode_carpet_bombing_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                NOT = {
+                    has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+                }
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = ENG_extra_air_force_buff
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_fuel_consumption_factor = -0.15
+                tooltip = air_fuel_consumption_factor_tt
+            }
+            custom_effect_tooltip = tooltip_white_line
+        }
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            add_ideas = challenge_mode_mass_strategic_bomber_production
+        }
+        else = {
+            if = {
+                limit = { has_dlc = "By Blood Alone" }
+                create_equipment_variant = {
+                    name = "Large Plane Airframe"
+                    type = large_plane_airframe_1
+                    allow_without_tech = yes
+                    modules = {
+                        fixed_main_weapon_slot = earthshaker_bomb_release
+                        fixed_auxiliary_weapon_slot_1 = earthshaker_bomb_release
+                        fixed_auxiliary_weapon_slot_2 = earthshaker_bomb_release
+                        fixed_auxiliary_weapon_slot_3 = earthshaker_bomb_release
+                        engine_type_slot = engine_3_6x
+                        special_type_slot_1 = hmg_defense_turret
+                        special_type_slot_2 = non_strategic_materials_large
+                        special_type_slot_3 = fuel_tanks_large
+                        special_type_slot_4 = hmg_defense_turret
+                        special_type_slot_5 = hmg_defense_turret_2x
+                        special_type_slot_6 = hmg_defense_turret_2x
+                    }
+                }
+                add_equipment_to_stockpile = {
+                    type = large_plane_airframe_1
+                    amount = 200
+                    variant_name = "Large Plane Airframe"
+                    producer = ENG
+                }
+            }
+            else = {
+                add_equipment_to_stockpile = {
+                    type = large_plane_airframe_1
+                    amount = 200
+                    producer = FROM
+                }
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_expand_mic_factory_focus
+	icon = GFX_focus_generic_military_industry
+	cost = 7
+
+	relative_position_id = challenge_mode_night_bombing_focus
+	x = 5
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_night_bombing_focus
+        focus = challenge_mode_carpet_bombing_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        add_offsite_building = {
+            type = industrial_complex
+            level = 3
+        }
+		add_offsite_building = {
+            type = arms_factory
+            level = 3
+        }
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            126 = {
+                add_resource = {
+                    type = aluminium
+                    amount = 18
+                }
+                add_resource = {
+                    type = rubber
+                    amount = 18
+                }
+            }
+        }
+        else = {
+            126 = {
+                add_resource = {
+                    type = aluminium
+                    amount = 8
+                }
+                add_resource = {
+                    type = rubber
+                    amount = 8
+                }
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_air_wing_flying_focus
+	icon = GFX_focus_SOV_flying_clubs
+	cost = 4
+
+	relative_position_id = challenge_mode_destory_landmark_focus
+	x = 0
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_air_tech_focus
+        focus = challenge_mode_destory_landmark_focus
+        focus = challenge_mode_doctrine_mastery_focus
+        focus = challenge_mode_air_production_focus
+        focus = challenge_mode_expand_mic_factory_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = challenge_mode_ENG_air_force_buff
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_air_wing_xp_loss_when_killed_factor = -0.33
+                tooltip = air_wing_xp_loss_when_killed_factor_tooltip
+            }
+        }
+        else = {
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = ENG_extra_air_force_buff
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_superiority_efficiency = 0.1
+                tooltip = air_superiority_efficiency_tt
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_accidents_factor = -0.25
+                tooltip = air_accidents_factor_tt
+            }
+            set_variable = {
+                ENG_extra_air_force_buff_air_untrained_pilots_penalty_factor = -0.33
+                tooltip = air_untrained_pilots_penalty_factor_tt
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_high_command_focus
+	icon = GFX_focus_PER_communist_afghanistan_intervention
+	cost = 5
+
+	relative_position_id = challenge_mode_destory_landmark_focus
+	x = 4
+	y = 1
+
+	available = {
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_air_tech_focus
+        focus = challenge_mode_destory_landmark_focus
+        focus = challenge_mode_doctrine_mastery_focus
+        focus = challenge_mode_air_production_focus
+        focus = challenge_mode_expand_mic_factory_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            custom_effect_tooltip = {
+                localization_key = tooltip_modify_dynmod
+                DYNMOD = challenge_mode_ENG_air_force_buff
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_max_command_power = 50
+                tooltip = max_command_power_tt
+            }
+            add_to_variable = {
+                challenge_mode_ENG_air_force_buff_command_power_gain_mult = 0.5
+                tooltip = command_power_gain_mult_tt
+            }
+        }
+        else = {
+            if = {
+                limit = {
+                    NOT = {
+                        has_dynamic_modifier = { modifier = challenge_mode_ENG_air_force_buff }
+                    }
+                }
+                custom_effect_tooltip = {
+                    localization_key = tooltip_modify_dynmod
+                    DYNMOD = ENG_extra_air_force_buff
+                }
+                set_variable = {
+                    ENG_extra_air_force_buff_air_power_projection_factor = 0.1
+                    tooltip = air_power_projection_factor_tt
+                }
+                set_variable = {
+                    ENG_extra_air_force_buff_air_escort_efficiency = 0.1
+                    tooltip = air_escort_efficiency_tt
+                }
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_bomb_dam_focus
+	icon = GFX_focus_BEL_dam_the_consequences
+	cost = 6
+
+	relative_position_id = challenge_mode_destory_landmark_focus
+	x = 2
+	y = 1
+
+	allow_branch = {
+        original_tag = ENG
+        OR = {
+            has_country_flag = ENG_ai_strategy_strategic_bombing_focus
+            is_ai = no
+        }
+        has_dlc = "Gotterdammerung"
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_air_tech_focus
+        focus = challenge_mode_destory_landmark_focus
+        focus = challenge_mode_doctrine_mastery_focus
+        focus = challenge_mode_air_production_focus
+        focus = challenge_mode_expand_mic_factory_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                NOT = { is_special_project_completed = sp:sp_air_bouncing_bomb }
+            }
+            complete_special_project = sp:sp_air_bouncing_bomb
+        }
+        if = {
+            limit = {
+                NOT = { is_special_project_completed = sp:sp_air_earthshaker_bomb }
+            }
+            complete_special_project = sp:sp_air_earthshaker_bomb
+        }
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+            }
+            add_breakthrough_progress = {
+                specialization = specialization_air
+                value = 3
+            }
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_theory_applied_to_practice_focus
+	icon = GFX_focus_GER_subdue_the_wehrmacht
+	cost = 1
+
+	relative_position_id = challenge_mode_air_wing_flying_focus
+	x = 1
+	y = 1
+    #offset = {
+    #    x = 1
+    #    trigger = {
+    #        game_rule_is_in_challenge_mode = no
+    #    }
+    #}
+
+    allow_branch = {
+        original_tag = ENG
+        has_country_flag = ENG_ai_strategy_strategic_bombing_focus
+        is_ai = yes
+        has_dlc = "No Compromise, No Surrender"
+	}
+
+	available = {
+        has_war_with = GER
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_air_wing_flying_focus
+        focus = challenge_mode_high_command_focus
+	}
+
+	ai_will_do = { factor = 10000 }
+
+	completion_reward = {
+        hidden_effect = {
+            add_faction_goal_slot = {
+                category = long_term        # options: short_term, medium_term, long_term
+                value = 1
+            }
+            set_country_flag = faction_goal_ENG_ai_strategical_bombing_germany_goal_add_temp_slot
+        }
+        add_faction_goal = faction_goal_ENG_ai_strategical_bombing_germany_goal
+        GER = {
+            activate_mission = ENG_ai_strategical_bombing_germany_goal_name_GER_show_decision
+        }
+	}
+}
+shared_focus = {
+	id = challenge_mode_all_for_victory_focus
+	icon = GFX_focus_BEL_v_for_victory
+	cost = 4
+
+	relative_position_id = challenge_mode_air_wing_flying_focus
+	x = 3
+	y = 1
+    offset = {
+        x = -1
+        trigger = {
+            OR = {
+                is_ai = no
+                AND = {
+                    is_ai = yes
+                    NOT = { has_country_flag = ENG_ai_strategy_strategic_bombing_focus }
+                }
+            }
+        }
+    }
+
+    #allow_branch = {
+        #original_tag = ENG
+        #has_country_flag = ENG_ai_strategy_strategic_bombing_focus
+        #game_rule_is_in_challenge_mode = yes
+	#}
+
+	available = {
+        has_war_with_major = yes
+	}
+	available_if_capitulated = yes
+
+	prerequisite = {
+		focus = challenge_mode_air_wing_flying_focus
+        focus = challenge_mode_high_command_focus
+	}
+
+	ai_will_do = { factor = 50000 }
+
+	completion_reward = {
+        if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+                OR = {
+                    has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_THREE }
+                    has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_LEVEL_FOUR }
+                }
+            }
+            add_ideas = all_for_victory_economy_law_improved_max
+        }
+        else_if = {
+            limit = {
+                game_rule_is_in_challenge_mode = yes
+                is_ai = yes
+                NOT = { has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_CLOSE } }
+                NOT= {
+                    has_game_rule = { rule = challenge_mode_country_buff option = CHALLENGE_MODE_COUNTRY_BUFF_NO }
+                }
+            }
+            add_ideas = all_for_victory_economy_law_improved
+        }
+        else = {
+            add_ideas = all_for_victory_economy_law
+        }
+        #if = {
+        #    limit = { game_rule_is_in_challenge_mode = yes }
+        #    hidden_effect = {
+        #        938 = { add_extra_state_shared_building_slots = 18 }
+        #        120 = { add_extra_state_shared_building_slots = 16 }
+        #        136 = { add_extra_state_shared_building_slots = 10 }
+        #        133 = { add_extra_state_shared_building_slots = 6 }
+        #        1108 = { add_extra_state_shared_building_slots = 12 }
+        #        131 = { add_extra_state_shared_building_slots = 8 }
+        #        957 = { add_extra_state_shared_building_slots = 12 }
+        #        122 = { add_extra_state_shared_building_slots = 5 }
+        #        123 = { add_extra_state_shared_building_slots = 10 }
+        #        703 = { add_extra_state_shared_building_slots = 22 }
+        #        704 = { add_extra_state_shared_building_slots = 22 }
+        #    }
+        #}
+	}
+}

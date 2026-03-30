@@ -144,7 +144,7 @@ ENG_kr_cammell_laird_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -219,7 +219,7 @@ ENG_john_brown_company_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -248,7 +248,7 @@ ENG_swan_hunter_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -269,6 +269,9 @@ ENG_hawker_organisation = {
 	allowed = {
 		original_tag = ENG
 	}
+	ai_will_do = {
+        base = 1
+    }
 	add_trait = {
 		token = ENG_mio_trait_reduce_resource_costs
 		name = generic_mio_trait_standardized_components
@@ -281,7 +284,7 @@ ENG_hawker_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -389,7 +392,7 @@ ENG_supermarine_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -406,6 +409,9 @@ ENG_baulton_paul_organisation = {
 	allowed = {
 		original_tag = ENG
 	}
+	ai_will_do = {
+        base = 1
+    }
 	add_trait = {
 		token = ENG_mio_trait_reduce_resource_costs
 		name = generic_mio_trait_standardized_components
@@ -418,7 +424,7 @@ ENG_baulton_paul_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -447,7 +453,7 @@ ENG_westland_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -476,7 +482,7 @@ ENG_short_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -505,7 +511,7 @@ ENG_handley_page_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1
@@ -534,7 +540,7 @@ ENG_blackburn_organisation = {
 		position = { x = 0 y = 4 }
 
 		production_bonus = {
-            production_resource_need_factor = -0.45
+            production_resource_need_factor = -0.5
         }
 		on_complete = {
             add_mio_size = 1

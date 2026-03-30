@@ -20,8 +20,8 @@ light_aircraft_production_multi_air = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = unit_ratio id = fighter value = 60 }
-	ai_strategy = { type = unit_ratio id = cas value = 60 }
+	ai_strategy = { type = unit_ratio id = fighter value = 3000 }
+	ai_strategy = { type = unit_ratio id = cas value = 3000 }
 }
 
 light_aircraft_production_80_to_20_multi = {
@@ -31,8 +31,8 @@ light_aircraft_production_80_to_20_multi = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = unit_ratio id = fighter value = 80 }
-	ai_strategy = { type = unit_ratio id = cas value = 20 }
+	ai_strategy = { type = unit_ratio id = fighter value = 4000 }
+	ai_strategy = { type = unit_ratio id = cas value = 1000 }
 }
 
 light_aircraft_production_70_to_30 = {
@@ -42,8 +42,8 @@ light_aircraft_production_70_to_30 = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = unit_ratio id = fighter value = 70 }
-	ai_strategy = { type = unit_ratio id = cas value = 30 }
+	ai_strategy = { type = unit_ratio id = fighter value = 3500 }
+	ai_strategy = { type = unit_ratio id = cas value = 1500 }
 }
 
 light_aircraft_production_50_to_50 = {
@@ -53,8 +53,8 @@ light_aircraft_production_50_to_50 = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = unit_ratio id = fighter value = 50 }
-	ai_strategy = { type = unit_ratio id = cas value = 50 }
+	ai_strategy = { type = unit_ratio id = fighter value = 2500 }
+	ai_strategy = { type = unit_ratio id = cas value = 2500 }
 }
 
 light_aircraft_production_35_to_65 = {
@@ -64,8 +64,8 @@ light_aircraft_production_35_to_65 = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = unit_ratio id = fighter value = 35 }
-	ai_strategy = { type = unit_ratio id = cas value = 65 }
+	ai_strategy = { type = unit_ratio id = fighter value = 1750 }
+	ai_strategy = { type = unit_ratio id = cas value = 3250 }
 }
 
 tac_bomber_production_70_to_30_or_50_to_50 = {
@@ -83,17 +83,17 @@ tac_bomber_production_70_to_30_or_50_to_50 = {
 	ai_strategy = {
 		type = unit_ratio
 		id = fighter
-		value = -5
+		value = -250
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = -5
+		value = -250
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
-		value = 10
+		value = 500
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -115,22 +115,22 @@ strat_bomber_air_production_70_to_30_or_50_to_50 = {
 	ai_strategy = {
 		type = unit_ratio
 		id = fighter
-		value = -5
+		value = -250
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = -5
+		value = -250
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
-		value = 5
+		value = 250
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = strategic_bomber
-		value = 5
+		value = 250
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -154,12 +154,12 @@ tac_bomber_production_35_to_65 = {
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = -15
+		value = -750
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
-		value = 15
+		value = 750
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -178,17 +178,17 @@ strat_bomber_air_production_35_to_65 = {
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = -15
+		value = -750
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
-		value = 10
+		value = 500
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = strategic_bomber
-		value = 5
+		value = 250
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -225,12 +225,12 @@ CV_aircraft_production = {
 	ai_strategy = {
 		type = unit_ratio
 		id = cv_fighter
-		value = 1
+		value = 50
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = cv_naval_bomber
-		value = 1
+		value = 50
 	}
 }
 

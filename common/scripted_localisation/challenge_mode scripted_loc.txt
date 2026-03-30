@@ -61,73 +61,73 @@ defined_text = {
 	}
 	text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_infantry_tank
+			challenge_mode_ai_will_use_infantry_tank_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_INFANTRY_TANK
 	}
 	text = {
         trigger = {
-			has_country_flag = challenge_mode_tank_type_fast_tank
+			challenge_mode_ai_will_use_fast_tank_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_FAST_TANK
 	}
     text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_howitzer_tank
+			challenge_mode_ai_will_use_howitzer_tank_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HOWITZER_TANK
 	}
 	text = {
         trigger = {
-			has_country_flag = challenge_mode_tank_type_assault_guns
+			challenge_mode_ai_will_use_assault_guns_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_ASSAULT_GUNS
 	}
     text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_heavy_tank
+			challenge_mode_ai_will_use_heavy_tank_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK
 	}
 	text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_amphibious_medium_tank
+			challenge_mode_ai_will_use_amphibious_medium_tank_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_MEDIUM_TANK
 	}
 	text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_amphibious_heavy_tank
+			challenge_mode_ai_will_use_amphibious_heavy_tank_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_AMPHIBIOUS_HEAVY_TANK
 	}
 	text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_medium_tank_destroyer
+			challenge_mode_ai_will_use_medium_tank_destroyer_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_DESTROYER
 	}
 	text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+			challenge_mode_ai_will_use_heavy_tank_destroyer_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK_DESTROYER
 	}
 	text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+			challenge_mode_ai_will_use_medium_tank_sp_artillary_destroyer_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_MEDIUM_TANK_SP_ARTILLARY_DESTROYER
 	}
 	text = {
 		trigger = {
-			has_country_flag = challenge_mode_tank_type_heavy_tank_sp_artillary_destroyer
+			challenge_mode_ai_will_use_heavy_tank_sp_artillary_destroyer_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_HEAVY_TANK_SP_ARTILLARY_DESTROYER
 	}
 	text = {
         trigger = {
-			has_country_flag = challenge_mode_tank_type_land_cruiser
+			challenge_mode_ai_will_use_land_cruiser_tank_type_trigger = yes
 		}
 		localization_key = RULE_OPTION_CHALLENGE_MODE_TANK_TYPE_LAND_CRUISER
 	}
@@ -141,7 +141,7 @@ defined_text = {
 	text = {
 		trigger = {
 			OR = {
-				has_country_flag = challenge_mode_tank_type_land_cruiser
+				challenge_mode_ai_will_use_land_cruiser_tank_type_trigger = yes
 				has_country_flag = country_already_funny_challenge_mode
 			}
 		}

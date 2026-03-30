@@ -1,4 +1,4 @@
-add_namespace = challenge_mode_event
+﻿add_namespace = challenge_mode_event
 
 country_event = {
 	id = challenge_mode_event.1

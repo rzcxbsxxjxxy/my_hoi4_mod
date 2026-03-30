@@ -6,7 +6,7 @@ types = {
 		speed_multiplier = 30			#same speed of convoy, 12 km/h
 
 		ai_will_do = {
-			base = 2
+			base = 0
 			modifier = {
 				factor = 0
 				is_major = no

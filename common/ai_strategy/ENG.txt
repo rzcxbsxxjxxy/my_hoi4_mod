@@ -134,17 +134,22 @@ ENG_build_air_force_1 = {
 	ai_strategy = {
 		type = unit_ratio
 		id = fighter
-		value = 50 #+50 from light_aircraft_production = 120
+		value = 4000 #+100 from light_aircraft_production = 120
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
-		value = 40
+		value = 100
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter			#build fighter first
+		value = 10
 	}
 	ai_strategy = {
 		type = equipment_variant_production_factor
 		id = large_plane_airframe
-		value = 5
+		value = 50
 	}
 }
 
@@ -159,7 +164,7 @@ ENG_build_air_force_2 = {
 
 	ai_strategy = {
 		type = air_factory_balance
-		value = 75
+		value = 90
 	}
 }
 
@@ -185,22 +190,6 @@ ENG_build_air_force_3 = {
 	}
 }
 
-ENG_build_naval_bombers = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		always = yes
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = unit_ratio
-		id = naval_bomber
-		value = 2
-	}
-}
-
 ENG_build_patrol_bombers = {
 	allowed = {
 		original_tag = ENG
@@ -214,12 +203,7 @@ ENG_build_patrol_bombers = {
 	ai_strategy = {
 		type = unit_ratio
 		id = maritime_patrol_plane
-		value = 3
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = maritime_patrol_plane
-		value = 5
+		value = 150
 	}
 	ai_strategy = {
 		type = equipment_production_min_factories
@@ -451,7 +435,7 @@ ENG_upgrade_strategic_bombing = {
 	ai_strategy = {
 		type = unit_ratio
 		id = strategic_bomber
-		value = 5
+		value = 250
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -461,7 +445,7 @@ ENG_upgrade_strategic_bombing = {
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
-		value = 5
+		value = 250
 	}
 }
 
@@ -490,77 +474,77 @@ ENG_upgrade_strategic_bombing_again = {
 ### Test: Marines Commando ###
 ##############################
 
-ENG_enable_marines_doctrine_first = {		#AI dont have marines commandoes template.
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		has_dlc_aat = yes
-		NOT = { has_tech = special_forces_marines }
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = research_weight_factor
-		id = special_forces_mountaineers
-		value = -100
-	}
-	ai_strategy = {
-		type = research_weight_factor
-		id = special_forces_marines
-		value = 100
-	}
-	ai_strategy = {
-		type = research_weight_factor
-		id = special_forces_paratroopers
-		value = -100
-	}
-}
+#ENG_enable_marines_doctrine_first = {		#AI dont have marines commandoes template.
+#	allowed = {
+#		original_tag = ENG
+#	}
+#	enable = {
+#		has_dlc_aat = yes
+#		NOT = { has_tech = special_forces_marines }
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = {
+#		type = research_weight_factor
+#		id = special_forces_mountaineers
+#		value = -100
+#	}
+#	ai_strategy = {
+#		type = research_weight_factor
+#		id = special_forces_marines
+##		value = 100
+#	}
+#	ai_strategy = {
+#		type = research_weight_factor
+#		id = special_forces_paratroopers
+#		value = -100
+#	}
+#}
 
-ENG_marines_commandoes_doctrine = {		#will enable marines commandoes if millary raid can be used
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		has_dlc_aat = yes
-		NOT = { has_tech = marines_commandoes }
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = research_weight_factor
-		id = marines_commandoes
-		value = 100
-	}
-	ai_strategy = {
-		type = research_weight_factor
-		id = marines_expeditionary
-		value = -100
-	}
-}
+#ENG_marines_commandoes_doctrine = {		#will enable marines commandoes if millary raid can be used
+#	allowed = {
+#		original_tag = ENG
+#	}
+#	enable = {
+#		has_dlc_aat = yes
+#		NOT = { has_tech = marines_commandoes }
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = {
+#		type = research_weight_factor
+#		id = marines_commandoes
+#		value = 100
+#	}
+#	ai_strategy = {
+#		type = research_weight_factor
+#		id = marines_expeditionary
+#		value = -100
+#	}
+#}
 
-ENG_make_marines_commando = {
-	allowed = {
-		original_tag = ENG
-	}
-	enable = {
-		has_tech = marines_commandoes
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = unit_ratio
-		id = marine_commando
-		value = 5
-	}
-	ai_strategy = {
-		type = unit_ratio
-		id = marine
-		value = -5
-	}
-	ai_strategy = {
-		type = build_army
-		id = marine_commando
-		value = 24
-	}
-}
+#ENG_make_marines_commando = {
+#	allowed = {
+#		original_tag = ENG
+#	}
+#	enable = {
+#		has_tech = marines_commandoes
+#	}
+#	abort_when_not_enabled = yes
+#	ai_strategy = {
+#		type = unit_ratio
+#		id = marine_commando
+#		value = 5
+#	}
+#	ai_strategy = {
+#		type = unit_ratio
+#		id = marine
+#		value = -5
+#	}
+#	ai_strategy = {
+#		type = build_army
+#		id = marine_commando
+#		value = 24
+#	}
+#}
 
 ################
 ### Military ###
@@ -738,11 +722,8 @@ ENG_remain_army = {
 		value = -50 #counteracts ENG_the_wooden_wall
 	}
 	ai_strategy = {
-		type = put_unit_buffers
-		area = UK_excluding_ni
-		ratio = 0.5
-		subtract_invasions_from_need = no
-		subtract_fronts_from_need = yes
+		type = garrison
+		value = 200
 	}
 }
 
@@ -1072,7 +1053,7 @@ ENG_protect_against_invasions = {
 
 	ai_strategy = {
 		type = garrison
-		value = 100
+		value = 200
 	}
 
 	ai_strategy = {
@@ -1162,15 +1143,26 @@ ENG_push_back_invasions = {
 		OR = {
 			convoy_threat > 0.75
 			surrender_progress > 0.01
+			FRA = {
+				OR = {
+					surrender_progress > 0.5
+					has_capitulated = yes
+					exists = no
+				}
+			}
 		}
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = naval_invasion_focus
-		value = -50 #counteracts ENG_the_wooden_wall
+		value = -50
 	}
-
+	ai_strategy = {
+		type = invasion_unit_request
+		area = globally
+		value = -500
+	}
 	ai_strategy = {
 	    type = front_control
 	    state_trigger = {
@@ -1324,64 +1316,6 @@ ENG_invade_canada = {
 	ai_strategy = { type = strategic_air_importance id = 232 value = 15000 }		#Central Canada
 }
 
-ENG_crush_the_american_dream = {		#Crush the American Dream in vanilla?
-	allowed = {
-		OR = {
-			original_tag = ENG
-			is_in_faction_with = ENG
-		}
-	}
-	enable = {
-		country_exists = var:361.owner
-		has_war_with = var:361.owner
-		NOT = { has_war_with = GER }
-		NOT = { has_war_with = RUS }
-		ENG = { naval_strength_ratio = { tag = var:361.owner ratio > 0.8 } }
-		OR = {
-			ENG = { strength_ratio = { tag = var:361.owner ratio > 0.75 } }
-			FRA = { strength_ratio = { tag = var:361.owner ratio > 1 } }
-			is_in_faction_with = RUS
-		}
-		NOT = { surrender_progress > 0.01 }
-		OR = {
-			696 = { #bermuda
-				controller = { is_ally_with = FROM }
-			}
-			MEX = {
-				is_in_faction_with = ENG
-				surrender_progress < 0.3
-			}
-			var:361.owner = { surrender_progress > 0.05 }
-			CAN = { surrender_progress > 0.1 }
-		}
-		OR = {
-			NOT = { has_war_with = IRE }
-			IRE = { has_capitulated = yes }
-		}
-		OR = {
-			NOT = { has_war_with = ICE }
-			ICE = { has_capitulated = yes }
-		}
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = invade
-		id = var:361.owner
-		value = 200
-	}
-	ai_strategy = {
-		type = invasion_unit_request
-		tag = var:361.owner
-		value = 100
-	}
-	ai_strategy = {
-		type = front_unit_request
-		tag = var:361.owner
-		value = 300
-	}
-	ai_strategy = { type = area_priority id = north_america		value = 50 }
-}
 
 #####################################
 ### The strategic bombing actions ###
@@ -1419,7 +1353,10 @@ ENG_strategic_bombing_GER = {
 
 ENG_prepare_military_raid_to_germany = {
 	allowed = {
-		original_tag = ENG
+		OR = {
+			original_tag = ENG
+			original_tag = FRA
+		}
 	}
 	enable = {
 		OR = {

@@ -116,8 +116,8 @@ challenge_mode_armour_assault_guns_high_armor = {
 			add = 1002
 			has_country_flag = country_already_challenge_mode
 			OR = {
-				has_country_flag = challenge_mode_tank_type_assault_guns
-				has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+				challenge_mode_ai_will_use_assault_guns_tank_type_trigger = yes
+				challenge_mode_ai_will_use_medium_tank_sp_artillary_destroyer_tank_type_trigger = yes
 			}
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
 		}
@@ -332,8 +332,8 @@ challenge_mode_armour_assault_guns_low_armor = {
 			add = 1002
 			has_country_flag = country_already_challenge_mode
 			OR = {
-				has_country_flag = challenge_mode_tank_type_assault_guns
-				has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+				challenge_mode_ai_will_use_assault_guns_tank_type_trigger = yes
+				challenge_mode_ai_will_use_medium_tank_sp_artillary_destroyer_tank_type_trigger = yes
 			}
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
 		}

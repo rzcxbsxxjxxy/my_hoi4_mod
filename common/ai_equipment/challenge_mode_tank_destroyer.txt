@@ -118,8 +118,8 @@ challenge_mode_medium_tank_destroyer_high_armor = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
 			OR = {
-				has_country_flag = challenge_mode_tank_type_medium_tank_destroyer
-				has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+				challenge_mode_ai_will_use_medium_tank_destroyer_tank_type_trigger = yes
+				challenge_mode_ai_will_use_medium_tank_sp_artillary_destroyer_tank_type_trigger = yes
 			}
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
 		}
@@ -300,13 +300,13 @@ challenge_mode_medium_tank_destroyer_low_armor = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
 			OR = {
-				has_country_flag = challenge_mode_tank_type_medium_tank_destroyer
-				has_country_flag = challenge_mode_tank_type_medium_tank_sp_artillary_destroyer
+				challenge_mode_ai_will_use_medium_tank_destroyer_tank_type_trigger = yes
+				challenge_mode_ai_will_use_medium_tank_sp_artillary_destroyer_tank_type_trigger = yes
 			}
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
 		}
 		modifier = {
-			add = 500
+			add = 1000
 			is_eligible_for_armor_production = yes
 			NOT = { has_country_flag = country_already_challenge_mode }
 			has_game_rule = { rule = general_ai_strategy_better_equipment_design_options option = GENERAL_AI_STRATEGY_BETTER_EQUIPMENT_DESIGN_OPTIONS_OPEN }
@@ -488,7 +488,7 @@ challenge_mode_heavy_tank_destroyer_high_armor = {
 		modifier = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+			challenge_mode_ai_will_use_heavy_tank_destroyer_tank_type_trigger = yes
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
 		}
 	}
@@ -667,7 +667,7 @@ challenge_mode_heavy_tank_destroyer_low_armor = {
 		modifier = {
 			add = 1000
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_heavy_tank_destroyer
+			challenge_mode_ai_will_use_heavy_tank_destroyer_tank_type_trigger = yes
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
 		}
 	}

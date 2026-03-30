@@ -198,7 +198,7 @@ ENG_fighter = {
 			modules = {
 				fixed_main_weapon_slot = { module = heavy_mg_4x module = light_mg_4x }
 				fixed_auxiliary_weapon_slot_1 = { module = heavy_mg_4x module = light_mg_4x }
-				fixed_auxiliary_weapon_slot_2 = { module = aircraft_cannon_1_2x module = heavy_mg_4x module = light_mg_4x }
+				fixed_auxiliary_weapon_slot_2 = { module = heavy_mg_4x module = light_mg_4x }
 				fixed_auxiliary_weapon_slot_3 = empty
 				engine_type_slot = engine_4_1x
 				special_type_slot_1 = fuel_tanks_small
@@ -382,11 +382,11 @@ ENG_multi_light_airframe_cas = {
 	}
 	priority = {
 		base = 0
-		modifier = {
-			add = 2000
-			tag = ENG
-			has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
-		}
+		#modifier = {
+		#	add = 2000
+		#	tag = ENG
+		#	has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
+		#}
 	}
 
 	early_fighter_1933 = {
@@ -751,14 +751,14 @@ ENG_multi_light_airframe_fighter = {
 	}
 	priority = {
 		base = 0
-		modifier = {
-			add = 2000
-			tag = ENG
+		#modifier = {
+		#	add = 2000
+		#	tag = ENG
 			#OR = {
 			#	has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_80_to_20_MULTI_OPTIONS }
 			#	has_game_rule = { rule = general_ai_strategy_fighter_cas_ratio_options option = GENERAL_AI_STRATEGY_FIGHTER_CAS_RATIO_MULTI_OPTIONS }
 			#}
-		}
+		#}
 	}
 
 	early_fighter_1933 = {

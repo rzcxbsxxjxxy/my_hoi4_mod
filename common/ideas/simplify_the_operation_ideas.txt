@@ -254,7 +254,7 @@ ideas = {
 				if = {
 					limit = { is_ai = yes }
 					if = {
-						limit = { has_country_flag = country_already_challenge_mode_and_get_boost_buff }
+						limit = { has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier } }
 						add_timed_idea = {
 							idea = league_eusure_CHI_restore_army_1
 							days = 500

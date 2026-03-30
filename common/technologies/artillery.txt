@@ -1119,7 +1119,7 @@ technologies = {
 				date > 1942.1.1
 			}
 			modifier = {
-				factor = 25
+				factor = 10
 				has_tech = improved_medium_tank_chassis
 			}
 		}
@@ -1187,7 +1187,7 @@ technologies = {
 				date > 1943.1.1
 			}
 			modifier = {
-				factor = 30
+				factor = 12
 				has_tech = improved_medium_tank_chassis
 			}
 		}
@@ -1241,7 +1241,7 @@ technologies = {
 				date > 1944.1.1
 			}
 			modifier = {
-				factor = 35
+				factor = 15
 				has_tech = improved_medium_tank_chassis
 			}
 		}

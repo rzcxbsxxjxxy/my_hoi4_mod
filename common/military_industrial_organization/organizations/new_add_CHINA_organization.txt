@@ -123,8 +123,6 @@ CHN_dalian_shipbuilding_company_organization = {
     name = CHN_dalian_shipbuilding_company_organization
     include = generic_task_force_ship_organization
     icon = GFX_idea_PRC_dalian_shipbuilding_company
-
-    special_trait_background = yes 
     
     allowed = {
         is_chinese_or_potential_chinese_tag = yes
@@ -587,7 +585,7 @@ CHN_shenyang_aircraft_corporation_organization_non_bba = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 1 }
@@ -767,7 +765,7 @@ CHN_shenyang_aircraft_corporation_organization = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 1 }
@@ -1122,7 +1120,7 @@ CHN_armour_industry_infantry_tank_organisation = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 1 y = 4 }
@@ -1248,7 +1246,7 @@ CHN_armour_industry_tank_refurbishment_plant_organisation = {
 	}
 	override_trait = {
 	    token = generic_mio_trait_24h_rotation_shifts
-	    organization_modifier = {
+	    production_bonus = {
 			production_cost_factor = -0.05
 		}
 	}
@@ -1352,7 +1350,7 @@ CHN_armour_industry_tank_refurbishment_plant_organisation = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 0 }
@@ -1549,7 +1547,7 @@ CHN_armour_industry_assault_guns_organisation = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 1 }
@@ -2051,7 +2049,7 @@ CHN_naval_industry_submarine_organisation = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 2 }
@@ -2207,7 +2205,7 @@ CHN_aviation_industry_cas_aircraft_organisation = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 0 }
@@ -2396,7 +2394,7 @@ CHN_aviation_industry_heavy_aircraft_organisation = {
 	add_trait = {
 		token = CHN_mio_trait_merge_foreign_tank_factory
 		name = CHN_mio_trait_merge_foreign_tank_factory
-		icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_mio_new_gameplay_mio_icons_cradle_of_civilization_icon
 		special_trait_background = yes 
 
 		position = { x = 9 y = 0 }

@@ -14,7 +14,7 @@ challenge_mode_amphibious_heavy_tank_generic = {
 		}
 		modifier = {
 			factor = 0
-			NOT = { has_country_flag = challenge_mode_tank_type_amphibious_heavy_tank }
+			challenge_mode_ai_will_use_amphibious_heavy_tank_tank_type_trigger = no
 		}
 	}
 
@@ -27,9 +27,9 @@ challenge_mode_amphibious_heavy_tank_generic = {
 		can_upgrade_in_field = { always = yes }
 		target_template = {
 			regiments = {
-				amphibious_heavy_armor = 8
+				amphibious_heavy_armor = 9
 				infantry = 8
-				anti_air_brigade = 3
+				anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -57,9 +57,9 @@ challenge_mode_amphibious_heavy_tank_generic = {
 		can_upgrade_in_field = { always = yes }
 		target_template = {
 			regiments = {
-				amphibious_heavy_armor = 8
+				amphibious_heavy_armor = 9
 				infantry = 8
-				anti_air_brigade = 3
+				anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -85,9 +85,9 @@ challenge_mode_amphibious_heavy_tank_generic = {
 		can_upgrade_in_field = { always = yes }
 		target_template = {
 			regiments = {
-				amphibious_heavy_armor = 8
+				amphibious_heavy_armor = 9
 				mechanized = 8
-				anti_air_brigade = 3
+				anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1
@@ -117,9 +117,9 @@ challenge_mode_amphibious_heavy_tank_generic = {
 		can_upgrade_in_field = { always = yes }
 		target_template = {
 			regiments = {
-				amphibious_heavy_armor = 8
+				amphibious_heavy_armor = 9
 				mechanized = 8
-				anti_air_brigade = 3
+				anti_air_brigade = 2
 			}
 			support = {
 				logistics_company = 1

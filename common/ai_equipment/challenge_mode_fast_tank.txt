@@ -115,7 +115,7 @@ challenge_mode_armour_high_armor = {
 		modifier = {
 			add = 1002
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_fast_tank
+			challenge_mode_ai_will_use_fast_tank_tank_type_trigger = yes
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
 		}
 	}
@@ -298,7 +298,7 @@ challenge_mode_armour_low_armor = {
 		modifier = {
 			add = 1002
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_fast_tank
+			challenge_mode_ai_will_use_fast_tank_tank_type_trigger = yes
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
 		}
 	}
@@ -477,15 +477,15 @@ challenge_mode_tank_destroyer_high_armor = {
 	}
     priority = {
 		base = 0
-		modifier = {
-			add = 1000
-			has_country_flag = country_already_challenge_mode
-			OR = {
-				has_country_flag = challenge_mode_tank_type_fast_tank
-				has_country_flag = challenge_mode_tank_type_howitzer_tank
-			}
-			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
-		}
+		#modifier = {
+		#	add = 1000
+		#	has_country_flag = country_already_challenge_mode
+		#	OR = {
+		#		has_country_flag = challenge_mode_tank_type_fast_tank
+		#		has_country_flag = challenge_mode_tank_type_howitzer_tank
+		#	}
+		#	has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
+		#}
 	}
     basic_medium_tank_destroyer = {
 		name = ai_equipment_challenge_mode_sub_tank_destoryer_high_armor_1938
@@ -628,15 +628,15 @@ challenge_mode_tank_destroyer_low_armor = {
 	}
     priority = {
 		base = 0
-		modifier = {
-			add = 1000
-			has_country_flag = country_already_challenge_mode
-			OR = {
-				has_country_flag = challenge_mode_tank_type_fast_tank
-				has_country_flag = challenge_mode_tank_type_howitzer_tank
-			}
-			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
-		}
+		#modifier = {
+		#	add = 1000
+		#	has_country_flag = country_already_challenge_mode
+		#	OR = {
+		#		has_country_flag = challenge_mode_tank_type_fast_tank
+		#		has_country_flag = challenge_mode_tank_type_howitzer_tank
+		#	}
+		#	has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
+		#}
 	}
     basic_medium_tank_destroyer = {
 		name = ai_equipment_challenge_mode_sub_tank_destoryer_low_armor_1938

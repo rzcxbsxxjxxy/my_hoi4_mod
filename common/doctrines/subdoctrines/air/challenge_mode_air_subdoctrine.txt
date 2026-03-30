@@ -206,7 +206,7 @@ challenge_mode_heavy_aircraft_subdoctrine = {
             mastery = @challenge_mode_doctrine_required_mastery
             air_wing_xp_loss_when_killed_factor = -0.25
             category_strat_bomber = {
-				air_attack = 0.5
+				air_attack = 3
                 air_range = 0.15
                 air_defence = 0.15
 			}

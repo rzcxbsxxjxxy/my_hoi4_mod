@@ -1,4 +1,4 @@
-add_namespace = new_add_test_event
+﻿add_namespace = new_add_test_event
 add_namespace = new_gameplay_mio_event
 add_namespace = new_gameplay_faction_event
 add_namespace = new_gameplay_manevuer_warfare_operational_planning_debug_event

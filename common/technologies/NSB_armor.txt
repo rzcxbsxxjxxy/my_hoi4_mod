@@ -379,7 +379,7 @@ technologies = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 500
+				add = 300
 				is_eligible_for_armor_production = yes
 			}
 		}
@@ -417,7 +417,7 @@ technologies = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 500
+				add = 200
 				is_eligible_for_armor_production = yes
 			}
 		}
@@ -455,7 +455,7 @@ technologies = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 500
+				add = 150
 				is_eligible_for_armor_production = yes
 			}
 		}
@@ -491,7 +491,7 @@ technologies = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 500
+				add = 150
 				is_eligible_for_armor_production = yes
 			}
 		}

@@ -29,7 +29,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -86,7 +86,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -136,7 +136,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -191,7 +191,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -246,7 +246,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -305,7 +305,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -369,7 +369,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {
@@ -433,7 +433,7 @@ motorized_role = {
 		}
 
 		can_upgrade_in_field = {
-			AI_trigger_can_upgrade_in_field = yes
+			always = yes
 		}
 
 		target_template = {

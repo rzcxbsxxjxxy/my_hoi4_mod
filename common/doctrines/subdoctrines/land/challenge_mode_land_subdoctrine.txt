@@ -21,7 +21,7 @@ challenge_mode_infantry_subdoctrine = {
     category_all_infantry = {
         max_organisation = 15
         maximum_speed = 0.25
-        max_strength = 7.5
+        max_strength = 10
     }
     army_org = 10
     rewards = {
@@ -86,7 +86,7 @@ challenge_mode_infantry_subdoctrine = {
             }
             equipment_bonus = {
                 mechanized_equipment = {
-                    hardness = 0.1
+                    hardness = 0.25
                     instant = yes
                 }
             }
@@ -390,7 +390,7 @@ challenge_mode_armor_subdoctrine = {
                     soft_attack = 0.1
                     hard_attack = 0.1
                     breakthrough = 0.1
-                    hardness = 0.1
+                    hardness = 0.25
                     instant = yes
                 }
             }
@@ -439,7 +439,7 @@ challenge_mode_operations_subdoctrine = {
             initiative_factor = 0.25
             army_strength_factor = 0.2
             category_army = {
-                breakthrough = 0.15
+                breakthrough = 0.25
             }
         }
         operations_subdoctrine_three = {
@@ -451,7 +451,7 @@ challenge_mode_operations_subdoctrine = {
         }
         operations_subdoctrine_four = {
             mastery = @challenge_mode_doctrine_required_mastery
-            combat_width_factor = -0.15
+            combat_width_factor = -0.1
             no_supply_grace = 72
             dont_lose_dig_in_on_attack = 1
             category_recon = {

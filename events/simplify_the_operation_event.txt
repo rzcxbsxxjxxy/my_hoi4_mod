@@ -1,4 +1,4 @@
-add_namespace = simplify_the_operation_events
+﻿add_namespace = simplify_the_operation_events
 add_namespace = help_player_events
 
 country_event = {

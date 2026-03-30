@@ -1,0 +1,16 @@
+﻿l_english:
+
+ default_economic_path_shortcut: "Economy"
+ default_foreign_path_shortcut: "Foreign"
+ default_army_path_shortcut: "The Army"
+ default_air_path_shortcut: "The Air Force"
+ default_navy_path_shortcut: "The Navy"
+ default_military_path_shortcut: "Military" 
+ GER_schleicher_path_shortcut: "Politics: Schleicher"
+ GER_democracy_union_path_shortcut: "Politics: Democracy Union"
+ GER_black_white_red_path_shortcut: "Politics: Black White Red" 
+ GER_post_war_path_shortcut: "Post War"
+ RUS_savinkov_path_shortcut: "Politics: Savinkov"
+ RUS_democracy_path_shortcut: "Politics: Democracy"
+ RUS_socialist_path_shortcut: "Politics: Socialist"
+ FOCUS_SHORTCUT_TOOLTIP: "§GLeft-click§! to pan to the $PATH|H$ path."

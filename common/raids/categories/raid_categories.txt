@@ -27,16 +27,16 @@ categories = {
 		}
 	}
 
-	naval_commando_raids = {
-		intel_source = naval
-		faction_influence_score_on_success = 100
-		visible = {
-			has_dlc = "Gotterdammerung"
-		}
-		available = {
-			has_tech = marines_commandoes
-		}
-	}
+	#naval_commando_raids = {
+	#	intel_source = naval
+	#	faction_influence_score_on_success = 100
+	#	visible = {
+	#		has_dlc = "Gotterdammerung"
+	#	}
+	#	available = {
+	#		has_tech = marines_commandoes
+	#	}
+	#}
 
 	land_infiltration_raids = {
 		intel_source = army

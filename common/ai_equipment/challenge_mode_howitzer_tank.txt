@@ -115,7 +115,7 @@ challenge_mode_armour_howitzer_tank_high_armor = {
 		modifier = {
 			add = 1002
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_howitzer_tank
+			challenge_mode_ai_will_use_howitzer_tank_tank_type_trigger = yes
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_HIGH }
 		}
 	}
@@ -298,7 +298,7 @@ challenge_mode_armour_howitzer_tank_low_armor = {
 		modifier = {
 			add = 1002
 			has_country_flag = country_already_challenge_mode
-			has_country_flag = challenge_mode_tank_type_howitzer_tank
+			challenge_mode_ai_will_use_howitzer_tank_tank_type_trigger = yes
 			has_game_rule = { rule = challenge_mode_tank_armor option = CHALLENGE_MODE_TANK_ARMOR_LOW }
 		}
 		#modifier = {

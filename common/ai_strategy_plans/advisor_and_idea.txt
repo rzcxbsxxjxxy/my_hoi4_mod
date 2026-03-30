@@ -1065,7 +1065,7 @@ ai_choose_air_force_command_spirit_plan = {
         home_defence_spirit = 0
         air_power_projection_spirit = 0
         massed_strike_spirit = 0
-        continuous_strike_spirit = 1
+        continuous_strike_spirit = 100
         strategic_strike_spirit = 0
 	}
     weight = {

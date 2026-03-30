@@ -1,0 +1,8 @@
+﻿l_english:
+
+ ENG_help_player_decision_category: "  £KR_game_rule_flag_ENG  Help Player Decision"
+ ENG_get_france_aluminium_decision: "Get Aluminium Resources in France"
+ help_player_events.1.title: "The Britain has proposed exchanging technology for resources"
+ help_player_events.1.desc: "Given that the two sides are on the same front, the British side has put forward a proposal for exchanging technological resources. The Britain has advanced electronic technology, while France has more aluminium resources. The British side has put forward a proposal for resource exchange, hoping to obtain France's aluminum resources in Provence to manufacture aircraft. In exchange, France will receive radar technology."
+ help_player_events.1.a: "Great Proposal"
+ help_player_events.1.b: "No, Thanks"

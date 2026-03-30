@@ -1,0 +1,20 @@
+
+ENG_extra_air_force_buff = {
+    icon = GFX_idea_PRC_shenyang_aircraft_corporation
+    custom_modifier_tooltip = challenge_mode_ENG_air_force_buff_tt
+    air_wing_xp_loss_when_killed_factor = ENG_extra_air_force_buff_air_wing_xp_loss_when_killed_factor
+    air_range_factor = ENG_extra_air_force_buff_air_range_factor
+	air_defence_factor = ENG_extra_air_force_buff_air_defence_factor
+    air_mission_efficiency = ENG_extra_air_force_buff_air_mission_efficiency
+    air_accidents_factor = ENG_extra_air_force_buff_air_accidents_factor
+    air_agility_factor = ENG_extra_air_force_buff_air_agility_factor
+    air_nav_efficiency = ENG_extra_air_force_buff_air_nav_efficiency
+    air_strategic_bomber_bombing_factor = ENG_extra_air_force_buff_air_strategic_bomber_bombing_factor
+    air_fuel_consumption_factor = ENG_extra_air_force_buff_air_fuel_consumption_factor
+    air_attack_factor = ENG_extra_air_force_buff_air_attack_factor
+    strategic_bomb_visibility = ENG_extra_air_force_buff_strategic_bomb_visibility
+    air_superiority_efficiency = ENG_extra_air_force_buff_air_superiority_efficiency
+    air_power_projection_factor = ENG_extra_air_force_buff_air_power_projection_factor
+    air_untrained_pilots_penalty_factor = ENG_extra_air_force_buff_air_untrained_pilots_penalty_factor
+    air_escort_efficiency = ENG_extra_air_force_buff_air_escort_efficiency
+}

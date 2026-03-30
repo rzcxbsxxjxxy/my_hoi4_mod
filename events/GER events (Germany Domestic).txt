@@ -1,4 +1,4 @@
-#################
+﻿#################
 ### change germany_black_monday_events.4 and germany_black_monday_events.10
 ################
 ###########################
@@ -11571,7 +11571,7 @@ country_event = { # Coalition Collapses
 						region = 37 # Baltic States
 						region = 38 # Poland
 						state = 785 # Lorraine
-						state = 948 # Liège
+						state = 948 # Li猫ge
 						AND = {
 							state = 741 # Verviers
 							NOT = { is_owned_by = ROOT }
@@ -17795,7 +17795,7 @@ country_event = { # Discovery of the Citric Acid Cycle
 		add_stability = 0.02
 	}
 }
-country_event = { # Vydūnas
+country_event = { # Vyd奴nas
 	id = germany_flavour_events.21
 	title = germany_flavour_events.21.t
 	desc = germany_flavour_events.21.d
@@ -20597,7 +20597,7 @@ country_event = { # Balto-Slavism
 		add_stability = 0.01
 	}
 }
-country_event = { # lol Willy Brandt is called Götz Werther in this timeline
+country_event = { # lol Willy Brandt is called G枚tz Werther in this timeline
 	id = germany_flavour_events.89
 	title = germany_flavour_events.89.t
 	desc = germany_flavour_events.89.d
@@ -21119,7 +21119,7 @@ country_event = { # UKR accepts
 		trigger = {
 			owns_state = 4
 		}
-		text = germany_flavour_events.104.d3 # Schärf (Austrian)
+		text = germany_flavour_events.104.d3 # Sch盲rf (Austrian)
 	}
 	desc = {
 		trigger = {

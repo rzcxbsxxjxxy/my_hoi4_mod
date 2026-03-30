@@ -6,6 +6,7 @@ NDefines.NFactions.FACTION_INTELLIGENCE_ALLOWED_ADVISOR_TRAIT  = {
 	"KR_the_commissionaire",
 	"KR_tsingtao_spymaster",
 	"KR_master_diplomat",
+	"KR_shadowy_laoban",							--new add
 	"KR_shadowy_laoban_lar",							--new add
 	"KR_big_fellow_3",									--new add
 	"KR_marshal_of_the_palace",							--new add
@@ -14,7 +15,8 @@ NDefines.NFactions.FACTION_INTELLIGENCE_ALLOWED_ADVISOR_TRAIT  = {
 	"SRI_giustizia_e_liberta",							--new add
 	"YUN_energetic_brainwasher_lar",							--new add
 	"YUN_energetic_brainwasher_lar_2",							--new add
-	"KR_diligent_security_chief"								--new add
+	"KR_diligent_security_chief",								--new add
+	"RUS_court_schemer"								--new add
 }
 
 NDefines.NAI.DESIRE_USE_XP_TO_UPDATE_LAND_TEMPLATE = 15		--2.0
@@ -63,10 +65,6 @@ NDefines.NAI.NUM_SILOS_PER_DOCKYARDS = 0.0								-- ai will try to build a silo
 
 NDefines.NAI.MIN_AI_UNITS_PER_TILE_FOR_STANDARD_COHESION = 2.0	-- How many units should we have for each tile along a front in order to switch to standard cohesion (less moving around)
 NDefines.NAI.MIN_FRONT_SIZE_TO_CONSIDER_STANDARD_COHESION = 2000	-- How long should fronts be before we consider switching to standard cohesion (under this, standard cohesion fronts will switch back to relaxed)
-
-ASSIGN_DEFENSE_ARMY_DEFENSE_FACTOR = 0 -- 3.0,                   -- Importance of unit's ARMY_DEFENSE stat when assigning to an area defense order
-ASSIGN_DEFENSE_ARMY_ENTRENCHMENT_FACTOR = 0 -- 2.0,              -- Importance of unit's ARMY_ENTRENCHMENT stat when assigning to an area defense order
-ASSIGN_DEFENSE_TEMPLATE_CLASS_SCORE = 100 -- 3.0,                  -- Importance of unit's AI template class (AREA_DEFENSE, CAVALRY) when assigning to an area defense order
 
 NDefines.NAI.ASSIGN_TANKS_TO_WAR_FRONT = 8.0 --4.0
 NDefines.NAI.ASSIGN_TANKS_TO_NON_WAR_FRONT = 0.2 --0.4

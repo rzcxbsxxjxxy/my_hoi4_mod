@@ -500,7 +500,7 @@ FRA_build_radars_paris = {
 	enable = {
 		date > 1939.7.1
 		is_special_project_completed = sp:sp_air_radar
-		16 = { #Île de France
+		16 = { #脦le de France
 			controller = { is_ally_with = FROM }
 			free_building_slots = { building = radar_station size > 0 }
 		}
@@ -510,7 +510,7 @@ FRA_build_radars_paris = {
 	ai_strategy = {
 		type = build_building
 		id = radar_station
-		target = 16 #Île de France
+		target = 16 #脦le de France
 		value = 2000
 	}
 }
@@ -561,13 +561,8 @@ FRA_we_need_anti_tank_equipment = {
 	ai_strategy = {
 		type = equipment_production_factor
 		id = anti_tank
-		value = 50
+		value = 20
 	}
-	#ai_strategy = {
-	#	type = equipment_production_factor
-	#	id = artillery
-	#	value = -50
-	#}
 }
 
 FRA_try_raid_trade_route = {

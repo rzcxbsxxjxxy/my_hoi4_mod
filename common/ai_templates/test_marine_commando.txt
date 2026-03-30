@@ -2,7 +2,7 @@ marine_commando_generic = {
 	role = marine_commando
 
 	upgrade_prio = {
-		factor = 5
+		factor = 0
 		modifier = {
 			factor = 0
 			NOT = { has_tech = marines_commandoes }

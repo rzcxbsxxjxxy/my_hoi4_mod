@@ -1,0 +1,218 @@
+planes_suicide_craft = {
+	category = air
+
+	roles = {
+		air_suicide_craft
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 9999
+			has_tech = suicide_charge
+		}
+	}
+
+	suicide_craft_1_default = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = improved_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = small_plane_suicide_airframe_1
+			modules = {
+				fixed_main_weapon_slot = fixed_explosive_charge
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot > engine_1_1x
+				special_type_slot_1 = { module = fuel_tanks_small module = empty }
+				special_type_slot_2 = { module = fuel_tanks_small module = empty }
+			}
+		}
+
+		allowed_modules = {
+            fixed_explosive_charge
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	suicide_craft_2_default = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 2000
+			type = small_plane_suicide_airframe_2
+			modules = {
+				fixed_main_weapon_slot = fixed_explosive_charge
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+
+		}
+
+		allowed_modules = {
+			fixed_explosive_charge
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	suicide_craft_3_default = {
+		priority = {
+			factor = 100
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = small_plane_suicide_airframe_3
+			modules = {
+				fixed_main_weapon_slot = fixed_explosive_charge
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+                special_type_slot_3 = fuel_tanks_small
+			}
+		}
+
+		allowed_modules = {
+			fixed_explosive_charge
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+}
+
+cv_planes_suicide_craft = {
+	category = air
+
+	roles = {
+		cv_air_suicide_craft
+	}
+
+	priority = {
+		base = 0
+		modifier = {
+			add = 9999
+			has_tech = suicide_charge
+		}
+        modifier = {
+			factor = 0
+			has_navy_size = {
+				unit = carrier
+				size < 1
+			}
+		}
+	}
+
+	cv_suicide_craft_1_default = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = improved_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 1000
+			type = cv_small_plane_suicide_airframe_1
+			modules = {
+				fixed_main_weapon_slot = fixed_explosive_charge
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot > engine_1_1x
+				special_type_slot_1 = { module = fuel_tanks_small module = empty }
+				special_type_slot_2 = { module = fuel_tanks_small module = empty }
+			}
+		}
+
+		allowed_modules = {
+            fixed_explosive_charge
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	cv_suicide_craft_2_default = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		target_variant = {
+			match_value = 2000
+			type = cv_small_plane_suicide_airframe_2
+			modules = {
+				fixed_main_weapon_slot = fixed_explosive_charge
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+
+		}
+
+		allowed_modules = {
+			fixed_explosive_charge
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	cv_suicide_craft_3_default = {
+		priority = {
+			factor = 100
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = cv_small_plane_suicide_airframe_3
+			modules = {
+				fixed_main_weapon_slot = fixed_explosive_charge
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+                special_type_slot_3 = fuel_tanks_small
+			}
+		}
+
+		allowed_modules = {
+			fixed_explosive_charge
+			drop_tanks
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+}

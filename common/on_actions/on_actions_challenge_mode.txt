@@ -61,6 +61,31 @@ on_actions = {
             }
         }
     }
+    #on_annex = {
+    #    effect = {
+    #        if = {
+    #            limit = {
+    #                game_rule_is_in_challenge_mode = yes
+    #            }
+    #            FROM = {
+    #                remove_all_challenge_mode_effect = yes
+    #            }
+    #        }
+    #    }
+    #}
+    #ROOT = nation being liberated, FROM = liberator
+	on_liberate = {
+        effect = {
+            if = {
+                limit = {
+                    game_rule_is_in_challenge_mode = yes
+                }
+                ROOT = {
+                    remove_all_challenge_mode_effect = yes
+                }
+            }
+        }
+    }
     on_unit_leader_level_up = {
         effect = {
             if = {

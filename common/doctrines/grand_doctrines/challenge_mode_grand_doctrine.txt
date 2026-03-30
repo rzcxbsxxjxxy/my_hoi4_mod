@@ -8,7 +8,7 @@ challenge_mode_army_grand_doctrine = {
     }
 
     visible = {
-		has_country_flag = country_already_challenge_mode_and_get_boost_buff
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
         #is_ai = yes
 	}
 
@@ -134,7 +134,7 @@ challenge_mode_navy_grand_doctrine = {
     }
 
     visible = {
-		has_country_flag = country_already_challenge_mode_and_get_boost_buff
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
         #is_ai = yes
 	}
 
@@ -243,7 +243,7 @@ challenge_mode_air_grand_doctrine = {
     }
 
     visible = {
-		has_country_flag = country_already_challenge_mode_and_get_boost_buff
+		has_dynamic_modifier = { modifier = challenge_mode_ai_buff_modifier }
         #is_ai = yes
 	}
 

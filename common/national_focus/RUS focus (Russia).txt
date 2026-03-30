@@ -8193,8 +8193,8 @@ focus_tree = {
 				ic_ratio = { tag = ACC ratio > 1 }
 			}
 			else_if = {
-				limit = { country_exists = AUS }
-				ic_ratio = { tag = AUS ratio > 1 }
+				limit = { country_exists = APG }
+				ic_ratio = { tag = APG ratio > 1 }
 			}
 			else_if = {
 				limit = { country_exists = NEE }
